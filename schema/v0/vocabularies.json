@@ -54,7 +54,8 @@
     "share_alike_odbl": "ODbL \u2014 published as a separate share-alike layer",
     "non_commercial": "CC BY-NC / academic NC \u2014 indexed and linked only, never merged into open core",
     "restricted_or_unclear": "Terms unconfirmed or restrictive \u2014 held in audit until cleared",
-    "public_domain": "CC0 / explicit public domain"
+    "public_domain": "CC0 / explicit public domain",
+    "share_alike_ccbysa": "CC BY-SA - share-alike; recorded and cited, never merged into the CC BY 4.0 open core"
   },
   "release_statuses": [
     "draft",

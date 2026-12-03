@@ -203,3 +203,28 @@ sources:
       pilot, which currently has pipeline code and no data. Must be checked for
       elector-level personal data before any ingest: only station locations and
       part descriptions may enter this repository.
+
+  - source_id: wikipedia-ac-lists
+    publisher: Wikipedia contributors
+    title: List of constituencies of the Gujarat and Madhya Pradesh Legislative Assemblies
+    url: https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Gujarat_Legislative_Assembly
+    retrieved_at: "2026-12-03"
+    checksum_sha256: null
+    licence: CC BY-SA 4.0
+    licence_category: share_alike_ccbysa
+    redistributable: false
+    layers: [ac]
+    edition: "2008"
+    expected_grade: D
+    status: indexed_only
+    notes: >-
+      Used on 2026-12-03 only to identify which seat numbers are absent from
+      in-ac-2008, by reading the numbered constituency tables for Gujarat (1-182)
+      and Madhya Pradesh (1-230). Confirmed that GJ 45-56 are Ahmedabad district
+      seats, GJ 160-167 Surat district, and MP 205-208 Indore-2 to Indore-5, which
+      matches the bracketing seats in our own geometry. Names are recorded in
+      schema/v0/ac_2008_gaps.json and never written into the published CC BY 4.0
+      layers, because a share-alike compilation must not enter the open core. Both
+      pages leave the reservation cell blank for most of these seats, so only GJ 54
+      and 56 (both SC) are noted. Not authoritative: replace with the ECI 2008
+      order once source eci-delimitation-2008 is ingested.

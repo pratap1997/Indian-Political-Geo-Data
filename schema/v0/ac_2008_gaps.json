@@ -1,0 +1,82 @@
+{
+  "reference": "Known gaps in the 2008 AC layer, with the diagnosis for each",
+  "version": "0.1.0",
+  "layer_id": "in-ac-2008",
+  "investigated_on": "2026-12-03",
+  "names_source": "wikipedia-ac-lists",
+  "names_status": "unverified",
+  "names_licence_note": "Seat names below were read from Wikipedia list pages (CC BY-SA 4.0) as a cross-check on seat numbering. They are recorded here, in a reference file, and are deliberately NOT written into the published CC BY 4.0 geometry layers: a share-alike compilation must not be merged into the open core. They are factual constituency names from the 2008 order and must be replaced by the order itself once source 'eci-delimitation-2008' is ingested.",
+  "failure_modes": {
+    "attributes_lost": "The seat's territory is present in the source file but carries AC_NO 0 and a blank AC_NAME, so it lands in the unassigned_area layer. A point query returns 'unassigned', which is honest but incomplete. Recoverable only by splitting the envelope with the order's ward-level schedule.",
+    "absorbed_into_neighbours": "The seat's territory is inside neighbouring AC polygons, which are therefore too large. A point query returns the WRONG constituency. More serious than a gap, because the layer is positively incorrect rather than silent."
+  },
+  "gaps": [
+    {
+      "state_code": "GJ",
+      "seats": [45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
+      "seat_names": {
+        "45": "Naranpura",
+        "46": "Nikol",
+        "47": "Naroda",
+        "48": "Thakkarbapa Nagar",
+        "49": "Bapunagar",
+        "50": "Amraiwadi",
+        "51": "Dariapur",
+        "52": "Jamalpur-Khadiya",
+        "53": "Maninagar",
+        "54": "Danilimda",
+        "55": "Sabarmati",
+        "56": "Asarwa"
+      },
+      "reservation_noted": { "54": "SC", "56": "SC" },
+      "district_upstream": "AHMADABAD",
+      "locality": "Ahmedabad city",
+      "failure_mode": "attributes_lost",
+      "envelope_km2": 368,
+      "envelope_accounted_pct": 100.0,
+      "bracketing_seats": [44, 57],
+      "evidence": "Ahmadabad district has 368 km2 not covered by any AC, and 100% of it falls inside the unassigned_area features. The bracketing seats (44 Ellisbridge, 57 Daskroi) are Ahmedabad seats, confirming the numbering position."
+    },
+    {
+      "state_code": "GJ",
+      "seats": [160, 161, 162, 163, 164, 165, 166, 167],
+      "seat_names": {
+        "160": "Surat North",
+        "161": "Varachha Road",
+        "162": "Karanj",
+        "163": "Limbayat",
+        "164": "Udhana",
+        "165": "Majura",
+        "166": "Katargam",
+        "167": "Surat West"
+      },
+      "reservation_noted": {},
+      "district_upstream": "SURAT",
+      "locality": "Surat city",
+      "failure_mode": "attributes_lost",
+      "envelope_km2": 346,
+      "envelope_accounted_pct": 99.4,
+      "bracketing_seats": [159, 168],
+      "evidence": "Surat district has 346 km2 uncovered, 344 km2 of it inside the unassigned_area features. Bracketing seats 159 Surat East and 168 Choryasi are Surat seats."
+    },
+    {
+      "state_code": "MP",
+      "seats": [205, 206, 207, 208],
+      "seat_names": {
+        "205": "Indore-2",
+        "206": "Indore-3",
+        "207": "Indore-4",
+        "208": "Indore-5"
+      },
+      "reservation_noted": {},
+      "district_upstream": "INDORE",
+      "locality": "Indore city",
+      "failure_mode": "absorbed_into_neighbours",
+      "envelope_km2": 0,
+      "envelope_accounted_pct": 0.0,
+      "bracketing_seats": [204, 209],
+      "absorbing_seats": [203, 204, 209, 210, 211],
+      "evidence": "Indore district (3915 km2) is fully tiled by the five present Indore seats with no uncovered area and no pairwise overlaps: Depalpur 1196, Indore-1 103, Dr. Ambedkar Nagar-Mhow 1094, Rau 391, Sanwer 1091 km2 inside the district. The four absent inner-city seats therefore have their territory inside those polygons, which are too large. Indore-1 at 103 km2 may itself be the merged inner-city area rather than a single seat."
+    }
+  ]
+}

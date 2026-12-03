@@ -37,6 +37,7 @@ from pipelines.states import ResolvedState, resolve_state, state_attributes
 
 ROOT = Path(__file__).resolve().parent.parent
 AC_2008_EFFECTIVE = date(2008, 5, 19)
+GAPS_PATH = ROOT / "schema" / "v0" / "ac_2008_gaps.json"
 
 # The PC geometry is the 2008 edition, but the file is the 2019 release, so its
 # state attribution is post-bifurcation: Telangana's 17 seats are listed under TG
@@ -46,6 +47,13 @@ AC_2008_EFFECTIVE = date(2008, 5, 19)
 PC_STATE_ATTRIBUTION_DATE = date(2019, 1, 1)
 
 _SLUG = re.compile(r"[^a-z0-9]+")
+
+
+def load_gaps() -> list[dict[str, Any]]:
+    """Known gaps in the 2008 AC layer, with the diagnosis for each."""
+    if not GAPS_PATH.exists():
+        return []
+    return json.loads(GAPS_PATH.read_text(encoding="utf-8"))["gaps"]
 
 
 def slug(value: str) -> str:
@@ -179,6 +187,7 @@ def ingest_national_ac() -> tuple[int, int, list[dict[str, Any]], dict[str, Any]
                     "eci_pc_id": entry["pc_id"],
                     "dist_name": "; ".join(sorted(entry["dist_names"])) or None,
                     "source_parts": len(parts),
+                    **_absorption_warning(state_code, seat_no),
                 },
                 "geometry": to_wkb(geom),
             }
@@ -237,6 +246,7 @@ def _write_unassigned(features: list[dict[str, Any]]) -> int:
                         "AC_NO 0 with blank AC_NAME in the source shapefile: area not "
                         "assigned to any constituency, not a constituency itself"
                     ),
+                    **_envelope_annotation(resolved.state_code, dist),
                 },
                 "geometry": to_wkb(geom),
             }
@@ -400,6 +410,44 @@ def ingest_national_districts(
     _finalise(rows, keys)
     write_geoparquet(rows, ROOT / "boundaries" / "in" / f"in_district_{year}.parquet")
     return len(rows), repaired, _conflict_rows(resolved_all, f"in-district-{year}")
+
+
+def _absorption_warning(state_code: str, seat_no: int) -> dict[str, Any]:
+    """Flag a seat whose polygon may contain the territory of an absent seat."""
+    for gap in load_gaps():
+        if gap["state_code"] != state_code:
+            continue
+        if gap.get("failure_mode") != "absorbed_into_neighbours":
+            continue
+        if seat_no in gap.get("absorbing_seats", []):
+            return {
+                "edition_warning": (
+                    f"may include territory of absent seats "
+                    f"{gap['seats'][0]}-{gap['seats'][-1]} ({gap['locality']}); "
+                    f"see schema/v0/ac_2008_gaps.json"
+                ),
+                "absent_seats_nearby": gap["seats"],
+            }
+    return {}
+
+
+def _envelope_annotation(state_code: str, dist_name: str) -> dict[str, Any]:
+    """Mark an unassigned feature that holds the territory of absent seats."""
+    for gap in load_gaps():
+        if gap["state_code"] != state_code:
+            continue
+        if gap.get("failure_mode") != "attributes_lost":
+            continue
+        if (dist_name or "").upper() == gap["district_upstream"]:
+            return {
+                "contains_absent_acs": gap["seats"],
+                "envelope_for": (
+                    f"part of the envelope for {gap['locality']}: AC "
+                    f"{gap['seats'][0]}-{gap['seats'][-1]}, {len(gap['seats'])} seats "
+                    f"whose attributes are missing upstream"
+                ),
+            }
+    return {}
 
 
 def _finalise(rows: list[dict[str, Any]], keys: list[str]) -> None:

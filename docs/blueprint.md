@@ -238,6 +238,13 @@ Trust comes from a visible grade and a clear licence on every dataset.
 | C | Derived or approximate |
 | D | Unverified; excluded from the default download |
 
+A grade applies per record, not per layer. `in-ac-2008` is graded B but carries an
+`edition_warning` on five Madhya Pradesh rows whose geometry is known to be too
+large; `in-ac-2008-unassigned` is graded C, and two of its features are annotated
+as envelopes holding 20 Gujarat seats whose attributes were lost upstream. A layer
+that is mostly sound can still be wrong in a named place, and saying where is more
+useful than a single grade.
+
 A grade describes provenance and checking, not legal authority. No file from the
 project is an official boundary determination.
 
@@ -303,7 +310,9 @@ after phase 0.
 - [x] Normalise `state_code` to a state/UT code registry across all layers
 - [ ] Confirm LGD and ECI state codes from a verified register (nulls in `schema/v0/states.json`)
 - [x] Resolve the AC/PC edition problem: multi-part seats dissolved (4,095 seats from 4,148 constituency features), 34 non-constituency areas split into their own layer, PC state attribution dated, and counts gated against the 2008 order
-- [ ] Source the 24 AC seats still missing: Gujarat 20 (seats 45-56, 160-167) and Madhya Pradesh 4 (205-208). The CC0 LGD release was audited and shares the same upstream gaps, so this needs the ECI order schedules or state CEO maps, digitised
+- [x] Diagnose the 24 missing AC seats: Gujarat 20 are Ahmedabad and Surat city seats whose territory is present but unattributed; Madhya Pradesh 4 are Indore city seats whose territory is absorbed into neighbouring polygons
+- [ ] Split the Ahmedabad (368 km2, 12 seats) and Surat (346 km2, 8 seats) envelopes using the 2008 order's ward-level schedule
+- [ ] Correct the five Indore-area MP polygons, which currently return the wrong constituency for the four absent inner-city seats
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
 - [ ] Ingest the ECI 2008 order itself, so `schema/v0/ac_2008_expected.json` stops being `unverified`
 - [ ] Add the J&K 2022 and Assam 2023 AC/PC editions

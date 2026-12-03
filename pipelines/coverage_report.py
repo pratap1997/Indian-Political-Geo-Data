@@ -113,6 +113,7 @@ def generate_report() -> str:
         )
 
     lines.extend(ac_edition_section())
+    lines.extend(ac_gap_section())
     lines.extend(conflict_section())
     lines.append("")
     return "\n".join(lines)
@@ -188,6 +189,51 @@ def ac_edition_section() -> list[str]:
         )
     else:
         lines.append("Every state matches the 2008 order.")
+    return lines
+
+
+def ac_gap_section() -> list[str]:
+    """Per-gap diagnosis for the AC layer: what is missing, and in what way."""
+    path = ROOT / "schema" / "v0" / "ac_2008_gaps.json"
+    if not path.exists():
+        return []
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    lines = ["", "### Gap diagnosis", "", f"Investigated {spec['investigated_on']}.", ""]
+    for mode, text in spec["failure_modes"].items():
+        lines.append(f"- **`{mode}`** - {text}")
+    lines.extend(
+        [
+            "",
+            "| State | Seats | Locality | Failure | Envelope | Accounted |",
+            "| --- | --- | --- | --- | ---: | ---: |",
+        ]
+    )
+    for gap in spec["gaps"]:
+        seats = f"{gap['seats'][0]}-{gap['seats'][-1]} ({len(gap['seats'])})"
+        lines.append(
+            f"| {gap['state_code']} | {seats} | {gap['locality']} | "
+            f"`{gap['failure_mode']}` | {gap['envelope_km2']} km2 | "
+            f"{gap['envelope_accounted_pct']}% |"
+        )
+    lines.extend(
+        [
+            "",
+            "Gujarat's 20 seats are not absent from the source: their territory is there "
+            "but carries `AC_NO 0` and a blank name, so it sits in `in-ac-2008-unassigned`, "
+            "where the two envelope features are annotated with the seat numbers they "
+            "contain. Splitting an envelope into its seats needs the order's ward-level "
+            "schedule.",
+            "",
+            "Madhya Pradesh's 4 are worse than missing. Indore district is fully tiled by "
+            "the five seats that are present, so the absent inner-city seats' territory is "
+            "inside those polygons and a point query there returns the wrong constituency. "
+            "Those five rows carry an `edition_warning` in `official_codes`.",
+            "",
+            "Seat names for all 24 are recorded in `schema/v0/ac_2008_gaps.json`, read from "
+            "Wikipedia's numbered lists as a cross-check (CC BY-SA 4.0, so kept out of the "
+            "published layers) and pending replacement by the ECI order itself.",
+        ]
+    )
     return lines
 
 
