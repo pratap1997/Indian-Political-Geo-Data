@@ -4,9 +4,9 @@
   "redistributable": false,
   "note": "Counts only. The station register itself is written to data/polling/, which is gitignored, because the Form 20 licence terms are unconfirmed. Stations carry no coordinates: Form 20 publishes station serial numbers, not locations.",
   "totals": {
-    "files": 313,
-    "stations": 3052320,
-    "linked": 2437214,
+    "files": 314,
+    "stations": 3363668,
+    "linked": 2748562,
     "unlinked": 615106,
     "refused_or_failed": 0
   },
@@ -1364,6 +1364,35 @@
         "no_ac_no": 589
       },
       "state_hint": "by state"
+    },
+    {
+      "file": "chanakyya/UP",
+      "rows_read": 311348,
+      "stations_registered": 311348,
+      "states": {
+        "UP": 311348
+      },
+      "elections": {
+        "assembly:2022": 146996,
+        "parliament:2024": 135682,
+        "parliament:2014": 21279,
+        "assembly:2017": 6940,
+        "parliament:2019": 451
+      },
+      "acs_covered": 403,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 311348
+      },
+      "ac_no_source": {
+        "number": 311348
+      },
+      "skipped": {},
+      "station_identity": "locality_name",
+      "source_id": "local-chanakyya-booths",
+      "state_hint": "UP",
+      "files_read": 403
     },
     {
       "file": "chhattisgarh/assembly_2008.csv",

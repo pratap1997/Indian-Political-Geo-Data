@@ -315,7 +315,8 @@ after phase 0.
 - [ ] Correct the five Indore-area MP polygons, which currently return the wrong constituency for the four absent inner-city seats
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
 - [x] Build the polling station and part register from Form 20 extracts: Kerala 2021 (39,600 stations, all 140 ACs, none unlinked) and Gujarat 2022 (50,976 stations, 182 ACs, 4,467 unlinked)
-- [ ] Find a station point source, so the register stops being geometry-free; Form 20 publishes serial numbers, not locations
+- [x] Register Uttar Pradesh's booths: 311,348 stations across all 403 ACs, 2014-2024, identified by locality name
+- [ ] Find a station point source, so the register stops being geometry-free. Lead: KSRSAC's KGIS "Polling Booth Details" for Karnataka holds official booth layers, but has no download, no published licence, a 403 on its REST directory, and an elector-style name lookup - ask for terms and a bulk extract rather than harvesting it
 - [x] Extend the register across the corpus: 313 extracts, 3.05 million stations, 23 states, 2002-2026, no failures
 - [ ] Recover the 239,364 rows still skipped: 172,302 name-only rows outside the 2008 window, 67,062 with no usable constituency field, and 137 extracts yielding nothing
 - [ ] Confirm the renumbering dates in schema/v0/ac_renumbering.json against each order; a wrong date silently mislinks a whole election

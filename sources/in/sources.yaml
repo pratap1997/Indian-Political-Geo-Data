@@ -288,3 +288,66 @@ sources:
       per station and no elector-level fields, which is consistent with the
       no-personal-data rule, but every file must be checked before ingest. Licence
       terms for CEO-published Form 20 PDFs are unconfirmed.
+
+  - source_id: local-chanakyya-booths
+    publisher: Chanakyya (third-party booth results product), via the operator's scraper
+    title: Booth-level assembly and parliament results by locality
+    url: https://eci.gov.in/statistical-reports/
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: Unconfirmed (third-party product terms)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station]
+    edition: "2014-2024"
+    expected_grade: C
+    status: pending_licence_review
+    notes: >-
+      Local dataset at "C:/Users/hp/Desktop/Uttarpradesh/ECI scraper/data/chanakyya_booths_raw",
+      audited 2026-12-04. UttarPradesh holds 403 .json.gz dumps, one per UP assembly
+      constituency, 1,595,770 rows covering 2014, 2017, 2019, 2022 and 2024 assembly
+      and parliament polls. COMPLEMENTARY to local-eci-scraper-form20: Form 20
+      identifies a station by serial number with no name, while these dumps identify
+      it by locality ("UCHCHA PRATHMIK VIDYALAYA ROOM NO. 1 RAHNA") with no serial.
+      This source therefore fills station_name and leaves station_no null, and no
+      polling_part rows are produced because a part is identified by its number.
+      Neither source carries coordinates. Keys are Party, Assembly Cons No, Year,
+      Election Type, Candidate Name, Total, rank, Locality/Pooling Booth and Vote
+      polled: no elector-level fields, and Candidate Name is a public candidate
+      rather than an elector, but it is dropped rather than registered. Upstream is a
+      third-party product whose terms are unconfirmed, so redistributable is false
+      and only aggregate counts are published. An Uttarakhand directory exists
+      alongside it and has not been audited.
+
+  - source_id: kgis-karnataka-polling
+    publisher: Karnataka State Remote Sensing Applications Centre (KSRSAC)
+    title: KGIS Polling Booth Details ("Know Your Booth")
+    url: https://kgis.ksrsac.in/pollinginfo/
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: Unconfirmed (no terms published on the application)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station, ac, pc]
+    edition: "current"
+    expected_grade: B
+    status: pending_licence_review
+    notes: >-
+      Reviewed 2026-12-04 by opening the application only. An official Karnataka
+      government GIS offering "Polling Booth Details" with polling layers and
+      assembly and parliamentary constituency layers, which is the first evidence
+      in this register of authoritative polling booth LOCATIONS held by a state
+      body - every other polling source here is coordinate-free. Significant for
+      the phase 3 gap if access can be arranged.
+      NOT HARVESTED, and should not be without permission. There is no download
+      and no published licence; the ArcGIS REST directory at
+      https://kgis.ksrsac.in/kgismaps2/rest/services returns 403, so services
+      cannot be enumerated, and the application feeds itself through POST calls to
+      its own portal.asmx endpoints. Reading those would mean using an
+      undocumented internal API against a host that blocks enumeration.
+      PRIVACY: the panel offers a "Know Your Booth" lookup with Part No and Name
+      fields, which suggests elector-level search. Only booth locations and
+      part-level descriptions may ever be taken from a source like this; elector
+      names, ages, addresses and photos must never enter this repository.
+      NEXT STEP: ask KSRSAC for terms and a bulk extract, and check whether other
+      state CEO or GIS portals publish equivalent booth location layers.
