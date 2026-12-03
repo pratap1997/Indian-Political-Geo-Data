@@ -44,7 +44,7 @@ history, lineage and verification.
 | DataMeet villages | Village boundaries for some states; ODbL | Separate share-alike layer |
 | Survey of India | Village vector downloads listed for 27 states and UTs | Primary source, once reuse terms are confirmed |
 | Boundaries | Pre-2008 assembly maps, published state by state | Cross-check and possible partner; confirm its terms |
-| ramSeraph / indian_admin_boundaries | State to village boundaries mapped to LGD codes, AC/PC constituencies, and 1941-2001 historical state/district snapshots plus 1951-2024 district time series; CC0 1.0 | Highest-value input: candidate for the LGD code registry and for the pre-2008 district lineage. Per-asset licence must be checked ("most", not all, is CC0) |
+| ramSeraph / indian_admin_boundaries | State to village boundaries mapped to LGD codes, AC/PC constituencies, and 1941-2001 historical state/district snapshots plus 1951-2024 district time series; CC0 1.0 | Still the leading input for pre-2008 district lineage. But its AC release was audited on 3 December 2026 and rejected as a gap fill: same upstream Bharatmaps service, identical missing seats, and a State_LGD column with conflicting values per state |
 | shijithpk / 2024_maps_supplement | 2024 Lok Sabha seats, plus J&K 2022 and Assam 2023 post-delimitation seats and Sikkim assembly; Unlicense | Fills the editions DataMeet lacks. Georeferenced by hand, author warns borders are off: grade C, never grade A |
 | saketlab / bharatviz | Choropleth visualisation tool; state and district geometry with no stated data licence or upstream source | Indexed only. Keys on names with no code column, the failure this project's registry prevents |
 
@@ -185,6 +185,15 @@ scanned map.
 - Overlaps and gaps above a set tolerance are fixed or documented.
 - Every record has a source, licence, validity period and grade.
 
+### Confirming a source is independent
+
+A second dataset is only a cross-check if it does not share the first one's
+upstream. Both DataMeet's AC shapefile and ramSeraph's CC0 LGD assembly release
+draw on the same government service (`BharatMapService/AC_PC/MapServer`), so their
+gaps are identical and neither verifies the other. Before accepting a source as a
+fill or a check, compare the actual missing keys, not the row counts: identical
+gaps mean a shared upstream.
+
 ### Reconstruction caution
 
 Using present village shapes to rebuild an old seat is only valid after tracing
@@ -294,7 +303,8 @@ after phase 0.
 - [x] Normalise `state_code` to a state/UT code registry across all layers
 - [ ] Confirm LGD and ECI state codes from a verified register (nulls in `schema/v0/states.json`)
 - [x] Resolve the AC/PC edition problem: multi-part seats dissolved (4,095 seats from 4,148 constituency features), 34 non-constituency areas split into their own layer, PC state attribution dated, and counts gated against the 2008 order
-- [ ] Source the 25 AC seats still missing: Gujarat 20, Madhya Pradesh 4, Sikkim 1
+- [ ] Source the 24 AC seats still missing: Gujarat 20 (seats 45-56, 160-167) and Madhya Pradesh 4 (205-208). The CC0 LGD release was audited and shares the same upstream gaps, so this needs the ECI order schedules or state CEO maps, digitised
+- [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
 - [ ] Ingest the ECI 2008 order itself, so `schema/v0/ac_2008_expected.json` stops being `unverified`
 - [ ] Add the J&K 2022 and Assam 2023 AC/PC editions
 - [ ] Ask India Geodata, Boundaries and ramSeraph about collaboration

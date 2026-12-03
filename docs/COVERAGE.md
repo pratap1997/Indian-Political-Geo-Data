@@ -104,16 +104,21 @@ name spellings are resolved through `pipelines/states.py`.
 The source shapefile holds one feature per polygon *part*, not per seat. 45 seats arrived as 2-3 separate features and were dissolved; 34 features carrying `AC_NO 0` and a blank name were not constituencies at all and moved to `in-ac-2008-unassigned`.
 
 - Seats present: **4095**
-- Seats in the 2008 order: **4120** (reference status: `unverified`, see `schema/v0/ac_2008_expected.json`)
-- Shortfall: **25** seats
+- Seats in the 2008 order: **4120**, of which **4119** can have geometry (reference status: `unverified`, see `schema/v0/ac_2008_expected.json`)
+- Shortfall: **24** seats
 
-| State | Present | In the 2008 order | Delta |
+Non-territorial seats, excluded from the geometry target because they have no electorate defined by area:
+
+| State | Seat | Name | Reason | Status |
+| --- | ---: | --- | --- | --- |
+| SK | 32 | Sangha | Elected by Sikkim's Buddhist monasteries (sangha) rather than by a geographic electorate, so it has no territory and cannot carry a boundary. | `needs_confirmation` |
+
+| State | Present | Territorial seats in the 2008 order | Delta |
 | --- | ---: | ---: | ---: |
 | GJ | 162 | 182 | -20 |
 | MP | 226 | 230 | -4 |
-| SK | 31 | 32 | -1 |
 
-These are missing geometry, not naming errors: the seat numbers are absent from the source file. Candidate fills are `ramseraph-lgd-boundaries` and, for post-2008 editions, `shijithpk-2024-maps-supplement`.
+These are missing geometry, not naming errors: the seat numbers are absent from the source file. `ramseraph-lgd-boundaries` was audited as a fill on 2026-12-03 and **does not supply them** - it draws on the same upstream Bharatmaps AC/PC service and has byte-identical gaps (Gujarat 45-56 and 160-167, Madhya Pradesh 205-208). A genuinely independent source is needed: the ECI order schedules or state CEO maps, digitised.
 
 ## Flagged Conflicts
 

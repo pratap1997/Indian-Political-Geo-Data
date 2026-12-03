@@ -238,7 +238,15 @@ def validate_ac_edition(errors: list[str]) -> None:
     spec_path = ROOT / "schema" / "v0" / "ac_2008_expected.json"
     if not spec_path.exists():
         return
-    expected: dict[str, int] = json.loads(spec_path.read_text(encoding="utf-8"))["states"]
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    # Seats that cannot have geometry (e.g. Sikkim's Sangha, elected by monasteries)
+    # are subtracted: a boundary layer must not contain them.
+    non_territorial = {
+        code: len(seats) for code, seats in spec.get("non_territorial_seats", {}).items()
+    }
+    expected: dict[str, int] = {
+        code: n - non_territorial.get(code, 0) for code, n in spec["states"].items()
+    }
 
     # Applies to every AC layer, pilot layers included, so a state whose seats
     # arrive as multi-part features cannot pass unnoticed.
@@ -282,8 +290,8 @@ def _check_ac_layer(ac_path: Path, table: Any, expected: dict[str, int], errors:
             )
         elif count > allowed:
             errors.append(
-                f"{ac_path}: {code} has {count} seats, more than the {allowed} in the "
-                f"2008 order"
+                f"{ac_path}: {code} has {count} seats, more than the {allowed} territorial "
+                f"seats in the 2008 order"
             )
 
 

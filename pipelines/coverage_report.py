@@ -137,17 +137,37 @@ def ac_edition_section() -> list[str]:
             f"`in-ac-2008-unassigned`.",
             "",
             f"- Seats present: **{report['present_total']}**",
-            f"- Seats in the 2008 order: **{report['expected_total']}** "
+            f"- Seats in the 2008 order: **{report['legal_total']}**, of which "
+            f"**{report['expected_total']}** can have geometry "
             f"(reference status: `{report['expected_status']}`, "
             f"see `schema/v0/ac_2008_expected.json`)",
             f"- Shortfall: **{report['expected_total'] - report['present_total']}** seats",
             "",
         ]
     )
+    non_terr = report.get("non_territorial_seats") or {}
+    if non_terr:
+        lines.extend(
+            [
+                "Non-territorial seats, excluded from the geometry target because they have "
+                "no electorate defined by area:",
+                "",
+                "| State | Seat | Name | Reason | Status |",
+                "| --- | ---: | --- | --- | --- |",
+            ]
+        )
+        for code, seats in sorted(non_terr.items()):
+            for seat in seats:
+                lines.append(
+                    f"| {code} | {seat['seat_no']} | {seat['name']} | {seat['reason']} "
+                    f"| `{seat.get('status', '')}` |"
+                )
+        lines.append("")
+
     if short:
         lines.extend(
             [
-                "| State | Present | In the 2008 order | Delta |",
+                "| State | Present | Territorial seats in the 2008 order | Delta |",
                 "| --- | ---: | ---: | ---: |",
             ]
         )
@@ -159,8 +179,11 @@ def ac_edition_section() -> list[str]:
             [
                 "",
                 "These are missing geometry, not naming errors: the seat numbers are absent "
-                "from the source file. Candidate fills are `ramseraph-lgd-boundaries` and, "
-                "for post-2008 editions, `shijithpk-2024-maps-supplement`.",
+                "from the source file. `ramseraph-lgd-boundaries` was audited as a fill on "
+                "2026-12-03 and **does not supply them** - it draws on the same upstream "
+                "Bharatmaps AC/PC service and has byte-identical gaps (Gujarat 45-56 and "
+                "160-167, Madhya Pradesh 205-208). A genuinely independent source is needed: "
+                "the ECI order schedules or state CEO maps, digitised.",
             ]
         )
     else:

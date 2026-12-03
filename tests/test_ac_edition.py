@@ -32,23 +32,39 @@ class TestAcEdition(unittest.TestCase):
         self.assertEqual(sum(1 for p in parts if p > 1), 45)
         self.assertEqual(sum(parts), 4148)  # 4095 seats from 4148 constituency features
 
-    def test_no_state_exceeds_its_legal_seat_count(self) -> None:
+    def test_no_state_exceeds_its_territorial_seat_count(self) -> None:
         table = pq.read_table(AC, columns=["state_code"])
         for code, count in Counter(table["state_code"].to_pylist()).items():
             self.assertIn(code, EXPECTED["states"], code)
-            self.assertLessEqual(count, EXPECTED["states"][code], code)
+            allowed = EXPECTED["states"][code] - len(
+                EXPECTED.get("non_territorial_seats", {}).get(code, [])
+            )
+            self.assertLessEqual(count, allowed, code)
 
-    def test_known_shortfall_is_exactly_gujarat_mp_sikkim(self) -> None:
+    def test_known_shortfall_is_exactly_gujarat_and_mp(self) -> None:
         table = pq.read_table(AC, columns=["state_code"])
         present = Counter(table["state_code"].to_pylist())
-        short = {
-            code: present.get(code, 0) - exp
-            for code, exp in EXPECTED["states"].items()
-            if present.get(code, 0) != exp
-        }
-        self.assertEqual(short, {"GJ": -20, "MP": -4, "SK": -1})
+        non_terr = EXPECTED.get("non_territorial_seats", {})
+        short = {}
+        for code, legal in EXPECTED["states"].items():
+            expected = legal - len(non_terr.get(code, []))
+            if present.get(code, 0) != expected:
+                short[code] = present.get(code, 0) - expected
+        # Sikkim is not short: seat 32 (Sangha) has no territory by definition.
+        self.assertEqual(short, {"GJ": -20, "MP": -4})
         self.assertEqual(sum(present.values()), 4095)
-        self.assertEqual(EXPECTED["total"] - sum(present.values()), 25)
+        self.assertEqual(EXPECTED["territorial_total"] - sum(present.values()), 24)
+
+    def test_sangha_is_recorded_as_non_territorial_not_missing(self) -> None:
+        sangha = EXPECTED["non_territorial_seats"]["SK"][0]
+        self.assertEqual(sangha["seat_no"], 32)
+        self.assertEqual(sangha["name"], "Sangha")
+        self.assertEqual(sangha["status"], "needs_confirmation")
+        self.assertEqual(EXPECTED["territorial_total"], EXPECTED["total"] - 1)
+        # And no Sikkim seat 32 geometry exists in the layer.
+        table = pq.read_table(AC, columns=["state_code", "seat_no"])
+        pairs = set(zip(table["state_code"].to_pylist(), table["seat_no"].to_pylist()))
+        self.assertNotIn(("SK", 32), pairs)
 
     def test_non_constituency_areas_are_kept_in_their_own_layer(self) -> None:
         table = pq.read_table(UNASSIGNED)

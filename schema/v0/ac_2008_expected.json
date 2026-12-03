@@ -39,5 +39,18 @@
     "UK": 70,
     "UP": 403,
     "WB": 294
-  }
+  },
+  "non_territorial_seats": {
+    "SK": [
+      {
+        "seat_no": 32,
+        "name": "Sangha",
+        "reason": "Elected by Sikkim's Buddhist monasteries (sangha) rather than by a geographic electorate, so it has no territory and cannot carry a boundary.",
+        "status": "needs_confirmation",
+        "confirm_against": "eci-delimitation-2008"
+      }
+    ]
+  },
+  "territorial_total": 4119,
+  "territorial_note": "territorial_total is the number of seats that can have geometry: total minus the non_territorial_seats listed above. Gates compare a boundary layer against the territorial figure, because a non-territorial seat is absent by definition rather than missing. The legal per-state counts in `states` are left at their full value."
 }

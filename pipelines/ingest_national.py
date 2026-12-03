@@ -254,16 +254,24 @@ def _edition_report(
     expected_spec = json.loads(
         (ROOT / "schema" / "v0" / "ac_2008_expected.json").read_text(encoding="utf-8")
     )
-    expected: dict[str, int] = expected_spec["states"]
+    legal: dict[str, int] = expected_spec["states"]
+    non_territorial = {
+        code: len(seats) for code, seats in expected_spec.get("non_territorial_seats", {}).items()
+    }
     actual = Counter(r["state_code"] for r in rows)
 
     per_state = []
-    for code in sorted(set(expected) | set(actual)):
-        exp = expected.get(code)
+    for code in sorted(set(legal) | set(actual)):
+        legal_n = legal.get(code)
+        excluded = non_territorial.get(code, 0)
+        # A non-territorial seat cannot have geometry, so it is not a shortfall.
+        exp = None if legal_n is None else legal_n - excluded
         got = actual.get(code, 0)
         per_state.append(
             {
                 "state_code": code,
+                "legal": legal_n,
+                "non_territorial": excluded,
                 "expected": exp,
                 "present": got,
                 "delta": None if exp is None else got - exp,
@@ -271,9 +279,11 @@ def _edition_report(
         )
     return {
         "layer_id": "in-ac-2008",
-        "expected_total": expected_spec["total"],
+        "legal_total": expected_spec["total"],
+        "expected_total": expected_spec["territorial_total"],
         "present_total": len(rows),
         "expected_status": expected_spec["status"],
+        "non_territorial_seats": expected_spec.get("non_territorial_seats", {}),
         "multipart_seats_dissolved": multipart,
         "unassigned_features": unassigned_n,
         "per_state": per_state,
@@ -428,8 +438,10 @@ def main() -> None:
     shortfalls = [s for s in ac_report["per_state"] if s["delta"] not in (None, 0)]
     print(
         f"\nAC seats present {ac_report['present_total']} vs "
-        f"{ac_report['expected_total']} in the 2008 order "
-        f"({ac_report['expected_status']} reference)"
+        f"{ac_report['expected_total']} territorial seats in the 2008 order "
+        f"({ac_report['legal_total']} legal, "
+        f"{ac_report['legal_total'] - ac_report['expected_total']} non-territorial; "
+        f"{ac_report['expected_status']} reference)"
     )
     for s in shortfalls:
         print(f"  {s['state_code']}: {s['present']} of {s['expected']} ({s['delta']:+d})")

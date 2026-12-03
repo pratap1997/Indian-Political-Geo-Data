@@ -7,6 +7,7 @@ layers:
     valid_to: null
     expected_count: 4095
     legal_count: 4120
+    territorial_count: 4119
     legal_count_source: schema/v0/ac_2008_expected.json
     source_id: datameet-maps-in-ac-2008
     file: boundaries/in/in_ac_2008.parquet
@@ -15,9 +16,14 @@ layers:
       expected_count is what the source yields after dissolving multi-part seats
       (45 seats arrived as 2-3 separate polygon features) and moving 34
       non-constituency features to in-ac-2008-unassigned. legal_count is the 2008
-      order's total. The 25-seat shortfall is Gujarat -20, Madhya Pradesh -4 and
-      Sikkim -1; see boundaries/in/ac_edition_report.json and the coverage
-      dashboard. Status stays 'incomplete' until those seats are sourced.
+      order's total; territorial_count excludes Sikkim 32 (Sangha), which is
+      elected by monasteries and has no territory. The remaining 24-seat shortfall
+      is Gujarat -20 (seats 45-56, 160-167) and Madhya Pradesh -4 (205-208), which
+      are absent from the upstream Bharatmaps AC/PC service itself: the CC0
+      ramseraph-lgd-boundaries release was audited on 2026-12-03 and has identical
+      gaps, so it cannot fill them. See boundaries/in/ac_edition_report.json and
+      the coverage dashboard. Status stays 'incomplete' until an independent
+      source (ECI order schedules or state CEO maps) is digitised.
 
   - layer_id: in-ac-2008-unassigned
     unit_type: unassigned_area

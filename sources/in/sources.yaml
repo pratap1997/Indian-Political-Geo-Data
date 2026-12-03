@@ -83,8 +83,8 @@ sources:
     redistributable: true
     layers: [state, district, subdistrict, village, pc, ac]
     edition: "various"
-    expected_grade: B
-    status: pending_licence_review
+    expected_grade: C
+    status: audited_not_usable_as_ac_fill
     notes: >-
       Audited 2026-12-03 from the repo README, LICENSE and release pages. LICENSE
       states "Most of the data here(anything that links here for licensing) is
@@ -95,9 +95,21 @@ sources:
       GitHub release tags (states, districts, subdistricts, villages,
       constituencies, census-2011, historical), sourced from mapservice.gov.in
       ArcGIS endpoints. No retrieval date or version numbers are published.
-      PRIMARY CANDIDATE for filling the null lgd codes in schema/v0/states.json:
-      LGD_States.geojsonl.7z is described as "mapped to LGD codes", but the field
-      names are not documented and must be confirmed from the file itself.
+      AUDIT OUTCOME 2026-12-03, LGD_Assembly_Constituencies.parquet (54.3 MB,
+      sha256 6ba20aae55b7b9b45588a36cb5023160e902be3aa5c5b87d8fb2822bad276286,
+      4177 rows): NOT usable as a fill for the 24 AC seats missing from
+      in-ac-2008. The asset licence line reads "CC0 1.0 but attribute datameet and
+      the original government source where possible", so redistribution is
+      permitted, but it draws on the same upstream service as DataMeet
+      (mapservice.gov.in BharatMapService/AC_PC/MapServer/2) and its gaps are
+      identical: Gujarat is missing seats 45-56 and 160-167, Madhya Pradesh
+      205-208, and it stops at Sikkim 31. It also shows the same 28
+      blank-name AC_NO 0 features. It supplies zero seats this repo lacks.
+      Its State_LGD column is NOT a usable state code source either: states carry
+      several conflicting values (Gujarat 24/27/8, J&K 0/1/37, UP 8/9), so the
+      null lgd codes in schema/v0/states.json stay null. Of value instead: the
+      AC_ID and Dist_LGD columns, and the historical release, which this audit did
+      not cover.
 
   - source_id: ramseraph-historical-districts
     publisher: ramSeraph (indian_admin_boundaries, historical release)
@@ -169,3 +181,25 @@ sources:
       failure mode schema/v0/states.json exists to prevent. One file of interest for the
       lineage table: harmonized_districts/district_proliferation_1951_2024.csv - contents
       unread, provenance unstated. Do not mirror any geometry from this repo.
+
+  - source_id: ramseraph-polling-stations
+    publisher: ramSeraph (indian_facilities)
+    title: Polling station locations
+    url: https://github.com/ramSeraph/indian_facilities/releases/tag/elections
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Unconfirmed (per-asset line not yet read)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station]
+    edition: "unstated"
+    expected_grade: C
+    status: pending_licence_review
+    notes: >-
+      Found 2026-12-03 in the constituencies release notes, which point to
+      "Polling station data is at .../indian_facilities/releases/tag/elections".
+      Not yet fetched or audited, so neither its licence, its reference date nor
+      its coverage is known. This is the leading candidate for the Phase 3 polling
+      pilot, which currently has pipeline code and no data. Must be checked for
+      elector-level personal data before any ingest: only station locations and
+      part descriptions may enter this repository.
