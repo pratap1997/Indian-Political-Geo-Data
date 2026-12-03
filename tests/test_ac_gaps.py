@@ -54,6 +54,36 @@ class TestGapRegister(unittest.TestCase):
         self.assertEqual(gap_names & layer_names, set())
 
 
+class TestGapAttributes(unittest.TestCase):
+    def test_every_absent_seat_has_reservation_and_pc(self) -> None:
+        for gap in GAPS["gaps"]:
+            for seat in gap["seats"]:
+                key = str(seat)
+                self.assertIn(gap["reservation"][key], ("GEN", "SC", "ST"))
+                self.assertTrue(gap["pc_assignment"][key].strip())
+
+    def test_reservation_matches_the_two_known_sc_seats(self) -> None:
+        ahmedabad = next(g for g in GAPS["gaps"] if g["seats"][0] == 45)
+        sc = {k for k, v in ahmedabad["reservation"].items() if v == "SC"}
+        self.assertEqual(sc, {"54", "56"})
+
+    def test_name_variants_are_recorded_rather_than_silently_picked(self) -> None:
+        surat = next(g for g in GAPS["gaps"] if g["seats"][0] == 160)
+        # Two sources spell seat 164 differently; both are kept.
+        self.assertEqual(surat["name_variants"]["164"], "Udhna")
+        self.assertEqual(surat["seat_names"]["164"], "Udhana")
+
+    def test_attributes_source_is_a_registered_source(self) -> None:
+        import yaml
+
+        registered = set()
+        for path in (ROOT / "sources").glob("*/sources.yaml"):
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            registered.update(s["source_id"] for s in data.get("sources", []))
+        self.assertIn(GAPS["attributes_source"], registered)
+        self.assertIn(GAPS["names_source"], registered)
+
+
 class TestGapAnnotations(unittest.TestCase):
     def test_attributes_lost_envelopes_are_annotated(self) -> None:
         annotated = [r for r in UNASSIGNED if "contains_absent_acs" in codes(r)]

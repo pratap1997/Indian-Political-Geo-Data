@@ -13,7 +13,20 @@
   "gaps": [
     {
       "state_code": "GJ",
-      "seats": [45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56],
+      "seats": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
       "seat_names": {
         "45": "Naranpura",
         "46": "Nikol",
@@ -28,18 +41,57 @@
         "55": "Sabarmati",
         "56": "Asarwa"
       },
-      "reservation_noted": { "54": "SC", "56": "SC" },
       "district_upstream": "AHMADABAD",
       "locality": "Ahmedabad city",
       "failure_mode": "attributes_lost",
       "envelope_km2": 368,
       "envelope_accounted_pct": 100.0,
-      "bracketing_seats": [44, 57],
-      "evidence": "Ahmadabad district has 368 km2 not covered by any AC, and 100% of it falls inside the unassigned_area features. The bracketing seats (44 Ellisbridge, 57 Daskroi) are Ahmedabad seats, confirming the numbering position."
+      "bracketing_seats": [
+        44,
+        57
+      ],
+      "evidence": "Ahmadabad district has 368 km2 not covered by any AC, and 100% of it falls inside the unassigned_area features. The bracketing seats (44 Ellisbridge, 57 Daskroi) are Ahmedabad seats, confirming the numbering position.",
+      "reservation": {
+        "45": "GEN",
+        "46": "GEN",
+        "47": "GEN",
+        "48": "GEN",
+        "49": "GEN",
+        "50": "GEN",
+        "51": "GEN",
+        "52": "GEN",
+        "53": "GEN",
+        "54": "SC",
+        "55": "GEN",
+        "56": "SC"
+      },
+      "pc_assignment": {
+        "45": "6 Gandhinagar",
+        "46": "7 Ahmedabad East",
+        "47": "7 Ahmedabad East",
+        "48": "7 Ahmedabad East",
+        "49": "7 Ahmedabad East",
+        "50": "8 Ahmedabad West",
+        "51": "8 Ahmedabad West",
+        "52": "8 Ahmedabad West",
+        "53": "8 Ahmedabad West",
+        "54": "8 Ahmedabad West",
+        "55": "6 Gandhinagar",
+        "56": "8 Ahmedabad West"
+      }
     },
     {
       "state_code": "GJ",
-      "seats": [160, 161, 162, 163, 164, 165, 166, 167],
+      "seats": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
       "seat_names": {
         "160": "Surat North",
         "161": "Varachha Road",
@@ -50,33 +102,85 @@
         "166": "Katargam",
         "167": "Surat West"
       },
-      "reservation_noted": {},
       "district_upstream": "SURAT",
       "locality": "Surat city",
       "failure_mode": "attributes_lost",
       "envelope_km2": 346,
       "envelope_accounted_pct": 99.4,
-      "bracketing_seats": [159, 168],
-      "evidence": "Surat district has 346 km2 uncovered, 344 km2 of it inside the unassigned_area features. Bracketing seats 159 Surat East and 168 Choryasi are Surat seats."
+      "bracketing_seats": [
+        159,
+        168
+      ],
+      "evidence": "Surat district has 346 km2 uncovered, 344 km2 of it inside the unassigned_area features. Bracketing seats 159 Surat East and 168 Choryasi are Surat seats.",
+      "reservation": {
+        "160": "GEN",
+        "161": "GEN",
+        "162": "GEN",
+        "163": "GEN",
+        "164": "GEN",
+        "165": "GEN",
+        "166": "GEN",
+        "167": "GEN"
+      },
+      "pc_assignment": {
+        "160": "24 Surat",
+        "161": "24 Surat",
+        "162": "24 Surat",
+        "163": "25 Navsari",
+        "164": "25 Navsari",
+        "165": "25 Navsari",
+        "166": "24 Surat",
+        "167": "24 Surat"
+      },
+      "name_variants": {
+        "164": "Udhna"
+      }
     },
     {
       "state_code": "MP",
-      "seats": [205, 206, 207, 208],
+      "seats": [
+        205,
+        206,
+        207,
+        208
+      ],
       "seat_names": {
         "205": "Indore-2",
         "206": "Indore-3",
         "207": "Indore-4",
         "208": "Indore-5"
       },
-      "reservation_noted": {},
       "district_upstream": "INDORE",
       "locality": "Indore city",
       "failure_mode": "absorbed_into_neighbours",
       "envelope_km2": 0,
       "envelope_accounted_pct": 0.0,
-      "bracketing_seats": [204, 209],
-      "absorbing_seats": [203, 204, 209, 210, 211],
-      "evidence": "Indore district (3915 km2) is fully tiled by the five present Indore seats with no uncovered area and no pairwise overlaps: Depalpur 1196, Indore-1 103, Dr. Ambedkar Nagar-Mhow 1094, Rau 391, Sanwer 1091 km2 inside the district. The four absent inner-city seats therefore have their territory inside those polygons, which are too large. Indore-1 at 103 km2 may itself be the merged inner-city area rather than a single seat."
+      "bracketing_seats": [
+        204,
+        209
+      ],
+      "absorbing_seats": [
+        203,
+        204,
+        209,
+        210,
+        211
+      ],
+      "evidence": "Indore district (3915 km2) is fully tiled by the five present Indore seats with no uncovered area and no pairwise overlaps: Depalpur 1196, Indore-1 103, Dr. Ambedkar Nagar-Mhow 1094, Rau 391, Sanwer 1091 km2 inside the district. The four absent inner-city seats therefore have their territory inside those polygons, which are too large. Indore-1 at 103 km2 may itself be the merged inner-city area rather than a single seat.",
+      "reservation": {
+        "205": "GEN",
+        "206": "GEN",
+        "207": "GEN",
+        "208": "GEN"
+      },
+      "pc_assignment": {
+        "205": "26 Indore",
+        "206": "26 Indore",
+        "207": "26 Indore",
+        "208": "26 Indore"
+      }
     }
-  ]
+  ],
+  "attributes_source": "local-eci-scraper-pc-ac",
+  "attributes_note": "Reservation and PC assignment per seat were cross-checked on 2026-12-03 against a local ECI-scraper table (data/wikipedia_pc_ac/pc_to_ac_mapping.csv, 4056 rows), which is itself Wikipedia-derived and carries a wiki_url per row. It is the current edition, not the 2008 one (Andhra Pradesh 175 + Telangana 112, J&K 90), but Gujarat, Madhya Pradesh and Sikkim were not redelimited after 2008, so their rows apply to this edition. Still share-alike and still not authoritative: the ECI order supersedes it."
 }

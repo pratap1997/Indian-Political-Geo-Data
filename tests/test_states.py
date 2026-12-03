@@ -42,6 +42,8 @@ UPSTREAM_SPELLINGS = {
     "Daman & Diu": "DD",
     "PUDUCHERRY": "PY",
     "Telangana": "TG",
+    "Keralam": "KL",
+    "KERALA": "KL",
 }
 
 

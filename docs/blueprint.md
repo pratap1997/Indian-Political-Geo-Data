@@ -314,6 +314,8 @@ after phase 0.
 - [ ] Split the Ahmedabad (368 km2, 12 seats) and Surat (346 km2, 8 seats) envelopes using the 2008 order's ward-level schedule
 - [ ] Correct the five Indore-area MP polygons, which currently return the wrong constituency for the four absent inner-city seats
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
+- [ ] Build the polling_part register from the local Form 20 extracts (36 states, dated station numbers per AC, no coordinates); pair it with a point source for station geometry
+- [ ] Replace the share-alike attribute tables with the ECI order, so reservation and PC assignment can enter the open core
 - [ ] Ingest the ECI 2008 order itself, so `schema/v0/ac_2008_expected.json` stops being `unverified`
 - [ ] Add the J&K 2022 and Assam 2023 AC/PC editions
 - [ ] Ask India Geodata, Boundaries and ramSeraph about collaboration

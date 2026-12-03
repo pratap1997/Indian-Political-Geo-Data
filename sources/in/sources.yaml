@@ -228,3 +228,63 @@ sources:
       pages leave the reservation cell blank for most of these seats, so only GJ 54
       and 56 (both SC) are noted. Not authoritative: replace with the ECI 2008
       order once source eci-delimitation-2008 is ingested.
+
+  - source_id: local-eci-scraper-pc-ac
+    publisher: Wikipedia contributors, via the operator's local ECI scraper
+    title: PC to AC mapping with district, reservation and party tables
+    url: https://en.wikipedia.org/wiki/List_of_Lok_Sabha_constituencies
+    retrieved_at: "2026-12-03"
+    checksum_sha256: null
+    licence: CC BY-SA 4.0 (upstream Wikipedia)
+    licence_category: share_alike_ccbysa
+    redistributable: false
+    layers: [ac, pc]
+    edition: "current"
+    expected_grade: D
+    status: indexed_only
+    notes: >-
+      Local dataset at "C:/Users/hp/Desktop/Uttarpradesh/ECI scraper/data/wikipedia_pc_ac",
+      audited 2026-12-03. pc_to_ac_mapping.csv holds 4056 PC-AC pairs with
+      state_or_ut, pc_no, pc_name, pc_reservation, ac_no, ac_name, district,
+      ac_reservation and a wiki_url per row. ATTRIBUTES ONLY - it carries no
+      geometry, so it identifies the 24 absent AC seats but cannot split the
+      Ahmedabad and Surat envelopes. Used to add reservation and PC assignment to
+      schema/v0/ac_2008_gaps.json, and it supplied the "Keralam" state-name alias
+      now in schema/v0/states.json. It is the CURRENT edition, not 2008: Andhra
+      Pradesh 175 plus Telangana 112, and J&K 90 (post-2022). Gujarat 182, Madhya
+      Pradesh 230, Uttar Pradesh 403 and Sikkim 32 match the 2008 order exactly, so
+      those states are usable for this edition; Sikkim's 32 rows include Sangha,
+      corroborating that seat. Per-state completeness varies and must be checked
+      before any wider use: Mizoram has 0 rows, Meghalaya 24 of 60, Chhattisgarh 73
+      of 90, Kerala appears only as "Keralam", Assam has 152 rows for 126 seats
+      because an AC spanning two PCs repeats, and 7 rows are a "Summary" artefact.
+      Share-alike, so it must never be merged into the CC BY 4.0 core.
+
+  - source_id: local-eci-scraper-form20
+    publisher: State Chief Electoral Officers (Form 20 final result sheets)
+    title: Form 20 booth-level result sheets, extracted tables and PDF manifests
+    url: https://eci.gov.in/statistical-reports/
+    retrieved_at: "2026-12-03"
+    checksum_sha256: null
+    licence: Unconfirmed (state CEO portal terms)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station, polling_part]
+    edition: "various"
+    expected_grade: C
+    status: pending_licence_review
+    notes: >-
+      Local dataset at "C:/Users/hp/Desktop/Uttarpradesh/ECI scraper/data", audited
+      2026-12-03 from directory listings and one extract. form20_data/by_state
+      covers 36 states and UTs (46 files for Gujarat alone), with columns state,
+      election_type, year, sub_event, pc_no, pc_name, ac_no, ac_name,
+      polling_station_no, candidate_votes, numeric_columns, raw_cells, source_pdf.
+      Downloaded PDFs sit under pdfs/form20 and link manifests under
+      form20_constituency/by_state. THE LEADING CANDIDATE for the Phase 3 polling
+      register, because it gives dated polling_station_no values per AC for many
+      election years - but it contains NO coordinates, so it populates
+      polling_part and station identity, not the point geometry that
+      pipelines/ingest_polling.py expects. The extract inspected holds vote counts
+      per station and no elector-level fields, which is consistent with the
+      no-personal-data rule, but every file must be checked before ingest. Licence
+      terms for CEO-published Form 20 PDFs are unconfirmed.
