@@ -143,6 +143,17 @@ Madhya Pradesh's 4 are worse than missing. Indore district is fully tiled by the
 
 Seat names for all 24 are recorded in `schema/v0/ac_2008_gaps.json`, read from Wikipedia's numbered lists as a cross-check (CC BY-SA 4.0, so kept out of the published layers) and pending replacement by the ECI order itself.
 
+## Polling Station Register (Form 20)
+
+Built by `pipelines/ingest_form20.py` from state CEO Form 20 result sheets. Form 20 is tabulated by polling station serial number, so it gives a dated station roster per AC but **no coordinates**: stations are registered without geometry. The register itself stays in the gitignored `data/polling/` because the licence terms of `local-eci-scraper-form20` are unconfirmed; only these counts are published.
+
+| Extract | Stations | ACs | Unlinked stations | ACs without geometry |
+| --- | ---: | ---: | ---: | --- |
+| `assembly_2021.csv` | 39600 | 140 | 0 | none |
+| `general_assembly_2022.csv` | 50976 | 182 | 4467 | 45-56, 160-167 (20) |
+
+The Gujarat 2022 extract is an independent check on the AC gap: its unlinked stations fall in exactly the 20 seat numbers that the spatial analysis found missing, reached from the electoral side rather than the geometric one. Those 4,467 stations are real and have no constituency boundary to attach to.
+
 ## Flagged Conflicts
 
 Rows whose state resolved to a registry entry that disagrees with the layer's

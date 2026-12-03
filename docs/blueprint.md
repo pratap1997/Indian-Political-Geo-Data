@@ -282,7 +282,7 @@ after phase 0.
 | 0 Audit and schema | 3 weeks | Source register, licence review, schema v0 | Every pilot layer has a known source or a logged gap |
 | 1 Current pilot | 5 weeks | Districts, villages, 2008 AC and PC | Validation gates pass; first release |
 | 2 Historical pilot | 8 weeks | 1976 AC and PC, 2000 split, crosswalks | A village can be traced across both |
-| 3 Polling pilot | 6 weeks | Station points and part descriptions for one roll date | Matched to ACs; unmatched stations listed |
+| 3 Polling pilot | 6 weeks | Station points and part descriptions for one roll date | Matched to ACs; unmatched stations listed - **met for Kerala 2021 and Gujarat 2022, without points** |
 | 4 National current | After pilot | AC, PC and districts for all states and UTs | Public coverage dashboard |
 | 5 History and API | Ongoing | Earlier editions, contributor network, API | Date queries work for covered states |
 
@@ -314,7 +314,9 @@ after phase 0.
 - [ ] Split the Ahmedabad (368 km2, 12 seats) and Surat (346 km2, 8 seats) envelopes using the 2008 order's ward-level schedule
 - [ ] Correct the five Indore-area MP polygons, which currently return the wrong constituency for the four absent inner-city seats
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
-- [ ] Build the polling_part register from the local Form 20 extracts (36 states, dated station numbers per AC, no coordinates); pair it with a point source for station geometry
+- [x] Build the polling station and part register from Form 20 extracts: Kerala 2021 (39,600 stations, all 140 ACs, none unlinked) and Gujarat 2022 (50,976 stations, 182 ACs, 4,467 unlinked)
+- [ ] Find a station point source, so the register stops being geometry-free; Form 20 publishes serial numbers, not locations
+- [ ] Extend the register beyond the two pilot extracts: 277 files, 27 states, 1967-2026, with per-file schema variation to absorb
 - [ ] Replace the share-alike attribute tables with the ECI order, so reservation and PC assignment can enter the open core
 - [ ] Ingest the ECI 2008 order itself, so `schema/v0/ac_2008_expected.json` stops being `unverified`
 - [ ] Add the J&K 2022 and Assam 2023 AC/PC editions

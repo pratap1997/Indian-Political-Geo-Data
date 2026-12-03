@@ -114,6 +114,7 @@ def generate_report() -> str:
 
     lines.extend(ac_edition_section())
     lines.extend(ac_gap_section())
+    lines.extend(polling_section())
     lines.extend(conflict_section())
     lines.append("")
     return "\n".join(lines)
@@ -189,6 +190,64 @@ def ac_edition_section() -> list[str]:
         )
     else:
         lines.append("Every state matches the 2008 order.")
+    return lines
+
+
+def compact_runs(numbers: list[int]) -> str:
+    """Render [45..56, 160..167] as "45-56, 160-167" rather than one false range."""
+    if not numbers:
+        return ""
+    runs: list[tuple[int, int]] = []
+    start = prev = numbers[0]
+    for n in numbers[1:]:
+        if n == prev + 1:
+            prev = n
+            continue
+        runs.append((start, prev))
+        start = prev = n
+    runs.append((start, prev))
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in runs)
+
+
+def polling_section() -> list[str]:
+    """Report the Form 20 station register coverage, which is counts only."""
+    path = ROOT / "docs" / "polling_inventory.json"
+    if not path.exists():
+        return []
+    inv = json.loads(path.read_text(encoding="utf-8"))
+    extracts = inv.get("extracts", [])
+    if not extracts:
+        return []
+    lines = [
+        "",
+        "## Polling Station Register (Form 20)",
+        "",
+        "Built by `pipelines/ingest_form20.py` from state CEO Form 20 result sheets. "
+        "Form 20 is tabulated by polling station serial number, so it gives a dated "
+        "station roster per AC but **no coordinates**: stations are registered without "
+        "geometry. The register itself stays in the gitignored `data/polling/` because "
+        f"the licence terms of `{inv.get('source_id')}` are unconfirmed; only these "
+        "counts are published.",
+        "",
+        "| Extract | Stations | ACs | Unlinked stations | ACs without geometry |",
+        "| --- | ---: | ---: | ---: | --- |",
+    ]
+    for e in extracts:
+        unmatched = e.get("acs_unmatched_to_geometry") or []
+        shown = f"{compact_runs(unmatched)} ({len(unmatched)})" if unmatched else "none"
+        lines.append(
+            f"| `{e['file']}` | {e['stations_registered']} | {e['acs_covered']} | "
+            f"{e['stations_without_geometry_link']} | {shown} |"
+        )
+    lines.extend(
+        [
+            "",
+            "The Gujarat 2022 extract is an independent check on the AC gap: its unlinked "
+            "stations fall in exactly the 20 seat numbers that the spatial analysis found "
+            "missing, reached from the electoral side rather than the geometric one. Those "
+            "4,467 stations are real and have no constituency boundary to attach to.",
+        ]
+    )
     return lines
 
 

@@ -9,3 +9,4 @@ data/exports/
 *.gpkg-journal
 .DS_Store
 Thumbs.db
+data/polling/

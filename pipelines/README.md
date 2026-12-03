@@ -45,3 +45,31 @@ exceed it, hold two rows for one seat, or carry `seat_no 0`.
 The pilot ingest (`ingest_datameet`) does not dissolve, because UP and Uttarakhand
 have no multi-part seats. The validation gates run against every AC layer, so a
 future pilot state that does have them will fail rather than pass silently.
+
+## Polling station register (Form 20)
+
+```bash
+python -m pipelines.ingest_form20 <extract.csv> [...]
+```
+
+Form 20 is the Returning Officer's final result sheet, tabulated by polling
+station serial number. It therefore yields a dated station roster per AC - which
+is what `polling_station` and `polling_part` need - but it publishes **no
+coordinates**, so stations are registered with a null point, graded C when they
+link to an AC boundary and D when they do not. `ingest_polling.py` remains the
+path for station points once a point source exists.
+
+Two guards matter here:
+
+- **No personal data.** Every extract's header is checked against the forbidden
+  elector-level columns and the ingest refuses the file outright if any appear.
+- **No redistribution.** Form 20 licence terms are unconfirmed, so the register is
+  written to `data/polling/`, which is gitignored. Only aggregate counts go into
+  `docs/polling_inventory.json`, and a validation gate fails if that path stops
+  being ignored or if the inventory starts carrying record-level fields.
+
+The extracts are heterogeneous - across 277 files and 27 states the AC number
+appears as `ac_no`, `constituency_no`, or embedded in the name as `"010 -
+Chotila"` while `ac_no` holds a row index. Column aliases are resolved
+explicitly, the number inside the name wins over the bare column, and rows that
+cannot be resolved are skipped and counted rather than guessed at.

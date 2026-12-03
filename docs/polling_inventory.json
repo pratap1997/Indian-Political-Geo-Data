@@ -1,0 +1,59 @@
+{
+  "inventory": "Form 20 polling station register coverage",
+  "source_id": "local-eci-scraper-form20",
+  "redistributable": false,
+  "note": "Counts only. The station register itself is written to data/polling/, which is gitignored, because the Form 20 licence terms are unconfirmed. Stations carry no coordinates: Form 20 publishes station serial numbers, not locations.",
+  "extracts": [
+    {
+      "file": "assembly_2021.csv",
+      "rows_read": 39600,
+      "stations_registered": 39600,
+      "states": {
+        "KL": 39600
+      },
+      "elections": {
+        "assembly:2021": 39600
+      },
+      "acs_covered": 140,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "skipped": {}
+    },
+    {
+      "file": "general_assembly_2022.csv",
+      "rows_read": 50976,
+      "stations_registered": 50976,
+      "states": {
+        "GJ": 50976
+      },
+      "elections": {
+        "general_assembly:2022": 50976
+      },
+      "acs_covered": 182,
+      "acs_unmatched_to_geometry": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "stations_without_geometry_link": 4467,
+      "skipped": {}
+    }
+  ]
+}

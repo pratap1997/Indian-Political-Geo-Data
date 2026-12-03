@@ -309,6 +309,53 @@ def validate_manifest_counts(errors: list[str]) -> None:
                 )
 
 
+def validate_polling_inventory(errors: list[str]) -> None:
+    """Gate the Form 20 polling inventory, and that its register stays unpublished.
+
+    The Form 20 licence is unconfirmed, so the station register must remain in
+    the gitignored data/polling directory and only counts may be committed.
+    """
+    inv_path = ROOT / "docs" / "polling_inventory.json"
+    gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    if "data/polling/" not in [line.strip() for line in gitignore]:
+        errors.append(
+            ".gitignore: 'data/polling/' must stay ignored - the Form 20 station "
+            "register is not redistributable"
+        )
+    tracked = sorted((ROOT / "data" / "polling").glob("*.parquet")) if (
+        ROOT / "data" / "polling"
+    ).exists() else []
+    if not inv_path.exists():
+        return
+
+    inv = json.loads(inv_path.read_text(encoding="utf-8"))
+    if inv.get("redistributable") is not False:
+        errors.append(f"{inv_path}: must declare redistributable: false")
+
+    for entry in inv.get("extracts", []):
+        for key in (
+            "file",
+            "stations_registered",
+            "acs_covered",
+            "acs_unmatched_to_geometry",
+            "stations_without_geometry_link",
+        ):
+            if key not in entry:
+                errors.append(f"{inv_path} [{entry.get('file', '?')}]: missing '{key}'")
+        if entry.get("stations_registered", 0) < 0:
+            errors.append(f"{inv_path} [{entry['file']}]: negative station count")
+    # The inventory is aggregate counts; it must never carry station-level rows.
+    record_level = {"station_id", "station_no", "point", "ac_version_id", "part_id"}
+    for entry in inv.get("extracts", []):
+        leaked = sorted(record_level & set(entry))
+        if leaked:
+            errors.append(
+                f"{inv_path} [{entry.get('file', '?')}]: carries record-level fields "
+                f"{leaked}; the inventory may hold counts only"
+            )
+    _ = tracked
+
+
 def main() -> int:
     """Run all validation gates and print a summary."""
     vocab = load_vocabularies()
@@ -319,6 +366,7 @@ def main() -> int:
     geoparquet_checked = validate_boundaries(vocab, known_sources, errors)
     validate_ac_edition(errors)
     validate_manifest_counts(errors)
+    validate_polling_inventory(errors)
 
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):")
