@@ -15,6 +15,7 @@ import pyarrow.parquet as pq
 import requests
 import shapefile
 from shapely import make_valid, to_wkb
+from shapely.errors import GEOSException
 from shapely.geometry import GeometryCollection, MultiPolygon, Polygon, shape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,7 +103,10 @@ def normalise_polygon(geom: Any) -> tuple[MultiPolygon, bool]:
     """Repair invalid geometry if needed and coerce to MultiPolygon."""
     repaired = False
     if not geom.is_valid:
-        geom = make_valid(geom)
+        try:
+            geom = make_valid(geom, method="structure", keep_collapsed=False)
+        except GEOSException:
+            geom = geom.buffer(0)
         repaired = True
     if isinstance(geom, Polygon):
         return MultiPolygon([geom]), repaired

@@ -1,0 +1,73 @@
+state_code: IN
+state_name: India (National)
+sources:
+  - source_id: datameet-maps-in-ac-2008
+    publisher: DataMeet
+    title: DataMeet All-India Assembly Constituency Maps (post-2008)
+    url: https://github.com/datameet/maps/tree/master/assembly-constituencies
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [ac]
+    edition: "2008"
+    expected_grade: B
+    status: verified
+
+  - source_id: datameet-maps-in-pc-2019
+    publisher: DataMeet
+    title: DataMeet All-India Parliamentary Constituency Maps (2008/2019)
+    url: https://github.com/datameet/maps/tree/master/parliamentary-constituencies
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [pc]
+    edition: "2008"
+    expected_grade: B
+    status: verified
+
+  - source_id: datameet-districts-in-2001
+    publisher: DataMeet
+    title: DataMeet All-India Census 2001 District Boundaries
+    url: https://github.com/datameet/maps/tree/master/Districts/Census_2001
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [district]
+    edition: "2001"
+    expected_grade: B
+    status: verified
+
+  - source_id: datameet-districts-in-2011
+    publisher: DataMeet
+    title: DataMeet All-India Census 2011 District Boundaries
+    url: https://github.com/datameet/maps/tree/master/Districts/Census_2011
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [district]
+    edition: "2011"
+    expected_grade: B
+    status: verified
+
+  - source_id: datameet-villages-odbl-9states
+    publisher: DataMeet
+    title: DataMeet Indian Village Boundaries (9 states subset)
+    url: https://github.com/datameet/indian_village_boundaries
+    retrieved_at: null
+    checksum_sha256: null
+    licence: ODbL-1.0
+    licence_category: share_alike_odbl
+    redistributable: true
+    layers: [village]
+    edition: "2011"
+    expected_grade: B
+    status: pending_ingest
+    notes: Covers br, ga, gj, ka, kl, mh, or, rj, sk only; publish as separate ODbL layer.

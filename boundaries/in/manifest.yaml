@@ -1,0 +1,41 @@
+state_code: IN
+layers:
+  - layer_id: in-ac-2008
+    unit_type: ac
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 4182
+    source_id: datameet-maps-in-ac-2008
+    file: boundaries/in/in_ac_2008.parquet
+    status: verified
+
+  - layer_id: in-pc-2008
+    unit_type: pc
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 543
+    source_id: datameet-maps-in-pc-2019
+    file: boundaries/in/in_pc_2008.parquet
+    status: verified
+
+  - layer_id: in-district-2001
+    unit_type: district
+    edition: "2001"
+    valid_from: "2001-03-01"
+    valid_to: "2011-03-01"
+    expected_count: 594
+    source_id: datameet-districts-in-2001
+    file: boundaries/in/in_district_2001.parquet
+    status: verified
+
+  - layer_id: in-district-2011
+    unit_type: district
+    edition: "2011"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 641
+    source_id: datameet-districts-in-2011
+    file: boundaries/in/in_district_2011.parquet
+    status: verified
