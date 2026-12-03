@@ -70,7 +70,40 @@ sources:
     edition: "2011"
     expected_grade: B
     status: pending_ingest
-    notes: Covers br, ga, gj, ka, kl, mh, or, rj, sk only; publish as separate ODbL layer.
+    notes: >-
+      Re-audited 2026-12-04 against projects.datameet.org and the repository, and
+      the earlier "9 states" note here was not quite right. The project page's
+      status table lists EIGHT states, all "Complete": Bihar, Karnataka, Kerala,
+      Goa, Gujarat, Maharashtra, Sikkim and Odisha. The repository additionally
+      has an rj/ folder, but Rajasthan appears nowhere on the project page and has
+      no status or download link, so its state is unknown rather than complete.
+      Coverage has NOT grown; Uttar Pradesh is still absent, so the pilot states
+      remain uncovered for villages.
+      Licence confirmed ODbL-1.0 on the page ("All our work will be under Open
+      Data Commons Open Database License (ODbL)"), in the repository sidebar and
+      in the README, with no part under different terms. Publish as a separate
+      share-alike layer, never merged into the CC BY 4.0 core.
+      Format is GeoJSON only, WGS 84 / EPSG:4326, fetched from raw GitHub URLs or
+      a whole-repository zip; no shapefile, tiles or API.
+      JOIN KEYS: GeoJSON attributes are NAME, TYPE (Village or Town), SUB_DIST,
+      DISTRICT, STATE - all census 2001 names - and CEN_2001, a concatenation of
+      the 2001 state, district, sub-district and village codes, which the page
+      names as the key to match a polygon. A companion CSV per state crosswalks
+      2001 to 2011 codes (village_code_2011, village_code_2001 and the
+      corresponding state, district and sub-district codes). NO LGD codes: LGD is
+      not mentioned anywhere, so this cannot fill the null lgd fields in
+      schema/v0/states.json either.
+      VINTAGE: attributes are "as per census 2001", with 2011 codes only in the
+      CSV, and no release date or version is published.
+      KNOWN ISSUES, stated by the project: "Data is not perfect there as many
+      errors both in data and boundaries". Upstream is described only as
+      "different government websites", with no agency named, so provenance is
+      weak for a grade above C on any derived layer. The page's own download links
+      are also wrong in places - Sikkim points at the Gujarat file and both Odisha
+      links point at or1.geojson - so fetch by path from the repository rather
+      than by following the page.
+      Active: 77 commits, 81 stars, 13 open issues, contributions by pull request,
+      contact through the DataMeet Google group.
 
   - source_id: ramseraph-lgd-boundaries
     publisher: ramSeraph (indian_admin_boundaries)
@@ -411,3 +444,69 @@ sources:
       authorised access rather than relying on an unlicensed mirror. The repo's own
       TODO lists "More states" and "Add scraping scripts", so it is early work: 6
       commits, no scraping scripts published, no update cadence.
+
+  - source_id: eci-psleci-portal
+    publisher: Election Commission of India
+    title: Polling Station Locations (PSLECI)
+    url: http://psleci.nic.in/
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Unconfirmed (no terms recorded yet)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station]
+    edition: "unstated"
+    expected_grade: A
+    status: pending_licence_review
+    notes: >-
+      The ECI's own Polling Station Locations portal, named as the upstream of
+      rudkin-psleci-2017. Recorded 2026-12-04 from that repository's README, NOT
+      yet visited or verified - its availability, current contents, terms and
+      whether it still publishes coordinates are all unchecked. If it is live it
+      is the authoritative source for polling station locations and would
+      supersede any mirror, which is why it is graded A on expectation. Verify
+      before relying on any derivative.
+
+  - source_id: rudkin-psleci-2017
+    publisher: Aaron Rudkin (GitHub)
+    title: Latitude/Longitude and name data for Indian polling stations, with scraper
+    url: https://github.com/aaronrudkin/IndianPollingStations
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: None stated (no LICENSE file in the repository)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station]
+    edition: "2017"
+    expected_grade: C
+    status: pending_licence_review
+    notes: >-
+      Audited 2026-12-04 from README and root listing; no file was downloaded.
+      THE FIRST NATIONAL-SCALE COORDINATE SOURCE found for this project: the
+      README states "There are _905,421_ observations" with columns State,
+      District, AC, Latitude, Longitude, PS Number, PS Name and URL, scraped from
+      the ECI's own psleci.nic.in (registered here as eci-psleci-portal). Every
+      other polling source in this register is coordinate-free, so this is the
+      direct answer to the phase 3 gap - if it can be licensed and verified.
+      FOUR CAVEATS, none of them small.
+      (1) No licence: the repository has no LICENSE file and the README states no
+      terms, so nothing permits redistribution.
+      (2) Vintage: "Data gathered on April 14th - 15th, 2017". Polling stations
+      are revised at every roll update, so a 2017 snapshot is a historical roll
+      date, not current - which suits this project's dated model, but it must be
+      labelled as the 2017 snapshot rather than as current stations.
+      (3) Method unstated: the README does not say whether coordinates come from
+      the portal itself, from geocoding address strings, or from manual work, and
+      reports no accuracy or match rate. Its own example shows three different
+      stations (67, 68, 69) sharing one coordinate pair, and mixed precision
+      (17.381287 against 17.19378325), which suggests the upstream precision
+      varies and that some stations share a building or were snapped. Grade C
+      until the method is established; it cannot be graded A or B on provenance
+      that is not documented.
+      (4) State coverage unstated: the README names no state list, only a
+      Telangana example, so national coverage is an inference from the row count,
+      not a claim the repository makes.
+      Two commits, four stars, data in out.zip. Contributions invited. Before any
+      use: establish the licence, check out.csv for any elector-level field, and
+      verify a sample of coordinates against eci-psleci-portal or another
+      authority.
