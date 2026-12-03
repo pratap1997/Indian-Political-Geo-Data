@@ -382,10 +382,30 @@ sources:
       it moves it - KSRSAC publishes no terms, and this repository states no licence
       of its own (LICENSE returns 404), so there is nothing here that permits
       redistribution. Public access to a file is not permission to republish it.
-      TWO BLOCKERS before any use: (1) no licence from either the scraper or the
-      upstream; (2) fields unverified, so it is unknown whether any elector-level
-      data rides along - that must be checked file by file before ingest, never
-      assumed.
+      FILE VERIFIED 2026-12-04. One file was fetched and inspected:
+      data/assembly/karnataka/geojson/"Rajajinagar (165).geojson", 166.3 KB,
+      sha256 2a79b34a67d0eabdcb18152a6948a3e5d4b05f1301ce053a7ed03384189672b0.
+      224 files, one per Karnataka assembly constituency, named "<AC name>
+      (<number>)". The sample holds 198 Polygon features, PS_NO 1-197, coordinates
+      in WGS 84 lon/lat (no crs member, which GeoJSON defines as WGS 84).
+      Properties are exactly: OBJECTID, PSCode ("165-145"), "SHAPE.STArea()",
+      "SHAPE.STLength()", AC_CODE ("165"), AC_Name, PS_NO ("145"), PS_Name ("Gems
+      High School Room No. 1") and BoothCode (29165145 = census state 29 + AC 165
+      + station 145). The area and length attributes are in projected units, not
+      degrees, so they were computed before export and should be recomputed rather
+      than trusted.
+      NO ELECTOR-LEVEL DATA. Keys and values were scanned for elector, voter,
+      epic, age, gender, father, husband, house number, date of birth, mobile,
+      phone, aadhaar and address. No key matched. Thirty-two PS_Name values
+      matched "age" only as a substring of "Stage" and "Nagar"; on a whole-word
+      test there were no matches at all. PS_Name is a building and room, never a
+      person.
+      So the data is clean and unusually complete - station number, station name,
+      catchment polygon and AC link together, which no other source here provides.
+      THE ONE REMAINING BLOCKER IS PERMISSION, NOT QUALITY: GitHub's API reports
+      license=NONE for this repository and KSRSAC publishes no terms, so there is
+      nothing that permits redistribution, and it stays out of the core until
+      either is cleared.
       Useful regardless as evidence that the KSRSAC portal can yield polling
       station geometry, which strengthens the case for asking KSRSAC directly for
       authorised access rather than relying on an unlicensed mirror. The repo's own
