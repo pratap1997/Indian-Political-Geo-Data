@@ -1,0 +1,367 @@
+{
+  "registry": "IPGC state/UT code registry",
+  "version": "0.1.0",
+  "code_system_note": "state_code is a two-letter IPGC canonical code. It follows the familiar LGD/vehicle-registration style (UK = Uttarakhand), NOT ISO 3166-2:IN (which uses IN-UT for Uttarakhand). The ISO code is carried as an attribute. The repository's directory names (boundaries/uk, sources/uk, events/uk) depend on these codes, so they are permanent: a renamed state keeps its code and gains an alias.",
+  "census_2011_code_provenance": "census_2011 values were read directly from the ST_CEN_CD field of the ingested DataMeet Census district shapefiles (data/raw/datameet/2001_Dist.shp and 2011_Dist.shp) and the st_code field of india_pc_2019_simplified.geojson. They are verified against the inputs this repository actually ingests.",
+  "unverified_codes_note": "lgd and eci are deliberately null. No verified register for them has been ingested yet, and inventing values would violate the 'source before shape' principle. Candidate source: ramSeraph/indian_admin_boundaries (CC0 1.0), whose LGD_States release is described as 'mapped to LGD codes' — the field names are not documented and must be confirmed from the file before use. Tracked as source id 'ramseraph-lgd-boundaries' in sources/in/sources.yaml.",
+  "date_semantics": "valid_from is inclusive and valid_to exclusive, matching boundary_version. A null valid_from means the unit predates the period this registry covers (1 November 1956, the States Reorganisation Act). A null valid_to means currently in force.",
+  "states": [
+    {
+      "state_code": "AN",
+      "name_en": "Andaman and Nicobar Islands",
+      "unit_type": "ut",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "35", "iso_3166_2": "IN-AN", "lgd": null, "eci": null },
+      "aliases": ["ANDAMAN & NICOBAR ISLANDS", "ANDAMAN & NICOBAR ISLAND", "ANDAMAN & NICOBAR", "ANDAMAN AND NICOBAR ISLANDS", "ANDAMAN AND NICOBAR"]
+    },
+    {
+      "state_code": "AP",
+      "name_en": "Andhra Pradesh",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "28", "iso_3166_2": "IN-AP", "lgd": null, "eci": null },
+      "aliases": ["ANDHRA PRADESH"],
+      "notes": "Bifurcated on 2014-06-02 to create Telangana (TG); AP retains the code. Upstream files published after 2014 sometimes carry state code 37 for AP instead of 28."
+    },
+    {
+      "state_code": "AR",
+      "name_en": "Arunachal Pradesh",
+      "unit_type": "state",
+      "valid_from": "1987-02-20",
+      "valid_to": null,
+      "codes": { "census_2011": "12", "iso_3166_2": "IN-AR", "lgd": null, "eci": null },
+      "aliases": ["ARUNACHAL PRADESH", "ARUNANCHAL PRADESH"],
+      "notes": "The misspelling 'ARUNANCHAL PRADESH' appears in both DataMeet Census district shapefiles."
+    },
+    {
+      "state_code": "AS",
+      "name_en": "Assam",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "18", "iso_3166_2": "IN-AS", "lgd": null, "eci": null },
+      "aliases": ["ASSAM"]
+    },
+    {
+      "state_code": "BR",
+      "name_en": "Bihar",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "10", "iso_3166_2": "IN-BR", "lgd": null, "eci": null },
+      "aliases": ["BIHAR"]
+    },
+    {
+      "state_code": "CH",
+      "name_en": "Chandigarh",
+      "unit_type": "ut",
+      "valid_from": "1966-11-01",
+      "valid_to": null,
+      "codes": { "census_2011": "04", "iso_3166_2": "IN-CH", "lgd": null, "eci": null },
+      "aliases": ["CHANDIGARH"]
+    },
+    {
+      "state_code": "CT",
+      "name_en": "Chhattisgarh",
+      "unit_type": "state",
+      "valid_from": "2000-11-01",
+      "valid_to": null,
+      "codes": { "census_2011": "22", "iso_3166_2": "IN-CT", "lgd": null, "eci": null },
+      "aliases": ["CHHATTISGARH", "CHATTISGARH"]
+    },
+    {
+      "state_code": "DH",
+      "name_en": "Dadra and Nagar Haveli and Daman and Diu",
+      "unit_type": "ut",
+      "valid_from": "2020-01-26",
+      "valid_to": null,
+      "codes": { "census_2011": null, "iso_3166_2": "IN-DH", "lgd": null, "eci": null },
+      "aliases": ["DADRA AND NAGAR HAVELI AND DAMAN AND DIU", "DADRA & NAGAR HAVELI AND DAMAN & DIU"],
+      "notes": "Formed by merging DN and DD on 2020-01-26. Has no Census 2011 code; the two predecessors do."
+    },
+    {
+      "state_code": "DN",
+      "name_en": "Dadra and Nagar Haveli",
+      "unit_type": "ut",
+      "valid_from": "1961-08-11",
+      "valid_to": "2020-01-26",
+      "codes": { "census_2011": "26", "iso_3166_2": "IN-DN", "lgd": null, "eci": null },
+      "aliases": ["DADRA & NAGAR HAVELI", "DADRA AND NAGAR HAVELI", "DADARA & NAGAR HAVELLI", "DADARA AND NAGAR HAVELLI"],
+      "notes": "Merged into DH on 2020-01-26. 'DADARA & NAGAR HAVELLI' is the DataMeet Census spelling."
+    },
+    {
+      "state_code": "DD",
+      "name_en": "Daman and Diu",
+      "unit_type": "ut",
+      "valid_from": "1987-05-30",
+      "valid_to": "2020-01-26",
+      "codes": { "census_2011": "25", "iso_3166_2": "IN-DD", "lgd": null, "eci": null },
+      "aliases": ["DAMAN & DIU", "DAMAN AND DIU"],
+      "notes": "Merged into DH on 2020-01-26."
+    },
+    {
+      "state_code": "DL",
+      "name_en": "Delhi",
+      "unit_type": "ut",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "07", "iso_3166_2": "IN-DL", "lgd": null, "eci": null },
+      "aliases": ["DELHI", "NCT OF DELHI", "DELHI & NCR", "DELHI AND NCR", "NATIONAL CAPITAL TERRITORY OF DELHI"],
+      "notes": "National Capital Territory from 1992-02-01. 'DELHI  & NCR' (double space) in the 2001 Census shapefile normalises to 'DELHI & NCR'."
+    },
+    {
+      "state_code": "GA",
+      "name_en": "Goa",
+      "unit_type": "state",
+      "valid_from": "1987-05-30",
+      "valid_to": null,
+      "codes": { "census_2011": "30", "iso_3166_2": "IN-GA", "lgd": null, "eci": null },
+      "aliases": ["GOA"]
+    },
+    {
+      "state_code": "GJ",
+      "name_en": "Gujarat",
+      "unit_type": "state",
+      "valid_from": "1960-05-01",
+      "valid_to": null,
+      "codes": { "census_2011": "24", "iso_3166_2": "IN-GJ", "lgd": null, "eci": null },
+      "aliases": ["GUJARAT"]
+    },
+    {
+      "state_code": "HR",
+      "name_en": "Haryana",
+      "unit_type": "state",
+      "valid_from": "1966-11-01",
+      "valid_to": null,
+      "codes": { "census_2011": "06", "iso_3166_2": "IN-HR", "lgd": null, "eci": null },
+      "aliases": ["HARYANA"]
+    },
+    {
+      "state_code": "HP",
+      "name_en": "Himachal Pradesh",
+      "unit_type": "state",
+      "valid_from": "1971-01-25",
+      "valid_to": null,
+      "codes": { "census_2011": "02", "iso_3166_2": "IN-HP", "lgd": null, "eci": null },
+      "aliases": ["HIMACHAL PRADESH"]
+    },
+    {
+      "state_code": "JK",
+      "name_en": "Jammu and Kashmir",
+      "unit_type": "ut",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "01", "iso_3166_2": "IN-JK", "lgd": null, "eci": null },
+      "aliases": ["JAMMU & KASHMIR", "JAMMU AND KASHMIR", "J&K"],
+      "notes": "A state until 2019-10-31, then reorganised into the JK and LA union territories. The code is retained across that change; lineage records the reorganisation. Both DataMeet Census district files also carry one feature with state code '99' for the area beyond the Line of Control."
+    },
+    {
+      "state_code": "JH",
+      "name_en": "Jharkhand",
+      "unit_type": "state",
+      "valid_from": "2000-11-15",
+      "valid_to": null,
+      "codes": { "census_2011": "20", "iso_3166_2": "IN-JH", "lgd": null, "eci": null },
+      "aliases": ["JHARKHAND"]
+    },
+    {
+      "state_code": "KA",
+      "name_en": "Karnataka",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "29", "iso_3166_2": "IN-KA", "lgd": null, "eci": null },
+      "aliases": ["KARNATAKA", "MYSORE"],
+      "notes": "Renamed from Mysore State on 1973-11-01; the code is unchanged."
+    },
+    {
+      "state_code": "KL",
+      "name_en": "Kerala",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "32", "iso_3166_2": "IN-KL", "lgd": null, "eci": null },
+      "aliases": ["KERALA"]
+    },
+    {
+      "state_code": "LA",
+      "name_en": "Ladakh",
+      "unit_type": "ut",
+      "valid_from": "2019-10-31",
+      "valid_to": null,
+      "codes": { "census_2011": null, "iso_3166_2": "IN-LA", "lgd": null, "eci": null },
+      "aliases": ["LADAKH"],
+      "notes": "Carved out of Jammu and Kashmir on 2019-10-31. Has no Census 2011 code of its own; its districts fall under census code 01."
+    },
+    {
+      "state_code": "LD",
+      "name_en": "Lakshadweep",
+      "unit_type": "ut",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "31", "iso_3166_2": "IN-LD", "lgd": null, "eci": null },
+      "aliases": ["LAKSHADWEEP"]
+    },
+    {
+      "state_code": "MP",
+      "name_en": "Madhya Pradesh",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "23", "iso_3166_2": "IN-MP", "lgd": null, "eci": null },
+      "aliases": ["MADHYA PRADESH"]
+    },
+    {
+      "state_code": "MH",
+      "name_en": "Maharashtra",
+      "unit_type": "state",
+      "valid_from": "1960-05-01",
+      "valid_to": null,
+      "codes": { "census_2011": "27", "iso_3166_2": "IN-MH", "lgd": null, "eci": null },
+      "aliases": ["MAHARASHTRA"]
+    },
+    {
+      "state_code": "MN",
+      "name_en": "Manipur",
+      "unit_type": "state",
+      "valid_from": "1972-01-21",
+      "valid_to": null,
+      "codes": { "census_2011": "14", "iso_3166_2": "IN-MN", "lgd": null, "eci": null },
+      "aliases": ["MANIPUR"]
+    },
+    {
+      "state_code": "ML",
+      "name_en": "Meghalaya",
+      "unit_type": "state",
+      "valid_from": "1972-01-21",
+      "valid_to": null,
+      "codes": { "census_2011": "17", "iso_3166_2": "IN-ML", "lgd": null, "eci": null },
+      "aliases": ["MEGHALAYA"]
+    },
+    {
+      "state_code": "MZ",
+      "name_en": "Mizoram",
+      "unit_type": "state",
+      "valid_from": "1987-02-20",
+      "valid_to": null,
+      "codes": { "census_2011": "15", "iso_3166_2": "IN-MZ", "lgd": null, "eci": null },
+      "aliases": ["MIZORAM"]
+    },
+    {
+      "state_code": "NL",
+      "name_en": "Nagaland",
+      "unit_type": "state",
+      "valid_from": "1963-12-01",
+      "valid_to": null,
+      "codes": { "census_2011": "13", "iso_3166_2": "IN-NL", "lgd": null, "eci": null },
+      "aliases": ["NAGALAND"]
+    },
+    {
+      "state_code": "OR",
+      "name_en": "Odisha",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "21", "iso_3166_2": "IN-OR", "lgd": null, "eci": null },
+      "aliases": ["ODISHA", "ORISSA"],
+      "notes": "Renamed from Orissa on 2011-03-24; the code is unchanged. Both spellings appear across the ingested inputs."
+    },
+    {
+      "state_code": "PY",
+      "name_en": "Puducherry",
+      "unit_type": "ut",
+      "valid_from": "1963-07-01",
+      "valid_to": null,
+      "codes": { "census_2011": "34", "iso_3166_2": "IN-PY", "lgd": null, "eci": null },
+      "aliases": ["PUDUCHERRY", "PONDICHERRY"],
+      "notes": "Renamed from Pondicherry on 2006-10-01; the code is unchanged."
+    },
+    {
+      "state_code": "PB",
+      "name_en": "Punjab",
+      "unit_type": "state",
+      "valid_from": "1966-11-01",
+      "valid_to": null,
+      "codes": { "census_2011": "03", "iso_3166_2": "IN-PB", "lgd": null, "eci": null },
+      "aliases": ["PUNJAB"]
+    },
+    {
+      "state_code": "RJ",
+      "name_en": "Rajasthan",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "08", "iso_3166_2": "IN-RJ", "lgd": null, "eci": null },
+      "aliases": ["RAJASTHAN"]
+    },
+    {
+      "state_code": "SK",
+      "name_en": "Sikkim",
+      "unit_type": "state",
+      "valid_from": "1975-05-16",
+      "valid_to": null,
+      "codes": { "census_2011": "11", "iso_3166_2": "IN-SK", "lgd": null, "eci": null },
+      "aliases": ["SIKKIM"]
+    },
+    {
+      "state_code": "TN",
+      "name_en": "Tamil Nadu",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "33", "iso_3166_2": "IN-TN", "lgd": null, "eci": null },
+      "aliases": ["TAMIL NADU", "MADRAS"],
+      "notes": "Renamed from Madras State on 1969-01-14; the code is unchanged."
+    },
+    {
+      "state_code": "TG",
+      "name_en": "Telangana",
+      "unit_type": "state",
+      "valid_from": "2014-06-02",
+      "valid_to": null,
+      "codes": { "census_2011": "36", "iso_3166_2": "IN-TG", "lgd": null, "eci": null },
+      "aliases": ["TELANGANA"],
+      "notes": "Carved out of Andhra Pradesh on 2014-06-02. Census 2011 code 36 was assigned after formation, so no Census 2011 geometry carries it. Any layer dated before 2014-06-02 that names Telangana is an edition conflict."
+    },
+    {
+      "state_code": "TR",
+      "name_en": "Tripura",
+      "unit_type": "state",
+      "valid_from": "1972-01-21",
+      "valid_to": null,
+      "codes": { "census_2011": "16", "iso_3166_2": "IN-TR", "lgd": null, "eci": null },
+      "aliases": ["TRIPURA"]
+    },
+    {
+      "state_code": "UP",
+      "name_en": "Uttar Pradesh",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "09", "iso_3166_2": "IN-UP", "lgd": null, "eci": null },
+      "aliases": ["UTTAR PRADESH"],
+      "notes": "Lost 13 districts to Uttaranchal (UK) on 2000-11-09 under the Uttar Pradesh Reorganisation Act, 2000."
+    },
+    {
+      "state_code": "UK",
+      "name_en": "Uttarakhand",
+      "unit_type": "state",
+      "valid_from": "2000-11-09",
+      "valid_to": null,
+      "codes": { "census_2011": "05", "iso_3166_2": "IN-UT", "lgd": null, "eci": null },
+      "aliases": ["UTTARAKHAND", "UTTARKHAND", "UTTARANCHAL"],
+      "notes": "Created as Uttaranchal on 2000-11-09 and renamed Uttarakhand on 2007-01-01; the code is unchanged. 'UTTARKHAND' is the DataMeet India_AC spelling and was the cause of the split rows in the coverage dashboard. ISO uses IN-UT, which this registry does not adopt as the canonical code."
+    },
+    {
+      "state_code": "WB",
+      "name_en": "West Bengal",
+      "unit_type": "state",
+      "valid_from": null,
+      "valid_to": null,
+      "codes": { "census_2011": "19", "iso_3166_2": "IN-WB", "lgd": null, "eci": null },
+      "aliases": ["WEST BENGAL"]
+    }
+  ]
+}

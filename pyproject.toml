@@ -19,3 +19,7 @@ geo = [
   "pyarrow>=15.0",
   "shapely>=2.0",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

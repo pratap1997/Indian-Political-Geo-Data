@@ -12,7 +12,14 @@ import pyarrow.parquet as pq
 import yaml
 from shapely import from_wkb
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from pipelines.states import registry_codes  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
+
+# Manifests and source registers may be scoped to the whole country.
+NATIONAL_SCOPE = "IN"
 VOCAB_PATH = ROOT / "schema" / "v0" / "vocabularies.json"
 TABLES_PATH = ROOT / "schema" / "v0" / "tables.json"
 
@@ -45,6 +52,11 @@ def validate_sources(vocab: dict[str, Any], errors: list[str]) -> set[str]:
 
     for path in sorted((ROOT / "sources").glob("*/sources.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        scope = data.get("state_code")
+        if scope not in registry_codes() and scope != NATIONAL_SCOPE:
+            errors.append(
+                f"{path}: state_code '{scope}' is not a registry code or '{NATIONAL_SCOPE}'"
+            )
         for src in data.get("sources", []):
             sid = src.get("source_id")
             if not sid:
@@ -140,6 +152,16 @@ def validate_geoparquet(
             f"{geom_path} [{lid}]: row count {table.num_rows} != expected_count {expected_count}"
         )
 
+    if "state_code" not in table.column_names:
+        errors.append(f"{geom_path} [{lid}]: missing 'state_code' column")
+    else:
+        known_codes = registry_codes()
+        bad = sorted({c for c in table["state_code"].to_pylist() if c not in known_codes})
+        if bad:
+            errors.append(
+                f"{geom_path} [{lid}]: state_code values not in schema/v0/states.json: {bad}"
+            )
+
     valid_grades = set(vocab["quality_grades"].keys())
     valid_res = set(vocab["reservation_types"])
     grades = table["grade"].to_pylist()
@@ -171,6 +193,12 @@ def validate_boundaries(
 
     for path in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        manifest_scope = data.get("state_code")
+        if manifest_scope not in registry_codes() and manifest_scope != NATIONAL_SCOPE:
+            errors.append(
+                f"{path}: state_code '{manifest_scope}' is not a registry code or "
+                f"'{NATIONAL_SCOPE}'"
+            )
         for layer in data.get("layers", []):
             lid = layer.get("layer_id", "<unknown>")
             if layer.get("unit_type") not in valid_units:
@@ -216,7 +244,8 @@ def main() -> int:
 
     print(
         f"VALIDATION PASSED: {len(known_sources)} sources and "
-        f"{geoparquet_checked} GeoParquet layer(s) verified across UP & UK."
+        f"{geoparquet_checked} GeoParquet layer(s) verified against "
+        f"{len(registry_codes())} registry state/UT codes."
     )
     return 0
 

@@ -5,7 +5,7 @@ An open, versioned record of India's states, districts, villages, constituencies
 ## Repository Layout
 
 ```text
-schema/v0/          PostGIS DDL, table specs, and controlled vocabularies
+schema/v0/          PostGIS DDL, table specs, controlled vocabularies, state/UT code registry
 sources/<state>/    Source manifests (URL, checksum, licence, redistributability)
 events/<state>/     Reorganisation and delimitation events (YAML)
 boundaries/<state>/ Layer manifests and expected seat-count gates
@@ -21,6 +21,16 @@ Phase 0–3 proves the schema end-to-end on Uttar Pradesh and Uttarakhand:
 - **2000 Reorganisation:** UP Reorganisation Act, 2000 (13 districts transferred; 425 -> 403 ACs)
 - **1976 Delimitation:** Pre-split UP (425 ACs, 85 PCs)
 - **2026+ Delimitation:** Draft-ready schema support
+
+## Identifiers
+
+`state_code` is a canonical code from [`schema/v0/states.json`](schema/v0/states.json) —
+never an upstream state name. Upstream inputs spell states inconsistently
+("UTTARKHAND", "ORISSA", "Delhi  & NCR", "Arunanchal Pradesh"), so all ingest paths
+resolve names through `pipelines/states.py`, which raises rather than guessing. Codes
+follow the familiar LGD/vehicle-registration style (`UK` = Uttarakhand), not
+ISO 3166-2:IN; the ISO code is carried as an attribute. A validation gate rejects any
+`state_code` outside the registry.
 
 ## Quick Start
 

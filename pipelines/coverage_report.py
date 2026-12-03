@@ -2,18 +2,19 @@
 
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 from pathlib import Path
 
 import pyarrow.parquet as pq
 import yaml
 
+from pipelines.states import load_registry, registry_entry
+
 ROOT = Path(__file__).resolve().parent.parent
 
-ODBL_VILLAGE_STATES = {
-    "BIHAR", "GOA", "GUJARAT", "KARNATAKA", "KERALA",
-    "MAHARASHTRA", "ODISHA", "ORISSA", "RAJASTHAN", "SIKKIM",
-}
+# DataMeet's indian_village_boundaries repo covers these states only (ODbL).
+ODBL_VILLAGE_STATES = {"BR", "GA", "GJ", "KA", "KL", "MH", "OR", "RJ", "SK"}
 
 
 def generate_report() -> str:
@@ -61,7 +62,16 @@ def generate_report() -> str:
                 f"`{src.get('status', '')}` | {notes} |"
             )
 
-    lines.extend(["", "## National State / UT Coverage (from GeoParquet)", ""])
+    lines.extend(
+        [
+            "",
+            "## National State / UT Coverage (from GeoParquet)",
+            "",
+            "State codes are canonical IPGC codes from `schema/v0/states.json`; upstream",
+            "name spellings are resolved through `pipelines/states.py`.",
+            "",
+        ]
+    )
     counts: dict[str, dict[str, int]] = defaultdict(lambda: {"ac": 0, "pc": 0, "d01": 0, "d11": 0})
     in_dir = ROOT / "boundaries" / "in"
     layer_map = [
@@ -78,20 +88,64 @@ def generate_report() -> str:
                 norm = (st or "UNKNOWN").strip().upper()
                 counts[norm][key] += 1
 
+    registry_order = [e["state_code"] for e in load_registry()["states"]]
     if counts:
         lines.extend(
             [
-                "| State / UT | AC (2008) | PC (2008) | Dist (2001) | Dist (2011) | DataMeet ODbL Villages |",
-                "| --- | ---: | ---: | ---: | ---: | --- |",
+                "| Code | State / UT | AC (2008) | PC (2008) | Dist (2001) | Dist (2011) | DataMeet ODbL Villages |",
+                "| --- | --- | ---: | ---: | ---: | ---: | --- |",
             ]
         )
-        for st in sorted(counts):
+        for st in sorted(
+            counts, key=lambda c: (registry_order.index(c) if c in registry_order else 999, c)
+        ):
             c = counts[st]
+            name = registry_entry(st)["name_en"] if st in registry_order else "UNRESOLVED"
             vil = "available (ODbL)" if st in ODBL_VILLAGE_STATES else "gap"
-            lines.append(f"| {st} | {c['ac']} | {c['pc']} | {c['d01']} | {c['d11']} | {vil} |")
+            lines.append(
+                f"| {st} | {name} | {c['ac']} | {c['pc']} | {c['d01']} | {c['d11']} | {vil} |"
+            )
+        lines.extend(
+            [
+                "",
+                f"{len(counts)} of {len(registry_order)} registry entries carry geometry.",
+            ]
+        )
 
+    lines.extend(conflict_section())
     lines.append("")
     return "\n".join(lines)
+
+
+def conflict_section() -> list[str]:
+    """Report state resolutions flagged during ingest, and the layers they affect."""
+    conflicts_path = ROOT / "boundaries" / "in" / "state_conflicts.json"
+    lines = ["", "## Flagged Conflicts", ""]
+    if not conflicts_path.exists():
+        lines.append("No conflict report found; run `python -m pipelines.ingest_national`.")
+        return lines
+
+    conflicts = json.loads(conflicts_path.read_text(encoding="utf-8"))
+    if not conflicts:
+        lines.append("No state-resolution conflicts.")
+        return lines
+
+    lines.extend(
+        [
+            "Rows whose state resolved to a registry entry that disagrees with the layer's",
+            "validity date or its upstream code. These are edition problems, not naming",
+            "problems: the geometry is kept and flagged, never silently reassigned.",
+            "",
+            "| Layer | Code | Upstream Name | Features | Date Conflict | Code Conflict |",
+            "| --- | --- | --- | ---: | --- | --- |",
+        ]
+    )
+    for c in conflicts:
+        lines.append(
+            f"| `{c['layer_id']}` | {c['state_code']} | {c['upstream_name']} | "
+            f"{c['features']} | {c['date_conflict']} | {c['code_conflict']} |"
+        )
+    return lines
 
 
 def main() -> None:
