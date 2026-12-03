@@ -316,7 +316,8 @@ after phase 0.
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
 - [x] Build the polling station and part register from Form 20 extracts: Kerala 2021 (39,600 stations, all 140 ACs, none unlinked) and Gujarat 2022 (50,976 stations, 182 ACs, 4,467 unlinked)
 - [x] Register Uttar Pradesh's booths: 311,348 stations across all 403 ACs, 2014-2024, identified by locality name
-- [ ] Find a station point source, so the register stops being geometry-free. Lead: KSRSAC's KGIS "Polling Booth Details" for Karnataka holds official booth layers, but has no download, no published licence, a 403 on its REST directory, and an elector-style name lookup - ask for terms and a bulk extract rather than harvesting it
+- [ ] Find a station geometry source, so the register stops being geometry-free. Lead: KSRSAC's KGIS "Polling Booth Details" for Karnataka holds official booth layers, but has no download, no published licence, a 403 on its REST directory, and an elector-style name lookup - ask for terms and a bulk extract rather than harvesting it. A third-party July 2022 scrape of it (vonter-india-polling-stations) confirms the portal yields polling station boundaries, but states no licence of its own, so it inherits the same blocker
+- [ ] Decide whether polling station CATCHMENT POLYGONS are a layer this schema should carry; `polling_station` currently models a point
 - [x] Extend the register across the corpus: 313 extracts, 3.05 million stations, 23 states, 2002-2026, no failures
 - [ ] Recover the 239,364 rows still skipped: 172,302 name-only rows outside the 2008 window, 67,062 with no usable constituency field, and 137 extracts yielding nothing
 - [ ] Confirm the renumbering dates in schema/v0/ac_renumbering.json against each order; a wrong date silently mislinks a whole election

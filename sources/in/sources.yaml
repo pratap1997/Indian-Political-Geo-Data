@@ -350,4 +350,44 @@ sources:
       part-level descriptions may ever be taken from a source like this; elector
       names, ages, addresses and photos must never enter this repository.
       NEXT STEP: ask KSRSAC for terms and a bulk extract, and check whether other
-      state CEO or GIS portals publish equivalent booth location layers.
+      state CEO or GIS portals publish equivalent booth location layers. Note that
+      vonter-india-polling-stations is a July 2022 scrape of this portal and
+      describes its output as polling station BOUNDARIES, which is evidence that
+      this portal holds station geometry and is worth asking about directly.
+
+  - source_id: vonter-india-polling-stations
+    publisher: Vonter (GitHub)
+    title: Geodata for Polling Stations in India (Karnataka)
+    url: https://github.com/Vonter/india-polling-stations
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: None stated (no LICENSE file in the repository)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [polling_station, ac, pc, district]
+    edition: "2022"
+    expected_grade: C
+    status: pending_licence_review
+    notes: >-
+      Audited 2026-12-04 from the README and directory listings; no data file was
+      opened. Titled "Geodata for Polling Stations in India" and describes POLLING
+      STATION BOUNDARIES, i.e. polygons rather than the station points this
+      repository's polling_station table models - a catchment layer would be a new
+      shape for the schema. Covers KARNATAKA ONLY, in GeoJSON, KML and Shapefile
+      under data/assembly, data/district and data/loksabha, with FlatGeobuf and
+      PMTiles for state level on the releases page. Record counts, field names and
+      CRS are not stated.
+      It is a scrape of kgis-karnataka-polling: the README's only attribution is
+      "Karnataka: KSRSAC (July 2022)". That does not resolve the licence question,
+      it moves it - KSRSAC publishes no terms, and this repository states no licence
+      of its own (LICENSE returns 404), so there is nothing here that permits
+      redistribution. Public access to a file is not permission to republish it.
+      TWO BLOCKERS before any use: (1) no licence from either the scraper or the
+      upstream; (2) fields unverified, so it is unknown whether any elector-level
+      data rides along - that must be checked file by file before ingest, never
+      assumed.
+      Useful regardless as evidence that the KSRSAC portal can yield polling
+      station geometry, which strengthens the case for asking KSRSAC directly for
+      authorised access rather than relying on an unlicensed mirror. The repo's own
+      TODO lists "More states" and "Add scraping scripts", so it is early work: 6
+      commits, no scraping scripts published, no update cadence.
