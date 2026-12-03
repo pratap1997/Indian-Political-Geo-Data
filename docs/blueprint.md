@@ -316,7 +316,9 @@ after phase 0.
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
 - [x] Build the polling station and part register from Form 20 extracts: Kerala 2021 (39,600 stations, all 140 ACs, none unlinked) and Gujarat 2022 (50,976 stations, 182 ACs, 4,467 unlinked)
 - [ ] Find a station point source, so the register stops being geometry-free; Form 20 publishes serial numbers, not locations
-- [ ] Extend the register beyond the two pilot extracts: 277 files, 27 states, 1967-2026, with per-file schema variation to absorb
+- [x] Extend the register across the corpus: 313 extracts, 3.05 million stations, 23 states, 2002-2026, no failures
+- [ ] Recover the 239,364 rows still skipped: 172,302 name-only rows outside the 2008 window, 67,062 with no usable constituency field, and 137 extracts yielding nothing
+- [ ] Confirm the renumbering dates in schema/v0/ac_renumbering.json against each order; a wrong date silently mislinks a whole election
 - [ ] Replace the share-alike attribute tables with the ECI order, so reservation and PC assignment can enter the open core
 - [ ] Ingest the ECI 2008 order itself, so `schema/v0/ac_2008_expected.json` stops being `unverified`
 - [ ] Add the J&K 2022 and Assam 2023 AC/PC editions

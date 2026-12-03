@@ -1,0 +1,43 @@
+{
+  "reference": "When AC numbering changed, so a station roster can be linked to the right edition",
+  "version": "0.1.0",
+  "status": "unverified",
+  "purpose": "A Form 20 roster identifies its constituency by number. A number only means the same seat within one delimitation edition, so a roster may be linked to in-ac-2008 geometry only when its poll falls inside that edition's window for that state. Outside the window the station is registered with no geometry link and the reason recorded, rather than attached to a seat that happens to share a number.",
+  "edition_start": "2008-05-19",
+  "edition_start_note": "The Delimitation Order, 2008 took effect on 19 May 2008. Polls held before that date used the 1976 order's numbering, which this repository has no geometry for (layers up-ac-1976-undivided and up-ac-2000-post-split are registered as missing_geometry). A pre-2008 roster is therefore never linkable.",
+  "renumbered_after_2008": [
+    {
+      "state_code": "AP",
+      "effective_date": "2014-06-02",
+      "reason": "Andhra Pradesh Reorganisation Act, 2014: the undivided state's 294 seats became 175 in Andhra Pradesh and 119 in Telangana, renumbered within each successor.",
+      "linkable_until": "2014-06-02"
+    },
+    {
+      "state_code": "TG",
+      "effective_date": "2014-06-02",
+      "reason": "Telangana was formed with its own numbering from 1 to 119. The 2008 layer holds its seats inside the undivided Andhra Pradesh total, under different numbers.",
+      "linkable_until": null,
+      "never_linkable": true
+    },
+    {
+      "state_code": "JK",
+      "effective_date": "2022-05-05",
+      "reason": "Delimitation Commission for Jammu and Kashmir, 2022: 83 to 90 seats with new numbering, after the 2019 reorganisation removed Ladakh.",
+      "linkable_until": "2022-05-05"
+    },
+    {
+      "state_code": "LA",
+      "effective_date": "2019-10-31",
+      "reason": "Ladakh has no legislative assembly, so no AC roster should resolve to it.",
+      "linkable_until": null,
+      "never_linkable": true
+    },
+    {
+      "state_code": "AS",
+      "effective_date": "2023-08-11",
+      "reason": "Assam delimitation, 2023: seat count held at 126 but boundaries and numbering were redrawn.",
+      "linkable_until": "2023-08-11"
+    }
+  ],
+  "verification_note": "Effective dates are recorded to the best available reading and are marked unverified: each must be confirmed against the relevant ECI order or Act before this file is treated as authoritative. Being wrong here makes a roster link to the wrong edition, so the dates matter as much as the geometry."
+}

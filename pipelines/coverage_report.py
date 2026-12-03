@@ -210,7 +210,7 @@ def compact_runs(numbers: list[int]) -> str:
 
 
 def polling_section() -> list[str]:
-    """Report the Form 20 station register coverage, which is counts only."""
+    """Report Form 20 station register coverage: counts only, aggregated by state."""
     path = ROOT / "docs" / "polling_inventory.json"
     if not path.exists():
         return []
@@ -218,6 +218,8 @@ def polling_section() -> list[str]:
     extracts = inv.get("extracts", [])
     if not extracts:
         return []
+    totals = inv.get("totals", {})
+
     lines = [
         "",
         "## Polling Station Register (Form 20)",
@@ -229,16 +231,82 @@ def polling_section() -> list[str]:
         f"the licence terms of `{inv.get('source_id')}` are unconfirmed; only these "
         "counts are published.",
         "",
-        "| Extract | Stations | ACs | Unlinked stations | ACs without geometry |",
-        "| --- | ---: | ---: | ---: | --- |",
     ]
-    for e in extracts:
-        unmatched = e.get("acs_unmatched_to_geometry") or []
-        shown = f"{compact_runs(unmatched)} ({len(unmatched)})" if unmatched else "none"
-        lines.append(
-            f"| `{e['file']}` | {e['stations_registered']} | {e['acs_covered']} | "
-            f"{e['stations_without_geometry_link']} | {shown} |"
+    if totals:
+        lines.extend(
+            [
+                f"- Extracts processed: **{totals.get('files', 0)}**",
+                f"- Stations registered: **{totals.get('stations', 0):,}**",
+                f"- Linked to an AC boundary: **{totals.get('linked', 0):,}**",
+                f"- Unlinked: **{totals.get('unlinked', 0):,}**",
+                f"- Refused or failed: **{totals.get('refused_or_failed', 0)}**",
+                "",
+            ]
         )
+
+    reasons: dict[str, int] = defaultdict(int)
+    by_state: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"files": 0, "stations": 0, "linked": 0}
+    )
+    years: set[str] = set()
+    for e in extracts:
+        for reason, n in (e.get("link_status") or {}).items():
+            reasons[reason] += n
+        state = (e.get("state_hint") or e["file"].split("/")[0]).title()
+        by_state[state]["files"] += 1
+        by_state[state]["stations"] += e.get("stations_registered", 0)
+        by_state[state]["linked"] += (e.get("link_status") or {}).get("linked", 0)
+        for label in (e.get("elections") or {}):
+            if ":" in label:
+                years.add(label.rsplit(":", 1)[1])
+
+    if years:
+        span = f"{min(years)}-{max(years)}"
+        lines.append(f"Elections covered span **{span}**.")
+        lines.append("")
+
+    if reasons:
+        lines.extend(
+            [
+                "Why a station is unlinked. A Form 20 roster names its constituency by "
+                "number, and a number only means the same seat inside one delimitation "
+                "edition, so rosters outside the 2008 window are registered without "
+                "geometry rather than attached to a seat that shares a number "
+                "(`schema/v0/ac_renumbering.json`).",
+                "",
+                "| link_status | Stations | Meaning |",
+                "| --- | ---: | --- |",
+            ]
+        )
+        meaning = {
+            "linked": "attached to a 2008-edition AC boundary",
+            "no_geometry_for_seat": "right edition, but this repo has no geometry for that seat",
+            "pre_2008_edition": "poll predates 19 May 2008, so it used 1976-order numbering",
+            "renumbered_2014": "Andhra Pradesh bifurcation renumbered the seats",
+            "renumbered_2019": "state or UT has no 2008-edition assembly numbering",
+            "renumbered_2022": "Jammu and Kashmir delimitation renumbered the seats",
+            "renumbered_2023": "Assam delimitation redrew boundaries and numbering",
+        }
+        for reason, n in sorted(reasons.items(), key=lambda kv: -kv[1]):
+            lines.append(f"| `{reason}` | {n:,} | {meaning.get(reason, '')} |")
+        lines.append("")
+
+    lines.extend(
+        [
+            "| State | Extracts | Stations | Linked |",
+            "| --- | ---: | ---: | ---: |",
+        ]
+    )
+    for state in sorted(by_state):
+        c = by_state[state]
+        lines.append(f"| {state} | {c['files']} | {c['stations']:,} | {c['linked']:,} |")
+
+    failures = inv.get("failures") or []
+    if failures:
+        lines.extend(["", f"{len(failures)} extract(s) refused or failed:", ""])
+        for f in failures[:20]:
+            lines.append(f"- `{f['file']}`: {f['error']}")
+
     lines.extend(
         [
             "",

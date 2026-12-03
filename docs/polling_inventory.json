@@ -3,24 +3,2255 @@
   "source_id": "local-eci-scraper-form20",
   "redistributable": false,
   "note": "Counts only. The station register itself is written to data/polling/, which is gitignored, because the Form 20 licence terms are unconfirmed. Stations carry no coordinates: Form 20 publishes station serial numbers, not locations.",
+  "totals": {
+    "files": 313,
+    "stations": 3052320,
+    "linked": 2437214,
+    "unlinked": 615106,
+    "refused_or_failed": 0
+  },
+  "failures": [],
   "extracts": [
     {
-      "file": "assembly_2021.csv",
-      "rows_read": 39600,
-      "stations_registered": 39600,
-      "states": {
-        "KL": 39600
-      },
-      "elections": {
-        "assembly:2021": 39600
-      },
-      "acs_covered": 140,
+      "file": "andhra_pradesh/ap_extraction_summary.csv",
+      "rows_read": 877,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
       "acs_unmatched_to_geometry": [],
       "stations_without_geometry_link": 0,
-      "skipped": {}
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 877
+      },
+      "state_hint": "andhra pradesh"
     },
     {
-      "file": "general_assembly_2022.csv",
+      "file": "andhra_pradesh/assembly_2019_2019.csv",
+      "rows_read": 1640,
+      "stations_registered": 1584,
+      "states": {
+        "AP": 1584
+      },
+      "elections": {
+        "assembly_2019:2019": 1584
+      },
+      "acs_covered": 7,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 1584,
+      "link_status": {
+        "renumbered_2014": 1584
+      },
+      "ac_no_source": {
+        "number": 1640
+      },
+      "skipped": {},
+      "state_hint": "andhra pradesh"
+    },
+    {
+      "file": "andhra_pradesh/assembly_2024_2024.csv",
+      "rows_read": 6123,
+      "stations_registered": 6055,
+      "states": {
+        "AP": 6055
+      },
+      "elections": {
+        "assembly_2024:2024": 6055
+      },
+      "acs_covered": 23,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 6055,
+      "link_status": {
+        "renumbered_2014": 6055
+      },
+      "ac_no_source": {
+        "number": 6123
+      },
+      "skipped": {},
+      "state_hint": "andhra pradesh"
+    },
+    {
+      "file": "andhra_pradesh/loksabha_2019_2019.csv",
+      "rows_read": 280,
+      "stations_registered": 280,
+      "states": {
+        "AP": 280
+      },
+      "elections": {
+        "loksabha_2019:2019": 280
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 280,
+      "link_status": {
+        "renumbered_2014": 280
+      },
+      "ac_no_source": {
+        "number": 280
+      },
+      "skipped": {},
+      "state_hint": "andhra pradesh"
+    },
+    {
+      "file": "andhra_pradesh/loksabha_2024_2024.csv",
+      "rows_read": 4937,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 4937
+      },
+      "state_hint": "andhra pradesh"
+    },
+    {
+      "file": "arunachal_pradesh/arunachal_extraction_summary.csv",
+      "rows_read": 2,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 2
+      },
+      "state_hint": "arunachal pradesh"
+    },
+    {
+      "file": "assam/assam_extraction_summary.csv",
+      "rows_read": 1097,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 1097
+      },
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/assembly_2006.csv",
+      "rows_read": 19754,
+      "stations_registered": 1085,
+      "states": {
+        "AS": 1085
+      },
+      "elections": {
+        "assembly:2006": 1085
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 1085,
+      "link_status": {
+        "pre_2008_edition": 1085
+      },
+      "ac_no_source": {
+        "number": 19754
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/assembly_2011.csv",
+      "rows_read": 23868,
+      "stations_registered": 23411,
+      "states": {
+        "AS": 23411
+      },
+      "elections": {
+        "assembly:2011": 23411
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 23411
+      },
+      "ac_no_source": {
+        "number": 23868
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/assembly_2016.csv",
+      "rows_read": 25098,
+      "stations_registered": 24552,
+      "states": {
+        "AS": 24552
+      },
+      "elections": {
+        "assembly:2016": 24552
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 24552
+      },
+      "ac_no_source": {
+        "number": 25098
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/assembly_2021.csv",
+      "rows_read": 32559,
+      "stations_registered": 32559,
+      "states": {
+        "AS": 32559
+      },
+      "elections": {
+        "assembly:2021": 32559
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 32559
+      },
+      "ac_no_source": {
+        "number": 32559
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/assembly_2026.csv",
+      "rows_read": 30512,
+      "stations_registered": 30512,
+      "states": {
+        "AS": 30512
+      },
+      "elections": {
+        "assembly:2026": 30512
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 30512,
+      "link_status": {
+        "renumbered_2023": 30512
+      },
+      "ac_no_source": {
+        "number": 30512
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2009.csv",
+      "rows_read": 353,
+      "stations_registered": 161,
+      "states": {
+        "AS": 161
+      },
+      "elections": {
+        "bye_election:2009": 161
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 161
+      },
+      "ac_no_source": {
+        "number": 353
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2013.csv",
+      "rows_read": 180,
+      "stations_registered": 4,
+      "states": {
+        "AS": 4
+      },
+      "elections": {
+        "bye_election:2013": 4
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 4
+      },
+      "ac_no_source": {
+        "number": 180
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2014.csv",
+      "rows_read": 597,
+      "stations_registered": 226,
+      "states": {
+        "AS": 226
+      },
+      "elections": {
+        "bye_election:2014": 226
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 226
+      },
+      "ac_no_source": {
+        "number": 597
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2016.csv",
+      "rows_read": 2212,
+      "stations_registered": 1930,
+      "states": {
+        "AS": 1930
+      },
+      "elections": {
+        "bye_election:2016": 1930
+      },
+      "acs_covered": 10,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1930
+      },
+      "ac_no_source": {
+        "number": 2212
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2017.csv",
+      "rows_read": 273,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 273
+      },
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2019.csv",
+      "rows_read": 833,
+      "stations_registered": 830,
+      "states": {
+        "AS": 830
+      },
+      "elections": {
+        "bye_election:2019": 830
+      },
+      "acs_covered": 4,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 830
+      },
+      "ac_no_source": {
+        "number": 833
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/bye_election_2021.csv",
+      "rows_read": 1131,
+      "stations_registered": 1131,
+      "states": {
+        "AS": 1131
+      },
+      "elections": {
+        "bye_election:2021": 1131
+      },
+      "acs_covered": 5,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1131
+      },
+      "ac_no_source": {
+        "number": 1131
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/loksabha_2004.csv",
+      "rows_read": 17241,
+      "stations_registered": 16598,
+      "states": {
+        "AS": 16598
+      },
+      "elections": {
+        "loksabha:2004": 16598
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 16598,
+      "link_status": {
+        "pre_2008_edition": 16598
+      },
+      "ac_no_source": {
+        "number": 17241
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/loksabha_2009.csv",
+      "rows_read": 19351,
+      "stations_registered": 176,
+      "states": {
+        "AS": 176
+      },
+      "elections": {
+        "loksabha:2009": 176
+      },
+      "acs_covered": 14,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 176
+      },
+      "ac_no_source": {
+        "number": 19351
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/loksabha_2014.csv",
+      "rows_read": 22794,
+      "stations_registered": 3152,
+      "states": {
+        "AS": 3152
+      },
+      "elections": {
+        "loksabha:2014": 3152
+      },
+      "acs_covered": 13,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 3152
+      },
+      "ac_no_source": {
+        "number": 22654
+      },
+      "skipped": {
+        "no_ac_no": 140
+      },
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/loksabha_2019.csv",
+      "rows_read": 29100,
+      "stations_registered": 28047,
+      "states": {
+        "AS": 28047
+      },
+      "elections": {
+        "loksabha:2019": 28047
+      },
+      "acs_covered": 125,
+      "acs_unmatched_to_geometry": [
+        2019
+      ],
+      "stations_without_geometry_link": 192,
+      "link_status": {
+        "linked": 27855,
+        "no_geometry_for_seat": 192
+      },
+      "ac_no_source": {
+        "number": 29100
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "assam/loksabha_2024.csv",
+      "rows_read": 28223,
+      "stations_registered": 28116,
+      "states": {
+        "AS": 28116
+      },
+      "elections": {
+        "loksabha:2024": 28116
+      },
+      "acs_covered": 126,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 28116,
+      "link_status": {
+        "renumbered_2023": 28116
+      },
+      "ac_no_source": {
+        "number": 28223
+      },
+      "skipped": {},
+      "state_hint": "assam"
+    },
+    {
+      "file": "bihar_full/assembly_2005.csv",
+      "rows_read": 100445,
+      "stations_registered": 52306,
+      "states": {
+        "BR": 52306
+      },
+      "elections": {
+        "assembly:2005": 52306
+      },
+      "acs_covered": 240,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 52306,
+      "link_status": {
+        "pre_2008_edition": 52306
+      },
+      "ac_no_source": {
+        "number": 100445
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/assembly_2010.csv",
+      "rows_read": 60485,
+      "stations_registered": 54723,
+      "states": {
+        "BR": 54723
+      },
+      "elections": {
+        "assembly:2010": 54723
+      },
+      "acs_covered": 241,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 54723
+      },
+      "ac_no_source": {
+        "number": 60485
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/assembly_2015.csv",
+      "rows_read": 5436,
+      "stations_registered": 4141,
+      "states": {
+        "BR": 4141
+      },
+      "elections": {
+        "assembly:2015": 4141
+      },
+      "acs_covered": 15,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 4141
+      },
+      "ac_no_source": {
+        "number": 5436
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/assembly_2025.csv",
+      "rows_read": 3313,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 3313
+      },
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/bihar_extraction_summary.csv",
+      "rows_read": 2684,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 2684
+      },
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/bye_election_2013.csv",
+      "rows_read": 261,
+      "stations_registered": 243,
+      "states": {
+        "BR": 243
+      },
+      "elections": {
+        "bye_election:2013": 243
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 243
+      },
+      "ac_no_source": {
+        "number": 261
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/bye_election_2014.csv",
+      "rows_read": 2531,
+      "stations_registered": 2521,
+      "states": {
+        "BR": 2521
+      },
+      "elections": {
+        "bye_election:2014": 2521
+      },
+      "acs_covered": 10,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2521
+      },
+      "ac_no_source": {
+        "number": 2531
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/bye_election_2018.csv",
+      "rows_read": 2636,
+      "stations_registered": 962,
+      "states": {
+        "BR": 962
+      },
+      "elections": {
+        "bye_election:2018": 962
+      },
+      "acs_covered": 3,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 962
+      },
+      "ac_no_source": {
+        "number": 2636
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/bye_election_2019.csv",
+      "rows_read": 3426,
+      "stations_registered": 1876,
+      "states": {
+        "BR": 1876
+      },
+      "elections": {
+        "bye_election:2019": 1876
+      },
+      "acs_covered": 6,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1876
+      },
+      "ac_no_source": {
+        "number": 3426
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/loksabha_2004.csv",
+      "rows_read": 49440,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 49440
+      },
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/loksabha_2009.csv",
+      "rows_read": 59106,
+      "stations_registered": 42432,
+      "states": {
+        "BR": 42432
+      },
+      "elections": {
+        "loksabha:2009": 42432
+      },
+      "acs_covered": 233,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 42432
+      },
+      "ac_no_source": {
+        "number": 59106
+      },
+      "skipped": {},
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/loksabha_2014.csv",
+      "rows_read": 61764,
+      "stations_registered": 61482,
+      "states": {
+        "BR": 61482
+      },
+      "elections": {
+        "loksabha:2014": 61482
+      },
+      "acs_covered": 242,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 61482
+      },
+      "ac_no_source": {
+        "name_lookup": 33,
+        "number": 61724
+      },
+      "skipped": {
+        "no_ac_no": 7
+      },
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "bihar_full/loksabha_2019.csv",
+      "rows_read": 73634,
+      "stations_registered": 72491,
+      "states": {
+        "BR": 72491
+      },
+      "elections": {
+        "loksabha:2019": 72491
+      },
+      "acs_covered": 243,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 72491
+      },
+      "ac_no_source": {
+        "name_lookup": 33,
+        "number": 73594
+      },
+      "skipped": {
+        "no_ac_no": 7
+      },
+      "state_hint": "bihar full"
+    },
+    {
+      "file": "by_state/andaman_nicobar_islands.csv",
+      "rows_read": 4,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 4
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/andhra_pradesh.csv",
+      "rows_read": 647,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 647
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/arunachal_pradesh.csv",
+      "rows_read": 122,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 122
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/assam.csv",
+      "rows_read": 253,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 253
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/bihar.csv",
+      "rows_read": 487,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 487
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/chandigarh.csv",
+      "rows_read": 4,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 4
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/chhattisgarh.csv",
+      "rows_read": 181,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 181
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/dadra_nagar_haveli.csv",
+      "rows_read": 4,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 4
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/daman_diu.csv",
+      "rows_read": 104,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 104
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/delhi.csv",
+      "rows_read": 141,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 141
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/goa.csv",
+      "rows_read": 81,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 81
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/gujarat.csv",
+      "rows_read": 365,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 365
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/haryana.csv",
+      "rows_read": 181,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 181
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/himachal_pradesh.csv",
+      "rows_read": 137,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 137
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/jammu_kashmir.csv",
+      "rows_read": 178,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 178
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/jharkhand.csv",
+      "rows_read": 163,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 163
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/karnataka.csv",
+      "rows_read": 449,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 449
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/kerala.csv",
+      "rows_read": 281,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 281
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/lakshadweep.csv",
+      "rows_read": 4,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 4
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/madhya_pradesh.csv",
+      "rows_read": 461,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 461
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/maharashtra.csv",
+      "rows_read": 577,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 577
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/manipur.csv",
+      "rows_read": 121,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 121
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/meghalaya.csv",
+      "rows_read": 178,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 178
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/mizoram.csv",
+      "rows_read": 82,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 82
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/nagaland.csv",
+      "rows_read": 121,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 121
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/odisha.csv",
+      "rows_read": 295,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 295
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/puducherry.csv",
+      "rows_read": 63,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 63
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/punjab.csv",
+      "rows_read": 235,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 235
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/rajasthan.csv",
+      "rows_read": 401,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 401
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/sikkim.csv",
+      "rows_read": 64,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 64
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/tamil_nadu.csv",
+      "rows_read": 469,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 469
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/telangana.csv",
+      "rows_read": 239,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 239
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/tripura.csv",
+      "rows_read": 121,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 121
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/uttar_pradesh.csv",
+      "rows_read": 807,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 807
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/uttarakhand.csv",
+      "rows_read": 141,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 141
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "by_state/west_bengal.csv",
+      "rows_read": 589,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 589
+      },
+      "state_hint": "by state"
+    },
+    {
+      "file": "chhattisgarh/assembly_2008.csv",
+      "rows_read": 21243,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 21243
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/assembly_2013.csv",
+      "rows_read": 21742,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 21742
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/assembly_2014.csv",
+      "rows_read": 1,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 1
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/assembly_2019.csv",
+      "rows_read": 483,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 483
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/assembly_2022.csv",
+      "rows_read": 539,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 539
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/assembly_2023.csv",
+      "rows_read": 736,
+      "stations_registered": 175,
+      "states": {
+        "CT": 175
+      },
+      "elections": {
+        "assembly:2023": 175
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 175
+      },
+      "ac_no_source": {
+        "number": 736
+      },
+      "skipped": {},
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/assembly_unknown.csv",
+      "rows_read": 78,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_year": 78
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/bye_election_2011.csv",
+      "rows_read": 540,
+      "stations_registered": 420,
+      "states": {
+        "CT": 420
+      },
+      "elections": {
+        "bye_election:2011": 420
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 420
+      },
+      "ac_no_source": {
+        "name_lookup": 420
+      },
+      "skipped": {
+        "no_ac_no": 120
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/chhattisgarh_extraction_summary.csv",
+      "rows_read": 389,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 389
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/loksabha_2009.csv",
+      "rows_read": 1863,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 1863
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/loksabha_2014.csv",
+      "rows_read": 76,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 76
+      },
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "chhattisgarh/loksabha_2024.csv",
+      "rows_read": 267,
+      "stations_registered": 267,
+      "states": {
+        "CT": 267
+      },
+      "elections": {
+        "loksabha:2024": 267
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 267
+      },
+      "ac_no_source": {
+        "number": 267
+      },
+      "skipped": {},
+      "state_hint": "chhattisgarh"
+    },
+    {
+      "file": "goa/assembly_2012.csv",
+      "rows_read": 1766,
+      "stations_registered": 1605,
+      "states": {
+        "GA": 1605
+      },
+      "elections": {
+        "assembly:2012": 1605
+      },
+      "acs_covered": 40,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1605
+      },
+      "ac_no_source": {
+        "name_lookup": 1766
+      },
+      "skipped": {},
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/assembly_2017.csv",
+      "rows_read": 1668,
+      "stations_registered": 1636,
+      "states": {
+        "GA": 1636
+      },
+      "elections": {
+        "assembly:2017": 1636
+      },
+      "acs_covered": 40,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1636
+      },
+      "ac_no_source": {
+        "name_lookup": 1668
+      },
+      "skipped": {},
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/bye_election_2017.csv",
+      "rows_read": 69,
+      "stations_registered": 66,
+      "states": {
+        "GA": 66
+      },
+      "elections": {
+        "bye_election:2017": 66
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 66
+      },
+      "ac_no_source": {
+        "name_lookup": 69
+      },
+      "skipped": {},
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/goa_extraction_summary.csv",
+      "rows_read": 149,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 149
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1967.csv",
+      "rows_read": 199,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 199
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1972.csv",
+      "rows_read": 105,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 105
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1977.csv",
+      "rows_read": 115,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 115
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1980.csv",
+      "rows_read": 146,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 146
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1984.csv",
+      "rows_read": 210,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 210
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1989.csv",
+      "rows_read": 213,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 213
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1994.csv",
+      "rows_read": 272,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 272
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_1999.csv",
+      "rows_read": 169,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 169
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/historical_assembly_2002.csv",
+      "rows_read": 173,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 173
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/loksabha_2009.csv",
+      "rows_read": 1468,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 1468
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/loksabha_2014.csv",
+      "rows_read": 42,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 42
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "goa/loksabha_2019.csv",
+      "rows_read": 788,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 788
+      },
+      "state_hint": "goa"
+    },
+    {
+      "file": "gujarat/bye_assembly_2010.csv",
+      "rows_read": 257,
+      "stations_registered": 256,
+      "states": {
+        "GJ": 256
+      },
+      "elections": {
+        "bye_assembly:2010": 256
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 256
+      },
+      "ac_no_source": {
+        "number": 257
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2011.csv",
+      "rows_read": 85,
+      "stations_registered": 78,
+      "states": {
+        "GJ": 78
+      },
+      "elections": {
+        "bye_assembly:2011": 78
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 78
+      },
+      "ac_no_source": {
+        "number": 85
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2013.csv",
+      "rows_read": 940,
+      "stations_registered": 916,
+      "states": {
+        "GJ": 916
+      },
+      "elections": {
+        "bye_assembly:2013": 916
+      },
+      "acs_covered": 4,
+      "acs_unmatched_to_geometry": [
+        167
+      ],
+      "stations_without_geometry_link": 201,
+      "link_status": {
+        "linked": 715,
+        "no_geometry_for_seat": 201
+      },
+      "ac_no_source": {
+        "number": 940
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2014.csv",
+      "rows_read": 3142,
+      "stations_registered": 2986,
+      "states": {
+        "GJ": 2986
+      },
+      "elections": {
+        "bye_assembly:2014": 2986
+      },
+      "acs_covered": 13,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2986
+      },
+      "ac_no_source": {
+        "number": 3142
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2016.csv",
+      "rows_read": 619,
+      "stations_registered": 610,
+      "states": {
+        "GJ": 610
+      },
+      "elections": {
+        "bye_assembly:2016": 610
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 610
+      },
+      "ac_no_source": {
+        "number": 619
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2018.csv",
+      "rows_read": 268,
+      "stations_registered": 256,
+      "states": {
+        "GJ": 256
+      },
+      "elections": {
+        "bye_assembly:2018": 256
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 256
+      },
+      "ac_no_source": {
+        "number": 268
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2019.csv",
+      "rows_read": 2703,
+      "stations_registered": 2635,
+      "states": {
+        "GJ": 2635
+      },
+      "elections": {
+        "bye_assembly:2019": 2635
+      },
+      "acs_covered": 9,
+      "acs_unmatched_to_geometry": [
+        50
+      ],
+      "stations_without_geometry_link": 253,
+      "link_status": {
+        "linked": 2382,
+        "no_geometry_for_seat": 253
+      },
+      "ac_no_source": {
+        "number": 2703
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2020.csv",
+      "rows_read": 2999,
+      "stations_registered": 2999,
+      "states": {
+        "GJ": 2999
+      },
+      "elections": {
+        "bye_assembly:2020": 2999
+      },
+      "acs_covered": 8,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2999
+      },
+      "ac_no_source": {
+        "number": 2999
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2021.csv",
+      "rows_read": 265,
+      "stations_registered": 253,
+      "states": {
+        "GJ": 253
+      },
+      "elections": {
+        "bye_assembly:2021": 253
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 253
+      },
+      "ac_no_source": {
+        "number": 265
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2024.csv",
+      "rows_read": 1265,
+      "stations_registered": 1252,
+      "states": {
+        "GJ": 1252
+      },
+      "elections": {
+        "bye_assembly:2024": 1252
+      },
+      "acs_covered": 5,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1252
+      },
+      "ac_no_source": {
+        "number": 1265
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2025.csv",
+      "rows_read": 579,
+      "stations_registered": 579,
+      "states": {
+        "GJ": 579
+      },
+      "elections": {
+        "bye_assembly:2025": 579
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 579
+      },
+      "ac_no_source": {
+        "number": 579
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/bye_assembly_2026.csv",
+      "rows_read": 556,
+      "stations_registered": 556,
+      "states": {
+        "GJ": 556
+      },
+      "elections": {
+        "bye_assembly:2026": 556
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 556
+      },
+      "ac_no_source": {
+        "number": 556
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/general_assembly_2002.csv",
+      "rows_read": 16505,
+      "stations_registered": 16268,
+      "states": {
+        "GJ": 16268
+      },
+      "elections": {
+        "general_assembly:2002": 16268
+      },
+      "acs_covered": 87,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 16268,
+      "link_status": {
+        "pre_2008_edition": 16268
+      },
+      "ac_no_source": {
+        "number": 16505
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/general_assembly_2007.csv",
+      "rows_read": 16141,
+      "stations_registered": 15008,
+      "states": {
+        "GJ": 15008
+      },
+      "elections": {
+        "general_assembly:2007": 15008
+      },
+      "acs_covered": 78,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 15008,
+      "link_status": {
+        "pre_2008_edition": 15008
+      },
+      "ac_no_source": {
+        "number": 16141
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/general_assembly_2012.csv",
+      "rows_read": 44364,
+      "stations_registered": 41122,
+      "states": {
+        "GJ": 41122
+      },
+      "elections": {
+        "general_assembly:2012": 41122
+      },
+      "acs_covered": 179,
+      "acs_unmatched_to_geometry": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "stations_without_geometry_link": 3940,
+      "link_status": {
+        "linked": 37182,
+        "no_geometry_for_seat": 3940
+      },
+      "ac_no_source": {
+        "number": 44364
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/general_assembly_2017.csv",
+      "rows_read": 41675,
+      "stations_registered": 39330,
+      "states": {
+        "GJ": 39330
+      },
+      "elections": {
+        "general_assembly:2017": 39330
+      },
+      "acs_covered": 153,
+      "acs_unmatched_to_geometry": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        160,
+        161,
+        163,
+        166,
+        167
+      ],
+      "stations_without_geometry_link": 3808,
+      "link_status": {
+        "linked": 35522,
+        "no_geometry_for_seat": 3808
+      },
+      "ac_no_source": {
+        "number": 41675
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/general_assembly_2022.csv",
       "rows_read": 50976,
       "stations_registered": 50976,
       "states": {
@@ -53,7 +2284,3987 @@
         167
       ],
       "stations_without_geometry_link": 4467,
-      "skipped": {}
+      "link_status": {
+        "linked": 46509,
+        "no_geometry_for_seat": 4467
+      },
+      "ac_no_source": {
+        "number": 50976
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/gujarat_extraction_summary.csv",
+      "rows_read": 1868,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 1868
+      },
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/parliament_2004.csv",
+      "rows_read": 16825,
+      "stations_registered": 16256,
+      "states": {
+        "GJ": 16256
+      },
+      "elections": {
+        "parliament:2004": 16256
+      },
+      "acs_covered": 88,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 16256,
+      "link_status": {
+        "pre_2008_edition": 16256
+      },
+      "ac_no_source": {
+        "number": 16825
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/parliament_2009.csv",
+      "rows_read": 26436,
+      "stations_registered": 23174,
+      "states": {
+        "GJ": 23174
+      },
+      "elections": {
+        "parliament:2009": 23174
+      },
+      "acs_covered": 105,
+      "acs_unmatched_to_geometry": [
+        51,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "stations_without_geometry_link": 1896,
+      "link_status": {
+        "linked": 21278,
+        "no_geometry_for_seat": 1896
+      },
+      "ac_no_source": {
+        "number": 26436
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/parliament_2014.csv",
+      "rows_read": 39075,
+      "stations_registered": 37222,
+      "states": {
+        "GJ": 37222
+      },
+      "elections": {
+        "parliament:2014": 37222
+      },
+      "acs_covered": 166,
+      "acs_unmatched_to_geometry": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "stations_without_geometry_link": 4063,
+      "link_status": {
+        "linked": 33159,
+        "no_geometry_for_seat": 4063
+      },
+      "ac_no_source": {
+        "number": 39075
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/parliament_2019.csv",
+      "rows_read": 39574,
+      "stations_registered": 35988,
+      "states": {
+        "GJ": 35988
+      },
+      "elections": {
+        "parliament:2019": 35988
+      },
+      "acs_covered": 139,
+      "acs_unmatched_to_geometry": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        160,
+        163,
+        164,
+        165
+      ],
+      "stations_without_geometry_link": 3675,
+      "link_status": {
+        "linked": 32313,
+        "no_geometry_for_seat": 3675
+      },
+      "ac_no_source": {
+        "number": 39574
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "gujarat/parliament_2024.csv",
+      "rows_read": 44125,
+      "stations_registered": 43748,
+      "states": {
+        "GJ": 43748
+      },
+      "elections": {
+        "parliament:2024": 43748
+      },
+      "acs_covered": 161,
+      "acs_unmatched_to_geometry": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        163,
+        164,
+        165
+      ],
+      "stations_without_geometry_link": 3333,
+      "link_status": {
+        "linked": 40415,
+        "no_geometry_for_seat": 3333
+      },
+      "ac_no_source": {
+        "number": 44125
+      },
+      "skipped": {},
+      "state_hint": "gujarat"
+    },
+    {
+      "file": "haryana/haryana_extraction_summary.csv",
+      "rows_read": 724,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 724
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/loksabha_2009.csv",
+      "rows_read": 14261,
+      "stations_registered": 12086,
+      "states": {
+        "HR": 12086
+      },
+      "elections": {
+        "loksabha:2009": 12086
+      },
+      "acs_covered": 85,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 12086
+      },
+      "ac_no_source": {
+        "name_lookup": 14086
+      },
+      "skipped": {
+        "no_ac_no": 175
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/loksabha_2014.csv",
+      "rows_read": 13997,
+      "stations_registered": 13435,
+      "states": {
+        "HR": 13435
+      },
+      "elections": {
+        "loksabha:2014": 13435
+      },
+      "acs_covered": 76,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 13435
+      },
+      "ac_no_source": {
+        "name_lookup": 13788
+      },
+      "skipped": {
+        "no_ac_no": 209
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/loksabha_2019.csv",
+      "rows_read": 9724,
+      "stations_registered": 9109,
+      "states": {
+        "HR": 9109
+      },
+      "elections": {
+        "loksabha:2019": 9109
+      },
+      "acs_covered": 46,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 9109
+      },
+      "ac_no_source": {
+        "name_lookup": 9486
+      },
+      "skipped": {
+        "no_ac_no": 238
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/loksabha_2024.csv",
+      "rows_read": 459,
+      "stations_registered": 452,
+      "states": {
+        "HR": 452
+      },
+      "elections": {
+        "loksabha:2024": 452
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 452
+      },
+      "ac_no_source": {
+        "name_lookup": 459
+      },
+      "skipped": {},
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/vidhan_sabha_2009.csv",
+      "rows_read": 11983,
+      "stations_registered": 10958,
+      "states": {
+        "HR": 10958
+      },
+      "elections": {
+        "vidhan_sabha:2009": 10958
+      },
+      "acs_covered": 78,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 10958
+      },
+      "ac_no_source": {
+        "name_lookup": 11664
+      },
+      "skipped": {
+        "no_ac_no": 319
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/vidhan_sabha_2014.csv",
+      "rows_read": 15209,
+      "stations_registered": 14572,
+      "states": {
+        "HR": 14572
+      },
+      "elections": {
+        "vidhan_sabha:2014": 14572
+      },
+      "acs_covered": 81,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 14572
+      },
+      "ac_no_source": {
+        "name_lookup": 15000
+      },
+      "skipped": {
+        "no_ac_no": 209
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/vidhan_sabha_2019.csv",
+      "rows_read": 415,
+      "stations_registered": 415,
+      "states": {
+        "HR": 415
+      },
+      "elections": {
+        "vidhan_sabha:2019": 415
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 415
+      },
+      "ac_no_source": {
+        "name_lookup": 415
+      },
+      "skipped": {},
+      "state_hint": "haryana"
+    },
+    {
+      "file": "haryana/vidhan_sabha_2024.csv",
+      "rows_read": 20299,
+      "stations_registered": 19901,
+      "states": {
+        "HR": 19901
+      },
+      "elections": {
+        "vidhan_sabha:2024": 19901
+      },
+      "acs_covered": 88,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 19901
+      },
+      "ac_no_source": {
+        "name_lookup": 19901
+      },
+      "skipped": {
+        "no_ac_no": 398
+      },
+      "state_hint": "haryana"
+    },
+    {
+      "file": "himachal/himachal_extraction_summary.csv",
+      "rows_read": 738,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 738
+      },
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/loksabha_2004.csv",
+      "rows_read": 3744,
+      "stations_registered": 3720,
+      "states": {
+        "HP": 3720
+      },
+      "elections": {
+        "general_election:2004": 3720
+      },
+      "acs_covered": 47,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 3720,
+      "link_status": {
+        "pre_2008_edition": 3720
+      },
+      "ac_no_source": {
+        "number": 3744
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/loksabha_2009.csv",
+      "rows_read": 5849,
+      "stations_registered": 5846,
+      "states": {
+        "HP": 5846
+      },
+      "elections": {
+        "general_election:2009": 5846
+      },
+      "acs_covered": 58,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 5846
+      },
+      "ac_no_source": {
+        "number": 5849
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/loksabha_2013.csv",
+      "rows_read": 1801,
+      "stations_registered": 1797,
+      "states": {
+        "HP": 1797
+      },
+      "elections": {
+        "bye_election:2013": 1797
+      },
+      "acs_covered": 17,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1797
+      },
+      "ac_no_source": {
+        "number": 1801
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/loksabha_2024.csv",
+      "rows_read": 2,
+      "stations_registered": 2,
+      "states": {
+        "HP": 2
+      },
+      "elections": {
+        "general_election:2024": 2
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2
+      },
+      "ac_no_source": {
+        "number": 2
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/vidhan_sabha_2003.csv",
+      "rows_read": 3655,
+      "stations_registered": 3639,
+      "states": {
+        "HP": 3639
+      },
+      "elections": {
+        "general_election:2003": 3639
+      },
+      "acs_covered": 49,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 3639,
+      "link_status": {
+        "pre_2008_edition": 3639
+      },
+      "ac_no_source": {
+        "number": 3655
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/vidhan_sabha_2007.csv",
+      "rows_read": 4582,
+      "stations_registered": 4576,
+      "states": {
+        "HP": 4576
+      },
+      "elections": {
+        "general_election:2007": 4576
+      },
+      "acs_covered": 60,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 4576,
+      "link_status": {
+        "pre_2008_edition": 4576
+      },
+      "ac_no_source": {
+        "number": 4582
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "himachal/vidhan_sabha_2012.csv",
+      "rows_read": 6722,
+      "stations_registered": 6718,
+      "states": {
+        "HP": 6718
+      },
+      "elections": {
+        "general_election:2012": 6718
+      },
+      "acs_covered": 67,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 6718
+      },
+      "ac_no_source": {
+        "number": 6722
+      },
+      "skipped": {},
+      "state_hint": "himachal"
+    },
+    {
+      "file": "jharkhand/assembly_2019.csv",
+      "rows_read": 29151,
+      "stations_registered": 29151,
+      "states": {
+        "JH": 29151
+      },
+      "elections": {
+        "assembly:2019": 29151
+      },
+      "acs_covered": 81,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 29151
+      },
+      "ac_no_source": {
+        "number": 29151
+      },
+      "skipped": {},
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/bye_election_2016.csv",
+      "rows_read": 673,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 673
+      },
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/bye_election_2017.csv",
+      "rows_read": 280,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 280
+      },
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/bye_election_2020.csv",
+      "rows_read": 836,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 836
+      },
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/bye_election_2021.csv",
+      "rows_read": 467,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 467
+      },
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/bye_election_2025.csv",
+      "rows_read": 300,
+      "stations_registered": 300,
+      "states": {
+        "JH": 300
+      },
+      "elections": {
+        "bye_election:2025": 300
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 300
+      },
+      "ac_no_source": {
+        "number": 300
+      },
+      "skipped": {},
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/jharkhand_extraction_summary.csv",
+      "rows_read": 105,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 105
+      },
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "jharkhand/loksabha_2019.csv",
+      "rows_read": 30235,
+      "stations_registered": 94,
+      "states": {
+        "JH": 94
+      },
+      "elections": {
+        "loksabha:2019": 94
+      },
+      "acs_covered": 14,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 94
+      },
+      "ac_no_source": {
+        "number": 30235
+      },
+      "skipped": {},
+      "state_hint": "jharkhand"
+    },
+    {
+      "file": "karnataka/assembly_2008.csv",
+      "rows_read": 118047,
+      "stations_registered": 38152,
+      "states": {
+        "KA": 38152
+      },
+      "elections": {
+        "assembly:2008": 38152
+      },
+      "acs_covered": 199,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 38152,
+      "link_status": {
+        "pre_2008_edition": 38152
+      },
+      "ac_no_source": {
+        "number": 118047
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/assembly_2013.csv",
+      "rows_read": 144201,
+      "stations_registered": 47888,
+      "states": {
+        "KA": 47888
+      },
+      "elections": {
+        "assembly:2013": 47888
+      },
+      "acs_covered": 206,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 47888
+      },
+      "ac_no_source": {
+        "number": 144201
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/assembly_2018.csv",
+      "rows_read": 152271,
+      "stations_registered": 50354,
+      "states": {
+        "KA": 50354
+      },
+      "elections": {
+        "assembly:2018": 50354
+      },
+      "acs_covered": 197,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 50354
+      },
+      "ac_no_source": {
+        "number": 152271
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/assembly_2023.csv",
+      "rows_read": 3396,
+      "stations_registered": 1132,
+      "states": {
+        "KA": 1132
+      },
+      "elections": {
+        "assembly:2023": 1132
+      },
+      "acs_covered": 4,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1132
+      },
+      "ac_no_source": {
+        "number": 3396
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/bye_election_2019.csv",
+      "rows_read": 1714,
+      "stations_registered": 1714,
+      "states": {
+        "KA": 1714
+      },
+      "elections": {
+        "bye_election:2019": 1714
+      },
+      "acs_covered": 6,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1714
+      },
+      "ac_no_source": {
+        "number": 1714
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/bye_election_2020.csv",
+      "rows_read": 1008,
+      "stations_registered": 1008,
+      "states": {
+        "KA": 1008
+      },
+      "elections": {
+        "bye_election:2020": 1008
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1008
+      },
+      "ac_no_source": {
+        "number": 1008
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/bye_election_2024.csv",
+      "rows_read": 273,
+      "stations_registered": 273,
+      "states": {
+        "KA": 273
+      },
+      "elections": {
+        "bye_election:2024": 273
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 273
+      },
+      "ac_no_source": {
+        "number": 273
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/karnataka_extraction_summary.csv",
+      "rows_read": 5273,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 5273
+      },
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/loksabha_2009.csv",
+      "rows_read": 124932,
+      "stations_registered": 41487,
+      "states": {
+        "KA": 41487
+      },
+      "elections": {
+        "loksabha:2009": 41487
+      },
+      "acs_covered": 198,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 41487
+      },
+      "ac_no_source": {
+        "number": 124932
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/loksabha_2014.csv",
+      "rows_read": 162561,
+      "stations_registered": 51913,
+      "states": {
+        "KA": 51913
+      },
+      "elections": {
+        "loksabha:2014": 51913
+      },
+      "acs_covered": 221,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 51913
+      },
+      "ac_no_source": {
+        "number": 162561
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/loksabha_2019.csv",
+      "rows_read": 173847,
+      "stations_registered": 57949,
+      "states": {
+        "KA": 57949
+      },
+      "elections": {
+        "loksabha:2019": 57949
+      },
+      "acs_covered": 223,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 57949
+      },
+      "ac_no_source": {
+        "number": 173847
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "karnataka/loksabha_2024.csv",
+      "rows_read": 175767,
+      "stations_registered": 58589,
+      "states": {
+        "KA": 58589
+      },
+      "elections": {
+        "loksabha:2024": 58589
+      },
+      "acs_covered": 224,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 58589
+      },
+      "ac_no_source": {
+        "number": 175767
+      },
+      "skipped": {},
+      "state_hint": "karnataka"
+    },
+    {
+      "file": "kerala/assembly_2021.csv",
+      "rows_read": 39600,
+      "stations_registered": 39600,
+      "states": {
+        "KL": 39600
+      },
+      "elections": {
+        "assembly:2021": 39600
+      },
+      "acs_covered": 140,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 39600
+      },
+      "ac_no_source": {
+        "number": 39600
+      },
+      "skipped": {},
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/assembly_2026.csv",
+      "rows_read": 29637,
+      "stations_registered": 29637,
+      "states": {
+        "KL": 29637
+      },
+      "elections": {
+        "assembly:2026": 29637
+      },
+      "acs_covered": 140,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 29637
+      },
+      "ac_no_source": {
+        "number": 29637
+      },
+      "skipped": {},
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/bye_election_2024.csv",
+      "rows_read": 1711,
+      "stations_registered": 357,
+      "states": {
+        "KL": 357
+      },
+      "elections": {
+        "bye_election:2024": 357
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 357
+      },
+      "ac_no_source": {
+        "number": 357
+      },
+      "skipped": {
+        "no_ac_no": 1354
+      },
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/kerala_extraction_summary.csv",
+      "rows_read": 849,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 849
+      },
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/loksabha_2009.csv",
+      "rows_read": 3071,
+      "stations_registered": 3071,
+      "states": {
+        "KL": 3071
+      },
+      "elections": {
+        "loksabha:2009": 3071
+      },
+      "acs_covered": 25,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 3071
+      },
+      "ac_no_source": {
+        "number": 3071
+      },
+      "skipped": {},
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/loksabha_2014.csv",
+      "rows_read": 477,
+      "stations_registered": 461,
+      "states": {
+        "KL": 461
+      },
+      "elections": {
+        "loksabha:2014": 461
+      },
+      "acs_covered": 9,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 461
+      },
+      "ac_no_source": {
+        "number": 477
+      },
+      "skipped": {},
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/loksabha_2019.csv",
+      "rows_read": 6,
+      "stations_registered": 6,
+      "states": {
+        "KL": 6
+      },
+      "elections": {
+        "loksabha:2019": 6
+      },
+      "acs_covered": 6,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 6
+      },
+      "ac_no_source": {
+        "number": 6
+      },
+      "skipped": {},
+      "state_hint": "kerala"
+    },
+    {
+      "file": "kerala/loksabha_2024.csv",
+      "rows_read": 24709,
+      "stations_registered": 24709,
+      "states": {
+        "KL": 24709
+      },
+      "elections": {
+        "loksabha:2024": 24709
+      },
+      "acs_covered": 139,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 24709
+      },
+      "ac_no_source": {
+        "number": 24709
+      },
+      "skipped": {},
+      "state_hint": "kerala"
+    },
+    {
+      "file": "ladakh/assembly_2002.csv",
+      "rows_read": 8,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 8
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/assembly_2008.csv",
+      "rows_read": 476,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 476
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/assembly_2014.csv",
+      "rows_read": 259,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 259
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/bye_election_2005.csv",
+      "rows_read": 65,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 65
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/ladakh_extraction_summary.csv",
+      "rows_read": 15,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 15
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/loksabha_1998.csv",
+      "rows_read": 205,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 205
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/loksabha_2004.csv",
+      "rows_read": 422,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 422
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/loksabha_2009.csv",
+      "rows_read": 556,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 556
+      },
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "ladakh/loksabha_2019.csv",
+      "rows_read": 298,
+      "stations_registered": 225,
+      "states": {
+        "LA": 225
+      },
+      "elections": {
+        "loksabha:2019": 225
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 225,
+      "link_status": {
+        "renumbered_2019": 225
+      },
+      "ac_no_source": {
+        "number": 298
+      },
+      "skipped": {},
+      "state_hint": "ladakh"
+    },
+    {
+      "file": "lakshadweep/lakshadweep_extraction_summary.csv",
+      "rows_read": 2,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 2
+      },
+      "state_hint": "lakshadweep"
+    },
+    {
+      "file": "lakshadweep/loksabha_2024.csv",
+      "rows_read": 45,
+      "stations_registered": 45,
+      "states": {
+        "LD": 45
+      },
+      "elections": {
+        "loksabha:2024": 45
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [
+        1
+      ],
+      "stations_without_geometry_link": 45,
+      "link_status": {
+        "no_geometry_for_seat": 45
+      },
+      "ac_no_source": {
+        "number": 45
+      },
+      "skipped": {},
+      "state_hint": "lakshadweep"
+    },
+    {
+      "file": "madhya_pradesh/assembly_2023_2023.csv",
+      "rows_read": 5237,
+      "stations_registered": 4672,
+      "states": {
+        "MP": 4672
+      },
+      "elections": {
+        "assembly_2023:2023": 4672
+      },
+      "acs_covered": 18,
+      "acs_unmatched_to_geometry": [
+        205,
+        206,
+        207,
+        208
+      ],
+      "stations_without_geometry_link": 1062,
+      "link_status": {
+        "linked": 3610,
+        "no_geometry_for_seat": 1062
+      },
+      "ac_no_source": {
+        "number": 5237
+      },
+      "skipped": {},
+      "state_hint": "madhya pradesh"
+    },
+    {
+      "file": "madhya_pradesh/bye_election_2014.csv",
+      "rows_read": 6,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 6
+      },
+      "state_hint": "madhya pradesh"
+    },
+    {
+      "file": "madhya_pradesh/bye_election_2024.csv",
+      "rows_read": 5,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 5
+      },
+      "state_hint": "madhya pradesh"
+    },
+    {
+      "file": "madhya_pradesh/loksabha_2024_2024.csv",
+      "rows_read": 537,
+      "stations_registered": 509,
+      "states": {
+        "MP": 509
+      },
+      "elections": {
+        "loksabha_2024:2024": 509
+      },
+      "acs_covered": 3,
+      "acs_unmatched_to_geometry": [
+        205
+      ],
+      "stations_without_geometry_link": 11,
+      "link_status": {
+        "linked": 498,
+        "no_geometry_for_seat": 11
+      },
+      "ac_no_source": {
+        "number": 537
+      },
+      "skipped": {},
+      "state_hint": "madhya pradesh"
+    },
+    {
+      "file": "madhya_pradesh/loksabha_archive_2009.csv",
+      "rows_read": 9721,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 9721
+      },
+      "state_hint": "madhya pradesh"
+    },
+    {
+      "file": "madhya_pradesh/mp_extraction_summary.csv",
+      "rows_read": 395,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 395
+      },
+      "state_hint": "madhya pradesh"
+    },
+    {
+      "file": "maharashtra/assembly_2009_2009.csv",
+      "rows_read": 23920,
+      "stations_registered": 22078,
+      "states": {
+        "MH": 22078
+      },
+      "elections": {
+        "assembly_2009:2009": 22078
+      },
+      "acs_covered": 84,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 22078
+      },
+      "ac_no_source": {
+        "number": 23920
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/assembly_2014_2014.csv",
+      "rows_read": 81134,
+      "stations_registered": 77612,
+      "states": {
+        "MH": 77612
+      },
+      "elections": {
+        "assembly_2014:2014": 77612
+      },
+      "acs_covered": 253,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 77612
+      },
+      "ac_no_source": {
+        "number": 81134
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/assembly_2019_2019.csv",
+      "rows_read": 28318,
+      "stations_registered": 27785,
+      "states": {
+        "MH": 27785
+      },
+      "elections": {
+        "assembly_2019:2019": 27785
+      },
+      "acs_covered": 85,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 27785
+      },
+      "ac_no_source": {
+        "number": 28318
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/bye_election_2018.csv",
+      "rows_read": 5712,
+      "stations_registered": 4246,
+      "states": {
+        "MH": 4246
+      },
+      "elections": {
+        "bye_election:2018": 4246
+      },
+      "acs_covered": 12,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 4246
+      },
+      "ac_no_source": {
+        "number": 5712
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/bye_election_2020.csv",
+      "rows_read": 6,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 6
+      },
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/bye_election_2022.csv",
+      "rows_read": 602,
+      "stations_registered": 602,
+      "states": {
+        "MH": 602
+      },
+      "elections": {
+        "bye_election:2022": 602
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 602
+      },
+      "ac_no_source": {
+        "number": 602
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/bye_election_2023.csv",
+      "rows_read": 766,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 766
+      },
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/loksabha_2009_2009.csv",
+      "rows_read": 67310,
+      "stations_registered": 61708,
+      "states": {
+        "MH": 61708
+      },
+      "elections": {
+        "loksabha_2009:2009": 61708
+      },
+      "acs_covered": 235,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 61708
+      },
+      "ac_no_source": {
+        "number": 67310
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/loksabha_2014_2014.csv",
+      "rows_read": 74891,
+      "stations_registered": 61341,
+      "states": {
+        "MH": 61341
+      },
+      "elections": {
+        "loksabha_2014:2014": 61341
+      },
+      "acs_covered": 226,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 61341
+      },
+      "ac_no_source": {
+        "number": 74891
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/loksabha_2019_2019.csv",
+      "rows_read": 68809,
+      "stations_registered": 67086,
+      "states": {
+        "MH": 67086
+      },
+      "elections": {
+        "loksabha_2019:2019": 67086
+      },
+      "acs_covered": 205,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 67086
+      },
+      "ac_no_source": {
+        "number": 68809
+      },
+      "skipped": {},
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/loksabha_2024_2024.csv",
+      "rows_read": 52728,
+      "stations_registered": 33157,
+      "states": {
+        "MH": 33157
+      },
+      "elections": {
+        "loksabha_2024:2024": 33157
+      },
+      "acs_covered": 100,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 33157
+      },
+      "ac_no_source": {
+        "number": 52704
+      },
+      "skipped": {
+        "no_ac_no": 24
+      },
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "maharashtra/maharashtra_extraction_summary.csv",
+      "rows_read": 1945,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 1945
+      },
+      "state_hint": "maharashtra"
+    },
+    {
+      "file": "manipur/assembly_2002.csv",
+      "rows_read": 20,
+      "stations_registered": 10,
+      "states": {
+        "MN": 10
+      },
+      "elections": {
+        "assembly:2002": 10
+      },
+      "acs_covered": 7,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 10,
+      "link_status": {
+        "pre_2008_edition": 10
+      },
+      "ac_no_source": {
+        "number": 20
+      },
+      "skipped": {},
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/assembly_2007.csv",
+      "rows_read": 36,
+      "stations_registered": 35,
+      "states": {
+        "MN": 35
+      },
+      "elections": {
+        "assembly:2007": 35
+      },
+      "acs_covered": 15,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 35,
+      "link_status": {
+        "pre_2008_edition": 35
+      },
+      "ac_no_source": {
+        "number": 36
+      },
+      "skipped": {},
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/assembly_2012.csv",
+      "rows_read": 15,
+      "stations_registered": 15,
+      "states": {
+        "MN": 15
+      },
+      "elections": {
+        "assembly:2012": 15
+      },
+      "acs_covered": 12,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 15
+      },
+      "ac_no_source": {
+        "number": 15
+      },
+      "skipped": {},
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/assembly_2022.csv",
+      "rows_read": 814,
+      "stations_registered": 814,
+      "states": {
+        "MN": 814
+      },
+      "elections": {
+        "assembly:2022": 814
+      },
+      "acs_covered": 20,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 814
+      },
+      "ac_no_source": {
+        "number": 814
+      },
+      "skipped": {},
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/loksabha_2004.csv",
+      "rows_read": 1,
+      "stations_registered": 1,
+      "states": {
+        "MN": 1
+      },
+      "elections": {
+        "loksabha:2004": 1
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 1,
+      "link_status": {
+        "pre_2008_edition": 1
+      },
+      "ac_no_source": {
+        "number": 1
+      },
+      "skipped": {},
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/loksabha_2009.csv",
+      "rows_read": 60,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 60
+      },
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/loksabha_2014.csv",
+      "rows_read": 2719,
+      "stations_registered": 136,
+      "states": {
+        "MN": 136
+      },
+      "elections": {
+        "loksabha:2014": 136
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 136
+      },
+      "ac_no_source": {
+        "name_lookup": 1072
+      },
+      "skipped": {
+        "no_ac_no": 1647
+      },
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/loksabha_2024.csv",
+      "rows_read": 834,
+      "stations_registered": 834,
+      "states": {
+        "MN": 834
+      },
+      "elections": {
+        "loksabha:2024": 834
+      },
+      "acs_covered": 20,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 834
+      },
+      "ac_no_source": {
+        "number": 834
+      },
+      "skipped": {},
+      "state_hint": "manipur"
+    },
+    {
+      "file": "manipur/manipur_extraction_summary.csv",
+      "rows_read": 438,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 438
+      },
+      "state_hint": "manipur"
+    },
+    {
+      "file": "meghalaya/assembly_2013.csv",
+      "rows_read": 1637,
+      "stations_registered": 1637,
+      "states": {
+        "ML": 1637
+      },
+      "elections": {
+        "assembly:2013": 1637
+      },
+      "acs_covered": 40,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1637
+      },
+      "ac_no_source": {
+        "number": 1637
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/assembly_2018.csv",
+      "rows_read": 1881,
+      "stations_registered": 1874,
+      "states": {
+        "ML": 1874
+      },
+      "elections": {
+        "assembly:2018": 1874
+      },
+      "acs_covered": 38,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1874
+      },
+      "ac_no_source": {
+        "number": 1881
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/assembly_2023.csv",
+      "rows_read": 3326,
+      "stations_registered": 3326,
+      "states": {
+        "ML": 3326
+      },
+      "elections": {
+        "assembly:2023": 3326
+      },
+      "acs_covered": 59,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 3326
+      },
+      "ac_no_source": {
+        "number": 3326
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/bye_election_2015.csv",
+      "rows_read": 46,
+      "stations_registered": 46,
+      "states": {
+        "ML": 46
+      },
+      "elections": {
+        "bye_election:2015": 46
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 46
+      },
+      "ac_no_source": {
+        "number": 46
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/bye_election_2016.csv",
+      "rows_read": 24,
+      "stations_registered": 24,
+      "states": {
+        "ML": 24
+      },
+      "elections": {
+        "bye_election:2016": 24
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 24
+      },
+      "ac_no_source": {
+        "number": 24
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/bye_election_2018.csv",
+      "rows_read": 36,
+      "stations_registered": 36,
+      "states": {
+        "ML": 36
+      },
+      "elections": {
+        "bye_election:2018": 36
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 36
+      },
+      "ac_no_source": {
+        "number": 36
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/bye_election_2021.csv",
+      "rows_read": 162,
+      "stations_registered": 162,
+      "states": {
+        "ML": 162
+      },
+      "elections": {
+        "bye_election:2021": 162
+      },
+      "acs_covered": 3,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 162
+      },
+      "ac_no_source": {
+        "number": 162
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/loksabha_2004.csv",
+      "rows_read": 1583,
+      "stations_registered": 1544,
+      "states": {
+        "ML": 1544
+      },
+      "elections": {
+        "loksabha:2004": 1544
+      },
+      "acs_covered": 60,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 1544,
+      "link_status": {
+        "pre_2008_edition": 1544
+      },
+      "ac_no_source": {
+        "number": 1583
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/loksabha_2014.csv",
+      "rows_read": 2621,
+      "stations_registered": 2580,
+      "states": {
+        "ML": 2580
+      },
+      "elections": {
+        "loksabha:2014": 2580
+      },
+      "acs_covered": 60,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2580
+      },
+      "ac_no_source": {
+        "number": 2621
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/loksabha_2019.csv",
+      "rows_read": 2654,
+      "stations_registered": 2635,
+      "states": {
+        "ML": 2635
+      },
+      "elections": {
+        "loksabha:2019": 2635
+      },
+      "acs_covered": 54,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2635
+      },
+      "ac_no_source": {
+        "number": 2654
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/loksabha_2024.csv",
+      "rows_read": 3397,
+      "stations_registered": 3397,
+      "states": {
+        "ML": 3397
+      },
+      "elections": {
+        "loksabha:2024": 3397
+      },
+      "acs_covered": 60,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 3397
+      },
+      "ac_no_source": {
+        "number": 3397
+      },
+      "skipped": {},
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "meghalaya/meghalaya_extraction_summary.csv",
+      "rows_read": 557,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 557
+      },
+      "state_hint": "meghalaya"
+    },
+    {
+      "file": "mizoram/assembly_2003.csv",
+      "rows_read": 692,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 692
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/assembly_2008.csv",
+      "rows_read": 2132,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 2132
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/assembly_2018.csv",
+      "rows_read": 71,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 71
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/bye_election_2006.csv",
+      "rows_read": 2,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 2
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/bye_election_2014.csv",
+      "rows_read": 27,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 27
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/bye_election_2021.csv",
+      "rows_read": 29,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 29
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/loksabha_2009.csv",
+      "rows_read": 1154,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 1154
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/loksabha_2014.csv",
+      "rows_read": 2516,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 2516
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/loksabha_2019.csv",
+      "rows_read": 1270,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 1270
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "mizoram/mizoram_extraction_summary.csv",
+      "rows_read": 35,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 35
+      },
+      "state_hint": "mizoram"
+    },
+    {
+      "file": "odisha/bye_election_2019.csv",
+      "rows_read": 285,
+      "stations_registered": 285,
+      "states": {
+        "OR": 285
+      },
+      "elections": {
+        "bye_election:2019": 285
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 285
+      },
+      "ac_no_source": {
+        "number": 285
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/bye_election_2020.csv",
+      "rows_read": 690,
+      "stations_registered": 358,
+      "states": {
+        "OR": 358
+      },
+      "elections": {
+        "bye_election:2020": 358
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 358
+      },
+      "ac_no_source": {
+        "number": 690
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/bye_election_2022.csv",
+      "rows_read": 840,
+      "stations_registered": 319,
+      "states": {
+        "OR": 319
+      },
+      "elections": {
+        "bye_election:2022": 319
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 319
+      },
+      "ac_no_source": {
+        "number": 840
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/bye_election_2023.csv",
+      "rows_read": 244,
+      "stations_registered": 244,
+      "states": {
+        "OR": 244
+      },
+      "elections": {
+        "bye_election:2023": 244
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 244
+      },
+      "ac_no_source": {
+        "number": 244
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/bye_election_2025.csv",
+      "rows_read": 358,
+      "stations_registered": 358,
+      "states": {
+        "OR": 358
+      },
+      "elections": {
+        "bye_election:2025": 358
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 358
+      },
+      "ac_no_source": {
+        "number": 358
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/loksabha_2004.csv",
+      "rows_read": 25422,
+      "stations_registered": 25421,
+      "states": {
+        "OR": 25421
+      },
+      "elections": {
+        "loksabha:2004": 25421
+      },
+      "acs_covered": 142,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 25421,
+      "link_status": {
+        "pre_2008_edition": 25421
+      },
+      "ac_no_source": {
+        "number": 25422
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/loksabha_2009.csv",
+      "rows_read": 31359,
+      "stations_registered": 31359,
+      "states": {
+        "OR": 31359
+      },
+      "elections": {
+        "loksabha:2009": 31359
+      },
+      "acs_covered": 147,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 31359
+      },
+      "ac_no_source": {
+        "number": 31359
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/loksabha_2014.csv",
+      "rows_read": 35666,
+      "stations_registered": 35637,
+      "states": {
+        "OR": 35637
+      },
+      "elections": {
+        "loksabha:2014": 35637
+      },
+      "acs_covered": 146,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 35637
+      },
+      "ac_no_source": {
+        "number": 35666
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/loksabha_2019.csv",
+      "rows_read": 37882,
+      "stations_registered": 37096,
+      "states": {
+        "OR": 37096
+      },
+      "elections": {
+        "loksabha:2019": 37096
+      },
+      "acs_covered": 146,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 37096
+      },
+      "ac_no_source": {
+        "number": 37882
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/loksabha_2024.csv",
+      "rows_read": 12049,
+      "stations_registered": 12049,
+      "states": {
+        "OR": 12049
+      },
+      "elections": {
+        "loksabha:2024": 12049
+      },
+      "acs_covered": 47,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 12049
+      },
+      "ac_no_source": {
+        "number": 12049
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/odisha_extraction_summary.csv",
+      "rows_read": 1328,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 1328
+      },
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/vidhansabha_2009.csv",
+      "rows_read": 31524,
+      "stations_registered": 31516,
+      "states": {
+        "OR": 31516
+      },
+      "elections": {
+        "vidhansabha:2009": 31516
+      },
+      "acs_covered": 147,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 31516
+      },
+      "ac_no_source": {
+        "number": 31524
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/vidhansabha_2014.csv",
+      "rows_read": 35693,
+      "stations_registered": 35616,
+      "states": {
+        "OR": 35616
+      },
+      "elections": {
+        "vidhansabha:2014": 35616
+      },
+      "acs_covered": 146,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 35616
+      },
+      "ac_no_source": {
+        "number": 35693
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/vidhansabha_2019.csv",
+      "rows_read": 37573,
+      "stations_registered": 37366,
+      "states": {
+        "OR": 37366
+      },
+      "elections": {
+        "vidhansabha:2019": 37366
+      },
+      "acs_covered": 146,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 37366
+      },
+      "ac_no_source": {
+        "number": 37573
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "odisha/vidhansabha_2024.csv",
+      "rows_read": 4139,
+      "stations_registered": 4139,
+      "states": {
+        "OR": 4139
+      },
+      "elections": {
+        "vidhansabha:2024": 4139
+      },
+      "acs_covered": 17,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 4139
+      },
+      "ac_no_source": {
+        "number": 4139
+      },
+      "skipped": {},
+      "state_hint": "odisha"
+    },
+    {
+      "file": "rajasthan/assembly_2003.csv",
+      "rows_read": 35206,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 35206
+      },
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/assembly_2008.csv",
+      "rows_read": 36811,
+      "stations_registered": 34551,
+      "states": {
+        "RJ": 34551
+      },
+      "elections": {
+        "assembly:2008": 34551
+      },
+      "acs_covered": 181,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 34551,
+      "link_status": {
+        "pre_2008_edition": 34551
+      },
+      "ac_no_source": {
+        "number": 36811
+      },
+      "skipped": {},
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/assembly_2013.csv",
+      "rows_read": 28819,
+      "stations_registered": 24651,
+      "states": {
+        "RJ": 24651
+      },
+      "elections": {
+        "assembly:2013": 24651
+      },
+      "acs_covered": 120,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 24651
+      },
+      "ac_no_source": {
+        "name_lookup": 28288
+      },
+      "skipped": {
+        "no_ac_no": 531
+      },
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/assembly_2018.csv",
+      "rows_read": 11689,
+      "stations_registered": 8689,
+      "states": {
+        "RJ": 8689
+      },
+      "elections": {
+        "assembly:2018": 8689
+      },
+      "acs_covered": 35,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 8689
+      },
+      "ac_no_source": {
+        "number": 11158,
+        "name_lookup": 531
+      },
+      "skipped": {},
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/assembly_2023.csv",
+      "rows_read": 276,
+      "stations_registered": 262,
+      "states": {
+        "RJ": 262
+      },
+      "elections": {
+        "assembly:2023": 262
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 262
+      },
+      "ac_no_source": {
+        "number": 276
+      },
+      "skipped": {},
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/bye_election_2014.csv",
+      "rows_read": 246,
+      "stations_registered": 237,
+      "states": {
+        "RJ": 237
+      },
+      "elections": {
+        "bye_election:2014": 237
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 237
+      },
+      "ac_no_source": {
+        "number": 246
+      },
+      "skipped": {},
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/bye_election_2018.csv",
+      "rows_read": 2070,
+      "stations_registered": 1992,
+      "states": {
+        "RJ": 1992
+      },
+      "elections": {
+        "bye_election:2018": 1992
+      },
+      "acs_covered": 8,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1992
+      },
+      "ac_no_source": {
+        "name_lookup": 2070
+      },
+      "skipped": {},
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/loksabha_2004.csv",
+      "rows_read": 35084,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 35084
+      },
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/loksabha_2009.csv",
+      "rows_read": 46322,
+      "stations_registered": 35390,
+      "states": {
+        "RJ": 35390
+      },
+      "elections": {
+        "loksabha:2009": 35390
+      },
+      "acs_covered": 187,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 35390
+      },
+      "ac_no_source": {
+        "name_lookup": 43662
+      },
+      "skipped": {
+        "no_ac_no": 2278,
+        "name_ambiguous": 382
+      },
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/loksabha_2014.csv",
+      "rows_read": 46187,
+      "stations_registered": 41948,
+      "states": {
+        "RJ": 41948
+      },
+      "elections": {
+        "loksabha:2014": 41948
+      },
+      "acs_covered": 191,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 41948
+      },
+      "ac_no_source": {
+        "number": 41044,
+        "name_lookup": 4870
+      },
+      "skipped": {
+        "no_ac_no": 273
+      },
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/loksabha_2019.csv",
+      "rows_read": 18604,
+      "stations_registered": 18173,
+      "states": {
+        "RJ": 18173
+      },
+      "elections": {
+        "loksabha:2019": 18173
+      },
+      "acs_covered": 77,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 18173
+      },
+      "ac_no_source": {
+        "number": 18604
+      },
+      "skipped": {},
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "rajasthan/rajasthan_extraction_summary.csv",
+      "rows_read": 2020,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 2020
+      },
+      "state_hint": "rajasthan"
+    },
+    {
+      "file": "sikkim/assembly_2009.csv",
+      "rows_read": 151,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 151
+      },
+      "state_hint": "sikkim"
+    },
+    {
+      "file": "sikkim/assembly_2014.csv",
+      "rows_read": 32,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 32
+      },
+      "state_hint": "sikkim"
+    },
+    {
+      "file": "sikkim/loksabha_2009.csv",
+      "rows_read": 150,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 150
+      },
+      "state_hint": "sikkim"
+    },
+    {
+      "file": "sikkim/loksabha_2014.csv",
+      "rows_read": 31,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 31
+      },
+      "state_hint": "sikkim"
+    },
+    {
+      "file": "sikkim/sikkim_extraction_summary.csv",
+      "rows_read": 34,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 34
+      },
+      "state_hint": "sikkim"
+    },
+    {
+      "file": "tamil_nadu/assembly_2006.csv",
+      "rows_read": 46485,
+      "stations_registered": 42361,
+      "states": {
+        "TN": 42361
+      },
+      "elections": {
+        "assembly:2006": 42361
+      },
+      "acs_covered": 229,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 42361,
+      "link_status": {
+        "pre_2008_edition": 42361
+      },
+      "ac_no_source": {
+        "number": 46485
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/assembly_2011.csv",
+      "rows_read": 55673,
+      "stations_registered": 52508,
+      "states": {
+        "TN": 52508
+      },
+      "elections": {
+        "assembly:2011": 52508
+      },
+      "acs_covered": 230,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 52508
+      },
+      "ac_no_source": {
+        "number": 55673
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/assembly_2016.csv",
+      "rows_read": 68996,
+      "stations_registered": 65403,
+      "states": {
+        "TN": 65403
+      },
+      "elections": {
+        "assembly:2016": 65403
+      },
+      "acs_covered": 233,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 65403
+      },
+      "ac_no_source": {
+        "number": 68996
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/assembly_2021.csv",
+      "rows_read": 83012,
+      "stations_registered": 80870,
+      "states": {
+        "TN": 80870
+      },
+      "elections": {
+        "assembly:2021": 80870
+      },
+      "acs_covered": 216,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 80870
+      },
+      "ac_no_source": {
+        "number": 83012
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/assembly_2026.csv",
+      "rows_read": 75838,
+      "stations_registered": 70357,
+      "states": {
+        "TN": 70357
+      },
+      "elections": {
+        "assembly:2026": 70357
+      },
+      "acs_covered": 225,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 70357
+      },
+      "ac_no_source": {
+        "number": 75838
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2011.csv",
+      "rows_read": 241,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 241
+      },
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2012.csv",
+      "rows_read": 492,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 492
+      },
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2016.csv",
+      "rows_read": 840,
+      "stations_registered": 812,
+      "states": {
+        "TN": 812
+      },
+      "elections": {
+        "bye_election:2016": 812
+      },
+      "acs_covered": 3,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 812
+      },
+      "ac_no_source": {
+        "number": 840
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2017.csv",
+      "rows_read": 259,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 259
+      },
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2019.csv",
+      "rows_read": 6715,
+      "stations_registered": 6552,
+      "states": {
+        "TN": 6552
+      },
+      "elections": {
+        "bye_election:2019": 6552
+      },
+      "acs_covered": 22,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 6552
+      },
+      "ac_no_source": {
+        "number": 6715
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2021.csv",
+      "rows_read": 2243,
+      "stations_registered": 2165,
+      "states": {
+        "TN": 2165
+      },
+      "elections": {
+        "bye_election:2021": 2165
+      },
+      "acs_covered": 6,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2165
+      },
+      "ac_no_source": {
+        "number": 2243
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/bye_election_2024.csv",
+      "rows_read": 272,
+      "stations_registered": 272,
+      "states": {
+        "TN": 272
+      },
+      "elections": {
+        "bye_election:2024": 272
+      },
+      "acs_covered": 1,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 272
+      },
+      "ac_no_source": {
+        "number": 272
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/loksabha_2004.csv",
+      "rows_read": 20780,
+      "stations_registered": 17781,
+      "states": {
+        "TN": 17781
+      },
+      "elections": {
+        "loksabha:2004": 17781
+      },
+      "acs_covered": 116,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 17781,
+      "link_status": {
+        "pre_2008_edition": 17781
+      },
+      "ac_no_source": {
+        "number": 20780
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/loksabha_2009.csv",
+      "rows_read": 49320,
+      "stations_registered": 39040,
+      "states": {
+        "TN": 39040
+      },
+      "elections": {
+        "loksabha:2009": 39040
+      },
+      "acs_covered": 227,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 39040
+      },
+      "ac_no_source": {
+        "number": 49320
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/loksabha_2014.csv",
+      "rows_read": 64162,
+      "stations_registered": 60790,
+      "states": {
+        "TN": 60790
+      },
+      "elections": {
+        "loksabha:2014": 60790
+      },
+      "acs_covered": 234,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 60790
+      },
+      "ac_no_source": {
+        "number": 64162
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/loksabha_2019.csv",
+      "rows_read": 67496,
+      "stations_registered": 66111,
+      "states": {
+        "TN": 66111
+      },
+      "elections": {
+        "loksabha:2019": 66111
+      },
+      "acs_covered": 228,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 66111
+      },
+      "ac_no_source": {
+        "number": 67496
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/loksabha_2024.csv",
+      "rows_read": 58476,
+      "stations_registered": 57515,
+      "states": {
+        "TN": 57515
+      },
+      "elections": {
+        "loksabha:2024": 57515
+      },
+      "acs_covered": 203,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 57515
+      },
+      "ac_no_source": {
+        "number": 58476
+      },
+      "skipped": {},
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "tamil_nadu/tn_extraction_summary.csv",
+      "rows_read": 2403,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 2403
+      },
+      "state_hint": "tamil nadu"
+    },
+    {
+      "file": "telangana/assembly_2004.csv",
+      "rows_read": 53684,
+      "stations_registered": 49865,
+      "states": {
+        "TG": 49865
+      },
+      "elections": {
+        "assembly:2004": 49865
+      },
+      "acs_covered": 286,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 49865,
+      "link_status": {
+        "pre_2008_edition": 49865
+      },
+      "ac_no_source": {
+        "number": 53684
+      },
+      "skipped": {},
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/assembly_2009.csv",
+      "rows_read": 69616,
+      "stations_registered": 64398,
+      "states": {
+        "TG": 64398
+      },
+      "elections": {
+        "assembly:2009": 64398
+      },
+      "acs_covered": 293,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 64398,
+      "link_status": {
+        "renumbered_2014": 64398
+      },
+      "ac_no_source": {
+        "number": 69616
+      },
+      "skipped": {},
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2004.csv",
+      "rows_read": 387,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 387
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2005.csv",
+      "rows_read": 191,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 191
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2006.csv",
+      "rows_read": 2825,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 2825
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2008.csv",
+      "rows_read": 5972,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 5972
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2009.csv",
+      "rows_read": 294,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 294
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2010.csv",
+      "rows_read": 4639,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 4639
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2011.csv",
+      "rows_read": 1790,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 1790
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/bye_election_2012.csv",
+      "rows_read": 21,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 21
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/loksabha_2004.csv",
+      "rows_read": 52652,
+      "stations_registered": 47866,
+      "states": {
+        "TG": 47866
+      },
+      "elections": {
+        "loksabha:2004": 47866
+      },
+      "acs_covered": 279,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 47866,
+      "link_status": {
+        "pre_2008_edition": 47866
+      },
+      "ac_no_source": {
+        "number": 52652
+      },
+      "skipped": {},
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/loksabha_2009.csv",
+      "rows_read": 59419,
+      "stations_registered": 54596,
+      "states": {
+        "TG": 54596
+      },
+      "elections": {
+        "loksabha:2009": 54596
+      },
+      "acs_covered": 244,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 54596,
+      "link_status": {
+        "renumbered_2014": 54596
+      },
+      "ac_no_source": {
+        "number": 59419
+      },
+      "skipped": {},
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/loksabha_2024.csv",
+      "rows_read": 2235,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 2235
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "telangana/telangana_extraction_summary.csv",
+      "rows_read": 1735,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 1735
+      },
+      "state_hint": "telangana"
+    },
+    {
+      "file": "tripura/loksabha_2014.csv",
+      "rows_read": 33,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 33
+      },
+      "state_hint": "tripura"
+    },
+    {
+      "file": "tripura/tripura_extraction_summary.csv",
+      "rows_read": 16,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 16
+      },
+      "state_hint": "tripura"
+    },
+    {
+      "file": "uttarakhand/bye_election_2005.csv",
+      "rows_read": 99,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 99
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/bye_election_2008.csv",
+      "rows_read": 634,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no_outside_edition": 634
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/bye_election_2009.csv",
+      "rows_read": 166,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 166
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/bye_election_2012.csv",
+      "rows_read": 1047,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 1047
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/bye_election_2021.csv",
+      "rows_read": 145,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_ac_no": 145
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/loksabha_2004.csv",
+      "rows_read": 3215,
+      "stations_registered": 2964,
+      "states": {
+        "UK": 2964
+      },
+      "elections": {
+        "loksabha:2004": 2964
+      },
+      "acs_covered": 46,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 2964,
+      "link_status": {
+        "pre_2008_edition": 2964
+      },
+      "ac_no_source": {
+        "number": 3215
+      },
+      "skipped": {},
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/loksabha_2009.csv",
+      "rows_read": 7447,
+      "stations_registered": 7357,
+      "states": {
+        "UK": 7357
+      },
+      "elections": {
+        "loksabha:2009": 7357
+      },
+      "acs_covered": 70,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 7357
+      },
+      "ac_no_source": {
+        "number": 7447
+      },
+      "skipped": {},
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/loksabha_2014.csv",
+      "rows_read": 10201,
+      "stations_registered": 9730,
+      "states": {
+        "UK": 9730
+      },
+      "elections": {
+        "loksabha:2014": 9730
+      },
+      "acs_covered": 68,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 9730
+      },
+      "ac_no_source": {
+        "number": 10154
+      },
+      "skipped": {
+        "no_ac_no": 47
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/uttarakhand_extraction_summary.csv",
+      "rows_read": 783,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 783
+      },
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/vidhan_sabha_2002.csv",
+      "rows_read": 6288,
+      "stations_registered": 6027,
+      "states": {
+        "UK": 6027
+      },
+      "elections": {
+        "vidhan_sabha:2002": 6027
+      },
+      "acs_covered": 64,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 6027,
+      "link_status": {
+        "pre_2008_edition": 6027
+      },
+      "ac_no_source": {
+        "number": 6288
+      },
+      "skipped": {},
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/vidhan_sabha_2007.csv",
+      "rows_read": 6463,
+      "stations_registered": 6360,
+      "states": {
+        "UK": 6360
+      },
+      "elections": {
+        "vidhan_sabha:2007": 6360
+      },
+      "acs_covered": 64,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 6360,
+      "link_status": {
+        "pre_2008_edition": 6360
+      },
+      "ac_no_source": {
+        "number": 6463
+      },
+      "skipped": {},
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "uttarakhand/vidhan_sabha_2012.csv",
+      "rows_read": 9756,
+      "stations_registered": 8837,
+      "states": {
+        "UK": 8837
+      },
+      "elections": {
+        "vidhan_sabha:2012": 8837
+      },
+      "acs_covered": 69,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 8837
+      },
+      "ac_no_source": {
+        "number": 9756
+      },
+      "skipped": {},
+      "state_hint": "uttarakhand"
+    },
+    {
+      "file": "west_bengal/assembly_2016.csv",
+      "rows_read": 2743,
+      "stations_registered": 2684,
+      "states": {
+        "WB": 2684
+      },
+      "elections": {
+        "assembly:2016": 2684
+      },
+      "acs_covered": 10,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 2684
+      },
+      "ac_no_source": {
+        "number": 2743
+      },
+      "skipped": {},
+      "state_hint": "west bengal"
+    },
+    {
+      "file": "west_bengal/assembly_2021.csv",
+      "rows_read": 7664,
+      "stations_registered": 7636,
+      "states": {
+        "WB": 7636
+      },
+      "elections": {
+        "assembly:2021": 7636
+      },
+      "acs_covered": 22,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 7636
+      },
+      "ac_no_source": {
+        "number": 7664
+      },
+      "skipped": {},
+      "state_hint": "west bengal"
+    },
+    {
+      "file": "west_bengal/assembly_2026.csv",
+      "rows_read": 5922,
+      "stations_registered": 5922,
+      "states": {
+        "WB": 5922
+      },
+      "elections": {
+        "assembly:2026": 5922
+      },
+      "acs_covered": 20,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 5922
+      },
+      "ac_no_source": {
+        "number": 5922
+      },
+      "skipped": {},
+      "state_hint": "west bengal"
+    },
+    {
+      "file": "west_bengal/loksabha_2019.csv",
+      "rows_read": 7668,
+      "stations_registered": 1842,
+      "states": {
+        "WB": 1842
+      },
+      "elections": {
+        "loksabha:2019": 1842
+      },
+      "acs_covered": 7,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 1842
+      },
+      "ac_no_source": {
+        "number": 7668
+      },
+      "skipped": {},
+      "state_hint": "west bengal"
+    },
+    {
+      "file": "west_bengal/loksabha_2024.csv",
+      "rows_read": 2094,
+      "stations_registered": 577,
+      "states": {
+        "WB": 577
+      },
+      "elections": {
+        "loksabha:2024": 577
+      },
+      "acs_covered": 2,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {
+        "linked": 577
+      },
+      "ac_no_source": {
+        "number": 2094
+      },
+      "skipped": {},
+      "state_hint": "west bengal"
+    },
+    {
+      "file": "west_bengal/wb_extraction_summary.csv",
+      "rows_read": 969,
+      "stations_registered": 0,
+      "states": {},
+      "elections": {},
+      "acs_covered": 0,
+      "acs_unmatched_to_geometry": [],
+      "stations_without_geometry_link": 0,
+      "link_status": {},
+      "ac_no_source": {},
+      "skipped": {
+        "no_station_no": 969
+      },
+      "state_hint": "west bengal"
     }
   ]
 }

@@ -147,10 +147,55 @@ Seat names for all 24 are recorded in `schema/v0/ac_2008_gaps.json`, read from W
 
 Built by `pipelines/ingest_form20.py` from state CEO Form 20 result sheets. Form 20 is tabulated by polling station serial number, so it gives a dated station roster per AC but **no coordinates**: stations are registered without geometry. The register itself stays in the gitignored `data/polling/` because the licence terms of `local-eci-scraper-form20` are unconfirmed; only these counts are published.
 
-| Extract | Stations | ACs | Unlinked stations | ACs without geometry |
-| --- | ---: | ---: | ---: | --- |
-| `assembly_2021.csv` | 39600 | 140 | 0 | none |
-| `general_assembly_2022.csv` | 50976 | 182 | 4467 | 45-56, 160-167 (20) |
+- Extracts processed: **313**
+- Stations registered: **3,052,320**
+- Linked to an AC boundary: **2,437,214**
+- Unlinked: **615,106**
+- Refused or failed: **0**
+
+Elections covered span **2002-2026**.
+
+Why a station is unlinked. A Form 20 roster names its constituency by number, and a number only means the same seat inside one delimitation edition, so rosters outside the 2008 window are registered without geometry rather than attached to a seat that shares a number (`schema/v0/ac_renumbering.json`).
+
+| link_status | Stations | Meaning |
+| --- | ---: | --- |
+| `linked` | 2,437,214 | attached to a 2008-edition AC boundary |
+| `pre_2008_edition` | 402,394 | poll predates 19 May 2008, so it used 1976-order numbering |
+| `renumbered_2014` | 126,913 | Andhra Pradesh bifurcation renumbered the seats |
+| `renumbered_2023` | 58,628 | Assam delimitation redrew boundaries and numbering |
+| `no_geometry_for_seat` | 26,946 | right edition, but this repo has no geometry for that seat |
+| `renumbered_2019` | 225 | state or UT has no 2008-edition assembly numbering |
+
+| State | Extracts | Stations | Linked |
+| --- | ---: | ---: | ---: |
+| Andhra Pradesh | 5 | 7,919 | 0 |
+| Arunachal Pradesh | 1 | 0 | 0 |
+| Assam | 18 | 192,490 | 115,987 |
+| Bihar Full | 13 | 293,177 | 240,871 |
+| By State | 36 | 0 | 0 |
+| Chhattisgarh | 12 | 862 | 862 |
+| Goa | 16 | 3,307 | 3,307 |
+| Gujarat | 23 | 332,468 | 259,300 |
+| Haryana | 9 | 80,928 | 80,928 |
+| Himachal | 8 | 26,298 | 14,363 |
+| Jharkhand | 8 | 29,545 | 29,545 |
+| Karnataka | 12 | 350,459 | 312,307 |
+| Kerala | 8 | 97,841 | 97,841 |
+| Ladakh | 9 | 225 | 0 |
+| Lakshadweep | 2 | 45 | 0 |
+| Madhya Pradesh | 6 | 5,181 | 4,108 |
+| Maharashtra | 12 | 355,615 | 355,615 |
+| Manipur | 9 | 1,845 | 1,799 |
+| Meghalaya | 12 | 17,261 | 15,717 |
+| Mizoram | 10 | 0 | 0 |
+| Odisha | 15 | 251,763 | 226,342 |
+| Rajasthan | 12 | 165,893 | 131,342 |
+| Sikkim | 5 | 0 | 0 |
+| Tamil Nadu | 18 | 562,537 | 502,395 |
+| Telangana | 14 | 216,725 | 0 |
+| Tripura | 2 | 0 | 0 |
+| Uttarakhand | 12 | 41,275 | 25,924 |
+| West Bengal | 6 | 18,661 | 18,661 |
 
 The Gujarat 2022 extract is an independent check on the AC gap: its unlinked stations fall in exactly the 20 seat numbers that the spatial analysis found missing, reached from the electoral side rather than the geometric one. Those 4,467 stations are real and have no constituency boundary to attach to.
 

@@ -309,6 +309,30 @@ def validate_manifest_counts(errors: list[str]) -> None:
                 )
 
 
+def validate_ac_renumbering(errors: list[str]) -> None:
+    """The edition table decides which rosters may be linked, so gate its shape."""
+    path = ROOT / "schema" / "v0" / "ac_renumbering.json"
+    if not path.exists():
+        return
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    known = registry_codes()
+    try:
+        date.fromisoformat(spec["edition_start"])
+    except (KeyError, ValueError):
+        errors.append(f"{path}: edition_start must be an ISO date")
+    for entry in spec.get("renumbered_after_2008", []):
+        code = entry.get("state_code")
+        if code not in known:
+            errors.append(f"{path}: state_code '{code}' is not a registry code")
+        parse_iso_date(entry.get("effective_date"), f"{path} [{code}].effective_date", errors)
+        if entry.get("linkable_until") is None and not entry.get("never_linkable"):
+            errors.append(
+                f"{path} [{code}]: needs either linkable_until or never_linkable"
+            )
+        if not (entry.get("reason") or "").strip():
+            errors.append(f"{path} [{code}]: missing reason")
+
+
 def validate_polling_inventory(errors: list[str]) -> None:
     """Gate the Form 20 polling inventory, and that its register stays unpublished.
 
@@ -344,6 +368,16 @@ def validate_polling_inventory(errors: list[str]) -> None:
                 errors.append(f"{inv_path} [{entry.get('file', '?')}]: missing '{key}'")
         if entry.get("stations_registered", 0) < 0:
             errors.append(f"{inv_path} [{entry['file']}]: negative station count")
+        if entry.get("stations_registered", 0) > 0 and not entry.get("ac_no_source"):
+            errors.append(
+                f"{inv_path} [{entry['file']}]: stations registered without an "
+                f"ac_no_source breakdown; how a seat number was obtained must be stated"
+            )
+        if entry.get("stations_registered", 0) > 0 and not entry.get("link_status"):
+            errors.append(
+                f"{inv_path} [{entry['file']}]: stations registered without a "
+                f"link_status breakdown; an unlinked station must say why"
+            )
     # The inventory is aggregate counts; it must never carry station-level rows.
     record_level = {"station_id", "station_no", "point", "ac_version_id", "part_id"}
     for entry in inv.get("extracts", []):
@@ -366,6 +400,7 @@ def main() -> int:
     geoparquet_checked = validate_boundaries(vocab, known_sources, errors)
     validate_ac_edition(errors)
     validate_manifest_counts(errors)
+    validate_ac_renumbering(errors)
     validate_polling_inventory(errors)
 
     if errors:

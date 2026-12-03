@@ -73,3 +73,47 @@ appears as `ac_no`, `constituency_no`, or embedded in the name as `"010 -
 Chotila"` while `ac_no` holds a row index. Column aliases are resolved
 explicitly, the number inside the name wins over the bare column, and rows that
 cannot be resolved are skipped and counted rather than guessed at.
+
+### Editions: why most rosters cannot be linked
+
+A Form 20 roster names its constituency by *number*, and a number only identifies
+a seat within one delimitation edition. `schema/v0/ac_renumbering.json` records
+when numbering changed, and `linkable()` refuses a link outside the 2008 window
+for that state:
+
+| Case | `link_status` | Effect |
+| --- | --- | --- |
+| Poll before 19 May 2008 | `pre_2008_edition` | 1976-order numbering; no geometry in this repo |
+| Andhra Pradesh from 2014 | `renumbered_2014` | 294 seats became 175 + 119, renumbered |
+| Telangana, Ladakh | `renumbered_2014` / `renumbered_2019` | no 2008-edition numbering of their own |
+| Jammu and Kashmir from 2022 | `renumbered_2022` | 83 to 90 seats, renumbered |
+| Assam from 2023 | `renumbered_2023` | boundaries and numbering redrawn |
+
+An unlinkable station is still registered, with `ac_version_id` null, grade D and
+the reason in `link_status`. It is never attached to a seat that merely shares a
+number: Gujarat's 2002 and 2007 polls alone account for over 31,000 stations that
+would otherwise have been linked to 2008 geometry and answered confidently wrong.
+The dates in that file are marked `unverified` and must be confirmed against each
+order, because a wrong date here silently mislinks a whole election.
+
+### Resolving a seat when the extract gives only a name
+
+126 extracts carry a constituency name and no usable number. Those rows are
+resolved against the AC layer by folded name (reservation suffix and punctuation
+dropped), under three restrictions:
+
+- **Only assembly-name fields** are consulted: `ac_name`,
+  `assembly_constituency_name`, `constituency_name`, `district_or_constituency`.
+  `district_or_pc_name` and `pc_name` are excluded, because matching a
+  parliamentary name against the assembly index would invent a link - Haryana's
+  Lok Sabha extracts carry `AMBALA(SC)` in that field, and Ambala is also an
+  assembly seat.
+- **Only inside the 2008 window.** A name can belong to a differently numbered
+  seat in another edition, so a pre-2008 roster is never resolved by name.
+- **Only when unambiguous.** A name matching two seats in the state is skipped and
+  counted, never guessed.
+
+Each extract reports `ac_no_source`, so a reader can tell a number that was
+published from one this pipeline inferred. Where a resolved name is also a
+parliamentary constituency name in that state, the station carries
+`name_also_matches_pc` as a caution.
