@@ -1,0 +1,89 @@
+state_code: UK
+state_name: Uttarakhand
+sources:
+  - source_id: datameet-maps-uk-2008
+    publisher: DataMeet
+    title: DataMeet Assembly and Parliamentary Constituency Maps (2008 Delimitation)
+    url: https://github.com/datameet/maps
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [ac, pc]
+    edition: "2008"
+    expected_grade: B
+    status: pending_audit
+    notes: Audit against ECI Delimitation Order 2008 seat count (70 ACs, 5 PCs).
+
+  - source_id: datameet-districts-uk-2001
+    publisher: DataMeet
+    title: DataMeet Census 2001 District Boundaries (Uttarakhand)
+    url: https://github.com/datameet/maps/tree/master/Districts/Census_2001
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [district]
+    edition: "2001"
+    expected_grade: B
+    status: verified
+
+  - source_id: datameet-districts-uk-2011
+    publisher: DataMeet
+    title: DataMeet Census 2011 District Boundaries (Uttarakhand)
+    url: https://github.com/datameet/maps/tree/master/Districts/Census_2011
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [district]
+    edition: "2011"
+    expected_grade: B
+    status: verified
+
+  - source_id: soi-village-db-uk
+    publisher: Survey of India
+    title: Village Boundary Database of Entire India (Uttarakhand)
+    url: https://surveyofindia.gov.in/pages/village-boundary-data-base-of-entire-india
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Unconfirmed (SoI portal terms)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [village]
+    edition: "current"
+    expected_grade: A
+    status: pending_licence_review
+
+  - source_id: up-reorg-act-2000
+    publisher: Parliament of India
+    title: Uttar Pradesh Reorganisation Act, 2000 (Act No. 29 of 2000)
+    url: https://www.indiacode.nic.in/
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Government Act (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers: [state, district, ac, pc]
+    edition: "2000"
+    expected_grade: A
+    status: pending_ingest
+    notes: Transfers 13 hill districts from UP to form Uttaranchal (later Uttarakhand); splits UP 425 ACs -> 403 UP + 22 UK (later 70 in interim/2008).
+
+  - source_id: india-geodata-uk-historical-gaps
+    publisher: india-geodata (yashveeeeeeer)
+    title: Pre-2008 Historical Review (Uttarakhand hill seats gap)
+    url: https://github.com/yashveeeeeeer/india-geodata/tree/main/data/electoral/historical-review/final-14-review
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Research-only / undocumented ECI archive terms
+    licence_category: non_commercial
+    redistributable: false
+    layers: [pc, ac]
+    edition: "1976"
+    expected_grade: D
+    status: gap_documented
+    notes: Almora and Nainital have stats only; Tehri Garhwal and Garhwal remain incomplete. Hardwar 2004 reviewed separately.

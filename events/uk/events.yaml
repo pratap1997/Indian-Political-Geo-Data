@@ -1,0 +1,23 @@
+state_code: UK
+events:
+  - event_id: uk-reorg-2000-creation
+    event_type: reorganisation
+    title: Creation of Uttaranchal (Uttarakhand) under UP Reorganisation Act, 2000
+    legal_order: Act No. 29 of 2000
+    order_date: "2000-08-25"
+    effective_date: "2000-11-09"
+    census_reference_year: 1971
+    is_draft: false
+    source_id: up-reorg-act-2000
+    notes: Formed from 13 districts of Uttar Pradesh.
+
+  - event_id: uk-delimitation-2008
+    event_type: delimitation
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (Uttarakhand)
+    legal_order: Delimitation Order, 2008 (under Delimitation Act, 2002)
+    order_date: "2008-02-19"
+    effective_date: "2008-05-19"
+    census_reference_year: 2001
+    is_draft: false
+    source_id: datameet-maps-uk-2008
+    notes: Established 70 ACs and 5 PCs for Uttarakhand.

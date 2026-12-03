@@ -1,0 +1,41 @@
+state_code: UK
+layers:
+  - layer_id: uk-ac-2008
+    unit_type: ac
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 70
+    source_id: datameet-maps-uk-2008
+    file: boundaries/uk/uk_ac_2008.parquet
+    status: verified
+
+  - layer_id: uk-pc-2008
+    unit_type: pc
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 5
+    source_id: datameet-maps-uk-2008
+    file: boundaries/uk/uk_pc_2008.parquet
+    status: verified
+
+  - layer_id: uk-district-2001
+    unit_type: district
+    edition: "2001"
+    valid_from: "2001-03-01"
+    valid_to: "2011-03-01"
+    expected_count: 13
+    source_id: datameet-districts-uk-2001
+    file: boundaries/uk/uk_district_2001.parquet
+    status: verified
+
+  - layer_id: uk-district-2011
+    unit_type: district
+    edition: "2011"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 13
+    source_id: datameet-districts-uk-2011
+    file: boundaries/uk/uk_district_2011.parquet
+    status: verified

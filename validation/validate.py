@@ -1,0 +1,225 @@
+"""Validation gates for IPGC manifests, events, sources, and boundary files."""
+
+from __future__ import annotations
+
+import json
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import pyarrow.parquet as pq
+import yaml
+from shapely import from_wkb
+
+ROOT = Path(__file__).resolve().parent.parent
+VOCAB_PATH = ROOT / "schema" / "v0" / "vocabularies.json"
+TABLES_PATH = ROOT / "schema" / "v0" / "tables.json"
+
+
+def load_vocabularies() -> dict[str, Any]:
+    """Load controlled vocabularies from schema/v0/vocabularies.json."""
+    with VOCAB_PATH.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def parse_iso_date(value: Any, label: str, errors: list[str]) -> date | None:
+    """Parse an ISO YYYY-MM-DD date string if present."""
+    if value is None:
+        return None
+    if isinstance(value, date):
+        return value
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        errors.append(f"{label}: invalid ISO date '{value}'")
+        return None
+
+
+def validate_sources(vocab: dict[str, Any], errors: list[str]) -> set[str]:
+    """Validate all sources/*/sources.yaml files and return known source_ids."""
+    known_ids: set[str] = set()
+    valid_licences = set(vocab["licence_categories"].keys())
+    valid_grades = set(vocab["quality_grades"].keys())
+    valid_units = set(vocab["unit_types"])
+
+    for path in sorted((ROOT / "sources").glob("*/sources.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for src in data.get("sources", []):
+            sid = src.get("source_id")
+            if not sid:
+                errors.append(f"{path}: source entry missing source_id")
+                continue
+            if sid in known_ids:
+                errors.append(f"{path}: duplicate source_id '{sid}'")
+            known_ids.add(sid)
+
+            for req in ("publisher", "title", "url", "licence", "licence_category"):
+                if not src.get(req):
+                    errors.append(f"{path} [{sid}]: missing required field '{req}'")
+
+            cat = src.get("licence_category")
+            if cat not in valid_licences:
+                errors.append(f"{path} [{sid}]: invalid licence_category '{cat}'")
+            if cat in ("non_commercial", "restricted_or_unclear") and src.get("redistributable"):
+                errors.append(
+                    f"{path} [{sid}]: '{cat}' source cannot have redistributable=true"
+                )
+
+            grade = src.get("expected_grade")
+            if grade and grade not in valid_grades:
+                errors.append(f"{path} [{sid}]: invalid expected_grade '{grade}'")
+
+            for layer in src.get("layers", []):
+                if layer not in valid_units and layer not in ("polling_station", "polling_part"):
+                    errors.append(f"{path} [{sid}]: unknown layer '{layer}'")
+
+    return known_ids
+
+
+def validate_events(
+    vocab: dict[str, Any], known_sources: set[str], errors: list[str]
+) -> None:
+    """Validate all events/*/events.yaml files."""
+    valid_event_types = set(vocab["event_types"])
+    seen_events: set[str] = set()
+
+    for path in sorted((ROOT / "events").glob("*/events.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for evt in data.get("events", []):
+            eid = evt.get("event_id")
+            if not eid:
+                errors.append(f"{path}: event entry missing event_id")
+                continue
+            if eid in seen_events:
+                errors.append(f"{path}: duplicate event_id '{eid}'")
+            seen_events.add(eid)
+
+            etype = evt.get("event_type")
+            if etype not in valid_event_types:
+                errors.append(f"{path} [{eid}]: invalid event_type '{etype}'")
+
+            sid = evt.get("source_id")
+            if sid not in known_sources:
+                errors.append(f"{path} [{eid}]: unknown source_id '{sid}'")
+
+            order_d = parse_iso_date(evt.get("order_date"), f"{path} [{eid}].order_date", errors)
+            eff_d = parse_iso_date(
+                evt.get("effective_date"), f"{path} [{eid}].effective_date", errors
+            )
+            if eff_d is None:
+                errors.append(f"{path} [{eid}]: effective_date is required")
+            elif order_d and order_d > eff_d:
+                errors.append(
+                    f"{path} [{eid}]: order_date ({order_d}) is after effective_date ({eff_d})"
+                )
+
+
+def validate_geoparquet(
+    geom_path: Path,
+    layer: dict[str, Any],
+    vocab: dict[str, Any],
+    required_cols: list[str],
+    errors: list[str],
+) -> None:
+    """Validate GeoParquet metadata, seat count, attributes, and geometry validity."""
+    lid = layer.get("layer_id", "<unknown>")
+    table = pq.read_table(geom_path)
+    meta = table.schema.metadata or {}
+    if b"geo" not in meta:
+        errors.append(f"{geom_path} [{lid}]: missing GeoParquet 'geo' metadata")
+
+    missing_cols = [c for c in required_cols if c not in table.column_names]
+    if missing_cols:
+        errors.append(f"{geom_path} [{lid}]: missing columns {missing_cols}")
+        return
+
+    expected_count = layer.get("expected_count")
+    if expected_count is not None and table.num_rows != expected_count:
+        errors.append(
+            f"{geom_path} [{lid}]: row count {table.num_rows} != expected_count {expected_count}"
+        )
+
+    valid_grades = set(vocab["quality_grades"].keys())
+    valid_res = set(vocab["reservation_types"])
+    grades = table["grade"].to_pylist()
+    reservations = table["reservation"].to_pylist()
+    wkbs = table["geometry"].to_pylist()
+
+    for idx, (grade, res, wkb) in enumerate(zip(grades, reservations, wkbs)):
+        if grade not in valid_grades:
+            errors.append(f"{geom_path} [{lid}] row {idx}: invalid grade '{grade}'")
+        if res not in valid_res:
+            errors.append(f"{geom_path} [{lid}] row {idx}: invalid reservation '{res}'")
+        if not wkb:
+            errors.append(f"{geom_path} [{lid}] row {idx}: null/empty geometry")
+            continue
+        geom = from_wkb(wkb)
+        if geom.is_empty or not geom.is_valid:
+            errors.append(f"{geom_path} [{lid}] row {idx}: invalid or empty geometry")
+
+
+def validate_boundaries(
+    vocab: dict[str, Any], known_sources: set[str], errors: list[str]
+) -> int:
+    """Validate all boundaries/*/manifest.yaml files and return verified GeoParquet count."""
+    valid_units = set(vocab["unit_types"])
+    tables_spec = json.loads(TABLES_PATH.read_text(encoding="utf-8"))
+    bv_spec = next(t for t in tables_spec["tables"] if t["name"] == "boundary_version")
+    required_cols = bv_spec["required_columns"]
+    geoparquet_checked = 0
+
+    for path in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for layer in data.get("layers", []):
+            lid = layer.get("layer_id", "<unknown>")
+            if layer.get("unit_type") not in valid_units:
+                errors.append(f"{path} [{lid}]: invalid unit_type '{layer.get('unit_type')}'")
+
+            sid = layer.get("source_id")
+            if sid not in known_sources:
+                errors.append(f"{path} [{lid}]: unknown source_id '{sid}'")
+
+            v_from = parse_iso_date(layer.get("valid_from"), f"{path} [{lid}].valid_from", errors)
+            v_to = parse_iso_date(layer.get("valid_to"), f"{path} [{lid}].valid_to", errors)
+            if v_from is None:
+                errors.append(f"{path} [{lid}]: valid_from is required")
+            elif v_to is not None and v_from >= v_to:
+                errors.append(f"{path} [{lid}]: valid_from ({v_from}) must be < valid_to ({v_to})")
+
+            rel_file = layer.get("file")
+            if rel_file:
+                geom_path = ROOT / rel_file
+                if not geom_path.exists():
+                    errors.append(f"{path} [{lid}]: referenced file not found: {rel_file}")
+                else:
+                    validate_geoparquet(geom_path, layer, vocab, required_cols, errors)
+                    geoparquet_checked += 1
+
+    return geoparquet_checked
+
+
+def main() -> int:
+    """Run all validation gates and print a summary."""
+    vocab = load_vocabularies()
+    errors: list[str] = []
+
+    known_sources = validate_sources(vocab, errors)
+    validate_events(vocab, known_sources, errors)
+    geoparquet_checked = validate_boundaries(vocab, known_sources, errors)
+
+    if errors:
+        print(f"VALIDATION FAILED ({len(errors)} error(s)):")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    print(
+        f"VALIDATION PASSED: {len(known_sources)} sources and "
+        f"{geoparquet_checked} GeoParquet layer(s) verified across UP & UK."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

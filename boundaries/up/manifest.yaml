@@ -1,0 +1,61 @@
+state_code: UP
+layers:
+  - layer_id: up-ac-2008
+    unit_type: ac
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 403
+    source_id: datameet-maps-up-2008
+    file: boundaries/up/up_ac_2008.parquet
+    status: verified
+
+  - layer_id: up-pc-2008
+    unit_type: pc
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 80
+    source_id: datameet-maps-up-2008
+    file: boundaries/up/up_pc_2008.parquet
+    status: verified
+
+  - layer_id: up-district-2001
+    unit_type: district
+    edition: "2001"
+    valid_from: "2001-03-01"
+    valid_to: "2011-03-01"
+    expected_count: 70
+    source_id: datameet-districts-up-2001
+    file: boundaries/up/up_district_2001.parquet
+    status: verified
+
+  - layer_id: up-district-2011
+    unit_type: district
+    edition: "2011"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 71
+    source_id: datameet-districts-up-2011
+    file: boundaries/up/up_district_2011.parquet
+    status: verified
+
+  - layer_id: up-ac-1976-undivided
+    unit_type: ac
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: "2000-11-09"
+    expected_count: 425
+    source_id: boundaries-in-up-1976
+    file: null
+    status: missing_geometry
+
+  - layer_id: up-ac-2000-post-split
+    unit_type: ac
+    edition: "2000"
+    valid_from: "2000-11-09"
+    valid_to: "2008-05-19"
+    expected_count: 403
+    source_id: boundaries-in-up-1976
+    file: null
+    status: missing_geometry

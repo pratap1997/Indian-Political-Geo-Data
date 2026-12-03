@@ -1,0 +1,45 @@
+state_code: UP
+events:
+  - event_id: up-delimitation-1976
+    event_type: delimitation
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 1976 (Uttar Pradesh)
+    legal_order: Delimitation Order, 1976 (under Delimitation Act, 1972)
+    order_date: "1976-12-01"
+    effective_date: "1976-12-01"
+    census_reference_year: 1971
+    is_draft: false
+    source_id: eci-delimitation-1976
+    notes: Established 425 ACs and 85 PCs in undivided Uttar Pradesh.
+
+  - event_id: up-reorg-2000-uk-split
+    event_type: reorganisation
+    title: Uttar Pradesh Reorganisation Act, 2000 (Creation of Uttaranchal)
+    legal_order: Act No. 29 of 2000
+    order_date: "2000-08-25"
+    effective_date: "2000-11-09"
+    census_reference_year: 1971
+    is_draft: false
+    source_id: up-reorg-act-2000
+    notes: Carved out 13 districts into Uttaranchal (Uttarakhand); reduced UP from 425 ACs / 85 PCs to 403 ACs / 80 PCs.
+
+  - event_id: up-delimitation-2008
+    event_type: delimitation
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 2008 (Uttar Pradesh)
+    legal_order: Delimitation Order, 2008 (under Delimitation Act, 2002)
+    order_date: "2008-02-19"
+    effective_date: "2008-05-19"
+    census_reference_year: 2001
+    is_draft: false
+    source_id: eci-delimitation-2008
+    notes: Redrew 403 ACs and 80 PCs in post-2000 Uttar Pradesh.
+
+  - event_id: up-delimitation-2026-draft
+    event_type: draft_delimitation
+    title: 2026 Delimitation Legislative Package (Pending State Ratification & Commission)
+    legal_order: Pending Constitutional Amendment / Delimitation Act
+    order_date: "2026-12-03"
+    effective_date: "2026-12-03"
+    census_reference_year: null
+    is_draft: true
+    source_id: eci-delimitation-2008
+    notes: Placeholder for upcoming delimitation cycle passed by Parliament on 2026-12-03; boundaries not yet drawn.

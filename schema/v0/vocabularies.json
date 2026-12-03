@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "0.1.0",
+  "unit_types": [
+    "state",
+    "ut",
+    "district",
+    "subdistrict",
+    "block",
+    "village",
+    "town",
+    "ward",
+    "pc",
+    "ac"
+  ],
+  "reservation_types": [
+    "GEN",
+    "SC",
+    "ST",
+    "NA"
+  ],
+  "event_types": [
+    "reorganisation",
+    "delimitation",
+    "split",
+    "merge",
+    "transfer",
+    "rename",
+    "redraw",
+    "draft_delimitation"
+  ],
+  "quality_grades": {
+    "A": "Authoritative digital geometry with a documented reference date",
+    "B": "Reconstructed from official maps or schedules and independently checked",
+    "C": "Derived or approximate (e.g. Voronoi/booth-point estimates)",
+    "D": "Unverified; excluded from default downloads"
+  },
+  "extraction_methods": [
+    "official_vector",
+    "georeferenced_map",
+    "schedule_dissolve",
+    "spatial_estimate",
+    "unverified"
+  ],
+  "crosswalk_methods": [
+    "area_weighted",
+    "population_weighted",
+    "schedule_exact",
+    "hybrid"
+  ],
+  "licence_categories": {
+    "open_permissive": "CC BY 4.0, MIT, Apache 2.0 — eligible for open core",
+    "share_alike_odbl": "ODbL — published as a separate share-alike layer",
+    "non_commercial": "CC BY-NC / academic NC — indexed and linked only, never merged into open core",
+    "restricted_or_unclear": "Terms unconfirmed or restrictive — held in audit until cleared",
+    "public_domain": "CC0 / explicit public domain"
+  },
+  "release_statuses": [
+    "draft",
+    "verified",
+    "published",
+    "deprecated"
+  ]
+}

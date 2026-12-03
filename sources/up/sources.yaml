@@ -1,0 +1,163 @@
+state_code: UP
+state_name: Uttar Pradesh
+sources:
+  - source_id: datameet-maps-up-2008
+    publisher: DataMeet
+    title: DataMeet Assembly and Parliamentary Constituency Maps (2008 Delimitation)
+    url: https://github.com/datameet/maps
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [ac, pc]
+    edition: "2008"
+    expected_grade: B
+    status: pending_audit
+    notes: Audit against ECI Delimitation Order 2008 seat count (403 ACs, 80 PCs).
+
+  - source_id: datameet-villages-up
+    publisher: DataMeet
+    title: DataMeet Indian Village Boundaries (UP subset)
+    url: https://github.com/datameet/indian_village_boundaries
+    retrieved_at: null
+    checksum_sha256: null
+    licence: ODbL-1.0
+    licence_category: share_alike_odbl
+    redistributable: true
+    layers: [village]
+    edition: "2011"
+    expected_grade: B
+    status: gap_not_in_repo
+    notes: Audited 2026-12-03 — repo currently covers br, ga, gj, ka, kl, mh, or, rj, sk only; UP is absent.
+
+  - source_id: datameet-districts-up-2001
+    publisher: DataMeet
+    title: DataMeet Census 2001 District Boundaries (UP)
+    url: https://github.com/datameet/maps/tree/master/Districts/Census_2001
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [district]
+    edition: "2001"
+    expected_grade: B
+    status: verified
+
+  - source_id: datameet-districts-up-2011
+    publisher: DataMeet
+    title: DataMeet Census 2011 District Boundaries (UP)
+    url: https://github.com/datameet/maps/tree/master/Districts/Census_2011
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [district]
+    edition: "2011"
+    expected_grade: B
+    status: verified
+
+  - source_id: india-geodata-up
+    publisher: india-geodata (yashveeeeeeer)
+    title: India Geodata Repository
+    url: https://github.com/yashveeeeeeer/india-geodata
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Mixed (per-dataset)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [ac, pc, village, district]
+    edition: "2008"
+    expected_grade: C
+    status: pending_licence_review
+    notes: Confirm per-dataset upstream licence before mirroring any geometry.
+
+  - source_id: soi-village-db-up
+    publisher: Survey of India
+    title: Village Boundary Database of Entire India (UP)
+    url: https://surveyofindia.gov.in/pages/village-boundary-data-base-of-entire-india
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Unconfirmed (SoI portal terms)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [village]
+    edition: "current"
+    expected_grade: A
+    status: pending_licence_review
+    notes: Primary authoritative source once reuse/redistribution terms are confirmed.
+
+  - source_id: boundaries-in-up-1976
+    publisher: boundaries.in
+    title: Pre-2008 Assembly Constituency Maps (UP)
+    url: https://boundaries.in/
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Unconfirmed
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [ac]
+    edition: "1976"
+    expected_grade: B
+    status: pending_licence_review
+    notes: Cross-check 1976 pre-split (425 ACs) and post-2000 split (403 ACs) counts.
+
+  - source_id: susewind-2014-up
+    publisher: Raphael Susewind (Bielefeld University)
+    title: Polling Booth Point Estimates for 2014 AC/PC Shapes
+    url: https://pub.uni-bielefeld.de/download/2674065/2674106
+    retrieved_at: null
+    checksum_sha256: null
+    licence: CC BY-NC-SA
+    licence_category: non_commercial
+    redistributable: false
+    layers: [ac, pc, polling_station]
+    edition: "2014"
+    expected_grade: C
+    status: indexed_only
+    notes: Non-commercial share-alike; index and link only, never merge into open core.
+
+  - source_id: eci-delimitation-1976
+    publisher: Election Commission of India / Delimitation Commission
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 1976
+    url: https://eci.gov.in/
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers: [ac, pc]
+    edition: "1976"
+    expected_grade: A
+    status: pending_ingest
+
+  - source_id: eci-delimitation-2008
+    publisher: Election Commission of India / Delimitation Commission
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 2008
+    url: https://eci.gov.in/
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers: [ac, pc]
+    edition: "2008"
+    expected_grade: A
+    status: pending_ingest
+
+  - source_id: india-geodata-pc-pre2000
+    publisher: india-geodata (yashveeeeeeer)
+    title: Reconstructed Pre-2000 Parliamentary Constituencies (UP 80 seats)
+    url: https://github.com/yashveeeeeeer/india-geodata/blob/main/data/electoral/historical-review/README.md
+    retrieved_at: null
+    checksum_sha256: null
+    licence: Research-only upstream (Sukhtankar & Patnam corrected ACs)
+    licence_category: non_commercial
+    redistributable: false
+    layers: [pc]
+    edition: "1976"
+    expected_grade: C
+    status: indexed_only
+    notes: Covers 80 UP PCs (1977-1999); pre-2000 hill PCs 1-4 and 85 are missing. Do not merge into CC BY 4.0 core.

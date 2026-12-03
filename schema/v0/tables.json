@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "master_format": "GeoParquet",
+  "crs": "EPSG:4326",
+  "area_crs_note": "Use an equal-area projection (e.g. EPSG:7755 / WGS 84 India NSF LCC or Albers Equal Area) for area and crosswalk calculations.",
+  "tables": [
+    {
+      "name": "entity",
+      "required_columns": ["entity_id", "unit_type", "state_code", "official_codes"]
+    },
+    {
+      "name": "boundary_version",
+      "required_columns": [
+        "version_id", "entity_id", "name_en", "reservation",
+        "valid_from", "valid_to", "is_draft", "geometry",
+        "method", "grade", "source_id", "licence"
+      ]
+    },
+    {
+      "name": "change_event",
+      "required_columns": [
+        "event_id", "event_type", "title", "legal_order",
+        "effective_date", "is_draft", "source_id"
+      ]
+    },
+    {
+      "name": "lineage",
+      "required_columns": ["lineage_id", "from_version", "to_version", "event_id"]
+    },
+    {
+      "name": "crosswalk",
+      "required_columns": ["crosswalk_id", "from_version", "to_version", "area_share", "method"]
+    },
+    {
+      "name": "source",
+      "required_columns": ["source_id", "publisher", "title", "url", "licence", "licence_category", "redistributable"]
+    },
+    {
+      "name": "polling_station",
+      "required_columns": ["station_id", "ac_version_id", "station_no", "station_name", "point", "reference_date", "grade", "source_id"]
+    },
+    {
+      "name": "polling_part",
+      "required_columns": ["part_id", "station_id", "part_no", "section_names", "reference_date", "source_id"]
+    },
+    {
+      "name": "quality_report",
+      "required_columns": ["report_id", "version_id", "checked_at", "passed", "checks"]
+    }
+  ]
+}
