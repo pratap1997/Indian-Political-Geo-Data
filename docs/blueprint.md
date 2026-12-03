@@ -47,6 +47,7 @@ history, lineage and verification.
 | ramSeraph / indian_admin_boundaries | State to village boundaries mapped to LGD codes, AC/PC constituencies, and 1941-2001 historical state/district snapshots plus 1951-2024 district time series; CC0 1.0 | Still the leading input for pre-2008 district lineage. But its AC release was audited on 3 December 2026 and rejected as a gap fill: same upstream Bharatmaps service, identical missing seats, and a State_LGD column with conflicting values per state |
 | shijithpk / 2024_maps_supplement | 2024 Lok Sabha seats, plus J&K 2022 and Assam 2023 post-delimitation seats and Sikkim assembly; Unlicense | Fills the editions DataMeet lacks. Georeferenced by hand, author warns borders are off: grade C, never grade A |
 | saketlab / bharatviz | Choropleth visualisation tool; state and district geometry with no stated data licence or upstream source | Indexed only. Keys on names with no code column, the failure this project's registry prevents |
+| joyboseroy / india-electoral-data-commons | MIT-licensed tooling for booth-level Form 20 analysis: swing, turnout anomaly, NOTA, vote-share distortion, and a Form 20 PDF extractor. Example data is synthetic; a few Delhi PDFs. No geometry at all | Not a data source despite the name. Its `extract_form20_pdf.py` is the interesting part: this project ingests already-extracted CSVs, so a PDF extractor could reach the states and years that were never extracted. MIT, so the code is reusable |
 
 **Our difference:** one identity system across time, a legal event record,
 crosswalks between editions, a visible quality grade and a public gap tracker.
@@ -314,6 +315,7 @@ after phase 0.
 - [ ] Split the Ahmedabad (368 km2, 12 seats) and Surat (346 km2, 8 seats) envelopes using the 2008 order's ward-level schedule
 - [ ] Correct the five Indore-area MP polygons, which currently return the wrong constituency for the four absent inner-city seats
 - [ ] Audit ramSeraph/indian_facilities for the polling pilot, checking first that it carries no elector-level personal data
+- [ ] Compare joyboseroy/india-electoral-data-commons' `extract_form20_pdf.py` with this project's ingest before writing a PDF extractor. It is MIT, so it can be reused rather than reimplemented; it would reach Uttar Pradesh's raw .xls years and the states whose PDFs were never extracted
 - [x] Build the polling station and part register from Form 20 extracts: Kerala 2021 (39,600 stations, all 140 ACs, none unlinked) and Gujarat 2022 (50,976 stations, 182 ACs, 4,467 unlinked)
 - [x] Register Uttar Pradesh's booths: 311,348 stations across all 403 ACs, 2014-2024, identified by locality name
 - [ ] Find a station geometry source, so the register stops being geometry-free. Lead: KSRSAC's KGIS "Polling Booth Details" for Karnataka holds official booth layers, but has no download, no published licence, a 403 on its REST directory, and an elector-style name lookup - ask for terms and a bulk extract rather than harvesting it. A third-party July 2022 scrape of it (vonter-india-polling-stations) confirms the portal yields polling station boundaries, but states no licence of its own, so it inherits the same blocker
