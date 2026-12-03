@@ -112,9 +112,60 @@ def generate_report() -> str:
             ]
         )
 
+    lines.extend(ac_edition_section())
     lines.extend(conflict_section())
     lines.append("")
     return "\n".join(lines)
+
+
+def ac_edition_section() -> list[str]:
+    """Report the AC layer against the 2008 order, naming the seats still missing."""
+    report_path = ROOT / "boundaries" / "in" / "ac_edition_report.json"
+    lines = ["", "## AC 2008 Edition Audit", ""]
+    if not report_path.exists():
+        lines.append("No edition report found; run `python -m pipelines.ingest_national`.")
+        return lines
+
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    short = [s for s in report["per_state"] if s["delta"] not in (None, 0)]
+    lines.extend(
+        [
+            f"The source shapefile holds one feature per polygon *part*, not per seat. "
+            f"{report['multipart_seats_dissolved']} seats arrived as 2-3 separate features "
+            f"and were dissolved; {report['unassigned_features']} features carrying "
+            f"`AC_NO 0` and a blank name were not constituencies at all and moved to "
+            f"`in-ac-2008-unassigned`.",
+            "",
+            f"- Seats present: **{report['present_total']}**",
+            f"- Seats in the 2008 order: **{report['expected_total']}** "
+            f"(reference status: `{report['expected_status']}`, "
+            f"see `schema/v0/ac_2008_expected.json`)",
+            f"- Shortfall: **{report['expected_total'] - report['present_total']}** seats",
+            "",
+        ]
+    )
+    if short:
+        lines.extend(
+            [
+                "| State | Present | In the 2008 order | Delta |",
+                "| --- | ---: | ---: | ---: |",
+            ]
+        )
+        for s in short:
+            lines.append(
+                f"| {s['state_code']} | {s['present']} | {s['expected']} | {s['delta']:+d} |"
+            )
+        lines.extend(
+            [
+                "",
+                "These are missing geometry, not naming errors: the seat numbers are absent "
+                "from the source file. Candidate fills are `ramseraph-lgd-boundaries` and, "
+                "for post-2008 editions, `shijithpk-2024-maps-supplement`.",
+            ]
+        )
+    else:
+        lines.append("Every state matches the 2008 order.")
+    return lines
 
 
 def conflict_section() -> list[str]:

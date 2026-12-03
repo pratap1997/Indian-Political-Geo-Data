@@ -5,10 +5,36 @@ layers:
     edition: "2008"
     valid_from: "2008-05-19"
     valid_to: null
-    expected_count: 4182
+    expected_count: 4095
+    legal_count: 4120
+    legal_count_source: schema/v0/ac_2008_expected.json
     source_id: datameet-maps-in-ac-2008
     file: boundaries/in/in_ac_2008.parquet
+    status: incomplete
+    notes: >-
+      expected_count is what the source yields after dissolving multi-part seats
+      (45 seats arrived as 2-3 separate polygon features) and moving 34
+      non-constituency features to in-ac-2008-unassigned. legal_count is the 2008
+      order's total. The 25-seat shortfall is Gujarat -20, Madhya Pradesh -4 and
+      Sikkim -1; see boundaries/in/ac_edition_report.json and the coverage
+      dashboard. Status stays 'incomplete' until those seats are sourced.
+
+  - layer_id: in-ac-2008-unassigned
+    unit_type: unassigned_area
+    edition: "2008"
+    valid_from: "2008-05-19"
+    valid_to: null
+    expected_count: 34
+    source_id: datameet-maps-in-ac-2008
+    file: boundaries/in/in_ac_2008_unassigned.parquet
     status: verified
+    notes: >-
+      Features carrying AC_NO 0 and a blank AC_NAME in the source shapefile: area
+      not assigned to any constituency. Two are the large Jammu and Kashmir areas
+      beyond the Line of Control; the rest are coastal and island slivers in
+      Mumbai, Thane, Raigarh, Kachchh, Jamnagar, Bharuch, Bhavnagar, Surat,
+      Ahmadabad, North Goa, Bangalore, Krishna, Nellore and Sikkim. Graded C and
+      kept in their own layer so the AC layer holds only constituencies.
 
   - layer_id: in-pc-2008
     unit_type: pc
@@ -16,9 +42,18 @@ layers:
     valid_from: "2008-05-19"
     valid_to: null
     expected_count: 543
+    state_attribution_as_of: "2019-01-01"
     source_id: datameet-maps-in-pc-2019
     file: boundaries/in/in_pc_2008.parquet
     status: verified
+    notes: >-
+      Geometry is the 2008 edition, but the source file is the 2019 release, so
+      its state attribution is post-bifurcation: Telangana's 17 seats are listed
+      under TG rather than inside the undivided Andhra Pradesh total of 42. State
+      is therefore resolved as of state_attribution_as_of, and every row records
+      that date. valid_from remains the 2008 order's effective date because the
+      boundaries, not the attribution, are what the layer describes. Does not yet
+      reflect the J&K 2022 or Assam 2023 delimitations.
 
   - layer_id: in-district-2001
     unit_type: district

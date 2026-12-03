@@ -293,5 +293,8 @@ after phase 0.
 - [x] Build the source register for Uttar Pradesh and Uttarakhand
 - [x] Normalise `state_code` to a state/UT code registry across all layers
 - [ ] Confirm LGD and ECI state codes from a verified register (nulls in `schema/v0/states.json`)
-- [ ] Resolve the AC/PC edition problem: 4,182 AC features vs 4,120 in the 2008 order, 50 duplicate seat numbers, and a 2019-era PC file dated 2008
+- [x] Resolve the AC/PC edition problem: multi-part seats dissolved (4,095 seats from 4,148 constituency features), 34 non-constituency areas split into their own layer, PC state attribution dated, and counts gated against the 2008 order
+- [ ] Source the 25 AC seats still missing: Gujarat 20, Madhya Pradesh 4, Sikkim 1
+- [ ] Ingest the ECI 2008 order itself, so `schema/v0/ac_2008_expected.json` stops being `unverified`
+- [ ] Add the J&K 2022 and Assam 2023 AC/PC editions
 - [ ] Ask India Geodata, Boundaries and ramSeraph about collaboration

@@ -140,7 +140,19 @@ class TestIngestedLayers(unittest.TestCase):
         self.assertTrue(path.exists(), "run python -m pipelines.ingest_national")
         conflicts = json.loads(path.read_text(encoding="utf-8"))
         flagged = {(c["state_code"], c["layer_id"]) for c in conflicts}
-        self.assertIn(("TG", "in-pc-2008"), flagged)
+        # AP carries upstream state code 37 where Census 2011 says 28: a real
+        # code-system variance, still worth flagging.
+        self.assertIn(("AP", "in-pc-2008"), flagged)
+        # Telangana is no longer a conflict: the PC layer resolves state as of its
+        # 2019 attribution date, so TG is correct for that file.
+        self.assertNotIn(("TG", "in-pc-2008"), flagged)
+
+    def test_pc_rows_record_their_state_attribution_date(self) -> None:
+        table = pq.read_table(
+            ROOT / "boundaries" / "in" / "in_pc_2008.parquet", columns=["official_codes"]
+        )
+        codes = [json.loads(c) for c in table["official_codes"].to_pylist()]
+        self.assertTrue(all(c.get("state_attribution_as_of") == "2019-01-01" for c in codes))
 
 
 if __name__ == "__main__":

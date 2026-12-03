@@ -6,7 +6,8 @@ Generated from `boundaries/*/manifest.yaml` and `sources/*/sources.yaml`.
 
 | State | Layer ID | Type | Edition | Valid From | Valid To | Expected Count | Status | Source |
 | --- | --- | --- | --- | --- | --- | ---: | --- | --- |
-| IN | `in-ac-2008` | `ac` | 2008 | 2008-05-19 | present | 4182 | `verified` | `datameet-maps-in-ac-2008` |
+| IN | `in-ac-2008` | `ac` | 2008 | 2008-05-19 | present | 4095 | `incomplete` | `datameet-maps-in-ac-2008` |
+| IN | `in-ac-2008-unassigned` | `unassigned_area` | 2008 | 2008-05-19 | present | 34 | `verified` | `datameet-maps-in-ac-2008` |
 | IN | `in-pc-2008` | `pc` | 2008 | 2008-05-19 | present | 543 | `verified` | `datameet-maps-in-pc-2019` |
 | IN | `in-district-2001` | `district` | 2001 | 2001-03-01 | 2011-03-01 | 594 | `verified` | `datameet-districts-in-2001` |
 | IN | `in-district-2011` | `district` | 2011 | 2011-03-01 | present | 641 | `verified` | `datameet-districts-in-2011` |
@@ -60,35 +61,35 @@ name spellings are resolved through `pipelines/states.py`.
 | Code | State / UT | AC (2008) | PC (2008) | Dist (2001) | Dist (2011) | DataMeet ODbL Villages |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | AN | Andaman and Nicobar Islands | 0 | 1 | 2 | 3 | gap |
-| AP | Andhra Pradesh | 296 | 25 | 23 | 23 | gap |
-| AR | Arunachal Pradesh | 61 | 2 | 13 | 16 | gap |
-| AS | Assam | 133 | 14 | 23 | 27 | gap |
+| AP | Andhra Pradesh | 294 | 25 | 23 | 23 | gap |
+| AR | Arunachal Pradesh | 60 | 2 | 13 | 16 | gap |
+| AS | Assam | 126 | 14 | 23 | 27 | gap |
 | BR | Bihar | 243 | 40 | 37 | 38 | available (ODbL) |
 | CH | Chandigarh | 0 | 1 | 1 | 1 | gap |
 | CT | Chhattisgarh | 90 | 11 | 16 | 18 | gap |
 | DN | Dadra and Nagar Haveli | 0 | 1 | 1 | 1 | gap |
 | DD | Daman and Diu | 0 | 1 | 2 | 2 | gap |
 | DL | Delhi | 70 | 7 | 9 | 9 | gap |
-| GA | Goa | 41 | 2 | 2 | 2 | available (ODbL) |
-| GJ | Gujarat | 172 | 26 | 25 | 26 | available (ODbL) |
+| GA | Goa | 40 | 2 | 2 | 2 | available (ODbL) |
+| GJ | Gujarat | 162 | 26 | 25 | 26 | available (ODbL) |
 | HR | Haryana | 90 | 10 | 19 | 21 | gap |
 | HP | Himachal Pradesh | 68 | 4 | 12 | 12 | gap |
-| JK | Jammu and Kashmir | 107 | 6 | 15 | 23 | gap |
-| JH | Jharkhand | 95 | 14 | 18 | 24 | gap |
-| KA | Karnataka | 225 | 28 | 27 | 30 | available (ODbL) |
-| KL | Kerala | 141 | 20 | 14 | 14 | available (ODbL) |
+| JK | Jammu and Kashmir | 87 | 6 | 15 | 23 | gap |
+| JH | Jharkhand | 81 | 14 | 18 | 24 | gap |
+| KA | Karnataka | 224 | 28 | 27 | 30 | available (ODbL) |
+| KL | Kerala | 140 | 20 | 14 | 14 | available (ODbL) |
 | LD | Lakshadweep | 0 | 1 | 1 | 1 | gap |
 | MP | Madhya Pradesh | 226 | 29 | 45 | 50 | gap |
-| MH | Maharashtra | 302 | 48 | 35 | 35 | available (ODbL) |
-| MN | Manipur | 68 | 2 | 9 | 9 | gap |
+| MH | Maharashtra | 288 | 48 | 35 | 35 | available (ODbL) |
+| MN | Manipur | 60 | 2 | 9 | 9 | gap |
 | ML | Meghalaya | 60 | 2 | 7 | 7 | gap |
 | MZ | Mizoram | 40 | 1 | 8 | 8 | gap |
 | NL | Nagaland | 60 | 1 | 8 | 11 | gap |
 | OR | Odisha | 147 | 21 | 30 | 30 | available (ODbL) |
 | PY | Puducherry | 30 | 1 | 4 | 4 | gap |
 | PB | Punjab | 117 | 13 | 17 | 20 | gap |
-| RJ | Rajasthan | 201 | 25 | 32 | 33 | available (ODbL) |
-| SK | Sikkim | 38 | 1 | 4 | 4 | available (ODbL) |
+| RJ | Rajasthan | 200 | 25 | 32 | 33 | available (ODbL) |
+| SK | Sikkim | 31 | 1 | 4 | 4 | available (ODbL) |
 | TN | Tamil Nadu | 234 | 39 | 30 | 32 | gap |
 | TG | Telangana | 0 | 17 | 0 | 0 | gap |
 | TR | Tripura | 60 | 2 | 4 | 4 | gap |
@@ -97,6 +98,22 @@ name spellings are resolved through `pipelines/states.py`.
 | WB | West Bengal | 294 | 42 | 18 | 19 | gap |
 
 36 of 38 registry entries carry geometry.
+
+## AC 2008 Edition Audit
+
+The source shapefile holds one feature per polygon *part*, not per seat. 45 seats arrived as 2-3 separate features and were dissolved; 34 features carrying `AC_NO 0` and a blank name were not constituencies at all and moved to `in-ac-2008-unassigned`.
+
+- Seats present: **4095**
+- Seats in the 2008 order: **4120** (reference status: `unverified`, see `schema/v0/ac_2008_expected.json`)
+- Shortfall: **25** seats
+
+| State | Present | In the 2008 order | Delta |
+| --- | ---: | ---: | ---: |
+| GJ | 162 | 182 | -20 |
+| MP | 226 | 230 | -4 |
+| SK | 31 | 32 | -1 |
+
+These are missing geometry, not naming errors: the seat numbers are absent from the source file. Candidate fills are `ramseraph-lgd-boundaries` and, for post-2008 editions, `shijithpk-2024-maps-supplement`.
 
 ## Flagged Conflicts
 
@@ -107,4 +124,3 @@ problems: the geometry is kept and flagged, never silently reassigned.
 | Layer | Code | Upstream Name | Features | Date Conflict | Code Conflict |
 | --- | --- | --- | ---: | --- | --- |
 | `in-pc-2008` | AP | Andhra Pradesh | 25 | False | True |
-| `in-pc-2008` | TG | Telangana | 17 | True | False |

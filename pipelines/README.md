@@ -31,3 +31,17 @@ upstream code. The coverage dashboard renders it under "Flagged Conflicts".
 Geometry repair (`shapely.make_valid`) depends on the installed GEOS build, so repaired
 geometries are only byte-reproducible against a pinned GEOS. The layers in this repo were
 last built with shapely 2.2.0 / GEOS 3.14.1.
+
+## AC edition handling
+
+The DataMeet AC shapefile stores one feature per polygon *part*. `ingest_national`
+dissolves parts per `(state_code, seat_no, name_en)` and routes features with
+`AC_NO 0` and a blank name to `in-ac-2008-unassigned` (`unit_type:
+unassigned_area`, grade C) rather than dropping them. Per-state seat counts are
+then gated against `schema/v0/ac_2008_expected.json`: a layer may fall short of
+the legal order, which the coverage dashboard reports as a gap, but it may never
+exceed it, hold two rows for one seat, or carry `seat_no 0`.
+
+The pilot ingest (`ingest_datameet`) does not dissolve, because UP and Uttarakhand
+have no multi-part seats. The validation gates run against every AC layer, so a
+future pilot state that does have them will fail rather than pass silently.

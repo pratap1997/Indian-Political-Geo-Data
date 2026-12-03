@@ -1,16 +1,21 @@
 """Ingest national all-India AC, PC, and District layers from DataMeet into GeoParquet.
 
-State names arrive in inconsistent upstream spellings, so every row's state is
-resolved through the schema/v0/states.json registry (see pipelines/states.py).
-`state_code` holds the canonical code; the upstream string is kept as an
-attribute, and date/code disagreements are flagged rather than corrected.
+Two normalisations matter here beyond attribute mapping:
+
+* State names arrive in inconsistent upstream spellings, so every row's state is
+  resolved through the schema/v0/states.json registry (see pipelines/states.py).
+* The DataMeet AC shapefile stores one feature per *polygon part*, not per
+  constituency: 50 seats are split across 2-3 features, and 34 features are not
+  constituencies at all (AC_NO 0, blank name) but coastal slivers and the areas
+  beyond the Line of Control. Parts are dissolved per seat, and non-constituency
+  features move to a separate `unassigned_area` layer rather than being dropped.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -18,6 +23,7 @@ from typing import Any
 import shapefile
 from shapely import to_wkb
 from shapely.geometry import shape
+from shapely.ops import unary_union
 
 from pipelines.ingest_datameet import (
     RAW_DIR,
@@ -32,6 +38,13 @@ from pipelines.states import ResolvedState, resolve_state, state_attributes
 ROOT = Path(__file__).resolve().parent.parent
 AC_2008_EFFECTIVE = date(2008, 5, 19)
 
+# The PC geometry is the 2008 edition, but the file is the 2019 release, so its
+# state attribution is post-bifurcation: Telangana's 17 seats are listed under TG
+# rather than inside Andhra Pradesh. State is therefore resolved as of the file's
+# edition date, and `state_attribution_as_of` records that on every row. Without
+# this, every Telangana seat reads as a state that did not exist at valid_from.
+PC_STATE_ATTRIBUTION_DATE = date(2019, 1, 1)
+
 _SLUG = re.compile(r"[^a-z0-9]+")
 
 
@@ -41,13 +54,7 @@ def slug(value: str) -> str:
 
 
 def disambiguate(keys: list[str]) -> list[str]:
-    """Append a deterministic suffix to duplicate entity keys.
-
-    Entity identity must not depend on file row order, so collisions are
-    numbered by sorted position rather than by the order rows happen to appear.
-    A collision means two units share state, seat number and name — currently
-    true of 50 AC pairs in the DataMeet file, which the edition audit must fix.
-    """
+    """Append a deterministic suffix to duplicate entity keys."""
     counts = Counter(keys)
     if all(v == 1 for v in counts.values()):
         return keys
@@ -64,7 +71,7 @@ def disambiguate(keys: list[str]) -> list[str]:
 
 def _conflict_rows(resolved: list[ResolvedState], layer_id: str) -> list[dict[str, Any]]:
     """Summarise flagged state resolutions for the coverage dashboard."""
-    seen: dict[tuple[str, str, bool, bool], int] = Counter()
+    seen: Counter[tuple[str, str, bool, bool]] = Counter()
     for r in resolved:
         if r.has_conflict:
             seen[(r.state_code, r.upstream_name, r.date_conflict, r.code_conflict)] += 1
@@ -81,13 +88,15 @@ def _conflict_rows(resolved: list[ResolvedState], layer_id: str) -> list[dict[st
     ]
 
 
-def ingest_national_ac() -> tuple[int, int, list[dict[str, Any]]]:
-    """Ingest all-India AC boundaries from DataMeet India_AC.shp."""
+def ingest_national_ac() -> tuple[int, int, list[dict[str, Any]], dict[str, Any]]:
+    """Ingest all-India AC boundaries, dissolving multi-part seats.
+
+    Returns (seat count, repaired count, state conflicts, edition report).
+    """
     sf = shapefile.Reader(str(RAW_DIR / "India_AC.shp"))
-    rows: list[dict[str, Any]] = []
-    keys: list[str] = []
+    seats: dict[tuple[str, int, str], dict[str, Any]] = {}
+    unassigned: list[dict[str, Any]] = []
     resolved_all: list[ResolvedState] = []
-    repaired = 0
 
     for sr in sf.iterShapeRecords():
         rec = sr.record.as_dict()
@@ -98,20 +107,63 @@ def ingest_national_ac() -> tuple[int, int, list[dict[str, Any]]]:
         resolved_all.append(resolved)
         seat_no = int(rec.get("AC_NO") or 0)
         name_en, res, aliases = clean_name_and_reservation(str(rec.get("AC_NAME") or ""))
-        geom, was_rep = normalise_polygon(shape(sr.shape.__geo_interface__))
+        geom = shape(sr.shape.__geo_interface__)
+
+        if seat_no == 0 or not name_en:
+            # Not a constituency: coastal/island slivers, and the J&K areas
+            # beyond the Line of Control. Kept, in their own layer.
+            unassigned.append(
+                {
+                    "resolved": resolved,
+                    "upstream_code": upstream_code,
+                    "dist_name": str(rec.get("DIST_NAME") or "").strip(),
+                    "geometry": geom,
+                }
+            )
+            continue
+
+        key = (resolved.state_code, seat_no, name_en)
+        entry = seats.setdefault(
+            key,
+            {
+                "resolved": resolved,
+                "upstream_code": upstream_code,
+                "reservation": res,
+                "aliases": aliases,
+                "parts": [],
+                "pc_no": rec.get("PC_NO"),
+                "pc_id": rec.get("PC_ID"),
+                "dist_names": set(),
+            },
+        )
+        entry["parts"].append(geom)
+        if rec.get("DIST_NAME"):
+            entry["dist_names"].add(str(rec["DIST_NAME"]).strip())
+
+    rows: list[dict[str, Any]] = []
+    keys: list[str] = []
+    repaired = 0
+    multipart = 0
+
+    for (state_code, seat_no, name_en), entry in seats.items():
+        parts = entry["parts"]
+        if len(parts) > 1:
+            multipart += 1
+        geom, was_rep = normalise_polygon(unary_union(parts) if len(parts) > 1 else parts[0])
         if was_rep:
             repaired += 1
+        resolved = entry["resolved"]
 
-        keys.append(f"{resolved.state_code}:ac:2008:{seat_no}:{slug(name_en)}")
+        keys.append(f"{state_code}:ac:2008:{seat_no}:{slug(name_en)}")
         rows.append(
             {
-                "state_code": resolved.state_code,
+                "state_code": state_code,
                 "unit_type": "ac",
                 "name_en": name_en,
                 "name_local": None,
-                "aliases": aliases,
+                "aliases": entry["aliases"],
                 "seat_no": seat_no,
-                "reservation": res,
+                "reservation": entry["reservation"],
                 "valid_from": AC_2008_EFFECTIVE,
                 "valid_to": None,
                 "is_draft": False,
@@ -121,11 +173,12 @@ def ingest_national_ac() -> tuple[int, int, list[dict[str, Any]]]:
                 "licence": "CC BY 4.0",
                 "event_id": None,
                 "official_codes": {
-                    **state_attributes(resolved, upstream_code),
+                    **state_attributes(resolved, entry["upstream_code"]),
                     "eci_ac_no": seat_no,
-                    "eci_pc_no": rec.get("PC_NO"),
-                    "eci_pc_id": rec.get("PC_ID"),
-                    "dist_name": rec.get("DIST_NAME"),
+                    "eci_pc_no": entry["pc_no"],
+                    "eci_pc_id": entry["pc_id"],
+                    "dist_name": "; ".join(sorted(entry["dist_names"])) or None,
+                    "source_parts": len(parts),
                 },
                 "geometry": to_wkb(geom),
             }
@@ -133,7 +186,98 @@ def ingest_national_ac() -> tuple[int, int, list[dict[str, Any]]]:
 
     _finalise(rows, keys)
     write_geoparquet(rows, ROOT / "boundaries" / "in" / "in_ac_2008.parquet")
-    return len(rows), repaired, _conflict_rows(resolved_all, "in-ac-2008")
+    unassigned_n = _write_unassigned(unassigned)
+    report = _edition_report(rows, multipart, unassigned_n)
+    return len(rows), repaired, _conflict_rows(resolved_all, "in-ac-2008"), report
+
+
+def _write_unassigned(features: list[dict[str, Any]]) -> int:
+    """Write non-constituency AC-file features to their own layer."""
+    if not features:
+        return 0
+    # Order by state then descending area so entity keys do not depend on row order.
+    features.sort(key=lambda f: (f["resolved"].state_code, -f["geometry"].area))
+    rows: list[dict[str, Any]] = []
+    keys: list[str] = []
+    per_state: Counter[str] = Counter()
+
+    for feat in features:
+        resolved = feat["resolved"]
+        per_state[resolved.state_code] += 1
+        ordinal = per_state[resolved.state_code]
+        dist = feat["dist_name"]
+        label = f"Unassigned area {ordinal}, {resolved.name_en}"
+        if dist:
+            label = f"Unassigned area {ordinal}, {dist.title()}, {resolved.name_en}"
+        geom, _ = normalise_polygon(feat["geometry"])
+
+        keys.append(f"{resolved.state_code}:unassigned_area:2008:{slug(dist)}:{ordinal}")
+        rows.append(
+            {
+                "state_code": resolved.state_code,
+                "unit_type": "unassigned_area",
+                "name_en": label,
+                "name_local": None,
+                "aliases": [],
+                "seat_no": None,
+                "reservation": "NA",
+                "valid_from": AC_2008_EFFECTIVE,
+                "valid_to": None,
+                "is_draft": False,
+                "method": "official_vector",
+                "grade": "C",
+                "source_id": "datameet-maps-in-ac-2008",
+                "licence": "CC BY 4.0",
+                "event_id": None,
+                "official_codes": {
+                    **state_attributes(resolved, feat["upstream_code"]),
+                    "dist_name": dist or None,
+                    "upstream_ac_no": 0,
+                    "note": (
+                        "AC_NO 0 with blank AC_NAME in the source shapefile: area not "
+                        "assigned to any constituency, not a constituency itself"
+                    ),
+                },
+                "geometry": to_wkb(geom),
+            }
+        )
+
+    _finalise(rows, keys)
+    write_geoparquet(rows, ROOT / "boundaries" / "in" / "in_ac_2008_unassigned.parquet")
+    return len(rows)
+
+
+def _edition_report(
+    rows: list[dict[str, Any]], multipart: int, unassigned_n: int
+) -> dict[str, Any]:
+    """Compare per-state seat counts with the 2008 order and report shortfalls."""
+    expected_spec = json.loads(
+        (ROOT / "schema" / "v0" / "ac_2008_expected.json").read_text(encoding="utf-8")
+    )
+    expected: dict[str, int] = expected_spec["states"]
+    actual = Counter(r["state_code"] for r in rows)
+
+    per_state = []
+    for code in sorted(set(expected) | set(actual)):
+        exp = expected.get(code)
+        got = actual.get(code, 0)
+        per_state.append(
+            {
+                "state_code": code,
+                "expected": exp,
+                "present": got,
+                "delta": None if exp is None else got - exp,
+            }
+        )
+    return {
+        "layer_id": "in-ac-2008",
+        "expected_total": expected_spec["total"],
+        "present_total": len(rows),
+        "expected_status": expected_spec["status"],
+        "multipart_seats_dissolved": multipart,
+        "unassigned_features": unassigned_n,
+        "per_state": per_state,
+    }
 
 
 def ingest_national_pc() -> tuple[int, int, list[dict[str, Any]]]:
@@ -148,7 +292,9 @@ def ingest_national_pc() -> tuple[int, int, list[dict[str, Any]]]:
         props = feat["properties"]
         upstream_code = str(props.get("st_code", "")).strip()
         resolved = resolve_state(
-            props.get("st_name"), census_code=upstream_code, on_date=AC_2008_EFFECTIVE
+            props.get("st_name"),
+            census_code=upstream_code,
+            on_date=PC_STATE_ATTRIBUTION_DATE,
         )
         resolved_all.append(resolved)
         seat_no = int(props.get("pc_no") or 0)
@@ -179,6 +325,7 @@ def ingest_national_pc() -> tuple[int, int, list[dict[str, Any]]]:
                 "event_id": None,
                 "official_codes": {
                     **state_attributes(resolved, upstream_code),
+                    "state_attribution_as_of": PC_STATE_ATTRIBUTION_DATE.isoformat(),
                     "eci_pc_no": seat_no,
                     "eci_pc_id": props.get("pc_id"),
                     "wikidata_qid": props.get("wikidata_qid"),
@@ -205,9 +352,7 @@ def ingest_national_districts(
     for sr in sf.iterShapeRecords():
         rec = sr.record.as_dict()
         upstream_code = str(rec.get("ST_CEN_CD", "")).strip()
-        resolved = resolve_state(
-            rec.get("ST_NM"), census_code=upstream_code, on_date=valid_from
-        )
+        resolved = resolve_state(rec.get("ST_NM"), census_code=upstream_code, on_date=valid_from)
         resolved_all.append(resolved)
         dt_code = str(rec.get("DT_CEN_CD", "")).strip().zfill(2)
         dist_name = str(rec.get("DISTRICT") or "").strip()
@@ -258,10 +403,13 @@ def _finalise(rows: list[dict[str, Any]], keys: list[str]) -> None:
 
 def main() -> None:
     ensure_raw_files()
-    conflicts: list[dict[str, Any]] = []
 
-    ac_n, ac_r, ac_c = ingest_national_ac()
-    print(f"Wrote IN AC 2008: {ac_n} features ({ac_r} repaired)")
+    ac_n, ac_r, ac_c, ac_report = ingest_national_ac()
+    print(
+        f"Wrote IN AC 2008: {ac_n} seats ({ac_r} repaired, "
+        f"{ac_report['multipart_seats_dissolved']} multi-part seats dissolved, "
+        f"{ac_report['unassigned_features']} non-constituency features split out)"
+    )
     pc_n, pc_r, pc_c = ingest_national_pc()
     print(f"Wrote IN PC 2008: {pc_n} features ({pc_r} repaired)")
     d01_n, d01_r, d01_c = ingest_national_districts("2001", date(2001, 3, 1), date(2011, 3, 1))
@@ -270,10 +418,23 @@ def main() -> None:
     print(f"Wrote IN District 2011: {d11_n} features ({d11_r} repaired)")
 
     conflicts = ac_c + pc_c + d01_c + d11_c
-    out = ROOT / "boundaries" / "in" / "state_conflicts.json"
-    out.write_text(json.dumps(conflicts, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "boundaries" / "in" / "state_conflicts.json").write_text(
+        json.dumps(conflicts, indent=2) + "\n", encoding="utf-8"
+    )
+    (ROOT / "boundaries" / "in" / "ac_edition_report.json").write_text(
+        json.dumps(ac_report, indent=2) + "\n", encoding="utf-8"
+    )
+
+    shortfalls = [s for s in ac_report["per_state"] if s["delta"] not in (None, 0)]
+    print(
+        f"\nAC seats present {ac_report['present_total']} vs "
+        f"{ac_report['expected_total']} in the 2008 order "
+        f"({ac_report['expected_status']} reference)"
+    )
+    for s in shortfalls:
+        print(f"  {s['state_code']}: {s['present']} of {s['expected']} ({s['delta']:+d})")
     if conflicts:
-        print(f"\n{len(conflicts)} flagged state resolution(s) -> {out.relative_to(ROOT)}:")
+        print(f"\n{len(conflicts)} flagged state resolution(s):")
         for c in conflicts:
             flags = ", ".join(
                 f for f, on in (("date", c["date_conflict"]), ("code", c["code_conflict"])) if on

@@ -6,13 +6,5 @@
     "date_conflict": false,
     "code_conflict": true,
     "features": 25
-  },
-  {
-    "layer_id": "in-pc-2008",
-    "state_code": "TG",
-    "upstream_name": "Telangana",
-    "date_conflict": true,
-    "code_conflict": false,
-    "features": 17
   }
 ]

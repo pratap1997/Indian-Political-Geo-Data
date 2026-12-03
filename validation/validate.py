@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -227,6 +228,79 @@ def validate_boundaries(
     return geoparquet_checked
 
 
+def validate_ac_edition(errors: list[str]) -> None:
+    """Gate the AC layer against the 2008 order rather than against its own row count.
+
+    A constituency layer must never hold two rows for one seat, and must never
+    claim more seats than the legal order allows. Falling short is a documented
+    gap, not an error: the coverage dashboard reports it.
+    """
+    spec_path = ROOT / "schema" / "v0" / "ac_2008_expected.json"
+    if not spec_path.exists():
+        return
+    expected: dict[str, int] = json.loads(spec_path.read_text(encoding="utf-8"))["states"]
+
+    # Applies to every AC layer, pilot layers included, so a state whose seats
+    # arrive as multi-part features cannot pass unnoticed.
+    for ac_path in sorted(ROOT.glob("boundaries/*/*.parquet")):
+        table = pq.read_table(ac_path)
+        if "unit_type" not in table.column_names:
+            continue
+        if set(table["unit_type"].to_pylist()) != {"ac"}:
+            continue
+        _check_ac_layer(ac_path, table, expected, errors)
+
+
+def _check_ac_layer(ac_path: Path, table: Any, expected: dict[str, int], errors: list[str]) -> None:
+    """Duplicate-seat, zero-seat and over-legal-count checks for one AC layer."""
+    states = table["state_code"].to_pylist()
+    seats = table["seat_no"].to_pylist()
+
+    pairs = Counter(zip(states, seats))
+    duplicates = sorted(pair for pair, n in pairs.items() if n > 1)
+    if duplicates:
+        errors.append(
+            f"{ac_path}: {len(duplicates)} duplicate (state_code, seat_no) pair(s), "
+            f"first few {duplicates[:5]} - multi-part seats must be dissolved"
+        )
+
+    zero_seats = sum(1 for s in seats if not s)
+    if zero_seats:
+        errors.append(
+            f"{ac_path}: {zero_seats} row(s) with seat_no 0 - non-constituency areas "
+            f"belong in the unassigned_area layer"
+        )
+
+    present = Counter(states)
+    for code, count in sorted(present.items()):
+        allowed = expected.get(code)
+        if allowed is None:
+            errors.append(
+                f"{ac_path}: {code} has {count} seats but no entry in "
+                f"{spec_path.name} - either it has no assembly under this edition "
+                f"or the reference table is incomplete"
+            )
+        elif count > allowed:
+            errors.append(
+                f"{ac_path}: {code} has {count} seats, more than the {allowed} in the "
+                f"2008 order"
+            )
+
+
+def validate_manifest_counts(errors: list[str]) -> None:
+    """A layer's expected_count may not exceed a legal_count it declares."""
+    for path in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for layer in data.get("layers", []):
+            legal = layer.get("legal_count")
+            expected = layer.get("expected_count")
+            if legal is not None and expected is not None and expected > legal:
+                errors.append(
+                    f"{path} [{layer.get('layer_id')}]: expected_count {expected} "
+                    f"exceeds legal_count {legal}"
+                )
+
+
 def main() -> int:
     """Run all validation gates and print a summary."""
     vocab = load_vocabularies()
@@ -235,6 +309,8 @@ def main() -> int:
     known_sources = validate_sources(vocab, errors)
     validate_events(vocab, known_sources, errors)
     geoparquet_checked = validate_boundaries(vocab, known_sources, errors)
+    validate_ac_edition(errors)
+    validate_manifest_counts(errors)
 
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):")
