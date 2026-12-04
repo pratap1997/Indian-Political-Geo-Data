@@ -11,3 +11,8 @@ data/exports/
 Thumbs.db
 data/polling/
 village/
+
+# Village layers are rebuilt from the published source rather than committed:
+# together they exceed what a git repository should carry, and one is already
+# 92 MB against GitHub's 100 MB limit. Their manifests hold the checksums.
+boundaries/*/*_village_soi.parquet

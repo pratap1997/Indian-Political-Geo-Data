@@ -357,6 +357,62 @@ def ingest_state(state: str, valid_from: date, do_fetch: bool) -> dict[str, Any]
     return report
 
 
+
+def sha256(path: Path) -> str:
+    """Streamed digest: these files reach 120 MB."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify() -> int:
+    """Check every untracked village layer against the checksums in its manifest.
+
+    Two different checks, because they mean different things. The source
+    archive's digest is the reproducibility anchor: if it matches, the input is
+    exactly what was ingested. The built layer's digest is only a fingerprint of
+    one build - repaired geometry depends on the GEOS version, so a correct
+    rebuild on another machine can differ byte for byte. A source mismatch is an
+    error; a build mismatch is reported and is not.
+    """
+    import yaml
+
+    problems = 0
+    for manifest in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
+        data = yaml.safe_load(manifest.read_text(encoding="utf-8")) or {}
+        for layer in data.get("layers", []):
+            if layer.get("tracked", True):
+                continue
+            lid = layer["layer_id"]
+            built = ROOT / layer["file"]
+            archive = RAW / (layer.get("source_archive") or "")
+            if archive.name and archive.exists() and layer.get("source_sha256"):
+                got = sha256(archive)
+                if got == layer["source_sha256"]:
+                    print(f"  {lid}: source archive matches")
+                else:
+                    print(f"  {lid}: SOURCE MISMATCH - {archive.name} is not the file "
+                          f"that was ingested")
+                    problems += 1
+            elif archive.name:
+                print(f"  {lid}: source archive not downloaded ({archive.name})")
+            if not built.exists():
+                print(f"  {lid}: not built; run: {layer.get('rebuild')}")
+                continue
+            if layer.get("build_sha256"):
+                got = sha256(built)
+                if got == layer["build_sha256"]:
+                    print(f"  {lid}: built layer matches the recorded build")
+                else:
+                    print(f"  {lid}: built layer differs from the recorded build "
+                          f"(expected with a different GEOS/pyarrow build, not an error)")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("states", nargs="*", help="registry names or codes; omit to list")
@@ -364,7 +420,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--valid-from", default="2011-03-01",
                     help="vintage; unpublished upstream, so stated explicitly")
     ap.add_argument("--list", action="store_true", help="list what the portal offers")
+    ap.add_argument("--verify", action="store_true",
+                    help="check built layers against the checksums in their manifests")
     args = ap.parse_args(argv)
+
+    if args.verify:
+        return verify()
 
     if args.list or not args.states:
         for res in list_resources():

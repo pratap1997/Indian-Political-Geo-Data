@@ -155,3 +155,49 @@ class TestPropertyHandling(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestUntrackedLayerContract(unittest.TestCase):
+    """A layer kept out of git must carry everything needed to rebuild it.
+
+    The village layers are too large to commit - Uttar Pradesh alone is 92 MB
+    against GitHub's 100 MB limit - so they are rebuilt from the published
+    source. That is only acceptable if the manifest says exactly how, and
+    against what. These tests are the contract.
+    """
+
+    def manifests(self):
+        import yaml
+
+        for path in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            for layer in data.get("layers", []):
+                yield path, layer
+
+    def test_village_layers_are_untracked(self) -> None:
+        found = 0
+        for _, layer in self.manifests():
+            if layer.get("unit_type") == "village":
+                found += 1
+                self.assertIs(layer.get("tracked"), False, layer["layer_id"])
+        self.assertGreaterEqual(found, 3)
+
+    def test_untracked_layers_declare_how_to_rebuild(self) -> None:
+        for path, layer in self.manifests():
+            if layer.get("tracked", True):
+                continue
+            lid = layer["layer_id"]
+            self.assertTrue(layer.get("rebuild"), f"{lid}: no rebuild command")
+            self.assertTrue(layer.get("source_sha256"), f"{lid}: no source_sha256")
+            self.assertTrue(layer.get("source_archive"), f"{lid}: no source_archive")
+            self.assertTrue(layer.get("build_sha256"), f"{lid}: no build_sha256")
+
+    def test_untracked_layers_are_gitignored(self) -> None:
+        ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        self.assertIn("boundaries/*/*_village_soi.parquet", ignore)
+
+    def test_rebuild_command_names_the_right_pipeline(self) -> None:
+        for _, layer in self.manifests():
+            if layer.get("tracked", True):
+                continue
+            self.assertIn("pipelines.ingest_nwic_villages", layer["rebuild"])

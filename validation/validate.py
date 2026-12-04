@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -184,13 +185,24 @@ def validate_geoparquet(
 
 def validate_boundaries(
     vocab: dict[str, Any], known_sources: set[str], errors: list[str]
-) -> int:
-    """Validate all boundaries/*/manifest.yaml files and return verified GeoParquet count."""
+) -> tuple[int, list[str], list[str]]:
+    """Validate every boundaries/*/manifest.yaml.
+
+    Returns (geoparquet_checked, not_built, checksum_drift).
+
+    Some layers are too large to commit and are rebuilt from the published
+    source instead; their manifests carry `tracked: false` with the checksums
+    needed to verify a rebuild. For those, an absent file is the normal state,
+    not an error - but an absent file that is NOT declared untracked still is,
+    so a layer cannot go missing silently.
+    """
     valid_units = set(vocab["unit_types"])
     tables_spec = json.loads(TABLES_PATH.read_text(encoding="utf-8"))
     bv_spec = next(t for t in tables_spec["tables"] if t["name"] == "boundary_version")
     required_cols = bv_spec["required_columns"]
     geoparquet_checked = 0
+    not_built: list[str] = []
+    checksum_drift: list[str] = []
 
     for path in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -219,13 +231,44 @@ def validate_boundaries(
             rel_file = layer.get("file")
             if rel_file:
                 geom_path = ROOT / rel_file
+                tracked = layer.get("tracked", True)
                 if not geom_path.exists():
-                    errors.append(f"{path} [{lid}]: referenced file not found: {rel_file}")
+                    if tracked:
+                        errors.append(
+                            f"{path} [{lid}]: referenced file not found: {rel_file}"
+                        )
+                    else:
+                        if not layer.get("rebuild"):
+                            errors.append(
+                                f"{path} [{lid}]: tracked: false but no 'rebuild' "
+                                f"command, so the layer cannot be reproduced"
+                            )
+                        if not layer.get("source_sha256"):
+                            errors.append(
+                                f"{path} [{lid}]: tracked: false but no "
+                                f"'source_sha256', so a rebuild cannot be checked "
+                                f"against the source it came from"
+                            )
+                        not_built.append(lid)
                 else:
                     validate_geoparquet(geom_path, layer, vocab, required_cols, errors)
                     geoparquet_checked += 1
+                    expected = layer.get("build_sha256")
+                    if expected and _sha256(geom_path) != expected:
+                        # Not an error: repaired geometry depends on the GEOS
+                        # build, so a rebuild elsewhere can differ byte for byte
+                        # while being correct. Reported so it is never silent.
+                        checksum_drift.append(lid)
 
-    return geoparquet_checked
+    return geoparquet_checked, not_built, checksum_drift
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def validate_ac_edition(errors: list[str]) -> None:
@@ -517,7 +560,9 @@ def main() -> int:
 
     known_sources = validate_sources(vocab, errors)
     validate_events(vocab, known_sources, errors)
-    geoparquet_checked = validate_boundaries(vocab, known_sources, errors)
+    geoparquet_checked, not_built, drift = validate_boundaries(
+        vocab, known_sources, errors
+    )
     validate_ac_edition(errors)
     validate_manifest_counts(errors)
     validate_ac_renumbering(errors)
@@ -536,6 +581,20 @@ def main() -> int:
         f"{geoparquet_checked} GeoParquet layer(s) verified against "
         f"{len(registry_codes())} registry state/UT codes."
     )
+    if not_built:
+        print(
+            f"  {len(not_built)} layer(s) not built locally and rebuilt on demand: "
+            f"{', '.join(sorted(not_built))}"
+        )
+        print("  Run the 'rebuild' command in each manifest entry to materialise them.")
+    if drift:
+        # Worth saying out loud rather than hiding: geometry repair depends on
+        # the GEOS build, so a correct rebuild can still differ byte for byte.
+        print(
+            f"  {len(drift)} layer(s) differ from the recorded build_sha256: "
+            f"{', '.join(sorted(drift))}"
+        )
+        print("  Expected across differing GEOS/pyarrow builds; check if unexpected.")
     return 0
 
 

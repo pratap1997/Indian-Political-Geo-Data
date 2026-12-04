@@ -8,6 +8,12 @@ layers:
     expected_count: 18100
     source_id: nwic-soi-village-boundaries
     file: boundaries/ap/ap_village_soi.parquet
+    tracked: false
+    size_mb: 20.0
+    source_archive: vb_soi_ap_geojson.zip
+    source_sha256: ed6800c3993ed7c5ccfae39cbb89a2280bd209bd4bda3e3b08f3dd34a8151df8
+    build_sha256: d2b91452d1faade00ea443fa57c8addf49c24a3400c5975750b6ea9c6ec239f4
+    rebuild: python -m pipelines.ingest_nwic_villages "Andhra Pradesh" --fetch
     status: verified
     notes: >-
       Survey of India village boundaries for Andhra Pradesh, 18,100 polygons

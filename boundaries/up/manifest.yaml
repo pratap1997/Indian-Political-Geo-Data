@@ -68,6 +68,12 @@ layers:
     expected_count: 107816
     source_id: nwic-soi-village-boundaries
     file: boundaries/up/up_village_soi.parquet
+    tracked: false
+    size_mb: 96.3
+    source_archive: vb_soi_up_geojson.zip
+    source_sha256: 0ea33bfa41638515d4141449a66a249359a38af0f22f16beb532ec4ee8b8a7f3
+    build_sha256: fc90e555a744148dc5e7cce1570a2b1df931763eeb621b76bdeef48815a4f1df
+    rebuild: python -m pipelines.ingest_nwic_villages "Uttar Pradesh" --fetch
     status: verified
     notes: >-
       Survey of India village boundaries for Uttar Pradesh: 107,816 polygons
