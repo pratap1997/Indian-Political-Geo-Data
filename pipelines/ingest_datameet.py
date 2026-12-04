@@ -12,7 +12,6 @@ from typing import Any
 
 import pyarrow as pa
 import pyarrow.parquet as pq
-import requests
 import shapefile
 from shapely import make_valid, to_wkb
 from shapely.errors import GEOSException
@@ -39,34 +38,23 @@ DATAMEET_FILES = {
     "2011_Dist.prj": "https://raw.githubusercontent.com/datameet/maps/master/Districts/Census_2011/2011_Dist.prj",
 }
 
-WGS84_PROJJSON = {
-    "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
-    "type": "GeographicCRS",
-    "name": "WGS 84",
-    "datum": {
-        "type": "GeodeticReferenceFrame",
-        "name": "World Geodetic System 1984",
-        "ellipsoid": {
-            "name": "WGS 84",
-            "semi_major_axis": 6378137,
-            "inverse_flattening": 298.257223563,
-        },
-    },
-    "coordinate_system": {
-        "subtype": "ellipsoidal",
-        "axis": [
-            {"name": "Geodetic latitude", "abbreviation": "Lat", "direction": "north", "unit": "degree"},
-            {"name": "Geodetic longitude", "abbreviation": "Lon", "direction": "east", "unit": "degree"},
-        ],
-    },
-    "id": {"authority": "EPSG", "code": 4326},
-}
+# Defined in pipelines/crs.py and re-exported here so existing imports keep
+# working. It moved because this module imports requests, which CI does not
+# install, so importing the constant from here broke every pipeline that
+# needed it.
+from pipelines.crs import WGS84_PROJJSON  # noqa: E402
 
 RES_PATTERN = re.compile(r"\s*\((SC|ST)\)\s*$", re.IGNORECASE)
 
 
 def ensure_raw_files() -> dict[str, str]:
     """Download DataMeet raw files if absent and return SHA-256 checksums."""
+    # Imported here rather than at module level: this is the only function that
+    # needs the network, and a top-level import made the whole module - and the
+    # CRS constant that used to live in it - unimportable wherever requests is
+    # not installed, which is how CI broke.
+    import requests
+
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     checksums: dict[str, str] = {}
     for name, url in DATAMEET_FILES.items():

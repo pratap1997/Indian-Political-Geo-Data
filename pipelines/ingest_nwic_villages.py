@@ -64,6 +64,7 @@ from typing import Any, Iterable
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from pipelines.crs import WGS84_PROJJSON
 from pipelines.states import UnknownStateError, resolve_state
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -298,8 +299,6 @@ def build_rows(
 
 
 def write_layer(rows: list[dict[str, Any]], path: Path) -> None:
-    from pipelines.ingest_datameet import WGS84_PROJJSON
-
     path.parent.mkdir(parents=True, exist_ok=True)
     table = pa.table(
         {f.name: pa.array([r[f.name] for r in rows], f.type) for f in SCHEMA},

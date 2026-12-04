@@ -53,7 +53,7 @@ from shapely import to_wkb
 from shapely.geometry import shape
 from shapely.validation import make_valid
 
-from pipelines.ingest_datameet import WGS84_PROJJSON
+from pipelines.crs import WGS84_PROJJSON
 from pipelines.states import UnknownStateError, resolve_state
 
 ROOT = Path(__file__).resolve().parent.parent
