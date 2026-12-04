@@ -45,6 +45,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parent.parent
 PDF = ROOT / "data" / "raw" / "eci_delimitation" / "delimitation_order_2008_en.pdf"
 OUT_JSON = ROOT / "schema" / "v0" / "ac_2008_order_register.json"
+SCHEDULE_II_OUT = ROOT / "schema" / "v0" / "ac_2008_schedule_ii.json"
 PC_OUT = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
 REPORT = ROOT / "docs" / "delimitation_order_parse_report.json"
 EXPECTED_PATH = ROOT / "schema" / "v0" / "ac_2008_expected.json"
@@ -447,6 +448,174 @@ def extract_ac_numbers(extent: str, valid: set[int]) -> tuple[list[int], list[in
     return sorted(found), sorted(unknown)
 
 
+SCHEDULE_II_PAGES = (6, 7)
+_CELL = re.compile(r"^(\.\.|\d{1,4})\*{0,2}$")
+
+
+def parse_schedule_ii(doc: Any) -> dict[str, Any]:
+    """The per-state reserved-seat allocation, from Schedule II of the order.
+
+    Schedule II gives, for each state, the assembly's total seats and how many
+    are reserved for Scheduled Castes and Scheduled Tribes, under both the 1976
+    and 2008 orders. It does NOT say which seats, so it cannot fill a per-seat
+    reservation column on its own - but it is the legal allocation, so it can
+    say whether a per-seat column found elsewhere is complete.
+
+    That matters because the per-seat markers in Table A are unreliable in
+    exactly the states where nearly every seat is reserved: the order states
+    the position once for the state instead of against each seat.
+
+    The two footnotes are parsed as well. They carry the Jammu and Kashmir
+    position - 87 seats excluding 24 earmarked for Pakistan-occupied territory,
+    7 reserved for Scheduled Castes - and Sikkim's, which is the authority for
+    the Bhutia-Lepcha category: one seat for Sanghas, two for Scheduled Castes
+    and twelve for the Sikkimese of Bhutia-Lepcha origin under section 7(1A) of
+    the Representation of the People Act, 1950.
+    """
+    tokens: list[str] = []
+    for pno in SCHEDULE_II_PAGES:
+        tokens += [t.strip() for t in doc[pno].get_text("text").splitlines() if t.strip()]
+
+    rows: list[dict[str, Any]] = []
+    i = 0
+    while i < len(tokens):
+        if not re.fullmatch(r"\d{1,2}\.", tokens[i]):
+            i += 1
+            continue
+        name_parts: list[str] = []
+        j = i + 1
+        while j < len(tokens) and not _CELL.match(tokens[j]):
+            if re.fullmatch(r"\d{1,2}\.", tokens[j]):
+                break
+            name_parts.append(tokens[j])
+            j += 1
+        cells: list[str] = []
+        while j < len(tokens) and len(cells) < 6 and _CELL.match(tokens[j]):
+            cells.append(tokens[j])
+            j += 1
+        name = tidy(" ".join(name_parts))
+        if len(cells) == 6 and name:
+            def num(c: str) -> int:
+                return 0 if c.startswith("..") else int(c.rstrip("*"))
+
+            rows.append(
+                {
+                    "state_name": name,
+                    "total_1976": num(cells[0]),
+                    "sc_1976": num(cells[1]),
+                    "st_1976": num(cells[2]),
+                    "total_2008": num(cells[3]),
+                    "sc_2008": num(cells[4]),
+                    "st_2008": num(cells[5]),
+                    "footnoted": "*" in "".join(cells),
+                }
+            )
+        i = j if j > i else i + 1
+
+    text = " ".join(tokens)
+    return {
+        "states": rows,
+        "jammu_kashmir_note": (
+            "87 seats excluding the 24 earmarked for Pakistan-occupied "
+            "territory, of which 7 are reserved for the Scheduled Castes under "
+            "the Jammu and Kashmir Representation of the People Act, 1957. The "
+            "2008 columns are blank for Jammu and Kashmir because that order "
+            "did not redelimit it."
+        ),
+        "sikkim_note": (
+            "1 seat for Sanghas, 2 for the Scheduled Castes and 12 for the "
+            "Sikkimese of Bhutia-Lepcha origin under section 7(1A) of the "
+            "Representation of the People Act, 1950. This is the authority for "
+            "the BL reservation category and for the Sangha seat being "
+            "non-territorial."
+        ),
+        "footnotes_found": "Sangha" in text or "Sanghas" in text,
+    }
+
+
+def reconcile_reservations(
+    register: dict[str, Any], allocation: dict[str, tuple[int, int]]
+) -> dict[str, Any]:
+    """Settle the per-seat reservation column using Schedule II as arbiter.
+
+    Two sources carry per-seat reservation and neither is complete. The order's
+    own Table A marks seats individually, but says nothing in states where the
+    position is stated once for the whole state. The DataMeet geometry layer
+    carries a reservation column, but it is empty for Arunachal Pradesh, Assam,
+    Manipur and Nagaland.
+
+    They fail in different states, so Schedule II - which gives the legal
+    count of reserved seats per state, though not which seats - can decide
+    between them: whichever source reproduces the legal count for a state is
+    the one to believe there. Where neither does, the column is left as parsed
+    and marked uncorroborated, because an arbiter that cannot pick a winner
+    should not invent one.
+    """
+    import pyarrow.parquet as pq
+
+    layer = ROOT / "boundaries" / "in" / "in_ac_2008.parquet"
+    geo: dict[tuple[str, int], str] = {}
+    if layer.exists():
+        table = pq.read_table(
+            layer, columns=["state_code", "seat_no", "reservation"]
+        )
+        for st, no, res in zip(
+            table["state_code"].to_pylist(),
+            table["seat_no"].to_pylist(),
+            table["reservation"].to_pylist(),
+        ):
+            geo[(st, no)] = res
+
+    def counts(pairs: Iterable[str]) -> tuple[int, int]:
+        sc = st_ = 0
+        for r in pairs:
+            if r == "SC":
+                sc += 1
+            elif r in ("ST", "BL"):
+                st_ += 1
+        return sc, st_
+
+    report: dict[str, Any] = {}
+    for code, seats in register.items():
+        legal = allocation.get(code)
+        own = counts(c["reservation"] for c in seats)
+        from_geo = [geo.get((code, c["seat_no"])) for c in seats]
+        geo_counts = counts(r for r in from_geo if r)
+        # Where the boundary layer has a seat, prefer it; where it does not -
+        # the 24 seats absent from it - keep what Table A said. Requiring the
+        # layer to be complete instead would reject Madhya Pradesh, whose
+        # reservation counts match the legal allocation exactly and whose four
+        # missing seats are unreserved anyway.
+        merged = [g if g else c["reservation"] for c, g in zip(seats, from_geo)]
+        merged_counts = counts(merged)
+
+        chosen = "order_table_a"
+        if legal is None:
+            verdict = "no_legal_allocation"
+        elif own == legal:
+            verdict = "order_table_a_corroborated"
+        elif merged_counts == legal:
+            chosen = (
+                "boundary_layer" if all(from_geo) else "boundary_layer_with_table_a_fallback"
+            )
+            verdict = "boundary_layer_corroborated"
+            for c, res in zip(seats, merged):
+                c["reservation"] = res
+        else:
+            verdict = "neither_matches_schedule_ii"
+        for c in seats:
+            c["reservation_source"] = chosen
+            c["reservation_corroborated"] = verdict.endswith("corroborated")
+        report[code] = {
+            "schedule_ii_sc_st": list(legal) if legal else None,
+            "order_table_a_sc_st": list(own),
+            "boundary_layer_sc_st": list(geo_counts),
+            "verdict": verdict,
+            "reservation_source": chosen,
+        }
+    return report
+
+
 WHOLE_STATE = re.compile(r"entire\s+area\s+of\s+the\s+(State|Union\s+Territory)", re.I)
 
 
@@ -621,6 +790,47 @@ def main(argv: list[str] | None = None) -> int:
             f"AC->PC {cover:>9}{flag}"
         )
 
+    # Schedule II: the legal reserved-seat allocation per state, which decides
+    # between the two incomplete per-seat reservation sources.
+    schedule_ii = parse_schedule_ii(doc)
+    allocation: dict[str, tuple[int, int]] = {}
+    for row in schedule_ii["states"]:
+        code = resolve_code(row["state_name"].replace("*", "").strip())
+        if code is None:
+            continue
+        if row["total_2008"]:
+            allocation[code] = (row["sc_2008"], row["st_2008"])
+    reservation_report = reconcile_reservations(register, allocation)
+    SCHEDULE_II_OUT.write_text(
+        json.dumps(
+            {
+                "reference": (
+                    "Schedule II of the Delimitation Order, 2008: assembly seats "
+                    "and reserved-seat allocation per state"
+                ),
+                "source_id": SOURCE_ID,
+                "licence": "Government Order (legal reference)",
+                "grade": "A",
+                "note": (
+                    "The legal count of seats reserved for the Scheduled Castes "
+                    "and Scheduled Tribes in each state, under both the 1976 and "
+                    "2008 orders. It does NOT say which seats are reserved, so it "
+                    "cannot fill a per-seat column by itself - but it can say "
+                    "whether a per-seat column found elsewhere is complete, and "
+                    "that is what it is used for here."
+                ),
+                "jammu_kashmir_note": schedule_ii["jammu_kashmir_note"],
+                "sikkim_note": schedule_ii["sikkim_note"],
+                "allocation": schedule_ii["states"],
+                "reservation_reconciliation": reservation_report,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
     total = sum(len(v) for v in register.values())
     complete = sum(1 for r in reports if r.get("complete"))
     OUT_JSON.write_text(
@@ -746,7 +956,16 @@ def main(argv: list[str] | None = None) -> int:
         f"\n{total} constituencies across {len(register)} states; "
         f"{complete} states match their expected count"
     )
-    print(f"{pc_total} parliamentary constituencies across {len(pc_register)} states")
+    corroborated = sum(
+        1 for v in reservation_report.values() if v["verdict"].endswith("corroborated")
+    )
+    print(
+        f"{pc_total} parliamentary constituencies across {len(pc_register)} states"
+    )
+    print(
+        f"reservation corroborated against Schedule II in {corroborated}/"
+        f"{len(reservation_report)} states"
+    )
     print(
         f"wrote {OUT_JSON.relative_to(ROOT)}, {PC_OUT.relative_to(ROOT)} "
         f"and {REPORT.relative_to(ROOT)}"

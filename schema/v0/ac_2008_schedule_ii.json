@@ -1,0 +1,790 @@
+{
+  "reference": "Schedule II of the Delimitation Order, 2008: assembly seats and reserved-seat allocation per state",
+  "source_id": "eci-delimitation-order-2008",
+  "licence": "Government Order (legal reference)",
+  "grade": "A",
+  "note": "The legal count of seats reserved for the Scheduled Castes and Scheduled Tribes in each state, under both the 1976 and 2008 orders. It does NOT say which seats are reserved, so it cannot fill a per-seat column by itself - but it can say whether a per-seat column found elsewhere is complete, and that is what it is used for here.",
+  "jammu_kashmir_note": "87 seats excluding the 24 earmarked for Pakistan-occupied territory, of which 7 are reserved for the Scheduled Castes under the Jammu and Kashmir Representation of the People Act, 1957. The 2008 columns are blank for Jammu and Kashmir because that order did not redelimit it.",
+  "sikkim_note": "1 seat for Sanghas, 2 for the Scheduled Castes and 12 for the Sikkimese of Bhutia-Lepcha origin under section 7(1A) of the Representation of the People Act, 1950. This is the authority for the BL reservation category and for the Sangha seat being non-territorial.",
+  "allocation": [
+    {
+      "state_name": "Andhra Pradesh",
+      "total_1976": 294,
+      "sc_1976": 39,
+      "st_1976": 15,
+      "total_2008": 294,
+      "sc_2008": 48,
+      "st_2008": 19,
+      "footnoted": false
+    },
+    {
+      "state_name": "Arunachal Pradesh",
+      "total_1976": 60,
+      "sc_1976": 0,
+      "st_1976": 59,
+      "total_2008": 60,
+      "sc_2008": 0,
+      "st_2008": 59,
+      "footnoted": false
+    },
+    {
+      "state_name": "Assam",
+      "total_1976": 126,
+      "sc_1976": 8,
+      "st_1976": 16,
+      "total_2008": 126,
+      "sc_2008": 8,
+      "st_2008": 16,
+      "footnoted": false
+    },
+    {
+      "state_name": "Bihar",
+      "total_1976": 243,
+      "sc_1976": 39,
+      "st_1976": 0,
+      "total_2008": 243,
+      "sc_2008": 38,
+      "st_2008": 2,
+      "footnoted": false
+    },
+    {
+      "state_name": "Chhattisgarh",
+      "total_1976": 90,
+      "sc_1976": 10,
+      "st_1976": 34,
+      "total_2008": 90,
+      "sc_2008": 10,
+      "st_2008": 29,
+      "footnoted": false
+    },
+    {
+      "state_name": "Goa",
+      "total_1976": 40,
+      "sc_1976": 1,
+      "st_1976": 0,
+      "total_2008": 40,
+      "sc_2008": 1,
+      "st_2008": 0,
+      "footnoted": false
+    },
+    {
+      "state_name": "Gujarat",
+      "total_1976": 182,
+      "sc_1976": 13,
+      "st_1976": 26,
+      "total_2008": 182,
+      "sc_2008": 13,
+      "st_2008": 27,
+      "footnoted": false
+    },
+    {
+      "state_name": "Haryana",
+      "total_1976": 90,
+      "sc_1976": 17,
+      "st_1976": 0,
+      "total_2008": 90,
+      "sc_2008": 17,
+      "st_2008": 0,
+      "footnoted": false
+    },
+    {
+      "state_name": "Himachal Pradesh",
+      "total_1976": 68,
+      "sc_1976": 16,
+      "st_1976": 3,
+      "total_2008": 68,
+      "sc_2008": 17,
+      "st_2008": 3,
+      "footnoted": false
+    },
+    {
+      "state_name": "Jammu and Kashmir*",
+      "total_1976": 76,
+      "sc_1976": 6,
+      "st_1976": 0,
+      "total_2008": 0,
+      "sc_2008": 0,
+      "st_2008": 0,
+      "footnoted": false
+    },
+    {
+      "state_name": "Jharkhand",
+      "total_1976": 81,
+      "sc_1976": 9,
+      "st_1976": 28,
+      "total_2008": 81,
+      "sc_2008": 9,
+      "st_2008": 28,
+      "footnoted": false
+    },
+    {
+      "state_name": "Karnataka",
+      "total_1976": 224,
+      "sc_1976": 33,
+      "st_1976": 2,
+      "total_2008": 224,
+      "sc_2008": 36,
+      "st_2008": 15,
+      "footnoted": false
+    },
+    {
+      "state_name": "Kerala",
+      "total_1976": 140,
+      "sc_1976": 13,
+      "st_1976": 1,
+      "total_2008": 140,
+      "sc_2008": 14,
+      "st_2008": 2,
+      "footnoted": false
+    },
+    {
+      "state_name": "Madhya Pradesh",
+      "total_1976": 230,
+      "sc_1976": 34,
+      "st_1976": 41,
+      "total_2008": 230,
+      "sc_2008": 35,
+      "st_2008": 47,
+      "footnoted": false
+    },
+    {
+      "state_name": "Maharashtra",
+      "total_1976": 288,
+      "sc_1976": 18,
+      "st_1976": 22,
+      "total_2008": 288,
+      "sc_2008": 29,
+      "st_2008": 25,
+      "footnoted": false
+    },
+    {
+      "state_name": "Manipur",
+      "total_1976": 60,
+      "sc_1976": 1,
+      "st_1976": 19,
+      "total_2008": 60,
+      "sc_2008": 1,
+      "st_2008": 19,
+      "footnoted": false
+    },
+    {
+      "state_name": "Meghalaya",
+      "total_1976": 60,
+      "sc_1976": 0,
+      "st_1976": 55,
+      "total_2008": 60,
+      "sc_2008": 0,
+      "st_2008": 55,
+      "footnoted": false
+    },
+    {
+      "state_name": "Mizoram",
+      "total_1976": 40,
+      "sc_1976": 0,
+      "st_1976": 39,
+      "total_2008": 40,
+      "sc_2008": 0,
+      "st_2008": 39,
+      "footnoted": false
+    },
+    {
+      "state_name": "Nagaland",
+      "total_1976": 60,
+      "sc_1976": 0,
+      "st_1976": 59,
+      "total_2008": 60,
+      "sc_2008": 0,
+      "st_2008": 59,
+      "footnoted": false
+    },
+    {
+      "state_name": "Orissa",
+      "total_1976": 147,
+      "sc_1976": 22,
+      "st_1976": 34,
+      "total_2008": 147,
+      "sc_2008": 24,
+      "st_2008": 33,
+      "footnoted": false
+    },
+    {
+      "state_name": "Punjab",
+      "total_1976": 117,
+      "sc_1976": 29,
+      "st_1976": 0,
+      "total_2008": 117,
+      "sc_2008": 34,
+      "st_2008": 0,
+      "footnoted": false
+    },
+    {
+      "state_name": "Rajasthan",
+      "total_1976": 200,
+      "sc_1976": 33,
+      "st_1976": 24,
+      "total_2008": 200,
+      "sc_2008": 34,
+      "st_2008": 25,
+      "footnoted": false
+    },
+    {
+      "state_name": "Sikkim",
+      "total_1976": 32,
+      "sc_1976": 2,
+      "st_1976": 12,
+      "total_2008": 32,
+      "sc_2008": 2,
+      "st_2008": 12,
+      "footnoted": true
+    },
+    {
+      "state_name": "Tamil Nadu",
+      "total_1976": 234,
+      "sc_1976": 42,
+      "st_1976": 3,
+      "total_2008": 234,
+      "sc_2008": 44,
+      "st_2008": 2,
+      "footnoted": false
+    },
+    {
+      "state_name": "Tripura",
+      "total_1976": 60,
+      "sc_1976": 7,
+      "st_1976": 20,
+      "total_2008": 60,
+      "sc_2008": 10,
+      "st_2008": 20,
+      "footnoted": false
+    },
+    {
+      "state_name": "Uttarakhand",
+      "total_1976": 70,
+      "sc_1976": 12,
+      "st_1976": 3,
+      "total_2008": 70,
+      "sc_2008": 13,
+      "st_2008": 2,
+      "footnoted": false
+    },
+    {
+      "state_name": "Uttar Pradesh",
+      "total_1976": 403,
+      "sc_1976": 89,
+      "st_1976": 0,
+      "total_2008": 403,
+      "sc_2008": 85,
+      "st_2008": 0,
+      "footnoted": false
+    },
+    {
+      "state_name": "West Bengal",
+      "total_1976": 294,
+      "sc_1976": 59,
+      "st_1976": 17,
+      "total_2008": 294,
+      "sc_2008": 68,
+      "st_2008": 16,
+      "footnoted": false
+    },
+    {
+      "state_name": "Delhi",
+      "total_1976": 70,
+      "sc_1976": 13,
+      "st_1976": 0,
+      "total_2008": 70,
+      "sc_2008": 12,
+      "st_2008": 0,
+      "footnoted": false
+    },
+    {
+      "state_name": "Puducherry",
+      "total_1976": 30,
+      "sc_1976": 5,
+      "st_1976": 0,
+      "total_2008": 30,
+      "sc_2008": 5,
+      "st_2008": 0,
+      "footnoted": false
+    }
+  ],
+  "reservation_reconciliation": {
+    "AP": {
+      "schedule_ii_sc_st": [
+        48,
+        19
+      ],
+      "order_table_a_sc_st": [
+        36,
+        16
+      ],
+      "boundary_layer_sc_st": [
+        47,
+        19
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "AR": {
+      "schedule_ii_sc_st": [
+        0,
+        59
+      ],
+      "order_table_a_sc_st": [
+        0,
+        59
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "AS": {
+      "schedule_ii_sc_st": [
+        8,
+        16
+      ],
+      "order_table_a_sc_st": [
+        8,
+        16
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "BR": {
+      "schedule_ii_sc_st": [
+        38,
+        2
+      ],
+      "order_table_a_sc_st": [
+        37,
+        2
+      ],
+      "boundary_layer_sc_st": [
+        38,
+        2
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer"
+    },
+    "CT": {
+      "schedule_ii_sc_st": [
+        10,
+        29
+      ],
+      "order_table_a_sc_st": [
+        10,
+        20
+      ],
+      "boundary_layer_sc_st": [
+        10,
+        28
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "GA": {
+      "schedule_ii_sc_st": [
+        1,
+        0
+      ],
+      "order_table_a_sc_st": [
+        1,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        1,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "GJ": {
+      "schedule_ii_sc_st": [
+        13,
+        27
+      ],
+      "order_table_a_sc_st": [
+        13,
+        22
+      ],
+      "boundary_layer_sc_st": [
+        11,
+        22
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "HR": {
+      "schedule_ii_sc_st": [
+        17,
+        0
+      ],
+      "order_table_a_sc_st": [
+        17,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        17,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "HP": {
+      "schedule_ii_sc_st": [
+        17,
+        3
+      ],
+      "order_table_a_sc_st": [
+        17,
+        3
+      ],
+      "boundary_layer_sc_st": [
+        16,
+        3
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "JH": {
+      "schedule_ii_sc_st": [
+        9,
+        28
+      ],
+      "order_table_a_sc_st": [
+        8,
+        25
+      ],
+      "boundary_layer_sc_st": [
+        9,
+        28
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer"
+    },
+    "KA": {
+      "schedule_ii_sc_st": [
+        36,
+        15
+      ],
+      "order_table_a_sc_st": [
+        27,
+        15
+      ],
+      "boundary_layer_sc_st": [
+        35,
+        15
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "KL": {
+      "schedule_ii_sc_st": [
+        14,
+        2
+      ],
+      "order_table_a_sc_st": [
+        9,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        14,
+        1
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "MP": {
+      "schedule_ii_sc_st": [
+        35,
+        47
+      ],
+      "order_table_a_sc_st": [
+        32,
+        42
+      ],
+      "boundary_layer_sc_st": [
+        35,
+        47
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer_with_table_a_fallback"
+    },
+    "MH": {
+      "schedule_ii_sc_st": [
+        29,
+        25
+      ],
+      "order_table_a_sc_st": [
+        28,
+        22
+      ],
+      "boundary_layer_sc_st": [
+        28,
+        25
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "MN": {
+      "schedule_ii_sc_st": [
+        1,
+        19
+      ],
+      "order_table_a_sc_st": [
+        1,
+        19
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "ML": {
+      "schedule_ii_sc_st": [
+        0,
+        55
+      ],
+      "order_table_a_sc_st": [
+        0,
+        17
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        54
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "MZ": {
+      "schedule_ii_sc_st": [
+        0,
+        39
+      ],
+      "order_table_a_sc_st": [
+        0,
+        29
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        34
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "NL": {
+      "schedule_ii_sc_st": [
+        0,
+        59
+      ],
+      "order_table_a_sc_st": [
+        0,
+        53
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        0
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "OR": {
+      "schedule_ii_sc_st": [
+        24,
+        33
+      ],
+      "order_table_a_sc_st": [
+        12,
+        8
+      ],
+      "boundary_layer_sc_st": [
+        24,
+        33
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer"
+    },
+    "PB": {
+      "schedule_ii_sc_st": [
+        34,
+        0
+      ],
+      "order_table_a_sc_st": [
+        34,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        32,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "RJ": {
+      "schedule_ii_sc_st": [
+        34,
+        25
+      ],
+      "order_table_a_sc_st": [
+        34,
+        25
+      ],
+      "boundary_layer_sc_st": [
+        34,
+        24
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "SK": {
+      "schedule_ii_sc_st": [
+        2,
+        12
+      ],
+      "order_table_a_sc_st": [
+        1,
+        12
+      ],
+      "boundary_layer_sc_st": [
+        2,
+        12
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer"
+    },
+    "TN": {
+      "schedule_ii_sc_st": [
+        44,
+        2
+      ],
+      "order_table_a_sc_st": [
+        27,
+        2
+      ],
+      "boundary_layer_sc_st": [
+        41,
+        2
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "TR": {
+      "schedule_ii_sc_st": [
+        10,
+        20
+      ],
+      "order_table_a_sc_st": [
+        5,
+        11
+      ],
+      "boundary_layer_sc_st": [
+        10,
+        20
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer"
+    },
+    "UP": {
+      "schedule_ii_sc_st": [
+        85,
+        0
+      ],
+      "order_table_a_sc_st": [
+        79,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        85,
+        0
+      ],
+      "verdict": "boundary_layer_corroborated",
+      "reservation_source": "boundary_layer"
+    },
+    "UK": {
+      "schedule_ii_sc_st": [
+        13,
+        2
+      ],
+      "order_table_a_sc_st": [
+        7,
+        1
+      ],
+      "boundary_layer_sc_st": [
+        12,
+        1
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "WB": {
+      "schedule_ii_sc_st": [
+        68,
+        16
+      ],
+      "order_table_a_sc_st": [
+        29,
+        3
+      ],
+      "boundary_layer_sc_st": [
+        66,
+        16
+      ],
+      "verdict": "neither_matches_schedule_ii",
+      "reservation_source": "order_table_a"
+    },
+    "DL": {
+      "schedule_ii_sc_st": [
+        12,
+        0
+      ],
+      "order_table_a_sc_st": [
+        12,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        12,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "PY": {
+      "schedule_ii_sc_st": [
+        5,
+        0
+      ],
+      "order_table_a_sc_st": [
+        5,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        5,
+        0
+      ],
+      "verdict": "order_table_a_corroborated",
+      "reservation_source": "order_table_a"
+    },
+    "JK": {
+      "schedule_ii_sc_st": null,
+      "order_table_a_sc_st": [
+        7,
+        0
+      ],
+      "boundary_layer_sc_st": [
+        0,
+        0
+      ],
+      "verdict": "no_legal_allocation",
+      "reservation_source": "order_table_a"
+    }
+  }
+}

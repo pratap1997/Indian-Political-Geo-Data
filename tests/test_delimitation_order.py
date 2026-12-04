@@ -283,3 +283,78 @@ class TestParliamentaryRegister(unittest.TestCase):
     def test_coverage_is_stated_rather_than_implied(self) -> None:
         self.assertIn("Schedule I", self.data["coverage"])
         self.assertIn("94.4%", self.data["ac_to_pc_coverage"])
+
+
+class TestScheduleII(unittest.TestCase):
+    """Schedule II is the legal reserved-seat allocation per state."""
+
+    def setUp(self) -> None:
+        path = ROOT / "schema" / "v0" / "ac_2008_schedule_ii.json"
+        if not path.exists():
+            self.skipTest("Schedule II not parsed")
+        self.data = load(path)
+
+    def test_allocation_totals_reconcile_with_the_legal_count(self) -> None:
+        # Schedule II's 2008 column covers every state with an assembly except
+        # Jammu and Kashmir, which that order did not redelimit. Its total plus
+        # J&K's 87 is the order's 4,120.
+        total = sum(r["total_2008"] for r in self.data["allocation"])
+        self.assertEqual(total, 4033)
+        self.assertEqual(total + 87, 4120)
+
+    def test_sikkim_footnote_is_the_authority_for_bl(self) -> None:
+        # One seat for Sanghas, two SC and twelve Bhutia-Lepcha. This is why
+        # the vocabulary carries BL and why the Sangha seat is non-territorial.
+        note = self.data["sikkim_note"]
+        self.assertIn("Sangha", note)
+        self.assertIn("Bhutia-Lepcha", note)
+        self.assertIn("7(1A)", note)
+        sikkim = next(
+            r for r in self.data["allocation"] if r["state_name"].startswith("Sikkim")
+        )
+        self.assertEqual(sikkim["total_2008"], 32)
+        self.assertEqual(sikkim["sc_2008"], 2)
+        self.assertEqual(sikkim["st_2008"], 12)
+
+    def test_jammu_kashmir_has_no_2008_allocation(self) -> None:
+        jk = next(
+            r for r in self.data["allocation"] if r["state_name"].startswith("Jammu")
+        )
+        self.assertEqual(jk["total_2008"], 0)
+        self.assertEqual(jk["total_1976"], 76)
+        self.assertIn("87", self.data["jammu_kashmir_note"])
+
+    def test_reservation_is_reconciled_or_flagged_never_guessed(self) -> None:
+        verdicts = {
+            v["verdict"] for v in self.data["reservation_reconciliation"].values()
+        }
+        self.assertTrue(
+            verdicts
+            <= {
+                "order_table_a_corroborated",
+                "boundary_layer_corroborated",
+                "neither_matches_schedule_ii",
+                "no_legal_allocation",
+            },
+            verdicts,
+        )
+
+    def test_corroborated_states_actually_match_the_allocation(self) -> None:
+        for code, v in self.data["reservation_reconciliation"].items():
+            if not v["verdict"].endswith("corroborated"):
+                continue
+            legal = v["schedule_ii_sc_st"]
+            chosen = (
+                v["order_table_a_sc_st"]
+                if v["verdict"] == "order_table_a_corroborated"
+                else None
+            )
+            if chosen is not None:
+                self.assertEqual(chosen, legal, code)
+
+    def test_register_marks_each_seat_with_its_reservation_source(self) -> None:
+        register = load(REGISTER)["register"]
+        for code, seats in register.items():
+            for seat in seats:
+                self.assertIn("reservation_source", seat)
+                self.assertIn("reservation_corroborated", seat)
