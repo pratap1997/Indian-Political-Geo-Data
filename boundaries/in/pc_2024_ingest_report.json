@@ -1,0 +1,87 @@
+{
+  "reference": "Ingest of the 2024 Lok Sabha and post-delimitation seat maps",
+  "source_id": "shijithpk-2024-maps-supplement",
+  "licence": "Unlicense",
+  "grade": "C",
+  "method": "georeferenced_map",
+  "ingested_on": "2026-12-04",
+  "layers": [
+    {
+      "layer_id": "in-pc-2024",
+      "seats": 543,
+      "unassigned_features": 2,
+      "states": 36,
+      "geometries_repaired": 2,
+      "eci_state_codes": {
+        "AN": "U01",
+        "AP": "S01",
+        "AR": "S02",
+        "AS": "S03",
+        "BR": "S04",
+        "CH": "U02",
+        "CT": "S26",
+        "DH": "U03",
+        "DL": "U05",
+        "GA": "S05",
+        "GJ": "S06",
+        "HP": "S08",
+        "HR": "S07",
+        "JH": "S27",
+        "JK": "U08",
+        "KA": "S10",
+        "KL": "S11",
+        "LA": "U09",
+        "LD": "U06",
+        "MH": "S13",
+        "ML": "S15",
+        "MN": "S14",
+        "MP": "S12",
+        "MZ": "S16",
+        "NL": "S17",
+        "OR": "S18",
+        "PB": "S19",
+        "PY": "U07",
+        "RJ": "S20",
+        "SK": "S21",
+        "TG": "S29",
+        "TN": "S22",
+        "TR": "S23",
+        "UK": "S28",
+        "UP": "S24",
+        "WB": "S25"
+      },
+      "reservation_note": "This source does not publish PC reservation, so every seat carries GEN with official_codes.reservation_known false. It must be filled from the ECI order before the column is relied on."
+    },
+    {
+      "layer_id": "jk-ac-2022",
+      "seats": 90,
+      "unassigned_features": 1,
+      "reservation": {
+        "GEN": 74,
+        "SC": 7,
+        "ST": 9
+      },
+      "geometries_repaired": 1,
+      "corroboration": "74 GEN, 9 ST and 7 SC totalling 90 matches the reserved-seat split of the 2022 delimitation order, which is independent of the geometry and so is a real check on the file rather than a restatement of it."
+    }
+  ],
+  "skipped_files": [
+    {
+      "file": "assam_ls_new_borders.geojson",
+      "reason": "The 14 Assam seats here carry the same unique_ids as the Assam subset of india_ls_seats_543.geojson, so ingesting both would duplicate the same geometry under two entity ids."
+    },
+    {
+      "file": "j_and_k_ls_new_borders.geojson",
+      "reason": "The 5 J&K parliamentary seats and the 999 area are already present in the 543/545 national files, which this ingest reads."
+    },
+    {
+      "file": "ladakh_ls_new_borders.geojson",
+      "reason": "The Ladakh seat and its 999 area are already present in the 543/545 national files."
+    },
+    {
+      "file": "sikkim_assembly_updated.geojson",
+      "reason": "The same 31 territorial Sikkim seats already held in in-ac-2008; it is not a new edition. It did reveal that our own layer records reservation GEN for the 12 Bhutia-Lepcha seats while carrying '(BL)' inside the name instead - corrected separately, against this file as evidence, rather than inside this ingest."
+    }
+  ],
+  "provenance_note": "Built by georeferencing ECI press note no. 23 and state CEO PDFs in QGIS. The author states the files may not be research quality and that international borders will be off, so every row is grade C with method georeferenced_map. This is a usable 2024 national map, not an official vector, and it does not supersede in-pc-2008 for the edition that layer describes."
+}

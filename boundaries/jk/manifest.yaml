@@ -1,0 +1,35 @@
+state_code: JK
+layers:
+  - layer_id: jk-ac-2022
+    unit_type: ac
+    edition: "2022"
+    valid_from: "2022-05-05"
+    valid_to: null
+    expected_count: 90
+    source_id: shijithpk-2024-maps-supplement
+    file: boundaries/jk/jk_ac_2022.parquet
+    status: verified
+    notes: >-
+      The 90 assembly constituencies of the Delimitation Commission for Jammu and
+      Kashmir, 2022, which raised the seat count from 83 and renumbered
+      throughout. The archive previously had no geometry for this edition at all,
+      so schema/v0/ac_renumbering.json marks any J&K roster from 2022-05-05
+      onwards as not linkable; this layer is what that entry was waiting for.
+      Independently corroborated: the file's reservation split is 74 GEN, 9 ST and
+      7 SC, totalling 90, which matches the order's reserved-seat allocation and
+      is a fact about the order rather than about the geometry. Grade C and method
+      georeferenced_map, as for everything from this source.
+
+  - layer_id: jk-ac-2022-unassigned
+    unit_type: unassigned_area
+    edition: "2022"
+    valid_from: "2022-05-05"
+    valid_to: null
+    expected_count: 1
+    source_id: shijithpk-2024-maps-supplement
+    file: boundaries/jk/jk_ac_2022_unassigned.parquet
+    status: verified
+    notes: >-
+      One feature carrying seat_id 9999 with no name and no district: territory
+      beyond the Line of Control, lying inside no constituency of the 2022 order.
+      Split out so jk-ac-2022 holds exactly the 90 seats.

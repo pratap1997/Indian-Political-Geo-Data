@@ -171,15 +171,15 @@ sources:
     publisher: Shijith Kunhitty
     title: 2024 Lok Sabha and post-delimitation J&K / Assam / Sikkim seat maps
     url: https://github.com/shijithpk/2024_maps_supplement
-    retrieved_at: null
-    checksum_sha256: null
+    retrieved_at: "2026-12-04"
+    checksum_sha256: c64a9b4144dc4aec7e9a449c54984651b0f7627ca68e0016451e64f8ebd8f733
     licence: Unlicense
     licence_category: public_domain
     redistributable: true
     layers: [pc, ac]
     edition: "2024"
     expected_grade: C
-    status: pending_ingest
+    status: verified
     notes: >-
       Audited 2026-12-03. Unlicense (public domain). Covers the editions DataMeet is
       missing: Assam 2023 and J&K 2022 delimitation PCs/ACs, Ladakh PC, Sikkim assembly,

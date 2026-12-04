@@ -80,3 +80,46 @@ layers:
     source_id: datameet-districts-in-2011
     file: boundaries/in/in_district_2011.parquet
     status: verified
+
+  - layer_id: in-pc-2024
+    unit_type: pc
+    edition: "2024"
+    valid_from: "2023-08-11"
+    valid_to: null
+    expected_count: 543
+    source_id: shijithpk-2024-maps-supplement
+    file: boundaries/in/in_pc_2024.parquet
+    status: verified
+    notes: >-
+      The parliamentary map as contested in 2024, and the archive's first layer
+      that reflects the J&K Reorganisation Act 2019, the J&K delimitation of 2022
+      and the Assam delimitation of 2023. The difference from in-pc-2008 is
+      visible in the attribution: this layer gives Jammu and Kashmir 5 seats and
+      Ladakh 1, where the 2008 edition gives J&K 6 and Ladakh none because Ladakh
+      was then inside J&K. valid_from is the Assam order's effective date, the
+      most recent of the three changes that produced this map, so it is the date
+      from which the map as a whole is current. Grade C and method
+      georeferenced_map throughout: the source was built by georeferencing ECI
+      press note no. 23 and state CEO PDFs in QGIS, and its author states the
+      files may not be research quality and that international borders will be
+      off. It does not supersede in-pc-2008, which remains the record of its own
+      edition. Reservation is not published by this source: every seat carries
+      GEN with official_codes.reservation_known false, and the column must not be
+      used until it is filled from the ECI order.
+
+  - layer_id: in-pc-2024-unassigned
+    unit_type: unassigned_area
+    edition: "2024"
+    valid_from: "2023-08-11"
+    valid_to: null
+    expected_count: 2
+    source_id: shijithpk-2024-maps-supplement
+    file: boundaries/in/in_pc_2024_unassigned.parquet
+    status: verified
+    notes: >-
+      The two features the source codes 999 and assigns to no parliamentary seat:
+      territory in Jammu and Kashmir and in Ladakh that India claims but does not
+      administer. They are the entire difference between the source's 543- and
+      545-feature files. Kept in their own layer so the seat layer holds only
+      constituencies and the count stays 543, while the territory is still
+      represented rather than silently dropped.

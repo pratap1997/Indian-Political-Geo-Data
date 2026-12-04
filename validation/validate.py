@@ -248,19 +248,52 @@ def validate_ac_edition(errors: list[str]) -> None:
         code: n - non_territorial.get(code, 0) for code, n in spec["states"].items()
     }
 
-    # Applies to every AC layer, pilot layers included, so a state whose seats
-    # arrive as multi-part features cannot pass unnoticed.
+    # Applies to every AC layer of this edition, pilot layers included, so a
+    # state whose seats arrive as multi-part features cannot pass unnoticed.
+    #
+    # Edition matters: the counts above are the 2008 order's. Jammu and Kashmir
+    # went from 83 seats to 90 under the 2022 delimitation, so checking
+    # jk-ac-2022 against the 2008 allocation would report a correct layer as
+    # holding more seats than the law allows. A layer whose valid_from is after
+    # an order that renumbered its state is governed by that order instead, and
+    # has no expectation recorded here yet.
+    renumbering = json.loads(
+        (ROOT / "schema" / "v0" / "ac_renumbering.json").read_text(encoding="utf-8")
+    )
+    superseded: dict[str, date] = {}
+    for entry in renumbering.get("renumbered_after_2008", []):
+        eff = entry.get("effective_date")
+        if eff:
+            superseded[entry["state_code"]] = date.fromisoformat(eff)
+
     for ac_path in sorted(ROOT.glob("boundaries/*/*.parquet")):
         table = pq.read_table(ac_path)
         if "unit_type" not in table.column_names:
             continue
         if set(table["unit_type"].to_pylist()) != {"ac"}:
             continue
+        starts = [d for d in table["valid_from"].to_pylist() if d]
+        layer_start = min(starts) if starts else None
+        layer_states = set(table["state_code"].to_pylist())
+        if layer_start is not None and all(
+            st in superseded and layer_start >= superseded[st] for st in layer_states
+        ):
+            # A post-renumbering edition: duplicate and zero-seat checks still
+            # apply, but not the 2008 allocation.
+            _check_ac_layer(ac_path, table, None, errors)
+            continue
         _check_ac_layer(ac_path, table, expected, errors)
 
 
-def _check_ac_layer(ac_path: Path, table: Any, expected: dict[str, int], errors: list[str]) -> None:
-    """Duplicate-seat, zero-seat and over-legal-count checks for one AC layer."""
+def _check_ac_layer(
+    ac_path: Path, table: Any, expected: dict[str, int] | None, errors: list[str]
+) -> None:
+    """Duplicate-seat, zero-seat and over-legal-count checks for one AC layer.
+
+    `expected` is None for a layer whose edition the 2008 allocation does not
+    govern. The structural checks - no duplicate seat, no seat_no 0 - still run,
+    because those are true of any constituency layer in any edition.
+    """
     states = table["state_code"].to_pylist()
     seats = table["seat_no"].to_pylist()
 
@@ -279,14 +312,17 @@ def _check_ac_layer(ac_path: Path, table: Any, expected: dict[str, int], errors:
             f"belong in the unassigned_area layer"
         )
 
+    if expected is None:
+        return
+
     present = Counter(states)
     for code, count in sorted(present.items()):
         allowed = expected.get(code)
         if allowed is None:
             errors.append(
                 f"{ac_path}: {code} has {count} seats but no entry in "
-                f"{spec_path.name} - either it has no assembly under this edition "
-                f"or the reference table is incomplete"
+                f"schema/v0/ac_2008_expected.json - either it has no assembly "
+                f"under this edition or the reference table is incomplete"
             )
         elif count > allowed:
             errors.append(
