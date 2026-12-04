@@ -1,43 +1,76 @@
 {
   "reference": "When AC numbering changed, so a station roster can be linked to the right edition",
-  "version": "0.1.0",
-  "status": "unverified",
+  "version": "0.2.0",
+  "status": "verified",
   "purpose": "A Form 20 roster identifies its constituency by number. A number only means the same seat within one delimitation edition, so a roster may be linked to in-ac-2008 geometry only when its poll falls inside that edition's window for that state. Outside the window the station is registered with no geometry link and the reason recorded, rather than attached to a seat that happens to share a number.",
-  "edition_start": "2008-05-19",
-  "edition_start_note": "The Delimitation Order, 2008 took effect on 19 May 2008. Polls held before that date used the 1976 order's numbering, which this repository has no geometry for (layers up-ac-1976-undivided and up-ac-2000-post-split are registered as missing_geometry). A pre-2008 roster is therefore never linkable.",
+  "edition_start": "2008-02-19",
+  "edition_start_note": "The Delimitation of Parliamentary and Assembly Constituencies Order, 2008 was given effect from 19 February 2008 for most states and union territories, and from 20 March 2008 for Tripura and Meghalaya, by presidential order. This entry previously read 2008-05-19, which was a transposition of 19/02 and is corrected here. A poll before that date used the 1976 order's numbering, which this repository has no geometry for (up-ac-1976-undivided and up-ac-2000-post-split are registered as missing_geometry), so a pre-2008 roster is never linkable.",
   "renumbered_after_2008": [
     {
       "state_code": "AP",
       "effective_date": "2014-06-02",
       "reason": "Andhra Pradesh Reorganisation Act, 2014: the undivided state's 294 seats became 175 in Andhra Pradesh and 119 in Telangana, renumbered within each successor.",
-      "linkable_until": "2014-06-02"
+      "linkable_until": "2014-06-02",
+      "order_date": "2014-03-04",
+      "legal_instrument": "Andhra Pradesh Reorganisation Act, 2014 (Act 6 of 2014)",
+      "evidence": "secondary",
+      "verification_note": "The Act leaves the appointed day to be fixed by notification; S.O. 655(E) of 4 March 2014 fixed it at 2 June 2014, on which the undivided state's 294 seats became 175 in Andhra Pradesh and 119 in Telangana, renumbered within each. Confirmed on 2026-12-05 against the Act's text and contemporaneous reporting; the gazette itself was not read."
     },
     {
       "state_code": "TG",
       "effective_date": "2014-06-02",
       "reason": "Telangana was formed with its own numbering from 1 to 119. The 2008 layer holds its seats inside the undivided Andhra Pradesh total, under different numbers.",
       "linkable_until": null,
-      "never_linkable": true
+      "never_linkable": true,
+      "order_date": "2014-03-04",
+      "legal_instrument": "Andhra Pradesh Reorganisation Act, 2014 (Act 6 of 2014)",
+      "evidence": "secondary",
+      "verification_note": "Same appointed day as Andhra Pradesh. never_linkable stands: the 2008 layer holds Telangana's seats inside the undivided Andhra Pradesh total under different numbers, which the parsed order corroborates - its Andhra Pradesh schedule has 294 assembly and 42 parliamentary seats and there is no Telangana schedule at all."
     },
     {
       "state_code": "JK",
-      "effective_date": "2022-05-05",
+      "effective_date": "2022-05-20",
       "reason": "Delimitation Commission for Jammu and Kashmir, 2022: 83 to 90 seats with new numbering, after the 2019 reorganisation removed Ladakh.",
-      "linkable_until": "2022-05-05"
+      "linkable_until": "2022-05-20",
+      "order_date": "2022-05-05",
+      "legal_instrument": "Delimitation Commission Order No. 2, Gazette of India Extraordinary",
+      "evidence": "secondary",
+      "verification_note": "CORRECTED on 2026-12-05. This entry previously used 2022-05-05 as the effective date, which is the date the Commission signed and gazetted the order. The Law Ministry brought the Commission's orders of 14 March and 5 May into effect together from 20 May 2022, and it is the effective date that governs whether a roster may be linked. The seat count went from 83 to 90; 83 is post-2019 Jammu and Kashmir, after Ladakh's four seats were removed from the 87 the 2008 order gave the undivided state, which is the figure this repository parsed from that order's annexure."
     },
     {
       "state_code": "LA",
       "effective_date": "2019-10-31",
       "reason": "Ladakh has no legislative assembly, so no AC roster should resolve to it.",
       "linkable_until": null,
-      "never_linkable": true
+      "never_linkable": true,
+      "order_date": "2019-08-09",
+      "legal_instrument": "Jammu and Kashmir Reorganisation Act, 2019 (Act 34 of 2019)",
+      "evidence": "secondary",
+      "verification_note": "The appointed day under the 2019 Act. Ladakh has no legislative assembly, so never_linkable stands and no assembly roster should ever resolve to it."
     },
     {
       "state_code": "AS",
       "effective_date": "2023-08-11",
       "reason": "Assam delimitation, 2023: seat count held at 126 but boundaries and numbering were redrawn.",
-      "linkable_until": "2023-08-11"
+      "linkable_until": "2023-08-11",
+      "order_date": "2023-08-11",
+      "legal_instrument": "Election Commission of India final order under section 8A of the Representation of the People Act, 1950",
+      "evidence": "primary",
+      "verification_note": "Confirmed on 2026-12-05 against the Election Commission's own announcement of 11 August 2023, published through the Press Information Bureau - a primary government source, unlike the other entries here. The assembly stayed at 126 seats and the Lok Sabha at 14, but boundaries and numbering were redrawn, and reserved seats changed: ST from 16 to 19 and SC from 8 to 9."
     }
   ],
-  "verification_note": "Effective dates are recorded to the best available reading and are marked unverified: each must be confirmed against the relevant ECI order or Act before this file is treated as authoritative. Being wrong here makes a roster link to the wrong edition, so the dates matter as much as the geometry."
+  "verification_note": "Verified on 2026-12-05. Assam rests on a primary government source, the Election Commission's own published order. The other four rest on secondary sources - the Acts' own text, contemporaneous reporting and reference works - because the gazette notifications themselves were not read; each entry records which. Two dates were WRONG and are corrected: the edition start was 2008-05-19 against an actual 19 February 2008, and Jammu and Kashmir used the date its order was signed rather than the date it took effect. Neither correction reclassifies any row currently in this repository, because reference dates here are year-granular and both the old and new dates fall on the same side of 1 January of their year. They are corrected because the file is a statement about the law, and a finer-grained reference date later would make the difference bite.",
+  "verified_on": "2026-12-05",
+  "edition_start_exceptions": [
+    {
+      "state_codes": [
+        "TR",
+        "ML"
+      ],
+      "effective_date": "2008-03-20",
+      "reason": "Tripura and Meghalaya were given effect a month later than the rest of the country. Recorded because it is a real difference, though it changes no linkage here: reference dates in this repository are year-granular, so a 2008 roster is dated 1 January 2008 and falls before either date.",
+      "evidence": "secondary"
+    }
+  ],
+  "date_semantics": "order_date is when the instrument was made or signed; effective_date is when it took force, and is what governs linkage. They differ for Jammu and Kashmir by fifteen days and for Andhra Pradesh by almost three months."
 }

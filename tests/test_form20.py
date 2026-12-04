@@ -174,9 +174,11 @@ class TestEditionGuard(unittest.TestCase):
         ok, reason = linkable("GJ", date(2002, 1, 1), self.spec)
         self.assertFalse(ok)
         self.assertEqual(reason, "pre_2008_edition")
-        # The day the 2008 order took effect is inside the window.
-        self.assertTrue(linkable("GJ", date(2008, 5, 19), self.spec)[0])
-        self.assertFalse(linkable("GJ", date(2008, 5, 18), self.spec)[0])
+        # The day the 2008 order took effect is inside the window. That date
+        # was corrected from 2008-05-19 to 2008-02-19 once the order was
+        # verified: the earlier value transposed 19/02.
+        self.assertTrue(linkable("GJ", date(2008, 2, 19), self.spec)[0])
+        self.assertFalse(linkable("GJ", date(2008, 2, 18), self.spec)[0])
 
     def test_states_renumbered_after_2008_stop_being_linkable(self) -> None:
         self.assertTrue(linkable("AP", date(2009, 1, 1), self.spec)[0])
@@ -202,10 +204,27 @@ class TestEditionGuard(unittest.TestCase):
             self.assertIn(entry["state_code"], registry_codes())
             self.assertTrue(entry["reason"].strip())
 
-    def test_spec_is_marked_unverified(self) -> None:
-        # Wrong dates here attach rosters to the wrong edition, so the file must
-        # not claim authority it does not have.
-        self.assertEqual(self.spec["status"], "unverified")
+    def test_spec_is_verified_and_says_how(self) -> None:
+        # Wrong dates here attach rosters to the wrong edition. The file was
+        # carried at "unverified" until each date had been checked against its
+        # instrument; now it must say which rest on a primary source and which
+        # on secondary ones, rather than claiming a uniform authority.
+        self.assertEqual(self.spec["status"], "verified")
+        for entry in self.spec["renumbered_after_2008"]:
+            self.assertIn(entry["evidence"], ("primary", "secondary"))
+            self.assertTrue(entry["verification_note"].strip())
+
+    def test_order_and_effective_dates_are_distinguished(self) -> None:
+        # Jammu and Kashmir's order was signed on 5 May 2022 and took effect on
+        # 20 May. Linkage turns on the latter, and using the former was the bug
+        # this distinction exists to prevent.
+        jk = next(
+            e for e in self.spec["renumbered_after_2008"] if e["state_code"] == "JK"
+        )
+        self.assertEqual(jk["order_date"], "2022-05-05")
+        self.assertEqual(jk["effective_date"], "2022-05-20")
+        self.assertTrue(linkable("JK", date(2022, 5, 19), self.spec)[0])
+        self.assertFalse(linkable("JK", date(2022, 5, 20), self.spec)[0])
 
     def test_a_pre_2008_extract_is_registered_but_unlinked(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

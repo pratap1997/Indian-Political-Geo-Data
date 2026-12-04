@@ -3,7 +3,7 @@ layers:
   - layer_id: jk-ac-2022
     unit_type: ac
     edition: "2022"
-    valid_from: "2022-05-05"
+    valid_from: "2022-05-20"
     valid_to: null
     expected_count: 90
     source_id: shijithpk-2024-maps-supplement
@@ -11,7 +11,9 @@ layers:
     status: verified
     notes: >-
       The 90 assembly constituencies of the Delimitation Commission for Jammu and
-      Kashmir, 2022, which raised the seat count from 83 and renumbered
+      Kashmir, 2022. The order was signed and gazetted on 5 May 2022 but brought
+      into force on 20 May together with the Commission's order of 14 March, and
+      valid_from is the date it took effect, not the date it was signed. It which raised the seat count from 83 and renumbered
       throughout. The archive previously had no geometry for this edition at all,
       so schema/v0/ac_renumbering.json marks any J&K roster from 2022-05-05
       onwards as not linkable; this layer is what that entry was waiting for.
@@ -23,7 +25,7 @@ layers:
   - layer_id: jk-ac-2022-unassigned
     unit_type: unassigned_area
     edition: "2022"
-    valid_from: "2022-05-05"
+    valid_from: "2022-05-20"
     valid_to: null
     expected_count: 1
     source_id: shijithpk-2024-maps-supplement

@@ -115,7 +115,8 @@ class TestProvenanceCannotDrift(unittest.TestCase):
 class TestDates(unittest.TestCase):
     def test_valid_from_matches_the_governing_order(self) -> None:
         self.assertEqual(PC_2024_VALID_FROM, date(2023, 8, 11))
-        self.assertEqual(JK_DELIM, date(2022, 5, 5))
+        # The effective date, not the date the order was signed.
+        self.assertEqual(JK_DELIM, date(2022, 5, 20))
         self.assertEqual(set(_table(JK)["valid_from"].to_pylist()), {JK_DELIM})
         self.assertEqual(set(_table(PC)["valid_from"].to_pylist()), {PC_2024_VALID_FROM})
 

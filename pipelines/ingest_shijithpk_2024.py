@@ -66,7 +66,11 @@ METHOD = "georeferenced_map"
 # The national 2024 map is the product of three separate legal changes, the most
 # recent of which fixes the date from which the map as a whole is current.
 JK_REORG = date(2019, 10, 31)       # J&K Reorganisation Act, 2019
-JK_DELIM = date(2022, 5, 5)         # Delimitation Commission for J&K, 2022
+# Signed and gazetted 5 May 2022, but brought into force on 20 May together
+# with the Commission's order of 14 March. The effective date is what a layer
+# is valid from, and what governs whether a roster may link to it.
+JK_DELIM_ORDER = date(2022, 5, 5)
+JK_DELIM = date(2022, 5, 20)        # Delimitation Commission for J&K, in force
 ASSAM_DELIM = date(2023, 8, 11)     # Assam delimitation, 2023
 PC_2024_VALID_FROM = ASSAM_DELIM
 
@@ -331,6 +335,7 @@ def ingest_jk_ac_2022() -> tuple[list[dict], list[dict], dict[str, Any]]:
                 "JK", "ac", name, seat_no, reservation, JK_DELIM,
                 {
                     "eci_state_code": str(props.get("state_id") or ""),
+                    "order_signed": JK_DELIM_ORDER.isoformat(),
                     "district_en": str(props.get("seat_district_en") or ""),
                     "names_withheld": (
                         "seat_name_hi, seat_district_hi, seat_name_ur and "
