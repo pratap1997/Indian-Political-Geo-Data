@@ -16,3 +16,9 @@ village/
 # together they exceed what a git repository should carry, and one is already
 # 92 MB against GitHub's 100 MB limit. Their manifests hold the checksums.
 boundaries/*/*_village_soi.parquet
+
+# The village-to-parliamentary crosswalk is derived from two things that ARE
+# committed - the village-to-assembly crosswalk and the order's PC register -
+# so it is rebuilt rather than stored:
+#   python -m pipelines.build_village_pc_crosswalk
+boundaries/*/*_crosswalk_village_pc_2008.parquet

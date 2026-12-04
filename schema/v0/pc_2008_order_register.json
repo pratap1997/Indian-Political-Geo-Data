@@ -13,6 +13,7 @@
       {
         "pc_no": 1,
         "name_en": "ADILABAD",
+        "name_raw": "ADILABAD",
         "reservation": "ST",
         "assembly_constituencies": [
           1,
@@ -29,6 +30,7 @@
       {
         "pc_no": 2,
         "name_en": "PEDDAPALLE",
+        "name_raw": "PEDDAPALLE",
         "reservation": "SC",
         "assembly_constituencies": [
           2,
@@ -45,6 +47,7 @@
       {
         "pc_no": 3,
         "name_en": "KARIMNAGAR",
+        "name_raw": "KARIMNAGAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           26,
@@ -61,6 +64,7 @@
       {
         "pc_no": 4,
         "name_en": "NIZAMABAD",
+        "name_raw": "NIZAMABAD",
         "reservation": "GEN",
         "assembly_constituencies": [
           11,
@@ -77,6 +81,7 @@
       {
         "pc_no": 5,
         "name_en": "ZAHIRABAD",
+        "name_raw": "ZAHIRABAD",
         "reservation": "GEN",
         "assembly_constituencies": [
           13,
@@ -93,6 +98,7 @@
       {
         "pc_no": 6,
         "name_en": "MEDAK",
+        "name_raw": "MEDAK",
         "reservation": "GEN",
         "assembly_constituencies": [
           33,
@@ -109,6 +115,7 @@
       {
         "pc_no": 7,
         "name_en": "MALKAJGIRI",
+        "name_raw": "MALKAJGIRI",
         "reservation": "GEN",
         "assembly_constituencies": [
           43,
@@ -125,6 +132,7 @@
       {
         "pc_no": 8,
         "name_en": "SECUNDERABAD",
+        "name_raw": "SECUNDERABAD",
         "reservation": "GEN",
         "assembly_constituencies": [
           57,
@@ -141,6 +149,7 @@
       {
         "pc_no": 9,
         "name_en": "HYDERABAD",
+        "name_raw": "HYDERABAD",
         "reservation": "GEN",
         "assembly_constituencies": [
           58,
@@ -157,6 +166,7 @@
       {
         "pc_no": 10,
         "name_en": "CHEVELLA",
+        "name_raw": "CHEVELLA",
         "reservation": "GEN",
         "assembly_constituencies": [
           50,
@@ -173,6 +183,7 @@
       {
         "pc_no": 11,
         "name_en": "MAHBUBNAGAR",
+        "name_raw": "MAHBUBNAGAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           72,
@@ -193,6 +204,7 @@
       {
         "pc_no": 12,
         "name_en": "NAGARKURNOOL",
+        "name_raw": "NAGARKURNOOL",
         "reservation": "SC",
         "assembly_constituencies": [
           82,
@@ -205,6 +217,7 @@
       {
         "pc_no": 13,
         "name_en": "NALGONDA",
+        "name_raw": "NALGONDA",
         "reservation": "GEN",
         "assembly_constituencies": [
           86,
@@ -221,6 +234,7 @@
       {
         "pc_no": 14,
         "name_en": "BHONGIR",
+        "name_raw": "BHONGIR",
         "reservation": "GEN",
         "assembly_constituencies": [
           48,
@@ -237,6 +251,7 @@
       {
         "pc_no": 15,
         "name_en": "WARANGAL",
+        "name_raw": "WARANGAL",
         "reservation": "SC",
         "assembly_constituencies": [
           99,
@@ -253,6 +268,7 @@
       {
         "pc_no": 16,
         "name_en": "MAHABUBABAD",
+        "name_raw": "MAHABUBABAD",
         "reservation": "ST",
         "assembly_constituencies": [
           101,
@@ -269,6 +285,7 @@
       {
         "pc_no": 17,
         "name_en": "KHAMMAM",
+        "name_raw": "KHAMMAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           112,
@@ -285,6 +302,7 @@
       {
         "pc_no": 18,
         "name_en": "ARAKU",
+        "name_raw": "ARAKU",
         "reservation": "ST",
         "assembly_constituencies": [
           129,
@@ -301,6 +319,7 @@
       {
         "pc_no": 19,
         "name_en": "SRIKAKULAM",
+        "name_raw": "SRIKAKULAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           120,
@@ -317,6 +336,7 @@
       {
         "pc_no": 20,
         "name_en": "VIZIANAGARAM",
+        "name_raw": "VIZIANAGARAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           126,
@@ -333,6 +353,7 @@
       {
         "pc_no": 21,
         "name_en": "VISAKHAPATNAM",
+        "name_raw": "VISAKHAPATNAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           138,
@@ -349,6 +370,7 @@
       {
         "pc_no": 22,
         "name_en": "ANAKAPALLE",
+        "name_raw": "ANAKAPALLE",
         "reservation": "GEN",
         "assembly_constituencies": [
           145,
@@ -365,6 +387,7 @@
       {
         "pc_no": 23,
         "name_en": "KAKINADA",
+        "name_raw": "KAKINADA",
         "reservation": "GEN",
         "assembly_constituencies": [
           154,
@@ -381,6 +404,7 @@
       {
         "pc_no": 24,
         "name_en": "AMALAPURAM",
+        "name_raw": "AMALAPURAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           62,
@@ -397,6 +421,7 @@
       {
         "pc_no": 25,
         "name_en": "RAJAHMUNDRY",
+        "name_raw": "RAJAHMUNDRY",
         "reservation": "GEN",
         "assembly_constituencies": [
           159,
@@ -413,6 +438,7 @@
       {
         "pc_no": 26,
         "name_en": "NARSAPURAM",
+        "name_raw": "NARSAPURAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           175,
@@ -429,6 +455,7 @@
       {
         "pc_no": 27,
         "name_en": "ELURU",
+        "name_raw": "ELURU",
         "reservation": "GEN",
         "assembly_constituencies": [
           182,
@@ -445,6 +472,7 @@
       {
         "pc_no": 28,
         "name_en": "MACHILIPATNAM",
+        "name_raw": "MACHILIPATNAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           190,
@@ -461,6 +489,7 @@
       {
         "pc_no": 29,
         "name_en": "VIJAYAWADA",
+        "name_raw": "VIJAYAWADA",
         "reservation": "GEN",
         "assembly_constituencies": [
           188,
@@ -477,6 +506,7 @@
       {
         "pc_no": 30,
         "name_en": "GUNTUR",
+        "name_raw": "GUNTUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           205,
@@ -493,6 +523,7 @@
       {
         "pc_no": 31,
         "name_en": "NARASARAOPET",
+        "name_raw": "NARASARAOPET",
         "reservation": "GEN",
         "assembly_constituencies": [
           204,
@@ -509,6 +540,7 @@
       {
         "pc_no": 32,
         "name_en": "BAPATLA",
+        "name_raw": "BAPATLA",
         "reservation": "SC",
         "assembly_constituencies": [
           208,
@@ -525,6 +557,7 @@
       {
         "pc_no": 33,
         "name_en": "ONGOLE",
+        "name_raw": "ONGOLE",
         "reservation": "GEN",
         "assembly_constituencies": [
           221,
@@ -541,6 +574,7 @@
       {
         "pc_no": 34,
         "name_en": "NANDYAL",
+        "name_raw": "NANDYAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           253,
@@ -557,6 +591,7 @@
       {
         "pc_no": 35,
         "name_en": "KURNOOL",
+        "name_raw": "KURNOOL",
         "reservation": "GEN",
         "assembly_constituencies": [
           256,
@@ -573,6 +608,7 @@
       {
         "pc_no": 36,
         "name_en": "ANANTAPUR",
+        "name_raw": "ANANTAPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           267,
@@ -589,6 +625,7 @@
       {
         "pc_no": 37,
         "name_en": "HINDUPUR",
+        "name_raw": "HINDUPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           274,
@@ -605,6 +642,7 @@
       {
         "pc_no": 38,
         "name_en": "KADAPA",
+        "name_raw": "KADAPA",
         "reservation": "GEN",
         "assembly_constituencies": [
           243,
@@ -621,6 +659,7 @@
       {
         "pc_no": 39,
         "name_en": "NELLORE",
+        "name_raw": "NELLORE",
         "reservation": "GEN",
         "assembly_constituencies": [
           228,
@@ -637,6 +676,7 @@
       {
         "pc_no": 40,
         "name_en": "TIRUPATI",
+        "name_raw": "TIRUPATI",
         "reservation": "SC",
         "assembly_constituencies": [
           238,
@@ -653,6 +693,7 @@
       {
         "pc_no": 41,
         "name_en": "RAJAMPET",
+        "name_raw": "RAJAMPET",
         "reservation": "GEN",
         "assembly_constituencies": [
           244,
@@ -668,7 +709,8 @@
       },
       {
         "pc_no": 42,
-        "name_en": "CHITTOOR NOTE: -",
+        "name_en": "CHITTOOR",
+        "name_raw": "CHITTOOR",
         "reservation": "GEN",
         "assembly_constituencies": [
           285,
@@ -680,13 +722,14 @@
           294
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(SC) 285-Chandragiri, 289-Nagari, 290-Gangadhara Nellore (SC), 291- Chittoor, 292-Puthalapattu (SC), 293-Palamaner and 294-Kuppam. Any reference in Table A to a CT, OG, Mandal and Villages or other territorial division shall be taken to mean the area comprised within that CT, OG, Mandal and Villages or other territorial division as on the 15th day of February, 2004. Further, any reference in Table – A, to wards in municipal areas shall be taken to mean the areas as defined in the Census of India 2001 Report."
+        "extent": "(SC) 285-Chandragiri, 289-Nagari, 290-Gangadhara Nellore (SC), 291- Chittoor, 292-Puthalapattu (SC), 293-Palamaner and 294-Kuppam."
       }
     ],
     "AR": [
       {
         "pc_no": 1,
-        "name_en": "ARUNACHAL 1-Lumla WEST 5-Kalaktang",
+        "name_en": "ARUNACHAL",
+        "name_raw": "ARUNACHAL 1-Lumla WEST 5-Kalaktang",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
@@ -726,7 +769,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "ARUNAHCAL 34-Tuting-Yingkiong EAST 37-Pasighat",
+        "name_en": "ARUNAHCAL",
+        "name_raw": "ARUNAHCAL 34-Tuting-Yingkiong EAST 37-Pasighat",
         "reservation": "GEN",
         "assembly_constituencies": [
           35,
@@ -756,13 +800,14 @@
           60
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST), 35-Pangin (ST), 36-Nari-Koyu (ST), West (ST), 38-Pasighat East (ST), 39-Mebo (ST), 40-Mariyang-Geku (ST), 41-Anini (ST), 42-Dambuk (ST), 43-Roing (ST), 44-Tezu (ST), 45-Hayuliang (ST), 46-Chowkham (ST), 47- Namsai (ST), 48-Lekang (ST), 49-Bordumsa-Diyum, 50-Miao (ST), 51-Nampong (ST), 52-Changlang South (ST), 53-Changlang North (ST), 54-Namsang (ST), 55-Khonsa East (ST), 56-Khonsa West (ST), 57-Borduria-Bagapani (ST), 58-Kanubari (ST), 59-Longding-Pumao (ST) and 60-Pongchou-Wakka (ST). Note : - Any reference in this Table to a District, Circle, Town, Village or other territorial division shall be taken to mean the area comprised within that District, Circle, 1st Town, Village or other territorial division as on the Day of July, 1989. The above Order for the State of Arunachal Pradesh is as per the details given in Order of the Election Commission of India in persuance of clause (c) of sub- section (4) of Section 14 of the State of Arunachal Pradesh Act, 1986 (69 of 17th 1986), notified in the Central and the State Gazettes on July, 1989."
+        "extent": "(ST), 35-Pangin (ST), 36-Nari-Koyu (ST), West (ST), 38-Pasighat East (ST), 39-Mebo (ST), 40-Mariyang-Geku (ST), 41-Anini (ST), 42-Dambuk (ST), 43-Roing (ST), 44-Tezu (ST), 45-Hayuliang (ST), 46-Chowkham (ST), 47- Namsai (ST), 48-Lekang (ST), 49-Bordumsa-Diyum, 50-Miao (ST), 51-Nampong (ST), 52-Changlang South (ST), 53-Changlang North (ST), 54-Namsang (ST), 55-Khonsa East (ST), 56-Khonsa West (ST), 57-Borduria-Bagapani (ST), 58-Kanubari (ST), 59-Longding-Pumao (ST) and 60-Pongchou-Wakka (ST)."
       }
     ],
     "AS": [
       {
         "pc_no": 1,
-        "name_en": "Karimganj .",
+        "name_en": "Karimganj",
+        "name_raw": "Karimganj .",
         "reservation": "SC",
         "assembly_constituencies": [
           1,
@@ -780,6 +825,7 @@
       {
         "pc_no": 2,
         "name_en": "Silchar",
+        "name_raw": "Silchar",
         "reservation": "GEN",
         "assembly_constituencies": [
           9,
@@ -796,6 +842,7 @@
       {
         "pc_no": 3,
         "name_en": "Autonomous District (ST",
+        "name_raw": "Autonomous District (ST",
         "reservation": "GEN",
         "assembly_constituencies": [
           16,
@@ -810,6 +857,7 @@
       {
         "pc_no": 4,
         "name_en": "Dhubri",
+        "name_raw": "Dhubri",
         "reservation": "GEN",
         "assembly_constituencies": [
           21,
@@ -829,6 +877,7 @@
       {
         "pc_no": 5,
         "name_en": "Kokrajhar",
+        "name_raw": "Kokrajhar",
         "reservation": "ST",
         "assembly_constituencies": [
           28,
@@ -848,6 +897,7 @@
       {
         "pc_no": 6,
         "name_en": "Barpeta",
+        "name_raw": "Barpeta",
         "reservation": "GEN",
         "assembly_constituencies": [
           32,
@@ -867,6 +917,7 @@
       {
         "pc_no": 7,
         "name_en": "Gauhati",
+        "name_raw": "Gauhati",
         "reservation": "GEN",
         "assembly_constituencies": [
           36,
@@ -885,6 +936,7 @@
       {
         "pc_no": 8,
         "name_en": "Mangaldoi",
+        "name_raw": "Mangaldoi",
         "reservation": "GEN",
         "assembly_constituencies": [
           56,
@@ -904,6 +956,7 @@
       {
         "pc_no": 9,
         "name_en": "Tezpur",
+        "name_raw": "Tezpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           71,
@@ -922,6 +975,7 @@
       {
         "pc_no": 10,
         "name_en": "Nawgong",
+        "name_raw": "Nawgong",
         "reservation": "GEN",
         "assembly_constituencies": [
           79,
@@ -944,6 +998,7 @@
       {
         "pc_no": 11,
         "name_en": "Kaliabor",
+        "name_raw": "Kaliabor",
         "reservation": "GEN",
         "assembly_constituencies": [
           93,
@@ -957,7 +1012,8 @@
       },
       {
         "pc_no": 12,
-        "name_en": "Jorhat.",
+        "name_en": "Jorhat",
+        "name_raw": "Jorhat.",
         "reservation": "GEN",
         "assembly_constituencies": [
           98,
@@ -977,6 +1033,7 @@
       {
         "pc_no": 13,
         "name_en": "Dibrugarh",
+        "name_raw": "Dibrugarh",
         "reservation": "GEN",
         "assembly_constituencies": [
           115,
@@ -994,7 +1051,8 @@
       },
       {
         "pc_no": 14,
-        "name_en": "Lakhimpur. Note:—",
+        "name_en": "Lakhimpur",
+        "name_raw": "Lakhimpur.",
         "reservation": "GEN",
         "assembly_constituencies": [
           99,
@@ -1008,13 +1066,14 @@
           126
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "99—Majuli (ST), 110—Naoboicha, 111—Lakhimpur, 112—Dhakuakhana (ST), 113—Dhemaji (ST), 114—Jonai (ST), 121—Chabua, 125—Doom Dooma and 126—Sadiya. Any reference in this Part to a district, sub-division, thana mouza, ward or other territorial division shall be taken to mean the area comprised within that district, sub-division, thana, mouza, ward or other territorial division on the 1st day of August, 1975. The above Order for the State of Assam is as per the details included in the Delimitation of Parliamentary and Assembly Constituencies Order, 1976 for the State of Assam"
+        "extent": "99—Majuli (ST), 110—Naoboicha, 111—Lakhimpur, 112—Dhakuakhana (ST), 113—Dhemaji (ST), 114—Jonai (ST), 121—Chabua, 125—Doom Dooma and 126—Sadiya."
       }
     ],
     "BR": [
       {
         "pc_no": 1,
         "name_en": "Valmiki Nagar",
+        "name_raw": "Valmiki Nagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -1030,6 +1089,7 @@
       {
         "pc_no": 2,
         "name_en": "Paschim Champaran",
+        "name_raw": "Paschim Champaran",
         "reservation": "GEN",
         "assembly_constituencies": [
           6,
@@ -1045,6 +1105,7 @@
       {
         "pc_no": 3,
         "name_en": "Purvi Champaran",
+        "name_raw": "Purvi Champaran",
         "reservation": "GEN",
         "assembly_constituencies": [
           13,
@@ -1060,6 +1121,7 @@
       {
         "pc_no": 4,
         "name_en": "Sheohar",
+        "name_raw": "Sheohar",
         "reservation": "GEN",
         "assembly_constituencies": [
           18,
@@ -1075,6 +1137,7 @@
       {
         "pc_no": 5,
         "name_en": "Sitamarhi",
+        "name_raw": "Sitamarhi",
         "reservation": "GEN",
         "assembly_constituencies": [
           24,
@@ -1090,6 +1153,7 @@
       {
         "pc_no": 6,
         "name_en": "Madhubani",
+        "name_raw": "Madhubani",
         "reservation": "GEN",
         "assembly_constituencies": [
           31,
@@ -1105,6 +1169,7 @@
       {
         "pc_no": 7,
         "name_en": "Jhanjharpur",
+        "name_raw": "Jhanjharpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           33,
@@ -1120,6 +1185,7 @@
       {
         "pc_no": 8,
         "name_en": "Supaul",
+        "name_raw": "Supaul",
         "reservation": "GEN",
         "assembly_constituencies": [
           41,
@@ -1135,6 +1201,7 @@
       {
         "pc_no": 9,
         "name_en": "Araria",
+        "name_raw": "Araria",
         "reservation": "GEN",
         "assembly_constituencies": [
           46,
@@ -1150,6 +1217,7 @@
       {
         "pc_no": 10,
         "name_en": "Kishanganj",
+        "name_raw": "Kishanganj",
         "reservation": "GEN",
         "assembly_constituencies": [
           52,
@@ -1165,6 +1233,7 @@
       {
         "pc_no": 11,
         "name_en": "Katihar",
+        "name_raw": "Katihar",
         "reservation": "GEN",
         "assembly_constituencies": [
           63,
@@ -1180,6 +1249,7 @@
       {
         "pc_no": 12,
         "name_en": "Purnia",
+        "name_raw": "Purnia",
         "reservation": "GEN",
         "assembly_constituencies": [
           58,
@@ -1195,6 +1265,7 @@
       {
         "pc_no": 13,
         "name_en": "Madhepura",
+        "name_raw": "Madhepura",
         "reservation": "GEN",
         "assembly_constituencies": [
           70,
@@ -1210,6 +1281,7 @@
       {
         "pc_no": 14,
         "name_en": "Darbhanga",
+        "name_raw": "Darbhanga",
         "reservation": "GEN",
         "assembly_constituencies": [
           79,
@@ -1225,6 +1297,7 @@
       {
         "pc_no": 15,
         "name_en": "Muzaffarpur",
+        "name_raw": "Muzaffarpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           88,
@@ -1240,6 +1313,7 @@
       {
         "pc_no": 16,
         "name_en": "Vaishali",
+        "name_raw": "Vaishali",
         "reservation": "GEN",
         "assembly_constituencies": [
           90,
@@ -1255,6 +1329,7 @@
       {
         "pc_no": 17,
         "name_en": "Gopalganj",
+        "name_raw": "Gopalganj",
         "reservation": "SC",
         "assembly_constituencies": [
           99,
@@ -1270,6 +1345,7 @@
       {
         "pc_no": 18,
         "name_en": "Siwan",
+        "name_raw": "Siwan",
         "reservation": "GEN",
         "assembly_constituencies": [
           105,
@@ -1285,6 +1361,7 @@
       {
         "pc_no": 19,
         "name_en": "Maharajganj",
+        "name_raw": "Maharajganj",
         "reservation": "GEN",
         "assembly_constituencies": [
           111,
@@ -1300,6 +1377,7 @@
       {
         "pc_no": 20,
         "name_en": "Saran",
+        "name_raw": "Saran",
         "reservation": "GEN",
         "assembly_constituencies": [
           117,
@@ -1315,6 +1393,7 @@
       {
         "pc_no": 21,
         "name_en": "Hajipur",
+        "name_raw": "Hajipur",
         "reservation": "SC",
         "assembly_constituencies": [
           123,
@@ -1330,6 +1409,7 @@
       {
         "pc_no": 22,
         "name_en": "Ujiarpur",
+        "name_raw": "Ujiarpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           130,
@@ -1345,6 +1425,7 @@
       {
         "pc_no": 23,
         "name_en": "Samastipur",
+        "name_raw": "Samastipur",
         "reservation": "SC",
         "assembly_constituencies": [
           78,
@@ -1360,6 +1441,7 @@
       {
         "pc_no": 24,
         "name_en": "Begusarai",
+        "name_raw": "Begusarai",
         "reservation": "GEN",
         "assembly_constituencies": [
           141,
@@ -1376,6 +1458,7 @@
       {
         "pc_no": 25,
         "name_en": "Khagaria",
+        "name_raw": "Khagaria",
         "reservation": "GEN",
         "assembly_constituencies": [
           76,
@@ -1391,6 +1474,7 @@
       {
         "pc_no": 26,
         "name_en": "Bhagalpur",
+        "name_raw": "Bhagalpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           152,
@@ -1406,6 +1490,7 @@
       {
         "pc_no": 27,
         "name_en": "Banka",
+        "name_raw": "Banka",
         "reservation": "GEN",
         "assembly_constituencies": [
           157,
@@ -1421,6 +1506,7 @@
       {
         "pc_no": 28,
         "name_en": "Munger",
+        "name_raw": "Munger",
         "reservation": "GEN",
         "assembly_constituencies": [
           165,
@@ -1436,6 +1522,7 @@
       {
         "pc_no": 29,
         "name_en": "Nalanda",
+        "name_raw": "Nalanda",
         "reservation": "GEN",
         "assembly_constituencies": [
           171,
@@ -1452,6 +1539,7 @@
       {
         "pc_no": 30,
         "name_en": "Patna Sahib",
+        "name_raw": "Patna Sahib",
         "reservation": "GEN",
         "assembly_constituencies": [
           180,
@@ -1467,6 +1555,7 @@
       {
         "pc_no": 31,
         "name_en": "Pataliputra",
+        "name_raw": "Pataliputra",
         "reservation": "GEN",
         "assembly_constituencies": [
           186,
@@ -1482,6 +1571,7 @@
       {
         "pc_no": 32,
         "name_en": "Arrah",
+        "name_raw": "Arrah",
         "reservation": "GEN",
         "assembly_constituencies": [
           192,
@@ -1498,6 +1588,7 @@
       {
         "pc_no": 33,
         "name_en": "Buxar",
+        "name_raw": "Buxar",
         "reservation": "GEN",
         "assembly_constituencies": [
           199,
@@ -1513,6 +1604,7 @@
       {
         "pc_no": 34,
         "name_en": "Sasaram",
+        "name_raw": "Sasaram",
         "reservation": "SC",
         "assembly_constituencies": [
           204,
@@ -1528,6 +1620,7 @@
       {
         "pc_no": 35,
         "name_en": "Karakat",
+        "name_raw": "Karakat",
         "reservation": "GEN",
         "assembly_constituencies": [
           211,
@@ -1543,6 +1636,7 @@
       {
         "pc_no": 36,
         "name_en": "Jahanabad",
+        "name_raw": "Jahanabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           214,
@@ -1558,6 +1652,7 @@
       {
         "pc_no": 37,
         "name_en": "Aurangabad",
+        "name_raw": "Aurangabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           222,
@@ -1573,6 +1668,7 @@
       {
         "pc_no": 38,
         "name_en": "Gaya",
+        "name_raw": "Gaya",
         "reservation": "SC",
         "assembly_constituencies": [
           226,
@@ -1588,6 +1684,7 @@
       {
         "pc_no": 39,
         "name_en": "Nawada",
+        "name_raw": "Nawada",
         "reservation": "GEN",
         "assembly_constituencies": [
           170,
@@ -1602,7 +1699,8 @@
       },
       {
         "pc_no": 40,
-        "name_en": "Jamui NOTE : Any reference and Ward",
+        "name_en": "Jamui",
+        "name_raw": "Jamui",
         "reservation": "SC",
         "assembly_constituencies": [
           164,
@@ -1613,13 +1711,14 @@
           243
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "164-Tarapur, 169-Sheikhpura, 240-Sikandra (SC), 241-Jamui, 242-Jhajha & 243-Chakai. in Table-A to a District, Block, Gram Panchayat, Municipality or other territorial division shall be taken to mean the area comprised within that District, Block, Gram Panchayat, Municipality and Ward or other territorial division as on the 15th day of February, 2004. Any reference to Ward of Municipal Corporations, Gaya and Patna shall be taken to mean the area comprised within that ward as per Census-2001 Data."
+        "extent": "164-Tarapur, 169-Sheikhpura, 240-Sikandra (SC), 241-Jamui, 242-Jhajha & 243-Chakai."
       }
     ],
     "CT": [
       {
         "pc_no": 1,
         "name_en": "Surguja",
+        "name_raw": "Surguja",
         "reservation": "ST",
         "assembly_constituencies": [
           4,
@@ -1637,6 +1736,7 @@
       {
         "pc_no": 2,
         "name_en": "Raigarh",
+        "name_raw": "Raigarh",
         "reservation": "ST",
         "assembly_constituencies": [
           12,
@@ -1654,6 +1754,7 @@
       {
         "pc_no": 3,
         "name_en": "Janjgir-Champa",
+        "name_raw": "Janjgir-Champa",
         "reservation": "SC",
         "assembly_constituencies": [
           33,
@@ -1671,6 +1772,7 @@
       {
         "pc_no": 4,
         "name_en": "Korba",
+        "name_raw": "Korba",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -1688,6 +1790,7 @@
       {
         "pc_no": 5,
         "name_en": "Bilaspur",
+        "name_raw": "Bilaspur",
         "reservation": "GEN",
         "assembly_constituencies": [
           25,
@@ -1705,6 +1808,7 @@
       {
         "pc_no": 6,
         "name_en": "Rajnandgaon",
+        "name_raw": "Rajnandgaon",
         "reservation": "GEN",
         "assembly_constituencies": [
           71,
@@ -1722,6 +1826,7 @@
       {
         "pc_no": 7,
         "name_en": "Durg",
+        "name_raw": "Durg",
         "reservation": "GEN",
         "assembly_constituencies": [
           62,
@@ -1740,6 +1845,7 @@
       {
         "pc_no": 8,
         "name_en": "Raipur",
+        "name_raw": "Raipur",
         "reservation": "GEN",
         "assembly_constituencies": [
           45,
@@ -1758,6 +1864,7 @@
       {
         "pc_no": 9,
         "name_en": "Mahasamund",
+        "name_raw": "Mahasamund",
         "reservation": "GEN",
         "assembly_constituencies": [
           39,
@@ -1775,6 +1882,7 @@
       {
         "pc_no": 10,
         "name_en": "Bastar",
+        "name_raw": "Bastar",
         "reservation": "ST",
         "assembly_constituencies": [
           83,
@@ -1791,7 +1899,8 @@
       },
       {
         "pc_no": 11,
-        "name_en": "Kanker NOTE:",
+        "name_en": "Kanker",
+        "name_raw": "Kanker",
         "reservation": "GEN",
         "assembly_constituencies": [
           56,
@@ -1804,13 +1913,14 @@
           82
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST) 56. Sihawa (ST), 59. Sanjari Balod, 60. Dondi Lohara (ST), 61.Gunderdehi, 79. Antagarh (ST), 80. Bhanupratappur (ST), 81. Kanker (ST) and 82. Keshkal (ST) Any reference in Table-A to a District, Revenue Inspector Circle, Patwari Circle, Municipal Corporation (MC), Municipality (M), Nagar Panchayat (NP), Out Growth (OG) and Ward or other territorial division shall be taken to mean the area comprised within the District, Revenue Inspector Circle, Patwari Circle, Municipal Corporation (MC), Municipality (M), Nagar Panchayat (NP), Out Growth (OG) and Ward or other territorial division as on the 15th February, 2004."
+        "extent": "(ST) 56. Sihawa (ST), 59. Sanjari Balod, 60. Dondi Lohara (ST), 61.Gunderdehi, 79. Antagarh (ST), 80. Bhanupratappur (ST), 81. Kanker (ST) and 82. Keshkal (ST)"
       }
     ],
     "GA": [
       {
         "pc_no": 1,
         "name_en": "North Goa",
+        "name_raw": "North Goa",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -1839,7 +1949,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "South Goa NOTE :- Any reference (CT), Municipal",
+        "name_en": "South Goa",
+        "name_raw": "South Goa",
         "reservation": "GEN",
         "assembly_constituencies": [
           21,
@@ -1864,13 +1975,14 @@
           40
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "21-Ponda; 22-Shiroda; 23-Marcaim 24-Mormugao; 25-Vasco-Da-Gama; 26-Dabolim 27-Cortalim; 28-Nuvem; 29-Curtorim; 30-Fatorda; 31-Margao; 32-Benaulim; 33-Navelim; 34-Cuncolim; 35-Velim; 36-Quepem; 37-Curchorem; 38-Sanvordem; 39-Sanguem and 40-Canacona. in Table A to a district, taluka, saza, village, Census Town Council(MCL), Out Growth(OG), ward or other territorial division shall be taken to mean the area comprised within that district, taluka, saza, village, Census Town(CT), Municipal Council(MCL), Out Growth(OG),and ward or other territorial division as on the 23rd day of March, 2005."
+        "extent": "21-Ponda; 22-Shiroda; 23-Marcaim 24-Mormugao; 25-Vasco-Da-Gama; 26-Dabolim 27-Cortalim; 28-Nuvem; 29-Curtorim; 30-Fatorda; 31-Margao; 32-Benaulim; 33-Navelim; 34-Cuncolim; 35-Velim; 36-Quepem; 37-Curchorem; 38-Sanvordem; 39-Sanguem and 40-Canacona."
       }
     ],
     "GJ": [
       {
         "pc_no": 1,
         "name_en": "Kachchh",
+        "name_raw": "Kachchh",
         "reservation": "SC",
         "assembly_constituencies": [
           1,
@@ -1887,6 +1999,7 @@
       {
         "pc_no": 2,
         "name_en": "Banaskantha",
+        "name_raw": "Banaskantha",
         "reservation": "GEN",
         "assembly_constituencies": [
           7,
@@ -1903,6 +2016,7 @@
       {
         "pc_no": 3,
         "name_en": "Patan",
+        "name_raw": "Patan",
         "reservation": "GEN",
         "assembly_constituencies": [
           11,
@@ -1919,6 +2033,7 @@
       {
         "pc_no": 4,
         "name_en": "Mahesana",
+        "name_raw": "Mahesana",
         "reservation": "GEN",
         "assembly_constituencies": [
           21,
@@ -1935,6 +2050,7 @@
       {
         "pc_no": 5,
         "name_en": "Sabarkantha",
+        "name_raw": "Sabarkantha",
         "reservation": "GEN",
         "assembly_constituencies": [
           27,
@@ -1951,6 +2067,7 @@
       {
         "pc_no": 6,
         "name_en": "Gandhinagar",
+        "name_raw": "Gandhinagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           36,
@@ -1967,6 +2084,7 @@
       {
         "pc_no": 7,
         "name_en": "Ahmedabad East",
+        "name_raw": "Ahmedabad East",
         "reservation": "GEN",
         "assembly_constituencies": [
           34,
@@ -1983,6 +2101,7 @@
       {
         "pc_no": 8,
         "name_en": "Ahmedabad West",
+        "name_raw": "Ahmedabad West",
         "reservation": "SC",
         "assembly_constituencies": [
           44,
@@ -1999,6 +2118,7 @@
       {
         "pc_no": 9,
         "name_en": "Surendranagar",
+        "name_raw": "Surendranagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           39,
@@ -2015,6 +2135,7 @@
       {
         "pc_no": 10,
         "name_en": "Rajkot",
+        "name_raw": "Rajkot",
         "reservation": "GEN",
         "assembly_constituencies": [
           66,
@@ -2031,6 +2152,7 @@
       {
         "pc_no": 11,
         "name_en": "Porbandar",
+        "name_raw": "Porbandar",
         "reservation": "GEN",
         "assembly_constituencies": [
           73,
@@ -2047,6 +2169,7 @@
       {
         "pc_no": 12,
         "name_en": "Jamnagar",
+        "name_raw": "Jamnagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           76,
@@ -2063,6 +2186,7 @@
       {
         "pc_no": 13,
         "name_en": "Junagadh",
+        "name_raw": "Junagadh",
         "reservation": "GEN",
         "assembly_constituencies": [
           86,
@@ -2079,6 +2203,7 @@
       {
         "pc_no": 14,
         "name_en": "Amreli",
+        "name_raw": "Amreli",
         "reservation": "GEN",
         "assembly_constituencies": [
           94,
@@ -2095,6 +2220,7 @@
       {
         "pc_no": 15,
         "name_en": "Bhavnagar",
+        "name_raw": "Bhavnagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           100,
@@ -2111,6 +2237,7 @@
       {
         "pc_no": 16,
         "name_en": "Anand",
+        "name_raw": "Anand",
         "reservation": "GEN",
         "assembly_constituencies": [
           108,
@@ -2127,6 +2254,7 @@
       {
         "pc_no": 17,
         "name_en": "Kheda",
+        "name_raw": "Kheda",
         "reservation": "GEN",
         "assembly_constituencies": [
           57,
@@ -2143,6 +2271,7 @@
       {
         "pc_no": 18,
         "name_en": "Panchmahal",
+        "name_raw": "Panchmahal",
         "reservation": "GEN",
         "assembly_constituencies": [
           119,
@@ -2159,6 +2288,7 @@
       {
         "pc_no": 19,
         "name_en": "Dahod",
+        "name_raw": "Dahod",
         "reservation": "ST",
         "assembly_constituencies": [
           123,
@@ -2175,6 +2305,7 @@
       {
         "pc_no": 20,
         "name_en": "Vadodara",
+        "name_raw": "Vadodara",
         "reservation": "GEN",
         "assembly_constituencies": [
           135,
@@ -2191,6 +2322,7 @@
       {
         "pc_no": 21,
         "name_en": "Chhota Udaipur",
+        "name_raw": "Chhota Udaipur",
         "reservation": "GEN",
         "assembly_constituencies": [
           128,
@@ -2207,6 +2339,7 @@
       {
         "pc_no": 22,
         "name_en": "Bharuch",
+        "name_raw": "Bharuch",
         "reservation": "GEN",
         "assembly_constituencies": [
           147,
@@ -2223,6 +2356,7 @@
       {
         "pc_no": 23,
         "name_en": "Bardoli",
+        "name_raw": "Bardoli",
         "reservation": "ST",
         "assembly_constituencies": [
           156,
@@ -2239,6 +2373,7 @@
       {
         "pc_no": 24,
         "name_en": "Surat",
+        "name_raw": "Surat",
         "reservation": "GEN",
         "assembly_constituencies": [
           155,
@@ -2255,6 +2390,7 @@
       {
         "pc_no": 25,
         "name_en": "Navsari",
+        "name_raw": "Navsari",
         "reservation": "GEN",
         "assembly_constituencies": [
           163,
@@ -2270,7 +2406,8 @@
       },
       {
         "pc_no": 26,
-        "name_en": "Valsad NOTE: Any (M), Notified",
+        "name_en": "Valsad",
+        "name_raw": "Valsad",
         "reservation": "ST",
         "assembly_constituencies": [
           173,
@@ -2282,13 +2419,14 @@
           182
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "173-Dangs (ST), 177-Vansda (ST), 178-Dharampur (ST), 179-Valsad, 180-Pardi, 181-Kaprada (ST), 182-Umbergaon (ST). reference in table ‘A’ to a District, Municipal Corporation, Municipality Industrial Notified Area (INA), Notified Area Committee (NAC), Railway Area (RNA), Census Town (CT), Village, Out Growth (OG) and ward or other territorial division shall be taken to mean the area comprised within the District, Municipal Corporation, Municipality (M), Industrial Notified Area (INA), Notified Area Committee (NAC), Railway Notified Area (RNA), Census Town (CT), Village, Out Growth (OG) and Census Ward or other 15th territorial division as on the February, 2004."
+        "extent": "173-Dangs (ST), 177-Vansda (ST), 178-Dharampur (ST), 179-Valsad, 180-Pardi, 181-Kaprada (ST), 182-Umbergaon (ST)."
       }
     ],
     "HR": [
       {
         "pc_no": 1,
         "name_en": "Ambala",
+        "name_raw": "Ambala",
         "reservation": "SC",
         "assembly_constituencies": [
           1,
@@ -2307,6 +2445,7 @@
       {
         "pc_no": 2,
         "name_en": "Kurukshetra",
+        "name_raw": "Kurukshetra",
         "reservation": "GEN",
         "assembly_constituencies": [
           10,
@@ -2325,6 +2464,7 @@
       {
         "pc_no": 3,
         "name_en": "Sirsa",
+        "name_raw": "Sirsa",
         "reservation": "SC",
         "assembly_constituencies": [
           37,
@@ -2347,6 +2487,7 @@
       {
         "pc_no": 4,
         "name_en": "Hisar",
+        "name_raw": "Hisar",
         "reservation": "GEN",
         "assembly_constituencies": [
           50,
@@ -2361,6 +2502,7 @@
       {
         "pc_no": 5,
         "name_en": "Karnal",
+        "name_raw": "Karnal",
         "reservation": "GEN",
         "assembly_constituencies": [
           19,
@@ -2379,6 +2521,7 @@
       {
         "pc_no": 6,
         "name_en": "Sonipat",
+        "name_raw": "Sonipat",
         "reservation": "GEN",
         "assembly_constituencies": [
           28,
@@ -2397,6 +2540,7 @@
       {
         "pc_no": 7,
         "name_en": "Rohtak",
+        "name_raw": "Rohtak",
         "reservation": "GEN",
         "assembly_constituencies": [
           60,
@@ -2415,6 +2559,7 @@
       {
         "pc_no": 8,
         "name_en": "Bhiwani-Mahendragarh",
+        "name_raw": "Bhiwani-Mahendragarh",
         "reservation": "GEN",
         "assembly_constituencies": [
           54,
@@ -2433,6 +2578,7 @@
       {
         "pc_no": 9,
         "name_en": "Gurgaon",
+        "name_raw": "Gurgaon",
         "reservation": "GEN",
         "assembly_constituencies": [
           72,
@@ -2450,7 +2596,8 @@
       },
       {
         "pc_no": 10,
-        "name_en": "Faridabad NOTE : Any reference Circle (PC),",
+        "name_en": "Faridabad",
+        "name_raw": "Faridabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           82,
@@ -2464,13 +2611,14 @@
           90
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "82-Hathin, 83-Hodal (SC), 84-Palwal, 85-Prithla, 86-Faridabad NIT, 87-Badkhal, 88-Ballabgarh, 89-Faridabad & 90-Tigaon. in Table-A to a District, Tehsil, Kanungo Cirlce (KC), Patwar Municipality and Ward or other territorial division shall be taken to mean the area comprised within that District, Tehsil, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other territorial division as on the 15th day of February, 2004. Any reference to Ward of Municipal Council, Hisar shall be taken to mean the area comprised within that Ward as per Census – 2001 Data."
+        "extent": "82-Hathin, 83-Hodal (SC), 84-Palwal, 85-Prithla, 86-Faridabad NIT, 87-Badkhal, 88-Ballabgarh, 89-Faridabad & 90-Tigaon."
       }
     ],
     "HP": [
       {
         "pc_no": 1,
         "name_en": "Kangra",
+        "name_raw": "Kangra",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -2497,6 +2645,7 @@
       {
         "pc_no": 2,
         "name_en": "Mandi",
+        "name_raw": "Mandi",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
@@ -2523,6 +2672,7 @@
       {
         "pc_no": 3,
         "name_en": "Hamirpur",
+        "name_raw": "Hamirpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           10,
@@ -2548,7 +2698,8 @@
       },
       {
         "pc_no": 4,
-        "name_en": "Shimla NOTE : Any reference Municipality",
+        "name_en": "Shimla",
+        "name_raw": "Shimla",
         "reservation": "SC",
         "assembly_constituencies": [
           50,
@@ -2570,13 +2721,14 @@
           67
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "50-Arki, 51-Nalagarh, 52-Doon, 53-Solan (SC), 54-Kasauli (SC), 55-Pachhad (SC), 56-Nahan, 57-Sri Renukaji (SC), 58- Paonta Sahib, 59-Shillai, 60-Chopal, 61-Theog, 62-Kasumpti, 63-Shimla, 64-Shimla Rural, 65-Jubbal-Kotkhai & 67-Rohru (SC). in Table-A to a District, Tehsil, Kanungo Circle, Patwar Circle, and Ward or other territorial division shall be taken to mean the area comprised within that District, Tehsil, Kanungo Circle, Patwar Circle, Municipality and Ward or other territorial division as on the 15th day of February, 2004. Any reference to Ward of Municipal Corporation, Shimla shall be taken to mean the area comprised within that Ward as per Census – 2001 Data."
+        "extent": "50-Arki, 51-Nalagarh, 52-Doon, 53-Solan (SC), 54-Kasauli (SC), 55-Pachhad (SC), 56-Nahan, 57-Sri Renukaji (SC), 58- Paonta Sahib, 59-Shillai, 60-Chopal, 61-Theog, 62-Kasumpti, 63-Shimla, 64-Shimla Rural, 65-Jubbal-Kotkhai & 67-Rohru (SC)."
       }
     ],
     "JK": [
       {
         "pc_no": 1,
         "name_en": "Baramulla",
+        "name_raw": "Baramulla",
         "reservation": "GEN",
         "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
@@ -2585,6 +2737,7 @@
       {
         "pc_no": 2,
         "name_en": "Srinagar",
+        "name_raw": "Srinagar",
         "reservation": "GEN",
         "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
@@ -2593,6 +2746,7 @@
       {
         "pc_no": 3,
         "name_en": "Anantnag",
+        "name_raw": "Anantnag",
         "reservation": "GEN",
         "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
@@ -2601,6 +2755,7 @@
       {
         "pc_no": 4,
         "name_en": "Ladakh",
+        "name_raw": "Ladakh",
         "reservation": "GEN",
         "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
@@ -2609,6 +2764,7 @@
       {
         "pc_no": 5,
         "name_en": "Udhampur",
+        "name_raw": "Udhampur",
         "reservation": "GEN",
         "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
@@ -2616,17 +2772,19 @@
       },
       {
         "pc_no": 6,
-        "name_en": "Jammu Note.—",
+        "name_en": "Jammu",
+        "name_raw": "Jammu",
         "reservation": "GEN",
         "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
-        "extent": "Jammu, Rajouri and Poonch districts (i) Any reference in this Part to a district shall be taken to mean 1st the area comprised within that district on the day of August, 1975. (ii) Details of assembly constituencies comprised in respect of Jammu & Kashmir are given in ANNEXURE I. (iii) As per details included in Delimitation of Parliamentary and Assembly Constituenices Order, 1976 under Articles 81 & 82 of the Constitution of India as applied to the State of Jammu and Kashmir by the Constitution (Application to J & K) Order, 1954 (C.O 48)."
+        "extent": "Jammu, Rajouri and Poonch districts"
       }
     ],
     "JH": [
       {
         "pc_no": 1,
-        "name_en": "Rajmahal 1-Rajmahal,",
+        "name_en": "Rajmahal",
+        "name_raw": "Rajmahal 1-Rajmahal,",
         "reservation": "ST",
         "assembly_constituencies": [
           2,
@@ -2638,7 +2796,8 @@
       },
       {
         "pc_no": 5,
-        "name_en": "Pakaur, 2. Dumka 7-Skiaripara",
+        "name_en": "Pakaur",
+        "name_raw": "Pakaur, 2. Dumka 7-Skiaripara",
         "reservation": "ST",
         "assembly_constituencies": [
           3,
@@ -2673,7 +2832,8 @@
       },
       {
         "pc_no": 6,
-        "name_en": "Giridih 32-Giridih, 43-Baghmara.",
+        "name_en": "Giridih",
+        "name_raw": "Giridih 32-Giridih, 43-Baghmara.",
         "reservation": "GEN",
         "assembly_constituencies": [
           33,
@@ -2686,7 +2846,8 @@
       },
       {
         "pc_no": 7,
-        "name_en": "Dhanbad 36-Bokaro, 37-Chandankiyari",
+        "name_en": "Dhanbad",
+        "name_raw": "Dhanbad 36-Bokaro, 37-Chandankiyari",
         "reservation": "GEN",
         "assembly_constituencies": [
           38,
@@ -2699,7 +2860,8 @@
       },
       {
         "pc_no": 8,
-        "name_en": "Ranchi 50-Ichagarh, 65-Kanke",
+        "name_en": "Ranchi",
+        "name_raw": "Ranchi 50-Ichagarh, 65-Kanke",
         "reservation": "GEN",
         "assembly_constituencies": [
           61,
@@ -2712,7 +2874,8 @@
       },
       {
         "pc_no": 9,
-        "name_en": "Jamshedpur 41-Bahragora, 48-Jamshedpur-East,",
+        "name_en": "Jamshedpur",
+        "name_raw": "Jamshedpur 41-Bahragora, 48-Jamshedpur-East,",
         "reservation": "GEN",
         "assembly_constituencies": [
           45,
@@ -2725,7 +2888,8 @@
       },
       {
         "pc_no": 10,
-        "name_en": "singhbhum 51-Seraikela Jaganathpur",
+        "name_en": "singhbhum",
+        "name_raw": "singhbhum 51-Seraikela Jaganathpur",
         "reservation": "ST",
         "assembly_constituencies": [
           52,
@@ -2738,7 +2902,8 @@
       },
       {
         "pc_no": 11,
-        "name_en": "Khunti 57-Kharsawan (ST),",
+        "name_en": "Khunti",
+        "name_raw": "Khunti 57-Kharsawan (ST),",
         "reservation": "ST",
         "assembly_constituencies": [
           58,
@@ -2752,7 +2917,8 @@
       },
       {
         "pc_no": 12,
-        "name_en": "Lohardaga 66-Mandar (ST),",
+        "name_en": "Lohardaga",
+        "name_raw": "Lohardaga 66-Mandar (ST),",
         "reservation": "ST",
         "assembly_constituencies": [
           67,
@@ -2765,7 +2931,8 @@
       },
       {
         "pc_no": 13,
-        "name_en": "Palamu 76-Daltonganj, 78-Chhatarpur",
+        "name_en": "Palamu",
+        "name_raw": "Palamu 76-Daltonganj, 78-Chhatarpur",
         "reservation": "SC",
         "assembly_constituencies": [
           21,
@@ -2783,19 +2950,19 @@
       },
       {
         "pc_no": 14,
-        "name_en": "Hazaribagh. Note:- The above Order Re-organization",
+        "name_en": "Hazaribagh",
+        "name_raw": "Hazaribagh.",
         "reservation": "GEN",
-        "assembly_constituencies": [
-          10
-        ],
+        "assembly_constituencies": [],
         "assembly_constituencies_unrecognised": [],
-        "extent": "for the State of Jharkhand is as per the details given in Bihar Act, 2000 as continued vide Section 10 B of the Delimitation Act, 2002 as amended."
+        "extent": ""
       }
     ],
     "KA": [
       {
         "pc_no": 1,
         "name_en": "Chikkodi",
+        "name_raw": "Chikkodi",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -2813,6 +2980,7 @@
       {
         "pc_no": 2,
         "name_en": "Belgaum",
+        "name_raw": "Belgaum",
         "reservation": "GEN",
         "assembly_constituencies": [
           8,
@@ -2830,6 +2998,7 @@
       {
         "pc_no": 3,
         "name_en": "Bagalkot",
+        "name_raw": "Bagalkot",
         "reservation": "GEN",
         "assembly_constituencies": [
           19,
@@ -2847,6 +3016,7 @@
       {
         "pc_no": 4,
         "name_en": "Bijapur",
+        "name_raw": "Bijapur",
         "reservation": "SC",
         "assembly_constituencies": [
           26,
@@ -2864,6 +3034,7 @@
       {
         "pc_no": 5,
         "name_en": "Gulbarga",
+        "name_raw": "Gulbarga",
         "reservation": "SC",
         "assembly_constituencies": [
           34,
@@ -2881,6 +3052,7 @@
       {
         "pc_no": 6,
         "name_en": "Raichur",
+        "name_raw": "Raichur",
         "reservation": "ST",
         "assembly_constituencies": [
           36,
@@ -2898,6 +3070,7 @@
       {
         "pc_no": 7,
         "name_en": "Bidar",
+        "name_raw": "Bidar",
         "reservation": "GEN",
         "assembly_constituencies": [
           42,
@@ -2915,6 +3088,7 @@
       {
         "pc_no": 8,
         "name_en": "Koppal",
+        "name_raw": "Koppal",
         "reservation": "GEN",
         "assembly_constituencies": [
           58,
@@ -2932,6 +3106,7 @@
       {
         "pc_no": 9,
         "name_en": "Bellary",
+        "name_raw": "Bellary",
         "reservation": "ST",
         "assembly_constituencies": [
           88,
@@ -2949,6 +3124,7 @@
       {
         "pc_no": 10,
         "name_en": "Haveri",
+        "name_raw": "Haveri",
         "reservation": "GEN",
         "assembly_constituencies": [
           65,
@@ -2966,6 +3142,7 @@
       {
         "pc_no": 11,
         "name_en": "Dharwad",
+        "name_raw": "Dharwad",
         "reservation": "GEN",
         "assembly_constituencies": [
           69,
@@ -2983,6 +3160,7 @@
       {
         "pc_no": 12,
         "name_en": "Uttara Kannada",
+        "name_raw": "Uttara Kannada",
         "reservation": "GEN",
         "assembly_constituencies": [
           14,
@@ -3000,6 +3178,7 @@
       {
         "pc_no": 13,
         "name_en": "Davanagere",
+        "name_raw": "Davanagere",
         "reservation": "GEN",
         "assembly_constituencies": [
           103,
@@ -3017,6 +3196,7 @@
       {
         "pc_no": 14,
         "name_en": "Shimoga",
+        "name_raw": "Shimoga",
         "reservation": "GEN",
         "assembly_constituencies": [
           111,
@@ -3034,6 +3214,7 @@
       {
         "pc_no": 15,
         "name_en": "Udupi Chikmagalur",
+        "name_raw": "Udupi Chikmagalur",
         "reservation": "GEN",
         "assembly_constituencies": [
           119,
@@ -3051,6 +3232,7 @@
       {
         "pc_no": 16,
         "name_en": "Hassan",
+        "name_raw": "Hassan",
         "reservation": "GEN",
         "assembly_constituencies": [
           127,
@@ -3068,6 +3250,7 @@
       {
         "pc_no": 17,
         "name_en": "Dakshina Kannada",
+        "name_raw": "Dakshina Kannada",
         "reservation": "GEN",
         "assembly_constituencies": [
           200,
@@ -3085,6 +3268,7 @@
       {
         "pc_no": 18,
         "name_en": "Chitradurga",
+        "name_raw": "Chitradurga",
         "reservation": "SC",
         "assembly_constituencies": [
           97,
@@ -3102,6 +3286,7 @@
       {
         "pc_no": 19,
         "name_en": "Tumkur",
+        "name_raw": "Tumkur",
         "reservation": "GEN",
         "assembly_constituencies": [
           128,
@@ -3119,6 +3304,7 @@
       {
         "pc_no": 20,
         "name_en": "Mandya",
+        "name_raw": "Mandya",
         "reservation": "GEN",
         "assembly_constituencies": [
           186,
@@ -3136,6 +3322,7 @@
       {
         "pc_no": 21,
         "name_en": "Mysore",
+        "name_raw": "Mysore",
         "reservation": "GEN",
         "assembly_constituencies": [
           208,
@@ -3153,6 +3340,7 @@
       {
         "pc_no": 22,
         "name_en": "Chamarajanagar",
+        "name_raw": "Chamarajanagar",
         "reservation": "SC",
         "assembly_constituencies": [
           213,
@@ -3170,6 +3358,7 @@
       {
         "pc_no": 23,
         "name_en": "Bangalore Rural",
+        "name_raw": "Bangalore Rural",
         "reservation": "GEN",
         "assembly_constituencies": [
           131,
@@ -3187,6 +3376,7 @@
       {
         "pc_no": 24,
         "name_en": "Bangalore North",
+        "name_raw": "Bangalore North",
         "reservation": "GEN",
         "assembly_constituencies": [
           151,
@@ -3204,6 +3394,7 @@
       {
         "pc_no": 25,
         "name_en": "Bangalore",
+        "name_raw": "Bangalore",
         "reservation": "GEN",
         "assembly_constituencies": [
           160,
@@ -3221,6 +3412,7 @@
       {
         "pc_no": 26,
         "name_en": "Bangalore",
+        "name_raw": "Bangalore",
         "reservation": "GEN",
         "assembly_constituencies": [
           166,
@@ -3238,6 +3430,7 @@
       {
         "pc_no": 27,
         "name_en": "Chikkballapur",
+        "name_raw": "Chikkballapur",
         "reservation": "GEN",
         "assembly_constituencies": [
           139,
@@ -3254,7 +3447,8 @@
       },
       {
         "pc_no": 28,
-        "name_en": "Kolar NOTE: -",
+        "name_en": "Kolar",
+        "name_raw": "Kolar",
         "reservation": "GEN",
         "assembly_constituencies": [
           142,
@@ -3267,13 +3461,14 @@
           149
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(SC) 142. Sidlaghatta, 143. Chintamani, 144. Srinivaspur, 145. Mulbagal (SC), 146. Kolar Gold Field (SC), 147. Bangarapet (SC), 148. Kolar and 149. Malur. Any reference in Table A to a CT, OG, Circle and Villages or other territorial division shall be taken to mean the area comprised within that CT, OG, Circle and Villages or other territorial division as on the 15th day of February, 2004. Further, any reference in Table – A, to wards in municipal areas shall be taken to mean the areas as defined in the Census of India 2001 Report."
+        "extent": "(SC) 142. Sidlaghatta, 143. Chintamani, 144. Srinivaspur, 145. Mulbagal (SC), 146. Kolar Gold Field (SC), 147. Bangarapet (SC), 148. Kolar and 149. Malur."
       }
     ],
     "KL": [
       {
         "pc_no": 1,
         "name_en": "Kasaragod",
+        "name_raw": "Kasaragod",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -3290,6 +3485,7 @@
       {
         "pc_no": 2,
         "name_en": "Kannur",
+        "name_raw": "Kannur",
         "reservation": "GEN",
         "assembly_constituencies": [
           8,
@@ -3306,6 +3502,7 @@
       {
         "pc_no": 3,
         "name_en": "Vadakara",
+        "name_raw": "Vadakara",
         "reservation": "GEN",
         "assembly_constituencies": [
           13,
@@ -3322,6 +3519,7 @@
       {
         "pc_no": 4,
         "name_en": "Wayanad",
+        "name_raw": "Wayanad",
         "reservation": "GEN",
         "assembly_constituencies": [
           17,
@@ -3338,6 +3536,7 @@
       {
         "pc_no": 5,
         "name_en": "Kozhikode",
+        "name_raw": "Kozhikode",
         "reservation": "GEN",
         "assembly_constituencies": [
           25,
@@ -3354,6 +3553,7 @@
       {
         "pc_no": 6,
         "name_en": "Malappuram",
+        "name_raw": "Malappuram",
         "reservation": "GEN",
         "assembly_constituencies": [
           33,
@@ -3370,6 +3570,7 @@
       {
         "pc_no": 7,
         "name_en": "Ponnani",
+        "name_raw": "Ponnani",
         "reservation": "GEN",
         "assembly_constituencies": [
           43,
@@ -3386,6 +3587,7 @@
       {
         "pc_no": 8,
         "name_en": "Palakkad",
+        "name_raw": "Palakkad",
         "reservation": "GEN",
         "assembly_constituencies": [
           50,
@@ -3402,6 +3604,7 @@
       {
         "pc_no": 9,
         "name_en": "Alathur",
+        "name_raw": "Alathur",
         "reservation": "SC",
         "assembly_constituencies": [
           57,
@@ -3418,6 +3621,7 @@
       {
         "pc_no": 10,
         "name_en": "Thrissur",
+        "name_raw": "Thrissur",
         "reservation": "GEN",
         "assembly_constituencies": [
           63,
@@ -3434,6 +3638,7 @@
       {
         "pc_no": 11,
         "name_en": "Chalakudy",
+        "name_raw": "Chalakudy",
         "reservation": "GEN",
         "assembly_constituencies": [
           69,
@@ -3450,6 +3655,7 @@
       {
         "pc_no": 12,
         "name_en": "Ernakulam",
+        "name_raw": "Ernakulam",
         "reservation": "GEN",
         "assembly_constituencies": [
           77,
@@ -3466,6 +3672,7 @@
       {
         "pc_no": 13,
         "name_en": "Idukki",
+        "name_raw": "Idukki",
         "reservation": "GEN",
         "assembly_constituencies": [
           86,
@@ -3482,6 +3689,7 @@
       {
         "pc_no": 14,
         "name_en": "Kottayam",
+        "name_raw": "Kottayam",
         "reservation": "GEN",
         "assembly_constituencies": [
           85,
@@ -3497,6 +3705,7 @@
       {
         "pc_no": 15,
         "name_en": "Alappuzha",
+        "name_raw": "Alappuzha",
         "reservation": "GEN",
         "assembly_constituencies": [
           102,
@@ -3513,6 +3722,7 @@
       {
         "pc_no": 16,
         "name_en": "Mavelikkara",
+        "name_raw": "Mavelikkara",
         "reservation": "GEN",
         "assembly_constituencies": [
           99,
@@ -3529,6 +3739,7 @@
       {
         "pc_no": 17,
         "name_en": "Pathanamthitta",
+        "name_raw": "Pathanamthitta",
         "reservation": "GEN",
         "assembly_constituencies": [
           100,
@@ -3545,6 +3756,7 @@
       {
         "pc_no": 18,
         "name_en": "Kollam",
+        "name_raw": "Kollam",
         "reservation": "GEN",
         "assembly_constituencies": [
           117,
@@ -3561,6 +3773,7 @@
       {
         "pc_no": 19,
         "name_en": "Attingal",
+        "name_raw": "Attingal",
         "reservation": "GEN",
         "assembly_constituencies": [
           127,
@@ -3576,7 +3789,8 @@
       },
       {
         "pc_no": 20,
-        "name_en": "Thiruvanantha-puram NOTE : 1. 2. Particulars of Panchayats",
+        "name_en": "Thiruvanantha-puram",
+        "name_raw": "Thiruvanantha-puram",
         "reservation": "GEN",
         "assembly_constituencies": [
           132,
@@ -3588,13 +3802,14 @@
           140
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "132-Kazhakkoottam, 133-Vattiyoorkavu, 134- Thiruvanantha -puram, 135- Nemom, 137- Parassala, 139- Kovalam and 140- Neyyattinkara . Any reference in Table-A to a District, Taluk, Panchayat, Municipality and Ward or other territorial division shall be taken to mean the area comprised within that District, Taluk, Panchayat, Municipality and Ward or other territorial division as on the 16th day of May, 2005. Particulars of Panchayats falling in more than one District are given in ‘Annexure – A’ to this Order. ANNEXURE- A which are spread over in more than one district. Name of Panchayat Districts Athirappally Ernakulam and Thrissur Districts. Puthenvelikkara Ernakulam and Thrissur Districts. Kumaramangalam Ernakulam and Idukki Districts Idukki-Kanjikkuzhi Ernakulam and Idukki Districts Manjalloor Ernakulam and Idukki Districts Kalloorkkad Ernakulam and Idukki Districts Paingottur Ernakulam and Idukki Districts Neelamperoor Kottayam and Alappuzha Districts Nedumpuram Pathanamthitta and Alappuzha distrcts. Kulanada Pathanamthitta and Alappuzha distrcts. Kalanjoor Kollam and Pathanamthitta districts"
+        "extent": "132-Kazhakkoottam, 133-Vattiyoorkavu, 134- Thiruvanantha -puram, 135- Nemom, 137- Parassala, 139- Kovalam and 140- Neyyattinkara ."
       }
     ],
     "MP": [
       {
         "pc_no": 1,
         "name_en": "MORENA",
+        "name_raw": "MORENA",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -3612,6 +3827,7 @@
       {
         "pc_no": 2,
         "name_en": "BHIND",
+        "name_raw": "BHIND",
         "reservation": "SC",
         "assembly_constituencies": [
           9,
@@ -3629,6 +3845,7 @@
       {
         "pc_no": 3,
         "name_en": "GWALIOR",
+        "name_raw": "GWALIOR",
         "reservation": "GEN",
         "assembly_constituencies": [
           14,
@@ -3646,6 +3863,7 @@
       {
         "pc_no": 4,
         "name_en": "GUNA",
+        "name_raw": "GUNA",
         "reservation": "GEN",
         "assembly_constituencies": [
           25,
@@ -3663,6 +3881,7 @@
       {
         "pc_no": 5,
         "name_en": "SAGAR",
+        "name_raw": "SAGAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           35,
@@ -3680,6 +3899,7 @@
       {
         "pc_no": 6,
         "name_en": "TIKAMGARH",
+        "name_raw": "TIKAMGARH",
         "reservation": "SC",
         "assembly_constituencies": [
           43,
@@ -3697,6 +3917,7 @@
       {
         "pc_no": 7,
         "name_en": "DAMOH",
+        "name_raw": "DAMOH",
         "reservation": "GEN",
         "assembly_constituencies": [
           38,
@@ -3714,6 +3935,7 @@
       {
         "pc_no": 8,
         "name_en": "KHAJURAHO",
+        "name_raw": "KHAJURAHO",
         "reservation": "GEN",
         "assembly_constituencies": [
           49,
@@ -3731,6 +3953,7 @@
       {
         "pc_no": 9,
         "name_en": "SATNA",
+        "name_raw": "SATNA",
         "reservation": "GEN",
         "assembly_constituencies": [
           61,
@@ -3747,6 +3970,7 @@
       {
         "pc_no": 10,
         "name_en": "REWA",
+        "name_raw": "REWA",
         "reservation": "GEN",
         "assembly_constituencies": [
           68,
@@ -3764,6 +3988,7 @@
       {
         "pc_no": 11,
         "name_en": "SIDHI",
+        "name_raw": "SIDHI",
         "reservation": "GEN",
         "assembly_constituencies": [
           76,
@@ -3781,6 +4006,7 @@
       {
         "pc_no": 12,
         "name_en": "SHAHDOL",
+        "name_raw": "SHAHDOL",
         "reservation": "GEN",
         "assembly_constituencies": [
           84,
@@ -3798,6 +4024,7 @@
       {
         "pc_no": 13,
         "name_en": "JABALPUR",
+        "name_raw": "JABALPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           95,
@@ -3815,6 +4042,7 @@
       {
         "pc_no": 14,
         "name_en": "MANDLA",
+        "name_raw": "MANDLA",
         "reservation": "GEN",
         "assembly_constituencies": [
           103,
@@ -3832,6 +4060,7 @@
       {
         "pc_no": 15,
         "name_en": "BALAGHAT",
+        "name_raw": "BALAGHAT",
         "reservation": "GEN",
         "assembly_constituencies": [
           108,
@@ -3849,6 +4078,7 @@
       {
         "pc_no": 16,
         "name_en": "CHHINDWARA",
+        "name_raw": "CHHINDWARA",
         "reservation": "GEN",
         "assembly_constituencies": [
           122,
@@ -3865,6 +4095,7 @@
       {
         "pc_no": 17,
         "name_en": "HOSHANGABAD",
+        "name_raw": "HOSHANGABAD",
         "reservation": "GEN",
         "assembly_constituencies": [
           119,
@@ -3882,6 +4113,7 @@
       {
         "pc_no": 18,
         "name_en": "VIDISHA",
+        "name_raw": "VIDISHA",
         "reservation": "GEN",
         "assembly_constituencies": [
           141,
@@ -3899,6 +4131,7 @@
       {
         "pc_no": 19,
         "name_en": "BHOPAL",
+        "name_raw": "BHOPAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           149,
@@ -3916,6 +4149,7 @@
       {
         "pc_no": 20,
         "name_en": "RAJGARH",
+        "name_raw": "RAJGARH",
         "reservation": "GEN",
         "assembly_constituencies": [
           30,
@@ -3933,6 +4167,7 @@
       {
         "pc_no": 21,
         "name_en": "DEWAS",
+        "name_raw": "DEWAS",
         "reservation": "GEN",
         "assembly_constituencies": [
           157,
@@ -3950,6 +4185,7 @@
       {
         "pc_no": 22,
         "name_en": "UJJAIN",
+        "name_raw": "UJJAIN",
         "reservation": "GEN",
         "assembly_constituencies": [
           212,
@@ -3967,6 +4203,7 @@
       {
         "pc_no": 23,
         "name_en": "MANDSOUR",
+        "name_raw": "MANDSOUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           222,
@@ -3984,6 +4221,7 @@
       {
         "pc_no": 24,
         "name_en": "RATLAM",
+        "name_raw": "RATLAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           191,
@@ -4001,6 +4239,7 @@
       {
         "pc_no": 25,
         "name_en": "DHAR",
+        "name_raw": "DHAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           196,
@@ -4018,6 +4257,7 @@
       {
         "pc_no": 26,
         "name_en": "INDORE",
+        "name_raw": "INDORE",
         "reservation": "GEN",
         "assembly_constituencies": [
           203,
@@ -4035,6 +4275,7 @@
       {
         "pc_no": 27,
         "name_en": "KHARGONE",
+        "name_raw": "KHARGONE",
         "reservation": "GEN",
         "assembly_constituencies": [
           183,
@@ -4052,6 +4293,7 @@
       {
         "pc_no": 28,
         "name_en": "KHANDWA",
+        "name_raw": "KHANDWA",
         "reservation": "GEN",
         "assembly_constituencies": [
           174,
@@ -4068,7 +4310,8 @@
       },
       {
         "pc_no": 29,
-        "name_en": "BETUL NOTE:",
+        "name_en": "BETUL",
+        "name_raw": "BETUL",
         "reservation": "GEN",
         "assembly_constituencies": [
           129,
@@ -4081,13 +4324,14 @@
           176
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST) 129-Multai, 130-Amla (SC), 131-Betul, 132-Ghoradongri (ST), 133-Bhainsdehi (ST), 134-Timarni (ST), 135-Harda and 176-Harsud (ST). Any reference in Table-A to a District, Tehsil, R.I. Circle, Patwari Circle, Municipal Corporation (MC), Nagar Panchayat (NPT), Municipality (M), Cantonment Board (CB), Ordnance Factory (OF), Vehicle Factory (VF), Outgrowth (OG), Ward or other territorial division shall be taken to mean the area comprised within the District, Tehsil, R.I. Circle, Patwari Circle, Municipal Corporation (MC), Nagar Panchayat (NPT), Municipality (M), Cantonment Board (CB), Ordnance Factory (OF), Vehicle Factory (VF), Outgrowth (OG), Ward or other territorial division as on the 15th day of February, 2004."
+        "extent": "(ST) 129-Multai, 130-Amla (SC), 131-Betul, 132-Ghoradongri (ST), 133-Bhainsdehi (ST), 134-Timarni (ST), 135-Harda and 176-Harsud (ST)."
       }
     ],
     "MH": [
       {
         "pc_no": 1,
         "name_en": "Nandurbar",
+        "name_raw": "Nandurbar",
         "reservation": "ST",
         "assembly_constituencies": [
           4,
@@ -4100,6 +4344,7 @@
       {
         "pc_no": 2,
         "name_en": "Dhule",
+        "name_raw": "Dhule",
         "reservation": "GEN",
         "assembly_constituencies": [
           6,
@@ -4115,6 +4360,7 @@
       {
         "pc_no": 3,
         "name_en": "Jalgaon",
+        "name_raw": "Jalgaon",
         "reservation": "GEN",
         "assembly_constituencies": [
           13,
@@ -4130,6 +4376,7 @@
       {
         "pc_no": 4,
         "name_en": "Raver",
+        "name_raw": "Raver",
         "reservation": "GEN",
         "assembly_constituencies": [
           10,
@@ -4145,6 +4392,7 @@
       {
         "pc_no": 5,
         "name_en": "Buldhana",
+        "name_raw": "Buldhana",
         "reservation": "GEN",
         "assembly_constituencies": [
           5,
@@ -4160,6 +4408,7 @@
       {
         "pc_no": 6,
         "name_en": "Akola",
+        "name_raw": "Akola",
         "reservation": "GEN",
         "assembly_constituencies": [
           28,
@@ -4175,6 +4424,7 @@
       {
         "pc_no": 7,
         "name_en": "Amravati",
+        "name_raw": "Amravati",
         "reservation": "SC",
         "assembly_constituencies": [
           37,
@@ -4190,6 +4440,7 @@
       {
         "pc_no": 8,
         "name_en": "Wardha",
+        "name_raw": "Wardha",
         "reservation": "GEN",
         "assembly_constituencies": [
           36,
@@ -4205,6 +4456,7 @@
       {
         "pc_no": 9,
         "name_en": "Ramtek",
+        "name_raw": "Ramtek",
         "reservation": "SC",
         "assembly_constituencies": [
           48,
@@ -4220,6 +4472,7 @@
       {
         "pc_no": 10,
         "name_en": "Nagpur",
+        "name_raw": "Nagpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           52,
@@ -4235,6 +4488,7 @@
       {
         "pc_no": 11,
         "name_en": "Bhandara-Gondiya",
+        "name_raw": "Bhandara-Gondiya",
         "reservation": "GEN",
         "assembly_constituencies": [
           60,
@@ -4250,6 +4504,7 @@
       {
         "pc_no": 12,
         "name_en": "Gadchiroli-Chimur",
+        "name_raw": "Gadchiroli-Chimur",
         "reservation": "ST",
         "assembly_constituencies": [
           66,
@@ -4265,6 +4520,7 @@
       {
         "pc_no": 13,
         "name_en": "Chandrapur",
+        "name_raw": "Chandrapur",
         "reservation": "GEN",
         "assembly_constituencies": [
           70,
@@ -4280,6 +4536,7 @@
       {
         "pc_no": 14,
         "name_en": "Yavatmal-Washim",
+        "name_raw": "Yavatmal-Washim",
         "reservation": "GEN",
         "assembly_constituencies": [
           34,
@@ -4295,6 +4552,7 @@
       {
         "pc_no": 15,
         "name_en": "Hingoli",
+        "name_raw": "Hingoli",
         "reservation": "GEN",
         "assembly_constituencies": [
           82,
@@ -4310,6 +4568,7 @@
       {
         "pc_no": 16,
         "name_en": "Nanded",
+        "name_raw": "Nanded",
         "reservation": "GEN",
         "assembly_constituencies": [
           85,
@@ -4325,6 +4584,7 @@
       {
         "pc_no": 17,
         "name_en": "Parbhani",
+        "name_raw": "Parbhani",
         "reservation": "GEN",
         "assembly_constituencies": [
           95,
@@ -4340,6 +4600,7 @@
       {
         "pc_no": 18,
         "name_en": "Jalna",
+        "name_raw": "Jalna",
         "reservation": "GEN",
         "assembly_constituencies": [
           101,
@@ -4355,6 +4616,7 @@
       {
         "pc_no": 19,
         "name_en": "Aurangabad",
+        "name_raw": "Aurangabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           105,
@@ -4370,6 +4632,7 @@
       {
         "pc_no": 20,
         "name_en": "Dindori",
+        "name_raw": "Dindori",
         "reservation": "GEN",
         "assembly_constituencies": [
           113,
@@ -4385,6 +4648,7 @@
       {
         "pc_no": 21,
         "name_en": "Nashik",
+        "name_raw": "Nashik",
         "reservation": "GEN",
         "assembly_constituencies": [
           120,
@@ -4400,6 +4664,7 @@
       {
         "pc_no": 22,
         "name_en": "Palghar",
+        "name_raw": "Palghar",
         "reservation": "GEN",
         "assembly_constituencies": [
           128,
@@ -4415,6 +4680,7 @@
       {
         "pc_no": 23,
         "name_en": "Bhiwandi",
+        "name_raw": "Bhiwandi",
         "reservation": "GEN",
         "assembly_constituencies": [
           134,
@@ -4430,6 +4696,7 @@
       {
         "pc_no": 24,
         "name_en": "Kalyan",
+        "name_raw": "Kalyan",
         "reservation": "GEN",
         "assembly_constituencies": [
           140,
@@ -4445,6 +4712,7 @@
       {
         "pc_no": 25,
         "name_en": "Thane",
+        "name_raw": "Thane",
         "reservation": "GEN",
         "assembly_constituencies": [
           145,
@@ -4460,6 +4728,7 @@
       {
         "pc_no": 26,
         "name_en": "Mumbai",
+        "name_raw": "Mumbai",
         "reservation": "GEN",
         "assembly_constituencies": [
           152,
@@ -4475,6 +4744,7 @@
       {
         "pc_no": 27,
         "name_en": "Mumbai West",
+        "name_raw": "Mumbai West",
         "reservation": "GEN",
         "assembly_constituencies": [
           158,
@@ -4490,6 +4760,7 @@
       {
         "pc_no": 28,
         "name_en": "Mumbai East",
+        "name_raw": "Mumbai East",
         "reservation": "GEN",
         "assembly_constituencies": [
           155,
@@ -4505,6 +4776,7 @@
       {
         "pc_no": 29,
         "name_en": "Mumbai Central",
+        "name_raw": "Mumbai Central",
         "reservation": "GEN",
         "assembly_constituencies": [
           167,
@@ -4520,6 +4792,7 @@
       {
         "pc_no": 30,
         "name_en": "Mumbai Central",
+        "name_raw": "Mumbai Central",
         "reservation": "GEN",
         "assembly_constituencies": [
           172,
@@ -4535,6 +4808,7 @@
       {
         "pc_no": 31,
         "name_en": "Mumbai South",
+        "name_raw": "Mumbai South",
         "reservation": "GEN",
         "assembly_constituencies": [
           182,
@@ -4550,6 +4824,7 @@
       {
         "pc_no": 32,
         "name_en": "Raigad",
+        "name_raw": "Raigad",
         "reservation": "GEN",
         "assembly_constituencies": [
           191,
@@ -4565,6 +4840,7 @@
       {
         "pc_no": 33,
         "name_en": "Maval",
+        "name_raw": "Maval",
         "reservation": "GEN",
         "assembly_constituencies": [
           188,
@@ -4580,6 +4856,7 @@
       {
         "pc_no": 34,
         "name_en": "Pune",
+        "name_raw": "Pune",
         "reservation": "GEN",
         "assembly_constituencies": [
           208,
@@ -4595,6 +4872,7 @@
       {
         "pc_no": 35,
         "name_en": "Baramati",
+        "name_raw": "Baramati",
         "reservation": "GEN",
         "assembly_constituencies": [
           199,
@@ -4610,6 +4888,7 @@
       {
         "pc_no": 36,
         "name_en": "Shirur",
+        "name_raw": "Shirur",
         "reservation": "GEN",
         "assembly_constituencies": [
           195,
@@ -4625,6 +4904,7 @@
       {
         "pc_no": 37,
         "name_en": "Ahmednagar",
+        "name_raw": "Ahmednagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           222,
@@ -4640,6 +4920,7 @@
       {
         "pc_no": 38,
         "name_en": "Shirdi",
+        "name_raw": "Shirdi",
         "reservation": "SC",
         "assembly_constituencies": [
           216,
@@ -4655,6 +4936,7 @@
       {
         "pc_no": 39,
         "name_en": "Beed",
+        "name_raw": "Beed",
         "reservation": "GEN",
         "assembly_constituencies": [
           228,
@@ -4670,6 +4952,7 @@
       {
         "pc_no": 40,
         "name_en": "Osmanabad",
+        "name_raw": "Osmanabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           239,
@@ -4685,6 +4968,7 @@
       {
         "pc_no": 41,
         "name_en": "Latur",
+        "name_raw": "Latur",
         "reservation": "SC",
         "assembly_constituencies": [
           88,
@@ -4700,6 +4984,7 @@
       {
         "pc_no": 42,
         "name_en": "Solapur",
+        "name_raw": "Solapur",
         "reservation": "SC",
         "assembly_constituencies": [
           247,
@@ -4715,6 +5000,7 @@
       {
         "pc_no": 43,
         "name_en": "Madha",
+        "name_raw": "Madha",
         "reservation": "GEN",
         "assembly_constituencies": [
           244,
@@ -4730,6 +5016,7 @@
       {
         "pc_no": 44,
         "name_en": "Sangli",
+        "name_raw": "Sangli",
         "reservation": "GEN",
         "assembly_constituencies": [
           281,
@@ -4745,6 +5032,7 @@
       {
         "pc_no": 45,
         "name_en": "Satara",
+        "name_raw": "Satara",
         "reservation": "GEN",
         "assembly_constituencies": [
           256,
@@ -4760,6 +5048,7 @@
       {
         "pc_no": 46,
         "name_en": "Ratnagiri – Sindhudurg",
+        "name_raw": "Ratnagiri – Sindhudurg",
         "reservation": "GEN",
         "assembly_constituencies": [
           265,
@@ -4775,6 +5064,7 @@
       {
         "pc_no": 47,
         "name_en": "Kolhapur",
+        "name_raw": "Kolhapur",
         "reservation": "GEN",
         "assembly_constituencies": [
           271,
@@ -4789,7 +5079,8 @@
       },
       {
         "pc_no": 48,
-        "name_en": "Hatkanangle NOTE :",
+        "name_en": "Hatkanangle",
+        "name_raw": "Hatkanangle",
         "reservation": "GEN",
         "assembly_constituencies": [
           277,
@@ -4800,13 +5091,14 @@
           284
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "277. Shahuwadi, 278. Hatkanangle (SC), 279. Ichalkaranji, 280. Shirol, 283. Islampur and 284. Shirala. (A) Ward and E.B mentioned in the extent of Assembly Constituencies in Thane Municipal Corporation area, Mumbai City and Mumbai Suburban Districts mean Census Ward and Enumeration Block, respectively. (B) In respect of Assembly Constituencies in Municipal areas other than Greater Mumbai Municipal Corporation and Thane Municipal Corporation, a Ward means Municipal Election Ward, as it existed at the time of the Census 2001. (C) Abbreviations ‘M’ Corp.,’M.C.’ ‘C.B.’ and ‘CT’ are used for Municipal Corporation, Municipal Council, Cantonment Board and Census Town respectively."
+        "extent": "277. Shahuwadi, 278. Hatkanangle (SC), 279. Ichalkaranji, 280. Shirol, 283. Islampur and 284. Shirala."
       }
     ],
     "MN": [
       {
         "pc_no": 1,
         "name_en": "Inner Manipur",
+        "name_raw": "Inner Manipur",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -4847,7 +5139,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "Outer Manipur NOTE : Any other",
+        "name_en": "Outer Manipur",
+        "name_raw": "Outer Manipur",
         "reservation": "ST",
         "assembly_constituencies": [
           33,
@@ -4879,13 +5172,14 @@
           60
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "33—Heirok, 34 —Wanging Tentha, 35— Khangabok, 36—Wabgai, 37—Kakch:ng, 38—Hiyanglam, 39—Sugnoo, 40—Jiribam, 4i~Chandel (ST), 42—Tengnoupal (ST), 43— Phungyar (ST) 44—Ukhrul (ST), 45—Chingai (ST), 46—Saikul (ST), 47—Karong (ST), 48 —Mao (ST), 49—Tadubi (ST), 50 -Kangpokpi, 51—Saitu (ST), 52—Tamei (ST), 53 —Tamenglong (ST), 54—Nungba (ST), 55—Tipaimukh (ST), 56—Thanlon (ST), 57—Henglep (ST), 58—Churachandpur (ST), 59—Saikot (ST) and 60—Singhat (ST). reference in this Part to a district., sub-division, circle, ward or territorial division shall be taken to mean the area: comprised within that district, sub-division, circle, ward or other territorial division on the 1st day of August, 1975. The above Order for the State of Manipur is as per the details included in Delimitation of Parliamentay and Assembly Constitueucies Order, 1976 for the State of Manipur."
+        "extent": "33—Heirok, 34 —Wanging Tentha, 35— Khangabok, 36—Wabgai, 37—Kakch:ng, 38—Hiyanglam, 39—Sugnoo, 40—Jiribam, 4i~Chandel (ST), 42—Tengnoupal (ST), 43— Phungyar (ST) 44—Ukhrul (ST), 45—Chingai (ST), 46—Saikul (ST), 47—Karong (ST), 48 —Mao (ST), 49—Tadubi (ST), 50 -Kangpokpi, 51—Saitu (ST), 52—Tamei (ST), 53 —Tamenglong (ST), 54—Nungba (ST), 55—Tipaimukh (ST), 56—Thanlon (ST), 57—Henglep (ST), 58—Churachandpur (ST), 59—Saikot (ST) and 60—Singhat (ST)."
       }
     ],
     "ML": [
       {
         "pc_no": 1,
         "name_en": "SHILLONG",
+        "name_raw": "SHILLONG",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -4930,7 +5224,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "TURA NOTE:",
+        "name_en": "TURA",
+        "name_raw": "TURA",
         "reservation": "GEN",
         "assembly_constituencies": [
           37,
@@ -4959,13 +5254,14 @@
           60
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST) 37-Kharkutta (ST), 38-Mendipathar (ST), 39-Resubelpara (ST), 40-Bajengdoba (ST), 41-Songsak (ST), 42-Rongjeng (ST), 43-William Nagar (ST), 44-Raksamgre (ST), 45-Tikrikila (ST), 46-Phulbari, 47-Rajabala, 48-Selsella (ST), 49-Dadenggre (ST), 50-North Tura (ST), 51-SouthTura (ST), 52-Rangsakona (ST), 53-Ampati (ST), 54-Mahendraganj (ST), 55-Salmanpara (ST), 56- Gambegre (ST), 57-Dalu (ST), 58-Rongara-Siju (ST), 59-Chokpot (ST) and 60-Baghmara (ST). Any reference in Table-A to a District, C.D. Block (Community Development Block), G.S. Circle (Gram Sewak Circle), Village, CT (Census Town), CB (Cantonment Board), M (Municipality), Ward, TC (Town Committee), MB (Municipal Board) or other territorial division shall be taken to mean the area comprised within the District, C.D. Block (Community Development Block), G.S. Circle (Gram Sewak Circle), Village, CT (Census Town), CB (Cantonment Board), M (Municipality), Ward, TC (Town Committee), MB (Municipal Board) or other territorial division as on the 15th day of February, 2004."
+        "extent": "(ST) 37-Kharkutta (ST), 38-Mendipathar (ST), 39-Resubelpara (ST), 40-Bajengdoba (ST), 41-Songsak (ST), 42-Rongjeng (ST), 43-William Nagar (ST), 44-Raksamgre (ST), 45-Tikrikila (ST), 46-Phulbari, 47-Rajabala, 48-Selsella (ST), 49-Dadenggre (ST), 50-North Tura (ST), 51-SouthTura (ST), 52-Rangsakona (ST), 53-Ampati (ST), 54-Mahendraganj (ST), 55-Salmanpara (ST), 56- Gambegre (ST), 57-Dalu (ST), 58-Rongara-Siju (ST), 59-Chokpot (ST) and 60-Baghmara (ST)."
       }
     ],
     "MZ": [
       {
         "pc_no": 1,
         "name_en": "Mizoram",
+        "name_raw": "Mizoram",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -5017,6 +5313,7 @@
       {
         "pc_no": 1,
         "name_en": "BARGARH",
+        "name_raw": "BARGARH",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -5033,6 +5330,7 @@
       {
         "pc_no": 2,
         "name_en": "SUNDARGARH",
+        "name_raw": "SUNDARGARH",
         "reservation": "ST",
         "assembly_constituencies": [
           8,
@@ -5049,6 +5347,7 @@
       {
         "pc_no": 3,
         "name_en": "SAMBALPUR",
+        "name_raw": "SAMBALPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           15,
@@ -5065,6 +5364,7 @@
       {
         "pc_no": 4,
         "name_en": "KEONJHAR",
+        "name_raw": "KEONJHAR",
         "reservation": "ST",
         "assembly_constituencies": [
           20,
@@ -5081,6 +5381,7 @@
       {
         "pc_no": 5,
         "name_en": "MAYURBHANJ",
+        "name_raw": "MAYURBHANJ",
         "reservation": "ST",
         "assembly_constituencies": [
           26,
@@ -5097,6 +5398,7 @@
       {
         "pc_no": 6,
         "name_en": "BALASORE",
+        "name_raw": "BALASORE",
         "reservation": "GEN",
         "assembly_constituencies": [
           32,
@@ -5113,6 +5415,7 @@
       {
         "pc_no": 7,
         "name_en": "BHADRAK",
+        "name_raw": "BHADRAK",
         "reservation": "SC",
         "assembly_constituencies": [
           41,
@@ -5129,6 +5432,7 @@
       {
         "pc_no": 8,
         "name_en": "JAJPUR",
+        "name_raw": "JAJPUR",
         "reservation": "SC",
         "assembly_constituencies": [
           48,
@@ -5145,6 +5449,7 @@
       {
         "pc_no": 9,
         "name_en": "DHENKANAL",
+        "name_raw": "DHENKANAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           55,
@@ -5161,6 +5466,7 @@
       {
         "pc_no": 10,
         "name_en": "BOLANGIR",
+        "name_raw": "BOLANGIR",
         "reservation": "GEN",
         "assembly_constituencies": [
           64,
@@ -5177,6 +5483,7 @@
       {
         "pc_no": 11,
         "name_en": "KALAHANDI",
+        "name_raw": "KALAHANDI",
         "reservation": "GEN",
         "assembly_constituencies": [
           71,
@@ -5193,6 +5500,7 @@
       {
         "pc_no": 12,
         "name_en": "NABARANGPUR",
+        "name_raw": "NABARANGPUR",
         "reservation": "ST",
         "assembly_constituencies": [
           73,
@@ -5207,6 +5515,7 @@
       {
         "pc_no": 13,
         "name_en": "KANDHAMAL",
+        "name_raw": "KANDHAMAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           82,
@@ -5223,6 +5532,7 @@
       {
         "pc_no": 14,
         "name_en": "CUTTACK",
+        "name_raw": "CUTTACK",
         "reservation": "GEN",
         "assembly_constituencies": [
           87,
@@ -5239,6 +5549,7 @@
       {
         "pc_no": 15,
         "name_en": "KENDRAPARA",
+        "name_raw": "KENDRAPARA",
         "reservation": "GEN",
         "assembly_constituencies": [
           94,
@@ -5255,6 +5566,7 @@
       {
         "pc_no": 16,
         "name_en": "JAGATSINGHPUR",
+        "name_raw": "JAGATSINGHPUR",
         "reservation": "SC",
         "assembly_constituencies": [
           92,
@@ -5271,6 +5583,7 @@
       {
         "pc_no": 17,
         "name_en": "PURI",
+        "name_raw": "PURI",
         "reservation": "GEN",
         "assembly_constituencies": [
           107,
@@ -5287,6 +5600,7 @@
       {
         "pc_no": 18,
         "name_en": "BHUBANESWAR",
+        "name_raw": "BHUBANESWAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           111,
@@ -5303,6 +5617,7 @@
       {
         "pc_no": 19,
         "name_en": "ASKA",
+        "name_raw": "ASKA",
         "reservation": "GEN",
         "assembly_constituencies": [
           124,
@@ -5319,6 +5634,7 @@
       {
         "pc_no": 20,
         "name_en": "BERHAMPUR",
+        "name_raw": "BERHAMPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           127,
@@ -5334,7 +5650,8 @@
       },
       {
         "pc_no": 21,
-        "name_en": "KORAPUT NOTE:",
+        "name_en": "KORAPUT",
+        "name_raw": "KORAPUT",
         "reservation": "GEN",
         "assembly_constituencies": [
           138,
@@ -5346,13 +5663,14 @@
           145
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST) 138. Gunupur (ST), 139. Bissam Cuttack (ST), 140. Rayagada (ST), 141. Laxmipur (ST), 143. Jeypore, 144. Koraput (SC), 145. Pottangi (ST). Any reference in Table-A to a District, Sub-Division, Community Development Block (CDB), Gram Panchayat (GP), Municipal Corporation (MC), Municipality (M), Notified Area Council (NAC), Outgrowth (OG), Ward and Census Town (C.T.) or other territorial division shall be taken to mean the area comprised within the District, Sub-Division, Community Development Block (CDB), Gram Panchayat (GP), Municipal Corporation (MC), Municipality (M), Notified Area Council (NAC), Outgrowth (OG), 15th Ward and Census Town (C.T.) or other territorial division as on the day of February, 2004."
+        "extent": "(ST) 138. Gunupur (ST), 139. Bissam Cuttack (ST), 140. Rayagada (ST), 141. Laxmipur (ST), 143. Jeypore, 144. Koraput (SC), 145. Pottangi (ST)."
       }
     ],
     "PB": [
       {
         "pc_no": 1,
-        "name_en": "Gurdaspur 1-Sujanpur, Nagar Dera",
+        "name_en": "Gurdaspur",
+        "name_raw": "Gurdaspur 1-Sujanpur, Nagar Dera",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
@@ -5369,7 +5687,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "Amritsar 11-Ajnala, 16-Amritsar 19-Amristar",
+        "name_en": "Amritsar",
+        "name_raw": "Amritsar 11-Ajnala, 16-Amritsar 19-Amristar",
         "reservation": "GEN",
         "assembly_constituencies": [
           12,
@@ -5384,7 +5703,8 @@
       },
       {
         "pc_no": 3,
-        "name_en": "Khadoor Sahib 14-Jandiala 24-Khadoor",
+        "name_en": "Khadoor Sahib",
+        "name_raw": "Khadoor Sahib 14-Jandiala 24-Khadoor",
         "reservation": "GEN",
         "assembly_constituencies": [
           21,
@@ -5400,7 +5720,8 @@
       },
       {
         "pc_no": 4,
-        "name_en": "Jalandhar 30-Phillaur 34-Jalandhar",
+        "name_en": "Jalandhar",
+        "name_raw": "Jalandhar 30-Phillaur 34-Jalandhar",
         "reservation": "SC",
         "assembly_constituencies": [
           31,
@@ -5416,7 +5737,8 @@
       },
       {
         "pc_no": 5,
-        "name_en": "Hoshiarpur 8-Sri 39-Mukerian, 43-Hoshiarpur,",
+        "name_en": "Hoshiarpur",
+        "name_raw": "Hoshiarpur 8-Sri 39-Mukerian, 43-Hoshiarpur,",
         "reservation": "SC",
         "assembly_constituencies": [
           26,
@@ -5431,7 +5753,8 @@
       },
       {
         "pc_no": 6,
-        "name_en": "Anandpur Sahib 45-Garhshankar, Balachaur,",
+        "name_en": "Anandpur Sahib",
+        "name_raw": "Anandpur Sahib 45-Garhshankar, Balachaur,",
         "reservation": "GEN",
         "assembly_constituencies": [
           46,
@@ -5447,7 +5770,8 @@
       },
       {
         "pc_no": 7,
-        "name_en": "Ludhiana 60-Ludhiana 63-Ludhiana 66-Gill",
+        "name_en": "Ludhiana",
+        "name_raw": "Ludhiana 60-Ludhiana 63-Ludhiana 66-Gill",
         "reservation": "GEN",
         "assembly_constituencies": [
           61,
@@ -5462,7 +5786,8 @@
       },
       {
         "pc_no": 8,
-        "name_en": "Fatehgarh Sahib 54-Bassi 57-Khanna,",
+        "name_en": "Fatehgarh Sahib",
+        "name_raw": "Fatehgarh Sahib 54-Bassi 57-Khanna,",
         "reservation": "SC",
         "assembly_constituencies": [
           55,
@@ -5478,7 +5803,8 @@
       },
       {
         "pc_no": 9,
-        "name_en": "Faridkot 71-Nihal 74-Dharamkot,",
+        "name_en": "Faridkot",
+        "name_raw": "Faridkot 71-Nihal 74-Dharamkot,",
         "reservation": "SC",
         "assembly_constituencies": [
           72,
@@ -5494,7 +5820,8 @@
       },
       {
         "pc_no": 10,
-        "name_en": "Firozpur 76-Firozpur 79-Jalalabad, 85-Malout",
+        "name_en": "Firozpur",
+        "name_raw": "Firozpur 76-Firozpur 79-Jalalabad, 85-Malout",
         "reservation": "GEN",
         "assembly_constituencies": [
           77,
@@ -5509,7 +5836,8 @@
       },
       {
         "pc_no": 11,
-        "name_en": "Bathinda 83-Lambi, 93-Bathinda Mansa,",
+        "name_en": "Bathinda",
+        "name_raw": "Bathinda 83-Lambi, 93-Bathinda Mansa,",
         "reservation": "GEN",
         "assembly_constituencies": [
           91,
@@ -5525,6 +5853,7 @@
       {
         "pc_no": 12,
         "name_en": "Sangrur",
+        "name_raw": "Sangrur",
         "reservation": "GEN",
         "assembly_constituencies": [
           99,
@@ -5542,7 +5871,8 @@
       },
       {
         "pc_no": 13,
-        "name_en": "Patiala NOTE : Unless Tehsil, territorial",
+        "name_en": "Patiala",
+        "name_raw": "Patiala",
         "reservation": "GEN",
         "assembly_constituencies": [
           109,
@@ -5556,13 +5886,14 @@
           117
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "109-Nabha (SC), 110-Patiala Rural, 111-Rajpura, 112-Dera Bassi, 113-Ghanaur, 114-Sanour, 115-Patiala, 116-Samana, 117-Shutrana (SC). otherwise notified in this order, any reference in Table-A to a District, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other division shall be taken to mean the area comprised within that District, Tehsil, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other territorial division as on the 15th day of February, 2004."
+        "extent": "109-Nabha (SC), 110-Patiala Rural, 111-Rajpura, 112-Dera Bassi, 113-Ghanaur, 114-Sanour, 115-Patiala, 116-Samana, 117-Shutrana (SC)."
       }
     ],
     "RJ": [
       {
         "pc_no": 1,
         "name_en": "Ganganagar",
+        "name_raw": "Ganganagar",
         "reservation": "SC",
         "assembly_constituencies": [
           1,
@@ -5580,6 +5911,7 @@
       {
         "pc_no": 2,
         "name_en": "Bikaner",
+        "name_raw": "Bikaner",
         "reservation": "SC",
         "assembly_constituencies": [
           6,
@@ -5597,6 +5929,7 @@
       {
         "pc_no": 3,
         "name_en": "Churu",
+        "name_raw": "Churu",
         "reservation": "GEN",
         "assembly_constituencies": [
           10,
@@ -5614,6 +5947,7 @@
       {
         "pc_no": 4,
         "name_en": "Jhunjhunu",
+        "name_raw": "Jhunjhunu",
         "reservation": "GEN",
         "assembly_constituencies": [
           25,
@@ -5631,6 +5965,7 @@
       {
         "pc_no": 5,
         "name_en": "Sikar",
+        "name_raw": "Sikar",
         "reservation": "GEN",
         "assembly_constituencies": [
           33,
@@ -5648,6 +5983,7 @@
       {
         "pc_no": 6,
         "name_en": "Jaipur Rural",
+        "name_raw": "Jaipur Rural",
         "reservation": "GEN",
         "assembly_constituencies": [
           40,
@@ -5665,6 +6001,7 @@
       {
         "pc_no": 7,
         "name_en": "Jaipur",
+        "name_raw": "Jaipur",
         "reservation": "GEN",
         "assembly_constituencies": [
           49,
@@ -5682,6 +6019,7 @@
       {
         "pc_no": 8,
         "name_en": "Alwar",
+        "name_raw": "Alwar",
         "reservation": "GEN",
         "assembly_constituencies": [
           59,
@@ -5699,6 +6037,7 @@
       {
         "pc_no": 9,
         "name_en": "Bharatpur",
+        "name_raw": "Bharatpur",
         "reservation": "SC",
         "assembly_constituencies": [
           69,
@@ -5716,6 +6055,7 @@
       {
         "pc_no": 10,
         "name_en": "Karauli – Dholpur",
+        "name_raw": "Karauli – Dholpur",
         "reservation": "SC",
         "assembly_constituencies": [
           77,
@@ -5733,6 +6073,7 @@
       {
         "pc_no": 11,
         "name_en": "Dausa",
+        "name_raw": "Dausa",
         "reservation": "ST",
         "assembly_constituencies": [
           57,
@@ -5750,6 +6091,7 @@
       {
         "pc_no": 12,
         "name_en": "Tonk – Sawai Madhopur",
+        "name_raw": "Tonk – Sawai Madhopur",
         "reservation": "GEN",
         "assembly_constituencies": [
           90,
@@ -5767,6 +6109,7 @@
       {
         "pc_no": 13,
         "name_en": "Ajmer",
+        "name_raw": "Ajmer",
         "reservation": "GEN",
         "assembly_constituencies": [
           45,
@@ -5784,6 +6127,7 @@
       {
         "pc_no": 14,
         "name_en": "Nagaur",
+        "name_raw": "Nagaur",
         "reservation": "GEN",
         "assembly_constituencies": [
           106,
@@ -5801,6 +6145,7 @@
       {
         "pc_no": 15,
         "name_en": "Pali",
+        "name_raw": "Pali",
         "reservation": "GEN",
         "assembly_constituencies": [
           117,
@@ -5818,6 +6163,7 @@
       {
         "pc_no": 16,
         "name_en": "Jodhpur",
+        "name_raw": "Jodhpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           122,
@@ -5835,6 +6181,7 @@
       {
         "pc_no": 17,
         "name_en": "Barmer",
+        "name_raw": "Barmer",
         "reservation": "GEN",
         "assembly_constituencies": [
           132,
@@ -5852,6 +6199,7 @@
       {
         "pc_no": 18,
         "name_en": "Jalore",
+        "name_raw": "Jalore",
         "reservation": "GEN",
         "assembly_constituencies": [
           141,
@@ -5869,6 +6217,7 @@
       {
         "pc_no": 19,
         "name_en": "Udaipur",
+        "name_raw": "Udaipur",
         "reservation": "GEN",
         "assembly_constituencies": [
           149,
@@ -5886,6 +6235,7 @@
       {
         "pc_no": 20,
         "name_en": "Banswara",
+        "name_raw": "Banswara",
         "reservation": "GEN",
         "assembly_constituencies": [
           158,
@@ -5903,6 +6253,7 @@
       {
         "pc_no": 21,
         "name_en": "Chittorgarh",
+        "name_raw": "Chittorgarh",
         "reservation": "GEN",
         "assembly_constituencies": [
           154,
@@ -5920,6 +6271,7 @@
       {
         "pc_no": 22,
         "name_en": "Rajsamand",
+        "name_raw": "Rajsamand",
         "reservation": "GEN",
         "assembly_constituencies": [
           103,
@@ -5937,6 +6289,7 @@
       {
         "pc_no": 23,
         "name_en": "Bhilwara",
+        "name_raw": "Bhilwara",
         "reservation": "GEN",
         "assembly_constituencies": [
           177,
@@ -5954,6 +6307,7 @@
       {
         "pc_no": 24,
         "name_en": "Kota",
+        "name_raw": "Kota",
         "reservation": "GEN",
         "assembly_constituencies": [
           185,
@@ -5970,7 +6324,8 @@
       },
       {
         "pc_no": 25,
-        "name_en": "Jhalawar-Baran NOTE : Municipality",
+        "name_en": "Jhalawar-Baran",
+        "name_raw": "Jhalawar-Baran",
         "reservation": "GEN",
         "assembly_constituencies": [
           193,
@@ -5983,13 +6338,14 @@
           200
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "193-Anta, 194-Kishanganj (ST), 195-Baran-Atru (SC), 196-Chhabra, 197-Dag (SC), 198-Jhalrapatan, 199-Khanpur and 200-Manohar Thana Any reference in Table-A to a District, Tehsil, ILRC, Patwar Circle, and Ward or other territorial division shall be taken to mean the area comprised within that District, Tehsil, ILRC, Patwar Circle, Municipality and Ward or other territorial division as on the 15th day of February, 2004."
+        "extent": "193-Anta, 194-Kishanganj (ST), 195-Baran-Atru (SC), 196-Chhabra, 197-Dag (SC), 198-Jhalrapatan, 199-Khanpur and 200-Manohar Thana"
       }
     ],
     "SK": [
       {
         "pc_no": 1,
         "name_en": "Sikkim",
+        "name_raw": "Sikkim",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -6032,6 +6388,7 @@
       {
         "pc_no": 1,
         "name_en": "TIRUVALLUR",
+        "name_raw": "TIRUVALLUR",
         "reservation": "SC",
         "assembly_constituencies": [
           5,
@@ -6044,6 +6401,7 @@
       {
         "pc_no": 2,
         "name_en": "CHENNAI NORTH",
+        "name_raw": "CHENNAI NORTH",
         "reservation": "GEN",
         "assembly_constituencies": [
           10,
@@ -6059,6 +6417,7 @@
       {
         "pc_no": 3,
         "name_en": "CHENNAI SOUTH",
+        "name_raw": "CHENNAI SOUTH",
         "reservation": "GEN",
         "assembly_constituencies": [
           22,
@@ -6074,6 +6433,7 @@
       {
         "pc_no": 4,
         "name_en": "CHENNAI CENTRAL",
+        "name_raw": "CHENNAI CENTRAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           14,
@@ -6089,6 +6449,7 @@
       {
         "pc_no": 5,
         "name_en": "SRIPERUMBUDUR",
+        "name_raw": "SRIPERUMBUDUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           7,
@@ -6104,6 +6465,7 @@
       {
         "pc_no": 6,
         "name_en": "KANCHEEPURAM",
+        "name_raw": "KANCHEEPURAM",
         "reservation": "SC",
         "assembly_constituencies": [
           32,
@@ -6119,6 +6481,7 @@
       {
         "pc_no": 7,
         "name_en": "ARAKKONAM",
+        "name_raw": "ARAKKONAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           3,
@@ -6134,6 +6497,7 @@
       {
         "pc_no": 8,
         "name_en": "VELLORE",
+        "name_raw": "VELLORE",
         "reservation": "GEN",
         "assembly_constituencies": [
           43,
@@ -6149,6 +6513,7 @@
       {
         "pc_no": 9,
         "name_en": "KRISHNAGIRI",
+        "name_raw": "KRISHNAGIRI",
         "reservation": "GEN",
         "assembly_constituencies": [
           51,
@@ -6164,6 +6529,7 @@
       {
         "pc_no": 10,
         "name_en": "DHARMAPURI",
+        "name_raw": "DHARMAPURI",
         "reservation": "GEN",
         "assembly_constituencies": [
           57,
@@ -6179,6 +6545,7 @@
       {
         "pc_no": 11,
         "name_en": "TIRUVANNAMALAI",
+        "name_raw": "TIRUVANNAMALAI",
         "reservation": "GEN",
         "assembly_constituencies": [
           49,
@@ -6194,6 +6561,7 @@
       {
         "pc_no": 12,
         "name_en": "ARANI",
+        "name_raw": "ARANI",
         "reservation": "GEN",
         "assembly_constituencies": [
           66,
@@ -6209,6 +6577,7 @@
       {
         "pc_no": 13,
         "name_en": "VILUPPURAM",
+        "name_raw": "VILUPPURAM",
         "reservation": "SC",
         "assembly_constituencies": [
           72,
@@ -6224,6 +6593,7 @@
       {
         "pc_no": 14,
         "name_en": "KALLAKURICHI",
+        "name_raw": "KALLAKURICHI",
         "reservation": "GEN",
         "assembly_constituencies": [
           78,
@@ -6239,6 +6609,7 @@
       {
         "pc_no": 15,
         "name_en": "SALEM",
+        "name_raw": "SALEM",
         "reservation": "GEN",
         "assembly_constituencies": [
           84,
@@ -6254,6 +6625,7 @@
       {
         "pc_no": 16,
         "name_en": "NAMAKKAL",
+        "name_raw": "NAMAKKAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           87,
@@ -6269,6 +6641,7 @@
       {
         "pc_no": 17,
         "name_en": "ERODE",
+        "name_raw": "ERODE",
         "reservation": "GEN",
         "assembly_constituencies": [
           97,
@@ -6284,6 +6657,7 @@
       {
         "pc_no": 18,
         "name_en": "TIRUPPUR",
+        "name_raw": "TIRUPPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           103,
@@ -6299,6 +6673,7 @@
       {
         "pc_no": 19,
         "name_en": "NILGIRIS",
+        "name_raw": "NILGIRIS",
         "reservation": "GEN",
         "assembly_constituencies": [
           107,
@@ -6314,6 +6689,7 @@
       {
         "pc_no": 20,
         "name_en": "COIMBATORE",
+        "name_raw": "COIMBATORE",
         "reservation": "GEN",
         "assembly_constituencies": [
           115,
@@ -6329,6 +6705,7 @@
       {
         "pc_no": 21,
         "name_en": "POLLACHI",
+        "name_raw": "POLLACHI",
         "reservation": "GEN",
         "assembly_constituencies": [
           119,
@@ -6344,6 +6721,7 @@
       {
         "pc_no": 22,
         "name_en": "DINDIGUL",
+        "name_raw": "DINDIGUL",
         "reservation": "GEN",
         "assembly_constituencies": [
           127,
@@ -6359,6 +6737,7 @@
       {
         "pc_no": 23,
         "name_en": "KARUR",
+        "name_raw": "KARUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           133,
@@ -6374,6 +6753,7 @@
       {
         "pc_no": 24,
         "name_en": "TIRUCHIRAPPALLI",
+        "name_raw": "TIRUCHIRAPPALLI",
         "reservation": "GEN",
         "assembly_constituencies": [
           137,
@@ -6393,6 +6773,7 @@
       {
         "pc_no": 25,
         "name_en": "PERAMBALUR",
+        "name_raw": "PERAMBALUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           146,
@@ -6404,6 +6785,7 @@
       {
         "pc_no": 26,
         "name_en": "CUDDALORE",
+        "name_raw": "CUDDALORE",
         "reservation": "GEN",
         "assembly_constituencies": [
           151,
@@ -6419,6 +6801,7 @@
       {
         "pc_no": 27,
         "name_en": "CHIDAMBARAM",
+        "name_raw": "CHIDAMBARAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           148,
@@ -6434,6 +6817,7 @@
       {
         "pc_no": 28,
         "name_en": "MAYILADUTHURAI",
+        "name_raw": "MAYILADUTHURAI",
         "reservation": "GEN",
         "assembly_constituencies": [
           160,
@@ -6449,6 +6833,7 @@
       {
         "pc_no": 29,
         "name_en": "NAGAPATTINAM",
+        "name_raw": "NAGAPATTINAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           163,
@@ -6464,6 +6849,7 @@
       {
         "pc_no": 30,
         "name_en": "THANJAVUR",
+        "name_raw": "THANJAVUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           167,
@@ -6479,6 +6865,7 @@
       {
         "pc_no": 31,
         "name_en": "SIVAGANGA",
+        "name_raw": "SIVAGANGA",
         "reservation": "GEN",
         "assembly_constituencies": [
           181,
@@ -6494,6 +6881,7 @@
       {
         "pc_no": 32,
         "name_en": "MADURAI",
+        "name_raw": "MADURAI",
         "reservation": "GEN",
         "assembly_constituencies": [
           188,
@@ -6509,6 +6897,7 @@
       {
         "pc_no": 33,
         "name_en": "THENI",
+        "name_raw": "THENI",
         "reservation": "GEN",
         "assembly_constituencies": [
           190,
@@ -6524,6 +6913,7 @@
       {
         "pc_no": 34,
         "name_en": "VIRUDHUNAGAR",
+        "name_raw": "VIRUDHUNAGAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           195,
@@ -6539,6 +6929,7 @@
       {
         "pc_no": 35,
         "name_en": "RAMANATHAPURAM",
+        "name_raw": "RAMANATHAPURAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           183,
@@ -6554,6 +6945,7 @@
       {
         "pc_no": 36,
         "name_en": "THOOTHUKKUDI",
+        "name_raw": "THOOTHUKKUDI",
         "reservation": "GEN",
         "assembly_constituencies": [
           213,
@@ -6569,6 +6961,7 @@
       {
         "pc_no": 37,
         "name_en": "TENKASI",
+        "name_raw": "TENKASI",
         "reservation": "GEN",
         "assembly_constituencies": [
           202,
@@ -6584,6 +6977,7 @@
       {
         "pc_no": 38,
         "name_en": "TIRUNELVELI",
+        "name_raw": "TIRUNELVELI",
         "reservation": "GEN",
         "assembly_constituencies": [
           223,
@@ -6598,7 +6992,8 @@
       },
       {
         "pc_no": 39,
-        "name_en": "KANNIYAKUMARI NOTE: -",
+        "name_en": "KANNIYAKUMARI",
+        "name_raw": "KANNIYAKUMARI",
         "reservation": "GEN",
         "assembly_constituencies": [
           229,
@@ -6609,13 +7004,14 @@
           234
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "229 Kanniyakumari, 230 Nagercoil, 231 Colachel, 232 Padmanabhapuram, 233 Vilavancode and 234 Killiyoor. Any reference in Table A to a CT (Census Town), TP (Town Panchayat), M (Municipalities), CB (Cantontment Board), RF (Reserve Forest) and Villages or other territorial division shall be taken to mean the area comprised within that CT (Census Town), TP (Town Panchayat), M (Municipalities), CB (Cantontment Board), RF 15th (Reserve Forest) and Villages or other territorial division as on the day of February, 2004. Further, any reference in Table – A, to wards in municipal areas shall be taken to mean the areas as defined in the Census of India, 2001 Report."
+        "extent": "229 Kanniyakumari, 230 Nagercoil, 231 Colachel, 232 Padmanabhapuram, 233 Vilavancode and 234 Killiyoor."
       }
     ],
     "TR": [
       {
         "pc_no": 1,
         "name_en": "Tripura West",
+        "name_raw": "Tripura West",
         "reservation": "GEN",
         "assembly_constituencies": [
           5,
@@ -6648,7 +7044,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "Tripura East Any reference Municipal Council",
+        "name_en": "Tripura East",
+        "name_raw": "Tripura East Any reference Municipal Council",
         "reservation": "ST",
         "assembly_constituencies": [
           24,
@@ -6687,6 +7084,7 @@
       {
         "pc_no": 1,
         "name_en": "Saharanpur",
+        "name_raw": "Saharanpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -6701,6 +7099,7 @@
       {
         "pc_no": 2,
         "name_en": "Kairana",
+        "name_raw": "Kairana",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
@@ -6715,6 +7114,7 @@
       {
         "pc_no": 3,
         "name_en": "Muzaffarnagar",
+        "name_raw": "Muzaffarnagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           11,
@@ -6729,6 +7129,7 @@
       {
         "pc_no": 4,
         "name_en": "Bijnor",
+        "name_raw": "Bijnor",
         "reservation": "GEN",
         "assembly_constituencies": [
           13,
@@ -6743,6 +7144,7 @@
       {
         "pc_no": 5,
         "name_en": "Nagina",
+        "name_raw": "Nagina",
         "reservation": "SC",
         "assembly_constituencies": [
           17,
@@ -6757,6 +7159,7 @@
       {
         "pc_no": 6,
         "name_en": "Moradabad",
+        "name_raw": "Moradabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           19,
@@ -6771,6 +7174,7 @@
       {
         "pc_no": 7,
         "name_en": "Rampur",
+        "name_raw": "Rampur",
         "reservation": "GEN",
         "assembly_constituencies": [
           34,
@@ -6785,6 +7189,7 @@
       {
         "pc_no": 8,
         "name_en": "Sambhal",
+        "name_raw": "Sambhal",
         "reservation": "GEN",
         "assembly_constituencies": [
           29,
@@ -6799,6 +7204,7 @@
       {
         "pc_no": 9,
         "name_en": "Amroha",
+        "name_raw": "Amroha",
         "reservation": "GEN",
         "assembly_constituencies": [
           39,
@@ -6813,6 +7219,7 @@
       {
         "pc_no": 10,
         "name_en": "Meerut",
+        "name_raw": "Meerut",
         "reservation": "GEN",
         "assembly_constituencies": [
           46,
@@ -6827,6 +7234,7 @@
       {
         "pc_no": 11,
         "name_en": "Baghpat",
+        "name_raw": "Baghpat",
         "reservation": "GEN",
         "assembly_constituencies": [
           43,
@@ -6841,6 +7249,7 @@
       {
         "pc_no": 12,
         "name_en": "Ghaziabad",
+        "name_raw": "Ghaziabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           53,
@@ -6855,6 +7264,7 @@
       {
         "pc_no": 13,
         "name_en": "Gautam Buddha Nagar",
+        "name_raw": "Gautam Buddha Nagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           61,
@@ -6869,6 +7279,7 @@
       {
         "pc_no": 14,
         "name_en": "Bulandshahr",
+        "name_raw": "Bulandshahr",
         "reservation": "SC",
         "assembly_constituencies": [
           65,
@@ -6883,6 +7294,7 @@
       {
         "pc_no": 15,
         "name_en": "Aligarh",
+        "name_raw": "Aligarh",
         "reservation": "GEN",
         "assembly_constituencies": [
           71,
@@ -6897,6 +7309,7 @@
       {
         "pc_no": 16,
         "name_en": "Hathras",
+        "name_raw": "Hathras",
         "reservation": "SC",
         "assembly_constituencies": [
           74,
@@ -6911,6 +7324,7 @@
       {
         "pc_no": 17,
         "name_en": "Mathura",
+        "name_raw": "Mathura",
         "reservation": "GEN",
         "assembly_constituencies": [
           81,
@@ -6925,6 +7339,7 @@
       {
         "pc_no": 18,
         "name_en": "Agra",
+        "name_raw": "Agra",
         "reservation": "SC",
         "assembly_constituencies": [
           86,
@@ -6939,6 +7354,7 @@
       {
         "pc_no": 19,
         "name_en": "Fatehpur Sikri",
+        "name_raw": "Fatehpur Sikri",
         "reservation": "GEN",
         "assembly_constituencies": [
           90,
@@ -6953,6 +7369,7 @@
       {
         "pc_no": 20,
         "name_en": "Firozabad",
+        "name_raw": "Firozabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           95,
@@ -6967,6 +7384,7 @@
       {
         "pc_no": 21,
         "name_en": "Mainpuri",
+        "name_raw": "Mainpuri",
         "reservation": "GEN",
         "assembly_constituencies": [
           107,
@@ -6981,6 +7399,7 @@
       {
         "pc_no": 22,
         "name_en": "Etah",
+        "name_raw": "Etah",
         "reservation": "GEN",
         "assembly_constituencies": [
           100,
@@ -6995,6 +7414,7 @@
       {
         "pc_no": 23,
         "name_en": "Badaun",
+        "name_raw": "Badaun",
         "reservation": "GEN",
         "assembly_constituencies": [
           111,
@@ -7009,6 +7429,7 @@
       {
         "pc_no": 24,
         "name_en": "Aonla",
+        "name_raw": "Aonla",
         "reservation": "GEN",
         "assembly_constituencies": [
           116,
@@ -7023,6 +7444,7 @@
       {
         "pc_no": 25,
         "name_en": "Bareilly",
+        "name_raw": "Bareilly",
         "reservation": "GEN",
         "assembly_constituencies": [
           119,
@@ -7037,6 +7459,7 @@
       {
         "pc_no": 26,
         "name_en": "Pilibhit",
+        "name_raw": "Pilibhit",
         "reservation": "GEN",
         "assembly_constituencies": [
           118,
@@ -7051,6 +7474,7 @@
       {
         "pc_no": 27,
         "name_en": "Shahjahanpur",
+        "name_raw": "Shahjahanpur",
         "reservation": "SC",
         "assembly_constituencies": [
           131,
@@ -7070,6 +7494,7 @@
       {
         "pc_no": 28,
         "name_en": "Kheri",
+        "name_raw": "Kheri",
         "reservation": "GEN",
         "assembly_constituencies": [
           142
@@ -7080,6 +7505,7 @@
       {
         "pc_no": 29,
         "name_en": "Dhaurahra",
+        "name_raw": "Dhaurahra",
         "reservation": "GEN",
         "assembly_constituencies": [
           141,
@@ -7094,6 +7520,7 @@
       {
         "pc_no": 30,
         "name_en": "Sitapur",
+        "name_raw": "Sitapur",
         "reservation": "GEN",
         "assembly_constituencies": [
           146,
@@ -7108,6 +7535,7 @@
       {
         "pc_no": 31,
         "name_en": "Hardoi",
+        "name_raw": "Hardoi",
         "reservation": "SC",
         "assembly_constituencies": [
           154,
@@ -7122,6 +7550,7 @@
       {
         "pc_no": 32,
         "name_en": "Misrikh",
+        "name_raw": "Misrikh",
         "reservation": "SC",
         "assembly_constituencies": [
           153,
@@ -7136,6 +7565,7 @@
       {
         "pc_no": 33,
         "name_en": "Unnao",
+        "name_raw": "Unnao",
         "reservation": "GEN",
         "assembly_constituencies": [
           162,
@@ -7151,6 +7581,7 @@
       {
         "pc_no": 34,
         "name_en": "Mohanlalganj",
+        "name_raw": "Mohanlalganj",
         "reservation": "SC",
         "assembly_constituencies": [
           152,
@@ -7165,6 +7596,7 @@
       {
         "pc_no": 35,
         "name_en": "Lucknow",
+        "name_raw": "Lucknow",
         "reservation": "GEN",
         "assembly_constituencies": [
           171,
@@ -7179,6 +7611,7 @@
       {
         "pc_no": 36,
         "name_en": "Rae Bareli",
+        "name_raw": "Rae Bareli",
         "reservation": "GEN",
         "assembly_constituencies": [
           177,
@@ -7193,6 +7626,7 @@
       {
         "pc_no": 37,
         "name_en": "Amethi",
+        "name_raw": "Amethi",
         "reservation": "GEN",
         "assembly_constituencies": [
           178,
@@ -7207,6 +7641,7 @@
       {
         "pc_no": 38,
         "name_en": "Sultanpur",
+        "name_raw": "Sultanpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           187,
@@ -7221,6 +7656,7 @@
       {
         "pc_no": 39,
         "name_en": "Pratapgarh",
+        "name_raw": "Pratapgarh",
         "reservation": "GEN",
         "assembly_constituencies": [
           244,
@@ -7235,6 +7671,7 @@
       {
         "pc_no": 40,
         "name_en": "Farrukhabad",
+        "name_raw": "Farrukhabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           103,
@@ -7249,6 +7686,7 @@
       {
         "pc_no": 41,
         "name_en": "Etawah",
+        "name_raw": "Etawah",
         "reservation": "SC",
         "assembly_constituencies": [
           200,
@@ -7263,6 +7701,7 @@
       {
         "pc_no": 42,
         "name_en": "Kannauj",
+        "name_raw": "Kannauj",
         "reservation": "GEN",
         "assembly_constituencies": [
           196,
@@ -7277,6 +7716,7 @@
       {
         "pc_no": 43,
         "name_en": "Kanpur",
+        "name_raw": "Kanpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           212,
@@ -7291,6 +7731,7 @@
       {
         "pc_no": 44,
         "name_en": "Akbarpur",
+        "name_raw": "Akbarpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           206,
@@ -7309,6 +7750,7 @@
       {
         "pc_no": 45,
         "name_en": "Jalaun",
+        "name_raw": "Jalaun",
         "reservation": "SC",
         "assembly_constituencies": [
           225
@@ -7319,6 +7761,7 @@
       {
         "pc_no": 46,
         "name_en": "Jhansi",
+        "name_raw": "Jhansi",
         "reservation": "GEN",
         "assembly_constituencies": [
           222,
@@ -7333,6 +7776,7 @@
       {
         "pc_no": 47,
         "name_en": "Hamirpur",
+        "name_raw": "Hamirpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           228,
@@ -7347,6 +7791,7 @@
       {
         "pc_no": 48,
         "name_en": "Banda",
+        "name_raw": "Banda",
         "reservation": "GEN",
         "assembly_constituencies": [
           233,
@@ -7361,6 +7806,7 @@
       {
         "pc_no": 49,
         "name_en": "Fatehpur",
+        "name_raw": "Fatehpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           238,
@@ -7376,6 +7822,7 @@
       {
         "pc_no": 50,
         "name_en": "Kaushambi",
+        "name_raw": "Kaushambi",
         "reservation": "SC",
         "assembly_constituencies": [
           245,
@@ -7390,6 +7837,7 @@
       {
         "pc_no": 51,
         "name_en": "Phulpur",
+        "name_raw": "Phulpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           254,
@@ -7404,6 +7852,7 @@
       {
         "pc_no": 52,
         "name_en": "Allahabad",
+        "name_raw": "Allahabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           259,
@@ -7418,6 +7867,7 @@
       {
         "pc_no": 53,
         "name_en": "Barabanki",
+        "name_raw": "Barabanki",
         "reservation": "SC",
         "assembly_constituencies": [
           266,
@@ -7432,6 +7882,7 @@
       {
         "pc_no": 54,
         "name_en": "Faizabad",
+        "name_raw": "Faizabad",
         "reservation": "GEN",
         "assembly_constituencies": [
           270,
@@ -7446,6 +7897,7 @@
       {
         "pc_no": 55,
         "name_en": "Ambedkar Nagar",
+        "name_raw": "Ambedkar Nagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           276,
@@ -7460,6 +7912,7 @@
       {
         "pc_no": 56,
         "name_en": "Bahraich",
+        "name_raw": "Bahraich",
         "reservation": "SC",
         "assembly_constituencies": [
           282,
@@ -7474,6 +7927,7 @@
       {
         "pc_no": 57,
         "name_en": "Kaiserganj",
+        "name_raw": "Kaiserganj",
         "reservation": "GEN",
         "assembly_constituencies": [
           287,
@@ -7488,6 +7942,7 @@
       {
         "pc_no": 58,
         "name_en": "Shrawasti",
+        "name_raw": "Shrawasti",
         "reservation": "GEN",
         "assembly_constituencies": [
           289,
@@ -7502,6 +7957,7 @@
       {
         "pc_no": 59,
         "name_en": "Gonda",
+        "name_raw": "Gonda",
         "reservation": "GEN",
         "assembly_constituencies": [
           293,
@@ -7516,6 +7972,7 @@
       {
         "pc_no": 60,
         "name_en": "Domariyaganj",
+        "name_raw": "Domariyaganj",
         "reservation": "GEN",
         "assembly_constituencies": [
           302,
@@ -7530,6 +7987,7 @@
       {
         "pc_no": 61,
         "name_en": "Basti",
+        "name_raw": "Basti",
         "reservation": "GEN",
         "assembly_constituencies": [
           307,
@@ -7544,6 +8002,7 @@
       {
         "pc_no": 62,
         "name_en": "Sant Kabir Nagar",
+        "name_raw": "Sant Kabir Nagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           279,
@@ -7558,6 +8017,7 @@
       {
         "pc_no": 63,
         "name_en": "Maharajganj",
+        "name_raw": "Maharajganj",
         "reservation": "GEN",
         "assembly_constituencies": [
           315,
@@ -7572,6 +8032,7 @@
       {
         "pc_no": 64,
         "name_en": "Gorakhpur",
+        "name_raw": "Gorakhpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           320,
@@ -7586,6 +8047,7 @@
       {
         "pc_no": 65,
         "name_en": "Kushi Nagar",
+        "name_raw": "Kushi Nagar",
         "reservation": "GEN",
         "assembly_constituencies": [
           329,
@@ -7600,6 +8062,7 @@
       {
         "pc_no": 66,
         "name_en": "Deoria",
+        "name_raw": "Deoria",
         "reservation": "GEN",
         "assembly_constituencies": [
           331,
@@ -7614,6 +8077,7 @@
       {
         "pc_no": 67,
         "name_en": "Bansgaon",
+        "name_raw": "Bansgaon",
         "reservation": "SC",
         "assembly_constituencies": [
           326,
@@ -7628,6 +8092,7 @@
       {
         "pc_no": 68,
         "name_en": "Lalganj",
+        "name_raw": "Lalganj",
         "reservation": "SC",
         "assembly_constituencies": [
           343,
@@ -7642,6 +8107,7 @@
       {
         "pc_no": 69,
         "name_en": "Azamgarh",
+        "name_raw": "Azamgarh",
         "reservation": "GEN",
         "assembly_constituencies": [
           344,
@@ -7656,6 +8122,7 @@
       {
         "pc_no": 70,
         "name_en": "Ghosi",
+        "name_raw": "Ghosi",
         "reservation": "GEN",
         "assembly_constituencies": [
           353,
@@ -7670,6 +8137,7 @@
       {
         "pc_no": 71,
         "name_en": "Salempur",
+        "name_raw": "Salempur",
         "reservation": "GEN",
         "assembly_constituencies": [
           340,
@@ -7684,6 +8152,7 @@
       {
         "pc_no": 72,
         "name_en": "Ballia",
+        "name_raw": "Ballia",
         "reservation": "GEN",
         "assembly_constituencies": [
           360,
@@ -7698,6 +8167,7 @@
       {
         "pc_no": 73,
         "name_en": "Jaunpur",
+        "name_raw": "Jaunpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           364,
@@ -7712,6 +8182,7 @@
       {
         "pc_no": 74,
         "name_en": "Machhlishahr",
+        "name_raw": "Machhlishahr",
         "reservation": "SC",
         "assembly_constituencies": [
           369,
@@ -7726,6 +8197,7 @@
       {
         "pc_no": 75,
         "name_en": "Ghazipur",
+        "name_raw": "Ghazipur",
         "reservation": "GEN",
         "assembly_constituencies": [
           373,
@@ -7740,6 +8212,7 @@
       {
         "pc_no": 76,
         "name_en": "Chandauli",
+        "name_raw": "Chandauli",
         "reservation": "GEN",
         "assembly_constituencies": [
           380,
@@ -7754,6 +8227,7 @@
       {
         "pc_no": 77,
         "name_en": "Varanasi",
+        "name_raw": "Varanasi",
         "reservation": "GEN",
         "assembly_constituencies": [
           387,
@@ -7768,6 +8242,7 @@
       {
         "pc_no": 78,
         "name_en": "Bhadohi",
+        "name_raw": "Bhadohi",
         "reservation": "GEN",
         "assembly_constituencies": [
           257,
@@ -7782,6 +8257,7 @@
       {
         "pc_no": 79,
         "name_en": "Mirzapur",
+        "name_raw": "Mirzapur",
         "reservation": "GEN",
         "assembly_constituencies": [
           395,
@@ -7795,7 +8271,8 @@
       },
       {
         "pc_no": 80,
-        "name_en": "Robertsganj NOTE : Any reference",
+        "name_en": "Robertsganj",
+        "name_raw": "Robertsganj",
         "reservation": "SC",
         "assembly_constituencies": [
           383,
@@ -7805,13 +8282,14 @@
           403
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "383-Chakia (SC), 400-Ghorawal, 401-Robertsganj, 402-Obra & 403-Duddhi (SC). in Table-A to a District, Tehsil, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other territorial division shall be taken to mean the area comprised within that District, Tehsil, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other territorial division as on the 15th day of February, 2004."
+        "extent": "383-Chakia (SC), 400-Ghorawal, 401-Robertsganj, 402-Obra & 403-Duddhi (SC)."
       }
     ],
     "UK": [
       {
         "pc_no": 1,
-        "name_en": "Tehri Garhwal 1-Purola Pratapnagar,",
+        "name_en": "Tehri Garhwal",
+        "name_raw": "Tehri Garhwal 1-Purola Pratapnagar,",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
@@ -7832,7 +8310,8 @@
       },
       {
         "pc_no": 2,
-        "name_en": "Garhwal 4-Badrinath, Rudraprayag, Pauri",
+        "name_en": "Garhwal",
+        "name_raw": "Garhwal 4-Badrinath, Rudraprayag, Pauri",
         "reservation": "GEN",
         "assembly_constituencies": [
           5,
@@ -7852,7 +8331,8 @@
       },
       {
         "pc_no": 3,
-        "name_en": "Almora 42-Dharchula, Kapkote,",
+        "name_en": "Almora",
+        "name_raw": "Almora 42-Dharchula, Kapkote,",
         "reservation": "SC",
         "assembly_constituencies": [
           43,
@@ -7873,7 +8353,8 @@
       },
       {
         "pc_no": 4,
-        "name_en": "Nainital-Udham 56-Lalkuwa, singh Nagar Kaladhungi,",
+        "name_en": "Nainital-Udham",
+        "name_raw": "Nainital-Udham 56-Lalkuwa, singh Nagar Kaladhungi,",
         "reservation": "GEN",
         "assembly_constituencies": [
           57,
@@ -7894,7 +8375,8 @@
       },
       {
         "pc_no": 5,
-        "name_en": "Hardwar 18-Dharampur, Ranipur, 30-Pirankaliyar,",
+        "name_en": "Hardwar",
+        "name_raw": "Hardwar 18-Dharampur, Ranipur, 30-Pirankaliyar,",
         "reservation": "GEN",
         "assembly_constituencies": [
           23,
@@ -7911,13 +8393,14 @@
           35
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "23-Doiwala, 24-Rishikesh, 25-Hardwar, 26-B.H.E.L 27-Jwalapur (SC), 28-Bhagwanpur (SC), 29-Jhabrera (SC), 31-Roorkee, 32-Khanpur, 33-Manglaur, 34-Laksar & 35-Hardwar Rural. NOTE : (1) Any reference in Table-A to a District, Tehsil, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other territorial division shall be taken to mean the area comprised within that District, Tehsil, Kanungo Cirlce, Patwar Circle, Municipality and Ward or other territorial division as on the 15th day of February, 2004. “(2) Any reference in Table-A to Ward of Municipal Corporation, Dehradun shall betaken to mean the area comprised within that ward as per Census-2001 Data”."
+        "extent": "23-Doiwala, 24-Rishikesh, 25-Hardwar, 26-B.H.E.L 27-Jwalapur (SC), 28-Bhagwanpur (SC), 29-Jhabrera (SC), 31-Roorkee, 32-Khanpur, 33-Manglaur, 34-Laksar & 35-Hardwar Rural."
       }
     ],
     "WB": [
       {
         "pc_no": 1,
         "name_en": "COOCHBEHAR",
+        "name_raw": "COOCHBEHAR",
         "reservation": "SC",
         "assembly_constituencies": [
           2,
@@ -7934,6 +8417,7 @@
       {
         "pc_no": 2,
         "name_en": "ALIPURDUARS",
+        "name_raw": "ALIPURDUARS",
         "reservation": "GEN",
         "assembly_constituencies": [
           9,
@@ -7950,6 +8434,7 @@
       {
         "pc_no": 3,
         "name_en": "JALPAIGURI",
+        "name_raw": "JALPAIGURI",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,
@@ -7966,6 +8451,7 @@
       {
         "pc_no": 4,
         "name_en": "DARJEELING",
+        "name_raw": "DARJEELING",
         "reservation": "GEN",
         "assembly_constituencies": [
           22,
@@ -7982,6 +8468,7 @@
       {
         "pc_no": 5,
         "name_en": "RAIGANJ",
+        "name_raw": "RAIGANJ",
         "reservation": "GEN",
         "assembly_constituencies": [
           29,
@@ -7998,6 +8485,7 @@
       {
         "pc_no": 6,
         "name_en": "BALURGHAT",
+        "name_raw": "BALURGHAT",
         "reservation": "GEN",
         "assembly_constituencies": [
           36,
@@ -8014,6 +8502,7 @@
       {
         "pc_no": 7,
         "name_en": "MALDAHA",
+        "name_raw": "MALDAHA",
         "reservation": "GEN",
         "assembly_constituencies": [
           43,
@@ -8030,6 +8519,7 @@
       {
         "pc_no": 8,
         "name_en": "MALDAHA DAKSHIN",
+        "name_raw": "MALDAHA DAKSHIN",
         "reservation": "GEN",
         "assembly_constituencies": [
           49,
@@ -8046,6 +8536,7 @@
       {
         "pc_no": 9,
         "name_en": "JANGIPUR",
+        "name_raw": "JANGIPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           57,
@@ -8062,6 +8553,7 @@
       {
         "pc_no": 10,
         "name_en": "BAHARAMPUR",
+        "name_raw": "BAHARAMPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           67,
@@ -8078,6 +8570,7 @@
       {
         "pc_no": 11,
         "name_en": "MURSHIDABAD",
+        "name_raw": "MURSHIDABAD",
         "reservation": "GEN",
         "assembly_constituencies": [
           62,
@@ -8094,6 +8587,7 @@
       {
         "pc_no": 12,
         "name_en": "KRISHNANAGAR",
+        "name_raw": "KRISHNANAGAR",
         "reservation": "GEN",
         "assembly_constituencies": [
           78,
@@ -8110,6 +8604,7 @@
       {
         "pc_no": 13,
         "name_en": "RANAGHAT",
+        "name_raw": "RANAGHAT",
         "reservation": "SC",
         "assembly_constituencies": [
           84,
@@ -8126,6 +8621,7 @@
       {
         "pc_no": 14,
         "name_en": "BANGAON",
+        "name_raw": "BANGAON",
         "reservation": "SC",
         "assembly_constituencies": [
           92,
@@ -8142,6 +8638,7 @@
       {
         "pc_no": 15,
         "name_en": "BARRACKPUR",
+        "name_raw": "BARRACKPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           102,
@@ -8158,6 +8655,7 @@
       {
         "pc_no": 16,
         "name_en": "DUM DUM",
+        "name_raw": "DUM DUM",
         "reservation": "GEN",
         "assembly_constituencies": [
           109,
@@ -8174,6 +8672,7 @@
       {
         "pc_no": 17,
         "name_en": "BARASAT",
+        "name_raw": "BARASAT",
         "reservation": "GEN",
         "assembly_constituencies": [
           100,
@@ -8190,6 +8689,7 @@
       {
         "pc_no": 18,
         "name_en": "BASIRHAT",
+        "name_raw": "BASIRHAT",
         "reservation": "GEN",
         "assembly_constituencies": [
           99,
@@ -8206,6 +8706,7 @@
       {
         "pc_no": 19,
         "name_en": "JAYNAGAR",
+        "name_raw": "JAYNAGAR",
         "reservation": "SC",
         "assembly_constituencies": [
           127,
@@ -8225,6 +8726,7 @@
       {
         "pc_no": 20,
         "name_en": "MATHURAPUR",
+        "name_raw": "MATHURAPUR",
         "reservation": "SC",
         "assembly_constituencies": [
           134,
@@ -8237,6 +8739,7 @@
       {
         "pc_no": 21,
         "name_en": "DIAMOND HARBOUR",
+        "name_raw": "DIAMOND HARBOUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           143,
@@ -8253,6 +8756,7 @@
       {
         "pc_no": 22,
         "name_en": "JADAVPUR",
+        "name_raw": "JADAVPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           137,
@@ -8269,6 +8773,7 @@
       {
         "pc_no": 23,
         "name_en": "KOLKATA DAKSHIN",
+        "name_raw": "KOLKATA DAKSHIN",
         "reservation": "GEN",
         "assembly_constituencies": [
           149,
@@ -8285,6 +8790,7 @@
       {
         "pc_no": 24,
         "name_en": "KOLKATA",
+        "name_raw": "KOLKATA",
         "reservation": "GEN",
         "assembly_constituencies": [
           162,
@@ -8301,6 +8807,7 @@
       {
         "pc_no": 25,
         "name_en": "HOWRAH",
+        "name_raw": "HOWRAH",
         "reservation": "GEN",
         "assembly_constituencies": [
           169,
@@ -8317,6 +8824,7 @@
       {
         "pc_no": 26,
         "name_en": "ULUBERIA",
+        "name_raw": "ULUBERIA",
         "reservation": "GEN",
         "assembly_constituencies": [
           176,
@@ -8333,6 +8841,7 @@
       {
         "pc_no": 27,
         "name_en": "SREERAMPUR",
+        "name_raw": "SREERAMPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           183,
@@ -8349,6 +8858,7 @@
       {
         "pc_no": 28,
         "name_en": "HOOGHLY",
+        "name_raw": "HOOGHLY",
         "reservation": "GEN",
         "assembly_constituencies": [
           188,
@@ -8365,6 +8875,7 @@
       {
         "pc_no": 29,
         "name_en": "ARAMBAG",
+        "name_raw": "ARAMBAG",
         "reservation": "GEN",
         "assembly_constituencies": [
           196,
@@ -8381,6 +8892,7 @@
       {
         "pc_no": 30,
         "name_en": "TAMLUK",
+        "name_raw": "TAMLUK",
         "reservation": "GEN",
         "assembly_constituencies": [
           203,
@@ -8397,6 +8909,7 @@
       {
         "pc_no": 31,
         "name_en": "KANTHI",
+        "name_raw": "KANTHI",
         "reservation": "GEN",
         "assembly_constituencies": [
           211,
@@ -8413,6 +8926,7 @@
       {
         "pc_no": 32,
         "name_en": "GHATAL",
+        "name_raw": "GHATAL",
         "reservation": "GEN",
         "assembly_constituencies": [
           205,
@@ -8429,6 +8943,7 @@
       {
         "pc_no": 33,
         "name_en": "JHARGRAM",
+        "name_raw": "JHARGRAM",
         "reservation": "GEN",
         "assembly_constituencies": [
           218,
@@ -8448,6 +8963,7 @@
       {
         "pc_no": 34,
         "name_en": "MEDINIPUR",
+        "name_raw": "MEDINIPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           225,
@@ -8460,6 +8976,7 @@
       {
         "pc_no": 35,
         "name_en": "PURULIA",
+        "name_raw": "PURULIA",
         "reservation": "GEN",
         "assembly_constituencies": [
           239,
@@ -8476,6 +8993,7 @@
       {
         "pc_no": 36,
         "name_en": "BANKURA",
+        "name_raw": "BANKURA",
         "reservation": "GEN",
         "assembly_constituencies": [
           246,
@@ -8492,6 +9010,7 @@
       {
         "pc_no": 37,
         "name_en": "BISHNUPUR",
+        "name_raw": "BISHNUPUR",
         "reservation": "SC",
         "assembly_constituencies": [
           253,
@@ -8508,6 +9027,7 @@
       {
         "pc_no": 38,
         "name_en": "BARDHAMAN PURBA",
+        "name_raw": "BARDHAMAN PURBA",
         "reservation": "SC",
         "assembly_constituencies": [
           261,
@@ -8524,6 +9044,7 @@
       {
         "pc_no": 39,
         "name_en": "BARDHAMAN-DURGAPUR",
+        "name_raw": "BARDHAMAN-DURGAPUR",
         "reservation": "GEN",
         "assembly_constituencies": [
           260,
@@ -8540,6 +9061,7 @@
       {
         "pc_no": 40,
         "name_en": "ASANSOL",
+        "name_raw": "ASANSOL",
         "reservation": "GEN",
         "assembly_constituencies": [
           275,
@@ -8556,6 +9078,7 @@
       {
         "pc_no": 41,
         "name_en": "BOLPUR",
+        "name_raw": "BOLPUR",
         "reservation": "SC",
         "assembly_constituencies": [
           271,
@@ -8571,7 +9094,8 @@
       },
       {
         "pc_no": 42,
-        "name_en": "BIRBHUM NOTE: Any reference Block (CDB), Gram",
+        "name_en": "BIRBHUM",
+        "name_raw": "BIRBHUM",
         "reservation": "GEN",
         "assembly_constituencies": [
           284,
@@ -8583,13 +9107,14 @@
           294
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "284. DUBRAJPUR (SC), 285. SURI, 289. SAINTHIA (SC) , 291. RAMPURHAT, 292. HANSAN, 293. NALHATI, 294. MURARAI. in Table-A to a District, Sub-Division, Community Development Panchayat (GP), Municipal Corporation (MC), Municipality (M), Notified Area (NA) and Ward or other territorial division shall be taken to mean the area comprised within the District, Sub-Division, Community Development Block (CDB), Gram Panchayat (GP), Municipal Corporation (MC), Municipality (M), Notified Area (NA) and Ward or other territorial division as on the 15th day of February, 2004."
+        "extent": "284. DUBRAJPUR (SC), 285. SURI, 289. SAINTHIA (SC) , 291. RAMPURHAT, 292. HANSAN, 293. NALHATI, 294. MURARAI."
       }
     ],
     "DL": [
       {
         "pc_no": 1,
         "name_en": "Chandni Chowk",
+        "name_raw": "Chandni Chowk",
         "reservation": "GEN",
         "assembly_constituencies": [
           4,
@@ -8609,6 +9134,7 @@
       {
         "pc_no": 2,
         "name_en": "North East Delhi",
+        "name_raw": "North East Delhi",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
@@ -8628,6 +9154,7 @@
       {
         "pc_no": 3,
         "name_en": "East Delhi",
+        "name_raw": "East Delhi",
         "reservation": "GEN",
         "assembly_constituencies": [
           41,
@@ -8647,6 +9174,7 @@
       {
         "pc_no": 4,
         "name_en": "New Delhi",
+        "name_raw": "New Delhi",
         "reservation": "GEN",
         "assembly_constituencies": [
           23,
@@ -8666,6 +9194,7 @@
       {
         "pc_no": 5,
         "name_en": "North West Delhi",
+        "name_raw": "North West Delhi",
         "reservation": "SC",
         "assembly_constituencies": [
           1,
@@ -8685,6 +9214,7 @@
       {
         "pc_no": 6,
         "name_en": "West Delhi",
+        "name_raw": "West Delhi",
         "reservation": "GEN",
         "assembly_constituencies": [
           26,
@@ -8703,7 +9233,8 @@
       },
       {
         "pc_no": 7,
-        "name_en": "South Delhi NOTE :- Any territorial",
+        "name_en": "South Delhi",
+        "name_raw": "South Delhi",
         "reservation": "GEN",
         "assembly_constituencies": [
           36,
@@ -8718,13 +9249,14 @@
           53
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "36.Bijwasan, 37.Palam, 45.Mehrauli, 46.Chhatarpur, 47.Deoli (SC), 48.Ambedkar Nagar (SC), 49.Sangam Vihar, 51.Kalkaji, 52.Tughlakabad and 53.Badarpur. reference in Table A to a Ward and EB, CT and Villages or other division shall be taken to mean the area comprised within that Ward and EB, CT and Villages or other territorial division as on the 15th day of February, 2004."
+        "extent": "36.Bijwasan, 37.Palam, 45.Mehrauli, 46.Chhatarpur, 47.Deoli (SC), 48.Ambedkar Nagar (SC), 49.Sangam Vihar, 51.Kalkaji, 52.Tughlakabad and 53.Badarpur."
       }
     ],
     "PY": [
       {
         "pc_no": 1,
         "name_en": "Puducherry",
+        "name_raw": "Puducherry",
         "reservation": "GEN",
         "assembly_constituencies": [
           1,

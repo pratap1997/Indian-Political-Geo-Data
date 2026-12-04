@@ -58,6 +58,9 @@ COLUMN_SPLIT = 190.0
 # characters; anything much past this is table content, not a name.
 NAME_MAX = 36
 
+# The order marks a remark after a table with "NOTE :-".
+NOTE_LINE = re.compile(r"^NOTE\s*[:.-]", re.I)
+
 CONTENTS_PAGES = (1, 2)
 _ROMAN = r"[IVXLC]+"
 _CONTENTS_ROW = re.compile(
@@ -291,6 +294,17 @@ def parse_state(
                 continue
             if DISTRICT.match(t) or TABLE_A.search(t) or TABLE_B.search(t):
                 continue
+            # "NOTE :- ..." is the order's own marker for a remark after a
+            # table. It belongs to neither the last seat's name nor its
+            # extent, and letting it run on gave Goa a parliamentary seat
+            # called "South Goa NOTE :- Any reference (CT), Municipal", which
+            # then looked like a geometric disagreement rather than a parsing
+            # one. The entry is closed instead.
+            if NOTE_LINE.match(t):
+                if current:
+                    entries.append(current)
+                    current = None
+                continue
             if side == "L":
                 m = LEADING_NUM.match(t)
                 # Sequence-driven, with a small forward window. Requiring
@@ -372,6 +386,34 @@ def parse_state(
 AC_REFERENCE = re.compile(
     r"(?<![\d])(\d{1,3})\s*[-–—.]?\s*([A-Z][A-Za-z .'&()/-]{1,40})"
 )
+
+
+NOTE_FRAGMENT = re.compile(
+    r"\b(Any reference|NOTE\b|Municipal Coun|as per the details)", re.I
+)
+
+
+def clean_pc_name(name: str) -> str:
+    """Trim a parliamentary seat name back to the name.
+
+    On several states' Table B pages the columns interleave, so the name picks
+    up the start of its own extent - "Giridih 32-Giridih, 43-Baghmara." - or a
+    trailing remark - "Tripura East Any reference Municipal Cou". Both then
+    look like a disagreement with the boundary layer when the geometry is in
+    fact identical, which is how they were found.
+
+    No parliamentary seat name in the boundary layer contains a digit, and the
+    longest is 27 characters, so cutting at the first digit and at the order's
+    remark phrasing is safe and recovers the name exactly.
+    """
+    n = tidy(name)
+    m = re.search(r"\d", n)
+    if m:
+        n = n[: m.start()]
+    m2 = NOTE_FRAGMENT.search(n)
+    if m2:
+        n = n[: m2.start()]
+    return tidy(n).strip(" ,.;:-")
 
 
 def extract_ac_numbers(extent: str, valid: set[int]) -> tuple[list[int], list[int]]:
@@ -529,7 +571,8 @@ def main(argv: list[str] | None = None) -> int:
             pc_rows.append(
                 {
                     "pc_no": pc["seat_no"],
-                    "name_en": pc["name_en"],
+                    "name_en": clean_pc_name(pc["name_en"]),
+                    "name_raw": pc["name_en"],
                     "reservation": pc["reservation"],
                     "assembly_constituencies": acs,
                     "assembly_constituencies_unrecognised": unknown,
