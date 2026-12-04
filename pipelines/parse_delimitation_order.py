@@ -533,8 +533,79 @@ def parse_schedule_ii(doc: Any) -> dict[str, Any]:
     }
 
 
+TABLE_B_RESERVATION = re.compile(
+    r"(?<![\d])(\d{1,3})\s*[-–—.]?\s*[A-Z][A-Za-z .'&/-]{1,40}?\s*\((SC|ST)\)", re.I
+)
+
+
+def reservation_from_table_b(pc_register: dict[str, Any]) -> dict[str, dict[int, str]]:
+    """Per-seat reservation as Table B restates it.
+
+    When Table B lists the assembly constituencies composing a parliamentary
+    one, it repeats each seat's reservation - "5-Asifabad (ST), 6-Khanapur
+    (ST)". That is a third statement of the same fact, made in a different part
+    of the order from the Table A headings, and it is right in several states
+    where Table A is not: it alone reproduces the legal allocation for
+    Chhattisgarh, Gujarat, Karnataka, Meghalaya and West Bengal.
+    """
+    out: dict[str, dict[int, str]] = {}
+    for state, pcs in pc_register.items():
+        seats: dict[int, str] = {}
+        for pc in pcs:
+            for m in TABLE_B_RESERVATION.finditer(pc.get("extent") or ""):
+                seats[int(m.group(1))] = m.group(2).upper()
+        out[state] = seats
+    return out
+
+
+
+def _resolve_by_arithmetic(
+    seats: list[dict[str, Any]],
+    merged: list[str],
+    conflicts: list[int],
+    table_b: dict[int, str],
+    from_geo: list[str | None],
+    legal: tuple[int, int],
+    counts: Any,
+) -> list[str] | None:
+    """Try the other reading of contradicted seats; accept only a unique fit.
+
+    Only seats the sources actually disagree about are reconsidered, and only
+    if doing so lands on the legal count exactly. Trying every seat would find
+    some assignment that fits any target, which would be fitting rather than
+    reading.
+    """
+    if not conflicts or len(conflicts) > 4:
+        return None
+    index = {s["seat_no"]: i for i, s in enumerate(seats)}
+    options: list[list[tuple[int, str]]] = []
+    for seat_no in conflicts:
+        i = index.get(seat_no)
+        if i is None:
+            return None
+        votes = {
+            v
+            for v in (table_b.get(seat_no), from_geo[i], seats[i]["reservation"])
+            if v in ("SC", "ST", "BL")
+        }
+        options.append([(i, v) for v in sorted(votes)])
+
+    import itertools
+
+    fits: list[list[str]] = []
+    for combo in itertools.product(*options):
+        trial = list(merged)
+        for i, value in combo:
+            trial[i] = value
+        if counts(trial) == legal:
+            fits.append(trial)
+    return fits[0] if len(fits) == 1 else None
+
+
 def reconcile_reservations(
-    register: dict[str, Any], allocation: dict[str, tuple[int, int]]
+    register: dict[str, Any],
+    allocation: dict[str, tuple[int, int]],
+    table_b: dict[str, dict[int, str]] | None = None,
 ) -> dict[str, Any]:
     """Settle the per-seat reservation column using Schedule II as arbiter.
 
@@ -581,35 +652,90 @@ def reconcile_reservations(
         own = counts(c["reservation"] for c in seats)
         from_geo = [geo.get((code, c["seat_no"])) for c in seats]
         geo_counts = counts(r for r in from_geo if r)
-        # Where the boundary layer has a seat, prefer it; where it does not -
-        # the 24 seats absent from it - keep what Table A said. Requiring the
-        # layer to be complete instead would reject Madhya Pradesh, whose
-        # reservation counts match the legal allocation exactly and whose four
-        # missing seats are unreserved anyway.
-        merged = [g if g else c["reservation"] for c, g in zip(seats, from_geo)]
+        # Three sources, each incomplete in different places, so a seat's
+        # reservation is taken as the union of what any of them positively
+        # asserts. That is defensible because none of them invents a
+        # reservation: a source saying GEN usually means it is silent, not that
+        # it disagrees. Schedule II then checks the result, and only a state
+        # whose union reproduces the legal count is treated as settled.
+        tb = (table_b or {}).get(code, {})
+        merged: list[str] = []
+        conflicts: list[int] = []
+        for seat, geo_value in zip(seats, from_geo):
+            votes = [
+                v
+                for v in (tb.get(seat["seat_no"]), geo_value, seat["reservation"])
+                if v in ("SC", "ST", "BL")
+            ]
+            if not votes:
+                merged.append("GEN")
+            elif len(set(votes)) == 1:
+                merged.append(votes[0])
+            else:
+                conflicts.append(seat["seat_no"])
+                merged.append(sorted(votes)[0])
         merged_counts = counts(merged)
 
-        chosen = "order_table_a"
+        chosen = "union_of_table_a_table_b_and_boundary_layer"
         if legal is None:
             verdict = "no_legal_allocation"
-        elif own == legal:
-            verdict = "order_table_a_corroborated"
         elif merged_counts == legal:
-            chosen = (
-                "boundary_layer" if all(from_geo) else "boundary_layer_with_table_a_fallback"
-            )
-            verdict = "boundary_layer_corroborated"
-            for c, res in zip(seats, merged):
-                c["reservation"] = res
+            verdict = "union_corroborated"
+            for seat, res in zip(seats, merged):
+                seat["reservation"] = res
+        elif own == legal:
+            chosen = "order_table_a"
+            verdict = "order_table_a_corroborated"
         else:
-            verdict = "neither_matches_schedule_ii"
-        for c in seats:
-            c["reservation_source"] = chosen
-            c["reservation_corroborated"] = verdict.endswith("corroborated")
+            # A state whose only disagreement is a seat the sources contradict
+            # each other about can sometimes be settled by arithmetic: if
+            # choosing the other reading of those seats reproduces the legal
+            # count exactly, that reading is the right one. Maharashtra is the
+            # case - seat 5 is called SC by one source and ST by another, and
+            # the state needs one fewer SC and one more ST.
+            resolved = _resolve_by_arithmetic(
+                seats, merged, conflicts, tb, from_geo, legal, counts
+            )
+            if resolved is not None:
+                merged = resolved
+                merged_counts = counts(merged)
+                chosen = "union_resolved_by_schedule_ii_arithmetic"
+                verdict = "union_corroborated"
+                for seat, res in zip(seats, merged):
+                    seat["reservation"] = res
+            else:
+                verdict = "no_combination_matches_schedule_ii"
+        for seat in seats:
+            seat["reservation_source"] = chosen
+            seat["reservation_corroborated"] = verdict.endswith("corroborated")
         report[code] = {
             "schedule_ii_sc_st": list(legal) if legal else None,
             "order_table_a_sc_st": list(own),
             "boundary_layer_sc_st": list(geo_counts),
+            "table_b_sc_st": list(counts(tb.values())),
+            "union_sc_st": list(merged_counts),
+            "shortfall_sc_st": (
+                [legal[0] - merged_counts[0], legal[1] - merged_counts[1]]
+                if legal else None
+            ),
+            "seats_with_conflicting_sources": conflicts,
+            # Where the union holds one reservation too many, the culprit is a
+            # seat only one source claims. Naming those narrows the search from
+            # a whole state to a handful of constituencies.
+            "seats_claimed_by_only_one_source": [
+                seat["seat_no"]
+                for seat, geo_value in zip(seats, from_geo)
+                if sum(
+                    1
+                    for v in (
+                        tb.get(seat["seat_no"]),
+                        geo_value,
+                        seat["reservation"],
+                    )
+                    if v in ("SC", "ST", "BL")
+                )
+                == 1
+            ][:40],
             "verdict": verdict,
             "reservation_source": chosen,
         }
@@ -800,7 +926,9 @@ def main(argv: list[str] | None = None) -> int:
             continue
         if row["total_2008"]:
             allocation[code] = (row["sc_2008"], row["st_2008"])
-    reservation_report = reconcile_reservations(register, allocation)
+    reservation_report = reconcile_reservations(
+        register, allocation, reservation_from_table_b(pc_register)
+    )
     SCHEDULE_II_OUT.write_text(
         json.dumps(
             {

@@ -332,8 +332,8 @@ class TestScheduleII(unittest.TestCase):
             verdicts
             <= {
                 "order_table_a_corroborated",
-                "boundary_layer_corroborated",
-                "neither_matches_schedule_ii",
+                "union_corroborated",
+                "no_combination_matches_schedule_ii",
                 "no_legal_allocation",
             },
             verdicts,
@@ -358,3 +358,61 @@ class TestScheduleII(unittest.TestCase):
             for seat in seats:
                 self.assertIn("reservation_source", seat)
                 self.assertIn("reservation_corroborated", seat)
+
+
+class TestReservationReconciliation(unittest.TestCase):
+    """Three incomplete sources, arbitrated by the legal allocation."""
+
+    def setUp(self) -> None:
+        path = ROOT / "schema" / "v0" / "ac_2008_schedule_ii.json"
+        if not path.exists():
+            self.skipTest("Schedule II not parsed")
+        self.recon = load(path)["reservation_reconciliation"]
+
+    def test_most_states_are_settled(self) -> None:
+        settled = sum(
+            1 for v in self.recon.values() if v["verdict"].endswith("corroborated")
+        )
+        self.assertGreaterEqual(settled, 24)
+
+    def test_table_b_is_used_as_a_third_source(self) -> None:
+        # Table B restates each seat's reservation when listing it, and alone
+        # reproduces the legal allocation in several states where Table A does
+        # not. Every state must report what it contributed.
+        for code, v in self.recon.items():
+            self.assertIn("table_b_sc_st", v, code)
+            self.assertIn("union_sc_st", v, code)
+
+    def test_a_settled_state_matches_its_legal_allocation(self) -> None:
+        for code, v in self.recon.items():
+            if v["verdict"] != "union_corroborated":
+                continue
+            self.assertEqual(v["shortfall_sc_st"], [0, 0], code)
+
+    def test_unsettled_states_quantify_what_is_missing(self) -> None:
+        # An unresolved state must say exactly how far off it is, so the gap
+        # is a stated quantity rather than an unknown.
+        for code, v in self.recon.items():
+            if not v["verdict"].startswith("no_combination"):
+                continue
+            self.assertIsNotNone(v["shortfall_sc_st"], code)
+            self.assertNotEqual(v["shortfall_sc_st"], [0, 0], code)
+            self.assertIn("seats_claimed_by_only_one_source", v)
+
+    def test_arithmetic_resolution_only_touches_contradicted_seats(self) -> None:
+        for code, v in self.recon.items():
+            if not v["reservation_source"].endswith("arithmetic"):
+                continue
+            # It may only have reconsidered seats the sources disagreed about.
+            self.assertTrue(v["seats_with_conflicting_sources"], code)
+            self.assertLessEqual(len(v["seats_with_conflicting_sources"]), 4, code)
+            self.assertEqual(v["shortfall_sc_st"], [0, 0], code)
+
+    def test_single_candidate_states_name_their_suspect(self) -> None:
+        # Uttar Pradesh has one Scheduled Caste seat too many and exactly one
+        # seat claimed by a single source, which names the suspect outright.
+        up = self.recon.get("UP")
+        if up is None or not up["verdict"].startswith("no_combination"):
+            self.skipTest("UP resolved")
+        self.assertEqual(up["shortfall_sc_st"], [-1, 0])
+        self.assertEqual(len(up["seats_claimed_by_only_one_source"]), 1)
