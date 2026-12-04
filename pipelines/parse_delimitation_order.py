@@ -339,10 +339,22 @@ def parse_state(
                     # entry of a state absorbs whatever follows the table -
                     # Assam's seat 126 swallowed an entire village appendix
                     # and ended up with a name thousands of characters long.
-                    if sum(len(x) + 1 for x in current["name_parts"]) < NAME_MAX:
-                        current["name_parts"].append(t)
-                    else:
+                    too_long = (
+                        sum(len(x) + 1 for x in current["name_parts"]) >= NAME_MAX
+                    )
+                    # In Table B a continuation line is only ever the rest of a
+                    # wrapped name, never a list. Jharkhand's page 174 bleeds
+                    # its extent into the name column, and "5-Pakaur," from the
+                    # first seat's list became the NAME of the five that follow
+                    # - 15,900 villages attributed to a seat called Pakaur.
+                    # A fragment carrying a digit or a comma is extent.
+                    looks_like_list = want == "B" and (
+                        any(ch.isdigit() for ch in t) or "," in t
+                    )
+                    if too_long or looks_like_list:
                         current["extent_parts"].append(t)
+                    else:
+                        current["name_parts"].append(t)
             else:
                 if current is not None and not NOISE.match(t):
                     current["extent_parts"].append(t)

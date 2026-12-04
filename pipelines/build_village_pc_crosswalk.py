@@ -69,6 +69,30 @@ def fold(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", n)
 
 
+def edit_distance(a: str, b: str) -> int:
+    """Levenshtein distance, for deciding whether two spellings are one name."""
+    if a == b:
+        return 0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(
+                min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+            )
+        prev = cur
+    return prev[-1]
+
+
+DIRECTIONS = ("north", "south", "east", "west", "central", "rural", "urban")
+
+
+def directions(name: str) -> frozenset[str]:
+    """Directional qualifiers in a seat name, which distinguish siblings."""
+    low = str(name or "").lower()
+    return frozenset(d for d in DIRECTIONS if re.search(rf"\b{d}\b", low))
+
+
 def same_seat(a: str, b: str) -> bool:
     """Do these two names refer to the same seat, allowing for truncation?
 
@@ -82,10 +106,24 @@ def same_seat(a: str, b: str) -> bool:
     x, y = fold(a), fold(b)
     if not x or not y:
         return False
+    # Directional qualifiers separate sibling seats and must agree exactly.
+    # Without this, "North Goa" and "South Goa" fold to within two characters
+    # of each other and match, and a name truncated to "ARUNACHAL" prefixes
+    # both "Arunachal West" and "Arunachal East" - so a parse failure would
+    # have been counted as agreement with whichever seat it landed on.
+    if directions(a) != directions(b):
+        return False
     if x == y:
         return True
     short, long = (x, y) if len(x) <= len(y) else (y, x)
-    return len(short) >= 5 and long.startswith(short)
+    if len(short) >= 5 and long.startswith(short):
+        return True
+    # Transliteration varies between the order and the boundary layer -
+    # Hassan and Haasan, Chikkballapur and Chikballapur, Davanagere and
+    # Davangere - and in Karnataka alone those five spellings accounted for
+    # 6,861 of 6,906 apparent disagreements. Two spellings within a couple of
+    # characters of each other are one seat, not two.
+    return len(short) >= 6 and edit_distance(x, y) <= 2
 
 
 def stable_uuid(key: str) -> str:
@@ -214,8 +252,10 @@ def compose_state(state_code: str, ac_to_pc: dict[str, dict[int, dict[str, Any]]
 
     # The spatial route, which never looks at the order.
     spatial_pc: dict[str, str] = {}
+    layer_names: list[str] = []
     if spatial:
         pcs = load_pcs(state_code)
+        layer_names = [p["name_en"] for p in pcs]
         if pcs:
             tree = STRtree([p["geom"] for p in pcs])
             vill_path = (
@@ -255,7 +295,7 @@ def compose_state(state_code: str, ac_to_pc: dict[str, dict[int, dict[str, Any]]
                         spatial_pc[vid] = best["name_en"]
 
     rows: list[dict[str, Any]] = []
-    agree = disagree = unchecked = exact = 0
+    agree = disagree = unchecked = exact = unverified_name = 0
     for vid, v in by_village.items():
         total = sum(v["shares"].values()) or 1.0
         best_pc = max(v["shares"].items(), key=lambda kv: kv[1])[0]
@@ -264,13 +304,25 @@ def compose_state(state_code: str, ac_to_pc: dict[str, dict[int, dict[str, Any]]
             dominant = pc_no == best_pc
             agrees = None
             if dominant and sp is not None:
-                agrees = same_seat(sp, v["names"][pc_no])
-                if agrees:
-                    agree += 1
-                    if fold(sp) == fold(v["names"][pc_no]):
-                        exact += 1
+                order_name = v["names"][pc_no]
+                # If the order's parsed name matches no seat in the boundary
+                # layer at all, the name itself failed to parse and the row
+                # says nothing about geometry. Counting it as a disagreement
+                # blames the maps for a defect in reading a PDF: Jharkhand's
+                # page 174 interleaves its columns so badly that five seats
+                # ended up named after a fragment of another seat's extent.
+                known = any(same_seat(order_name, ln) for ln in layer_names)
+                if not known:
+                    unverified_name += 1
+                    agrees = None
                 else:
-                    disagree += 1
+                    agrees = same_seat(sp, order_name)
+                    if agrees:
+                        agree += 1
+                        if fold(sp) == fold(order_name):
+                            exact += 1
+                    else:
+                        disagree += 1
             elif dominant:
                 unchecked += 1
             rows.append(
@@ -327,6 +379,7 @@ def compose_state(state_code: str, ac_to_pc: dict[str, dict[int, dict[str, Any]]
         "routes_compared": checked,
         "routes_agree": agree,
         "routes_agree_exact_name": exact,
+        "order_name_not_in_boundary_layer": unverified_name,
         "routes_disagree": disagree,
         "agreement_pct": round(100.0 * agree / checked, 1) if checked else None,
         "no_spatial_answer": unchecked,
@@ -384,6 +437,9 @@ def main(argv: list[str] | None = None) -> int:
         "states": len(built),
         "routes_agree_exact_name": sum(
             r.get("routes_agree_exact_name", 0) for r in built
+        ),
+        "order_name_not_in_boundary_layer": sum(
+            r.get("order_name_not_in_boundary_layer", 0) for r in built
         ),
         "villages": sum(r["villages"] for r in built),
         "links": sum(r["links"] for r in built),

@@ -7,7 +7,7 @@
     "states_complete": 29,
     "constituencies": 4119,
     "parliamentary_constituencies": 534,
-    "ac_assigned_to_a_pc": 3890
+    "ac_assigned_to_a_pc": 3915
   },
   "states": [
     {
@@ -67,9 +67,9 @@
       "ac_assigned_to_a_pc": 56,
       "ac_not_assigned": [
         1,
-        5,
+        26,
         34,
-        37
+        47
       ],
       "ac_assigned_more_than_once": [],
       "unrecognised_ac_references": [],
@@ -355,26 +355,17 @@
         "BL": 0
       },
       "pc_found": 11,
-      "ac_assigned_to_a_pc": 65,
+      "ac_assigned_to_a_pc": 75,
       "ac_not_assigned": [
         1,
-        7,
         32,
-        36,
-        37,
-        43,
         44,
-        48,
-        50,
-        51,
         54,
         57,
-        65,
-        66,
-        76,
-        78
+        66
       ],
       "ac_assigned_more_than_once": [
+        2,
         3,
         4
       ],
@@ -690,28 +681,20 @@
         "BL": 0
       },
       "pc_found": 13,
-      "ac_assigned_to_a_pc": 91,
+      "ac_assigned_to_a_pc": 105,
       "ac_not_assigned": [
         1,
         8,
         11,
         14,
-        16,
-        19,
-        24,
         30,
-        34,
-        39,
-        43,
         45,
-        48,
         54,
-        57,
         60,
-        63,
-        66,
+        69,
         71,
-        74
+        76,
+        83
       ],
       "ac_assigned_more_than_once": [],
       "unrecognised_ac_references": [],
@@ -895,19 +878,18 @@
         "BL": 0
       },
       "pc_found": 5,
-      "ac_assigned_to_a_pc": 59,
+      "ac_assigned_to_a_pc": 60,
       "ac_not_assigned": [
         1,
         4,
-        8,
-        12,
         18,
-        30,
         37,
+        41,
         42,
-        46,
+        51,
         56,
-        60
+        60,
+        70
       ],
       "ac_assigned_more_than_once": [],
       "unrecognised_ac_references": [],

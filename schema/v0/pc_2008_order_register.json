@@ -729,12 +729,13 @@
       {
         "pc_no": 1,
         "name_en": "ARUNACHAL",
-        "name_raw": "ARUNACHAL 1-Lumla WEST 5-Kalaktang",
+        "name_raw": "ARUNACHAL 1-Lumla West Damporijo",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
           3,
           4,
+          5,
           6,
           7,
           8,
@@ -755,7 +756,6 @@
           23,
           24,
           25,
-          26,
           27,
           28,
           29,
@@ -765,16 +765,17 @@
           33
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST), 2-Tawang (ST), 3-Mukto (ST), 4. Dirang (ST), (ST), 6-Thrizino-Buragaon (ST), 7-Bomdila (ST), 8-Bameng (ST), 9-Chayangtajo (ST), 10-Seppa East (ST), 11-Seppa West (ST),12-Pakke-Kasang (ST),13-Itanagar (ST), 14-Doimukh (ST), 15-Sagalee (ST), 16-Yachuli (ST), 17-Ziro-Hapoli (ST), 18-Palin (ST), 19-Nyapin (ST), 20-Tali (ST), 21-Koloriang (ST), 22.Nacho (ST), 23-Taliha (ST), 24-Daporijo (ST), 25-Raga (ST), 26- Damporijo (ST), 27-Liromoba (ST), 28-Likabali (ST), 29-Basar (ST), 30-Along West (ST), 31-Along East (ST), 32-Rumgong (ST) and 33-Mechuka (ST)."
+        "extent": "(ST), 2-Tawang (ST), 3-Mukto (ST), 4. Dirang (ST), WEST 5-Kalaktang (ST), 6-Thrizino-Buragaon (ST), 7-Bomdila (ST), 8-Bameng (ST), 9-Chayangtajo (ST), 10-Seppa East (ST), 11-Seppa (ST),12-Pakke-Kasang (ST),13-Itanagar (ST), 14-Doimukh (ST), 15-Sagalee (ST), 16-Yachuli (ST), 17-Ziro-Hapoli (ST), 18-Palin (ST), 19-Nyapin (ST), 20-Tali (ST), 21-Koloriang (ST), 22.Nacho (ST), 23-Taliha (ST), 24-Daporijo (ST), 25-Raga (ST), 26- (ST), 27-Liromoba (ST), 28-Likabali (ST), 29-Basar (ST), 30-Along West (ST), 31-Along East (ST), 32-Rumgong (ST) and 33-Mechuka (ST)."
       },
       {
         "pc_no": 2,
         "name_en": "ARUNAHCAL",
-        "name_raw": "ARUNAHCAL 34-Tuting-Yingkiong EAST 37-Pasighat",
+        "name_raw": "ARUNAHCAL 34-Tuting-Yingkiong Namsai",
         "reservation": "GEN",
         "assembly_constituencies": [
           35,
           36,
+          37,
           38,
           39,
           40,
@@ -784,7 +785,6 @@
           44,
           45,
           46,
-          47,
           48,
           49,
           50,
@@ -800,7 +800,7 @@
           60
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST), 35-Pangin (ST), 36-Nari-Koyu (ST), West (ST), 38-Pasighat East (ST), 39-Mebo (ST), 40-Mariyang-Geku (ST), 41-Anini (ST), 42-Dambuk (ST), 43-Roing (ST), 44-Tezu (ST), 45-Hayuliang (ST), 46-Chowkham (ST), 47- Namsai (ST), 48-Lekang (ST), 49-Bordumsa-Diyum, 50-Miao (ST), 51-Nampong (ST), 52-Changlang South (ST), 53-Changlang North (ST), 54-Namsang (ST), 55-Khonsa East (ST), 56-Khonsa West (ST), 57-Borduria-Bagapani (ST), 58-Kanubari (ST), 59-Longding-Pumao (ST) and 60-Pongchou-Wakka (ST)."
+        "extent": "(ST), 35-Pangin (ST), 36-Nari-Koyu (ST), EAST 37-Pasighat West (ST), 38-Pasighat East (ST), 39-Mebo (ST), 40-Mariyang-Geku (ST), 41-Anini (ST), 42-Dambuk (ST), 43-Roing (ST), 44-Tezu (ST), 45-Hayuliang (ST), 46-Chowkham (ST), 47- (ST), 48-Lekang (ST), 49-Bordumsa-Diyum, 50-Miao (ST), 51-Nampong (ST), 52-Changlang South (ST), 53-Changlang North (ST), 54-Namsang (ST), 55-Khonsa East (ST), 56-Khonsa West (ST), 57-Borduria-Bagapani (ST), 58-Kanubari (ST), 59-Longding-Pumao (ST) and 60-Pongchou-Wakka (ST)."
       }
     ],
     "AS": [
@@ -2797,13 +2797,15 @@
       {
         "pc_no": 5,
         "name_en": "Pakaur",
-        "name_raw": "Pakaur, 2. Dumka 7-Skiaripara",
-        "reservation": "ST",
+        "name_raw": "Pakaur,",
+        "reservation": "GEN",
         "assembly_constituencies": [
+          2,
           3,
           4,
           5,
           6,
+          7,
           8,
           9,
           10,
@@ -2828,82 +2830,89 @@
           75
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "6-Maheshpur (ST). (ST), 8-Nala, 9-Jamtara, 14-Sarath, 10-Dumka (ST), 11-Jama (ST). 3. Godda 13-Madhupur, 15-Deoghar (SC), 12-Jarmundi, 16-Poreyahat, 17-Godda, 18-Mahagama. 4. Chatra 27-Chatra (SC), 26-Simaria (SC), 74-Latehar (SC), 75-Panki, 73-Manika (ST). 5. Kodarma 19- Kodarma, 20-Barkatha, 28-Dhanwar, 29-Bagodar, 30-Jamua (SC), 31-Gandey."
+        "extent": "6-Maheshpur (ST). 2. Dumka (ST) 7-Skiaripara (ST), 8-Nala, 9-Jamtara, 14-Sarath, 10-Dumka (ST), 11-Jama (ST). 3. Godda 13-Madhupur, 15-Deoghar (SC), 12-Jarmundi, 16-Poreyahat, 17-Godda, 18-Mahagama. 4. Chatra 27-Chatra (SC), 26-Simaria (SC), 74-Latehar (SC), 75-Panki, 73-Manika (ST). 5. Kodarma 19- Kodarma, 20-Barkatha, 28-Dhanwar, 29-Bagodar, 30-Jamua (SC), 31-Gandey."
       },
       {
         "pc_no": 6,
         "name_en": "Giridih",
-        "name_raw": "Giridih 32-Giridih, 43-Baghmara.",
+        "name_raw": "Giridih 32-Giridih,",
         "reservation": "GEN",
         "assembly_constituencies": [
           33,
           34,
           35,
-          42
+          42,
+          43
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "33-Dumri, 34-Gomia, 35-Bermo, 42-Tundi,"
+        "extent": "33-Dumri, 34-Gomia, 35-Bermo, 42-Tundi, 43-Baghmara."
       },
       {
         "pc_no": 7,
         "name_en": "Dhanbad",
-        "name_raw": "Dhanbad 36-Bokaro, 37-Chandankiyari",
+        "name_raw": "Dhanbad",
         "reservation": "GEN",
         "assembly_constituencies": [
+          36,
+          37,
           38,
           39,
           40,
           41
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "38-Sindri, 39-Nirsa, 40-Dhanbad, 41-Jharia, (SC)."
+        "extent": "36-Bokaro, 38-Sindri, 39-Nirsa, 40-Dhanbad, 41-Jharia, 37-Chandankiyari (SC)."
       },
       {
         "pc_no": 8,
         "name_en": "Ranchi",
-        "name_raw": "Ranchi 50-Ichagarh, 65-Kanke",
+        "name_raw": "Ranchi",
         "reservation": "GEN",
         "assembly_constituencies": [
+          50,
           61,
           62,
           63,
-          64
+          64,
+          65
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "61-Silli, 62-Khijri (ST), 63-Ranchi, 64-Hatia, (SC)."
+        "extent": "50-Ichagarh, 61-Silli, 62-Khijri (ST), 63-Ranchi, 64-Hatia, 65-Kanke (SC)."
       },
       {
         "pc_no": 9,
         "name_en": "Jamshedpur",
-        "name_raw": "Jamshedpur 41-Bahragora, 48-Jamshedpur-East,",
+        "name_raw": "Jamshedpur 41-Bahragora,",
         "reservation": "GEN",
         "assembly_constituencies": [
           45,
           46,
           47,
+          48,
           49
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "45-Ghatsila (ST), 46-Potka, 47-Jugsalai (SC), 49-Jamshedpur-West."
+        "extent": "45-Ghatsila (ST), 46-Potka, 47-Jugsalai (SC), 48-Jamshedpur-East, 49-Jamshedpur-West."
       },
       {
         "pc_no": 10,
-        "name_en": "singhbhum",
-        "name_raw": "singhbhum 51-Seraikela Jaganathpur",
+        "name_en": "singhbhum Jaganathpur (ST)",
+        "name_raw": "singhbhum Jaganathpur (ST).",
         "reservation": "ST",
         "assembly_constituencies": [
+          51,
           52,
           53,
           55,
           56
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST), 52-Chaibasa (ST), 53-Majhgaon (ST), 54- (ST), 55-Manoharpur (ST), 56-Chakaradharpur (ST)."
+        "extent": "51-Seraikela (ST), 52-Chaibasa (ST), 53-Majhgaon (ST), 54- (ST), 55-Manoharpur (ST), 56-Chakaradharpur"
       },
       {
         "pc_no": 11,
         "name_en": "Khunti",
-        "name_raw": "Khunti 57-Kharsawan (ST),",
+        "name_raw": "Khunti 57-Kharsawan",
         "reservation": "ST",
         "assembly_constituencies": [
           58,
@@ -2913,12 +2922,12 @@
           71
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST), 58-Tamar (ST), 59-Torpa (ST), 60-Khunti 71-Kolebira (ST), 70-Simdega (ST)."
+        "extent": "(ST), 58-Tamar (ST), 59-Torpa (ST), 60-Khunti (ST), 71-Kolebira (ST), 70-Simdega (ST)."
       },
       {
         "pc_no": 12,
         "name_en": "Lohardaga",
-        "name_raw": "Lohardaga 66-Mandar (ST),",
+        "name_raw": "Lohardaga 66-Mandar",
         "reservation": "ST",
         "assembly_constituencies": [
           67,
@@ -2927,12 +2936,12 @@
           72
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(ST), 67-Sisai (ST), 68-Gumla (ST), 69-Bishunpur 72-Lohardagga (ST)."
+        "extent": "(ST), 67-Sisai (ST), 68-Gumla (ST), 69-Bishunpur (ST), 72-Lohardagga (ST)."
       },
       {
         "pc_no": 13,
         "name_en": "Palamu",
-        "name_raw": "Palamu 76-Daltonganj, 78-Chhatarpur",
+        "name_raw": "Palamu",
         "reservation": "SC",
         "assembly_constituencies": [
           21,
@@ -2940,13 +2949,15 @@
           23,
           24,
           25,
+          76,
           77,
+          78,
           79,
           80,
           81
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "80-Garhwa, 81-Bhawanathpur, 77-Bishrampur, (SC), 79-Hussainabad. 21-Barhi, 22-Barkagaon, 23-Ramgarh, 24-Mandu,25-Hazaribagh."
+        "extent": "76-Daltonganj, 80-Garhwa, 81-Bhawanathpur, 77-Bishrampur, 78-Chhatarpur (SC), 79-Hussainabad. 21-Barhi, 22-Barkagaon, 23-Ramgarh, 24-Mandu,25-Hazaribagh."
       },
       {
         "pc_no": 14,
@@ -5688,77 +5699,84 @@
       {
         "pc_no": 2,
         "name_en": "Amritsar",
-        "name_raw": "Amritsar 11-Ajnala, 16-Amritsar 19-Amristar",
+        "name_raw": "Amritsar 11-Ajnala,",
         "reservation": "GEN",
         "assembly_constituencies": [
           12,
           13,
           15,
+          16,
           17,
           18,
+          19,
           20
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "12-Raja Sansi, 13-Majitha, 15-Amritsar North, West (SC), 17-Amritsar Central, 18-Amritsar East, South, 20-Attari (SC)."
+        "extent": "12-Raja Sansi, 13-Majitha, 15-Amritsar North, 16-Amritsar West (SC), 17-Amritsar Central, 18-Amritsar East, 19-Amristar South, 20-Attari (SC)."
       },
       {
         "pc_no": 3,
         "name_en": "Khadoor Sahib",
-        "name_raw": "Khadoor Sahib 14-Jandiala 24-Khadoor",
+        "name_raw": "Khadoor Sahib 14-Jandiala",
         "reservation": "GEN",
         "assembly_constituencies": [
           21,
           22,
           23,
+          24,
           25,
           27,
           28,
           75
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(SC), 21-Tarn Taran, 22-Khem Karan, 23-Patti, Sahib, 25-Baba Bakala (SC), 27-Kapurthala, 28-Sultanpur Lodhi, 75-Zira."
+        "extent": "(SC), 21-Tarn Taran, 22-Khem Karan, 23-Patti, 24-Khadoor Sahib, 25-Baba Bakala (SC), 27-Kapurthala, 28-Sultanpur Lodhi, 75-Zira."
       },
       {
         "pc_no": 4,
         "name_en": "Jalandhar",
-        "name_raw": "Jalandhar 30-Phillaur 34-Jalandhar",
+        "name_raw": "Jalandhar 30-Phillaur",
         "reservation": "SC",
         "assembly_constituencies": [
           31,
           32,
           33,
+          34,
           35,
           36,
           37,
           38
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(SC), 31-Nakodar, 32-Shahkot, 33-Kartarpur (SC), West (SC), 35-Jalandhar Central, 36-Jalandhar North, 37-Jalandhar Cantt., 38-Adampur (SC)."
+        "extent": "(SC), 31-Nakodar, 32-Shahkot, 33-Kartarpur (SC), 34-Jalandhar West (SC), 35-Jalandhar Central, 36-Jalandhar North, 37-Jalandhar Cantt., 38-Adampur (SC)."
       },
       {
         "pc_no": 5,
         "name_en": "Hoshiarpur",
-        "name_raw": "Hoshiarpur 8-Sri 39-Mukerian, 43-Hoshiarpur,",
+        "name_raw": "Hoshiarpur 8-Sri",
         "reservation": "SC",
         "assembly_constituencies": [
           26,
           29,
+          39,
           40,
           41,
           42,
+          43,
           44
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "Hargobindpur (SC), 26-Bholath, 29-Phagwara (SC), 40-Dasuya, 41-Urmar, 42-Sham Chaurasi (SC), 44-Chabbewal (SC)."
+        "extent": "Hargobindpur (SC), 26-Bholath, 29-Phagwara (SC), 39-Mukerian, 40-Dasuya, 41-Urmar, 42-Sham Chaurasi (SC), 43-Hoshiarpur, 44-Chabbewal (SC)."
       },
       {
         "pc_no": 6,
         "name_en": "Anandpur Sahib",
-        "name_raw": "Anandpur Sahib 45-Garhshankar, Balachaur,",
+        "name_raw": "Anandpur Sahib 45-Garhshankar, Sahib",
         "reservation": "GEN",
         "assembly_constituencies": [
           46,
           47,
+          48,
           49,
           50,
           51,
@@ -5766,49 +5784,52 @@
           53
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "46-Banga (SC), 47-Nawan Shahr, 48- 49-Anandpur Sahib, 50-Rupnagar, 51-Chamkaur Sahib (SC), 52-Kharar, 53-S.A.S. Nagar."
+        "extent": "46-Banga (SC), 47-Nawan Shahr, 48- Balachaur, 49-Anandpur Sahib, 50-Rupnagar, 51-Chamkaur (SC), 52-Kharar, 53-S.A.S. Nagar."
       },
       {
         "pc_no": 7,
         "name_en": "Ludhiana",
-        "name_raw": "Ludhiana 60-Ludhiana 63-Ludhiana 66-Gill",
+        "name_raw": "Ludhiana 60-Ludhiana",
         "reservation": "GEN",
         "assembly_constituencies": [
           61,
           62,
+          63,
           64,
           65,
+          66,
           68,
           70
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "East, 61-Ludhiana South, 62-Atam Nagar, Central, 64-Ludhiana West, 65-Ludhiana North, (SC), 68-Dakha, 70-Jagraon (SC)."
+        "extent": "East, 61-Ludhiana South, 62-Atam Nagar, 63-Ludhiana Central, 64-Ludhiana West, 65-Ludhiana North, 66-Gill (SC), 68-Dakha, 70-Jagraon (SC)."
       },
       {
         "pc_no": 8,
         "name_en": "Fatehgarh Sahib",
-        "name_raw": "Fatehgarh Sahib 54-Bassi 57-Khanna,",
+        "name_raw": "Fatehgarh Sahib 54-Bassi Raikot",
         "reservation": "SC",
         "assembly_constituencies": [
           55,
           56,
+          57,
           58,
           59,
           67,
-          69,
           106
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "Pathana (SC), 55-Fatehgarh Sahib, 56-Amloh, 58-Samrala, 59-Sahnewal, 67-Payal (SC), 69- Raikot (SC), 106-Amargarh."
+        "extent": "Pathana (SC), 55-Fatehgarh Sahib, 56-Amloh, 57-Khanna, 58-Samrala, 59-Sahnewal, 67-Payal (SC), 69- (SC), 106-Amargarh."
       },
       {
         "pc_no": 9,
         "name_en": "Faridkot",
-        "name_raw": "Faridkot 71-Nihal 74-Dharamkot,",
+        "name_raw": "Faridkot 71-Nihal",
         "reservation": "SC",
         "assembly_constituencies": [
           72,
           73,
+          74,
           84,
           87,
           88,
@@ -5816,39 +5837,43 @@
           90
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "Singhwala (SC), 72-Bhagha Purana, 73-Moga, 84-Giddarbaha, 87-Faridkot, 88-Kotkapura, 89-Jaitu (SC), 90-Rampura Phul."
+        "extent": "Singhwala (SC), 72-Bhagha Purana, 73-Moga, 74-Dharamkot, 84-Giddarbaha, 87-Faridkot, 88-Kotkapura, 89-Jaitu (SC), 90-Rampura Phul."
       },
       {
         "pc_no": 10,
         "name_en": "Firozpur",
-        "name_raw": "Firozpur 76-Firozpur 79-Jalalabad, 85-Malout",
+        "name_raw": "Firozpur 76-Firozpur",
         "reservation": "GEN",
         "assembly_constituencies": [
           77,
           78,
+          79,
           80,
           81,
           82,
+          85,
           86
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "City, 77-Firozpur Rural (SC), 78-Guru Har Sahai, 80-Fazilka, 81-Abohar, 82-Balluana (SC), (SC), 86-Muktsar."
+        "extent": "City, 77-Firozpur Rural (SC), 78-Guru Har Sahai, 79-Jalalabad, 80-Fazilka, 81-Abohar, 82-Balluana (SC), 85-Malout (SC), 86-Muktsar."
       },
       {
         "pc_no": 11,
         "name_en": "Bathinda",
-        "name_raw": "Bathinda 83-Lambi, 93-Bathinda Mansa,",
+        "name_raw": "Bathinda 83-Lambi,",
         "reservation": "GEN",
         "assembly_constituencies": [
           91,
           92,
+          93,
           94,
           95,
+          96,
           97,
           98
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "91-Bhucho Mandi (SC), 92-Bathinda Urban, Rural (SC), 94-Talwandi Sabo, 95-Maur, 96- 97-Sardulgarh, 98-Budhlada (SC)."
+        "extent": "91-Bhucho Mandi (SC), 92-Bathinda Urban, 93-Bathinda Rural (SC), 94-Talwandi Sabo, 95-Maur, 96- Mansa, 97-Sardulgarh, 98-Budhlada (SC)."
       },
       {
         "pc_no": 12,
@@ -8289,12 +8314,13 @@
       {
         "pc_no": 1,
         "name_en": "Tehri Garhwal",
-        "name_raw": "Tehri Garhwal 1-Purola Pratapnagar,",
+        "name_raw": "Tehri Garhwal 1-Purola",
         "reservation": "GEN",
         "assembly_constituencies": [
           2,
           3,
           9,
+          12,
           13,
           14,
           15,
@@ -8306,55 +8332,55 @@
           22
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "(SC), 2-Yamunotri, 3-Gangotri, 9-Ghanshali (SC), 12- 13-Tehri, 14-Dhanolti, 15-Chakrata (ST), 16-Vikasnagar, 17-Sahaspur, 19-Raipur, 20-Rajpur Road (SC), 21-Dehradun Cantt. & 22-Mussoorie."
+        "extent": "(SC), 2-Yamunotri, 3-Gangotri, 9-Ghanshali (SC), 12- Pratapnagar, 13-Tehri, 14-Dhanolti, 15-Chakrata (ST), 16-Vikasnagar, 17-Sahaspur, 19-Raipur, 20-Rajpur Road (SC), 21-Dehradun Cantt. & 22-Mussoorie."
       },
       {
         "pc_no": 2,
         "name_en": "Garhwal",
-        "name_raw": "Garhwal 4-Badrinath, Rudraprayag, Pauri",
+        "name_raw": "Garhwal 4-Badrinath, Pauri Kotdwar",
         "reservation": "GEN",
         "assembly_constituencies": [
           5,
           6,
           7,
+          8,
           10,
           11,
           36,
           38,
           39,
           40,
-          41,
           61
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "5-Tharali (SC), 6-Karnprayag, 7-Kedarnath, 8- 10-Deoprayag, 11-Narendranagar, 36-Yamkeshwar, 37- (SC), 38-Srinagar, 39-Chaubattakhal, 40-Lansdowne, 41- Kotdwar & 61-Ramnagar."
+        "extent": "5-Tharali (SC), 6-Karnprayag, 7-Kedarnath, 8- Rudraprayag, 10-Deoprayag, 11-Narendranagar, 36-Yamkeshwar, 37- (SC), 38-Srinagar, 39-Chaubattakhal, 40-Lansdowne, 41- & 61-Ramnagar."
       },
       {
         "pc_no": 3,
         "name_en": "Almora",
-        "name_raw": "Almora 42-Dharchula, Kapkote,",
+        "name_raw": "Almora 42-Dharchula, Someshwar",
         "reservation": "SC",
         "assembly_constituencies": [
           43,
           44,
           45,
+          46,
           47,
           48,
           49,
           50,
-          51,
           52,
           53,
           54,
           55
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "43-Didihat, 44-Pithoragarh, 45-Gangolihat (SC), 46- 47-Bageshwar (SC), 48-Dwarahat, 49-Salt, 50-Ranikhet, 51- Someshwar (SC), 52-Almora, 53-Jageshwar, 54-Lohagat & 55- Champawat."
+        "extent": "43-Didihat, 44-Pithoragarh, 45-Gangolihat (SC), 46- Kapkote, 47-Bageshwar (SC), 48-Dwarahat, 49-Salt, 50-Ranikhet, 51- (SC), 52-Almora, 53-Jageshwar, 54-Lohagat & 55- Champawat."
       },
       {
         "pc_no": 4,
         "name_en": "Nainital-Udham",
-        "name_raw": "Nainital-Udham 56-Lalkuwa, singh Nagar Kaladhungi,",
+        "name_raw": "Nainital-Udham 56-Lalkuwa, Khatima.",
         "reservation": "GEN",
         "assembly_constituencies": [
           57,
@@ -8367,16 +8393,15 @@
           66,
           67,
           68,
-          69,
-          70
+          69
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "57-Bhimtal, 58-Nainital (SC), 59-Haldwani, 60- 62-Jaspur, 63-Kashipur, 64-Bajpur (SC), 65-Gadarpur, 66- Rudrapur, 67-Kichha, 68-Sitarganj, 69-Nanak Matta (ST) & 70- Khatima."
+        "extent": "57-Bhimtal, 58-Nainital (SC), 59-Haldwani, 60- singh Nagar Kaladhungi, 62-Jaspur, 63-Kashipur, 64-Bajpur (SC), 65-Gadarpur, 66- Rudrapur, 67-Kichha, 68-Sitarganj, 69-Nanak Matta (ST) & 70-"
       },
       {
         "pc_no": 5,
         "name_en": "Hardwar",
-        "name_raw": "Hardwar 18-Dharampur, Ranipur, 30-Pirankaliyar,",
+        "name_raw": "Hardwar 18-Dharampur,",
         "reservation": "GEN",
         "assembly_constituencies": [
           23,
@@ -8386,6 +8411,7 @@
           27,
           28,
           29,
+          30,
           31,
           32,
           33,
@@ -8393,7 +8419,7 @@
           35
         ],
         "assembly_constituencies_unrecognised": [],
-        "extent": "23-Doiwala, 24-Rishikesh, 25-Hardwar, 26-B.H.E.L 27-Jwalapur (SC), 28-Bhagwanpur (SC), 29-Jhabrera (SC), 31-Roorkee, 32-Khanpur, 33-Manglaur, 34-Laksar & 35-Hardwar Rural."
+        "extent": "23-Doiwala, 24-Rishikesh, 25-Hardwar, 26-B.H.E.L Ranipur, 27-Jwalapur (SC), 28-Bhagwanpur (SC), 29-Jhabrera (SC), 30-Pirankaliyar, 31-Roorkee, 32-Khanpur, 33-Manglaur, 34-Laksar & 35-Hardwar Rural."
       }
     ],
     "WB": [

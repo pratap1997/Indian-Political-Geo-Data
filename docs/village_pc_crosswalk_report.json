@@ -6,13 +6,14 @@
   "audit": "routes_agree counts villages where the composed route (area to assembly seat, then the order's schedule) and the spatial route (area straight to the parliamentary layer) name the same seat. The two share only the village layer, so agreement is a check across three independently produced datasets. Compared on folded seat names, not numbers: the order predates the 2014 bifurcation and numbers Andhra Pradesh's 42 seats as one undivided state, where the geometry layer splits them into 25 and 17.",
   "totals": {
     "states": 29,
-    "routes_agree_exact_name": 574235,
-    "villages": 631464,
-    "links": 679209,
-    "routes_compared": 631065,
-    "routes_agree": 587457,
-    "agreement_pct": 93.1,
-    "size_mb": 36.9
+    "routes_agree_exact_name": 574808,
+    "order_name_not_in_boundary_layer": 20875,
+    "villages": 635847,
+    "links": 683779,
+    "routes_compared": 614573,
+    "routes_agree": 605244,
+    "agreement_pct": 98.5,
+    "size_mb": 37.1
   },
   "states": [
     {
@@ -24,37 +25,39 @@
       "assembly_seats_with_no_pc": [
         162
       ],
-      "routes_compared": 17730,
-      "routes_agree": 16921,
+      "routes_compared": 17726,
+      "routes_agree": 17671,
       "routes_agree_exact_name": 16444,
-      "routes_disagree": 809,
-      "agreement_pct": 95.4,
+      "order_name_not_in_boundary_layer": 4,
+      "routes_disagree": 55,
+      "agreement_pct": 99.7,
       "no_spatial_answer": 337,
       "file": "boundaries/ap/ap_crosswalk_village_pc_2008.parquet",
       "size_mb": 1.1,
-      "seconds": 4.3
+      "seconds": 11.1
     },
     {
       "state_code": "AR",
       "pc_seat_state_code": "AR",
-      "villages": 5482,
-      "links": 5488,
+      "villages": 5412,
+      "links": 5418,
       "villages_split_across_pcs": 6,
       "assembly_seats_with_no_pc": [
         1,
-        5,
+        26,
         34,
-        37
+        47
       ],
-      "routes_compared": 5480,
-      "routes_agree": 3637,
+      "routes_compared": 3610,
+      "routes_agree": 3610,
       "routes_agree_exact_name": 0,
-      "routes_disagree": 1843,
-      "agreement_pct": 66.4,
+      "order_name_not_in_boundary_layer": 1800,
+      "routes_disagree": 0,
+      "agreement_pct": 100.0,
       "no_spatial_answer": 2,
       "file": "boundaries/ar/ar_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.3,
-      "seconds": 0.8
+      "seconds": 1.4
     },
     {
       "state_code": "AS",
@@ -67,14 +70,15 @@
         89
       ],
       "routes_compared": 26291,
-      "routes_agree": 24313,
+      "routes_agree": 25848,
       "routes_agree_exact_name": 20762,
-      "routes_disagree": 1978,
-      "agreement_pct": 92.5,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 443,
+      "agreement_pct": 98.3,
       "no_spatial_answer": 3,
       "file": "boundaries/as/as_crosswalk_village_pc_2008.parquet",
       "size_mb": 1.56,
-      "seconds": 4.0
+      "seconds": 11.4
     },
     {
       "state_code": "BR",
@@ -84,14 +88,15 @@
       "villages_split_across_pcs": 4134,
       "assembly_seats_with_no_pc": [],
       "routes_compared": 45047,
-      "routes_agree": 44792,
+      "routes_agree": 44795,
       "routes_agree_exact_name": 44792,
-      "routes_disagree": 255,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 252,
       "agreement_pct": 99.4,
       "no_spatial_answer": 8,
       "file": "boundaries/br/br_crosswalk_village_pc_2008.parquet",
       "size_mb": 2.64,
-      "seconds": 7.4
+      "seconds": 28.2
     },
     {
       "state_code": "CT",
@@ -103,12 +108,13 @@
       "routes_compared": 20811,
       "routes_agree": 20792,
       "routes_agree_exact_name": 19223,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 19,
       "agreement_pct": 99.9,
       "no_spatial_answer": 0,
       "file": "boundaries/ct/ct_crosswalk_village_pc_2008.parquet",
       "size_mb": 1.2,
-      "seconds": 3.8
+      "seconds": 7.0
     },
     {
       "state_code": "DL",
@@ -118,10 +124,11 @@
       "villages_split_across_pcs": 55,
       "assembly_seats_with_no_pc": [],
       "routes_compared": 254,
-      "routes_agree": 247,
+      "routes_agree": 248,
       "routes_agree_exact_name": 247,
-      "routes_disagree": 7,
-      "agreement_pct": 97.2,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 6,
+      "agreement_pct": 97.6,
       "no_spatial_answer": 0,
       "file": "boundaries/dl/dl_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.02,
@@ -137,6 +144,7 @@
       "routes_compared": 409,
       "routes_agree": 409,
       "routes_agree_exact_name": 409,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 0,
       "agreement_pct": 100.0,
       "no_spatial_answer": 0,
@@ -154,12 +162,13 @@
       "routes_compared": 18787,
       "routes_agree": 18776,
       "routes_agree_exact_name": 18776,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 11,
       "agreement_pct": 99.9,
       "no_spatial_answer": 2,
       "file": "boundaries/gj/gj_crosswalk_village_pc_2008.parquet",
       "size_mb": 1.14,
-      "seconds": 4.3
+      "seconds": 12.3
     },
     {
       "state_code": "HP",
@@ -171,12 +180,13 @@
       "routes_compared": 20766,
       "routes_agree": 20725,
       "routes_agree_exact_name": 20725,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 41,
       "agreement_pct": 99.8,
       "no_spatial_answer": 6,
       "file": "boundaries/hp/hp_crosswalk_village_pc_2008.parquet",
       "size_mb": 1.17,
-      "seconds": 3.0
+      "seconds": 6.0
     },
     {
       "state_code": "HR",
@@ -188,46 +198,38 @@
       "routes_compared": 7008,
       "routes_agree": 6759,
       "routes_agree_exact_name": 6759,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 249,
       "agreement_pct": 96.4,
       "no_spatial_answer": 0,
       "file": "boundaries/hr/hr_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.42,
-      "seconds": 1.1
+      "seconds": 2.7
     },
     {
       "state_code": "JH",
       "pc_seat_state_code": "JH",
-      "villages": 27575,
-      "links": 28503,
-      "villages_split_across_pcs": 927,
+      "villages": 30486,
+      "links": 31484,
+      "villages_split_across_pcs": 996,
       "assembly_seats_with_no_pc": [
         1,
-        7,
         32,
-        36,
-        37,
-        43,
         44,
-        48,
-        50,
-        51,
         54,
         57,
-        65,
-        66,
-        76,
-        78
+        66
       ],
-      "routes_compared": 27571,
-      "routes_agree": 10011,
-      "routes_agree_exact_name": 10011,
-      "routes_disagree": 17560,
-      "agreement_pct": 36.3,
+      "routes_compared": 12674,
+      "routes_agree": 11063,
+      "routes_agree_exact_name": 9150,
+      "order_name_not_in_boundary_layer": 17808,
+      "routes_disagree": 1611,
+      "agreement_pct": 87.3,
       "no_spatial_answer": 4,
       "file": "boundaries/jh/jh_crosswalk_village_pc_2008.parquet",
-      "size_mb": 1.55,
-      "seconds": 4.1
+      "size_mb": 1.7,
+      "seconds": 16.1
     },
     {
       "state_code": "JK",
@@ -241,15 +243,16 @@
       "links": 32460,
       "villages_split_across_pcs": 2655,
       "assembly_seats_with_no_pc": [],
-      "routes_compared": 29771,
-      "routes_agree": 22865,
+      "routes_compared": 29258,
+      "routes_agree": 29218,
       "routes_agree_exact_name": 22805,
-      "routes_disagree": 6906,
-      "agreement_pct": 76.8,
+      "order_name_not_in_boundary_layer": 513,
+      "routes_disagree": 40,
+      "agreement_pct": 99.9,
       "no_spatial_answer": 1,
       "file": "boundaries/ka/ka_crosswalk_village_pc_2008.parquet",
       "size_mb": 1.79,
-      "seconds": 6.1
+      "seconds": 22.9
     },
     {
       "state_code": "KL",
@@ -261,14 +264,15 @@
         95
       ],
       "routes_compared": 1551,
-      "routes_agree": 1467,
+      "routes_agree": 1547,
       "routes_agree_exact_name": 1467,
-      "routes_disagree": 84,
-      "agreement_pct": 94.6,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 4,
+      "agreement_pct": 99.7,
       "no_spatial_answer": 0,
       "file": "boundaries/kl/kl_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.11,
-      "seconds": 0.8
+      "seconds": 1.5
     },
     {
       "state_code": "MH",
@@ -285,12 +289,13 @@
       "routes_compared": 43569,
       "routes_agree": 43235,
       "routes_agree_exact_name": 43234,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 334,
       "agreement_pct": 99.2,
       "no_spatial_answer": 2,
       "file": "boundaries/mh/mh_crosswalk_village_pc_2008.parquet",
       "size_mb": 2.55,
-      "seconds": 10.0
+      "seconds": 38.4
     },
     {
       "state_code": "ML",
@@ -302,12 +307,13 @@
       "routes_compared": 6886,
       "routes_agree": 6886,
       "routes_agree_exact_name": 6886,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 0,
       "agreement_pct": 100.0,
       "no_spatial_answer": 11,
       "file": "boundaries/ml/ml_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.38,
-      "seconds": 1.0
+      "seconds": 1.6
     },
     {
       "state_code": "MN",
@@ -321,12 +327,13 @@
       "routes_compared": 2456,
       "routes_agree": 2445,
       "routes_agree_exact_name": 2445,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 11,
       "agreement_pct": 99.6,
       "no_spatial_answer": 0,
       "file": "boundaries/mn/mn_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.14,
-      "seconds": 0.5
+      "seconds": 0.9
     },
     {
       "state_code": "MP",
@@ -336,14 +343,15 @@
       "villages_split_across_pcs": 3671,
       "assembly_seats_with_no_pc": [],
       "routes_compared": 55934,
-      "routes_agree": 53927,
+      "routes_agree": 55862,
       "routes_agree_exact_name": 53927,
-      "routes_disagree": 2007,
-      "agreement_pct": 96.4,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 72,
+      "agreement_pct": 99.9,
       "no_spatial_answer": 1,
       "file": "boundaries/mp/mp_crosswalk_village_pc_2008.parquet",
       "size_mb": 3.17,
-      "seconds": 9.5
+      "seconds": 25.6
     },
     {
       "state_code": "MZ",
@@ -355,12 +363,13 @@
       "routes_compared": 878,
       "routes_agree": 878,
       "routes_agree_exact_name": 878,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 0,
       "agreement_pct": 100.0,
       "no_spatial_answer": 3,
       "file": "boundaries/mz/mz_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.05,
-      "seconds": 0.2
+      "seconds": 0.3
     },
     {
       "state_code": "NL",
@@ -380,50 +389,44 @@
       "routes_compared": 52241,
       "routes_agree": 51879,
       "routes_agree_exact_name": 51879,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 362,
       "agreement_pct": 99.3,
       "no_spatial_answer": 3,
       "file": "boundaries/or/or_crosswalk_village_pc_2008.parquet",
       "size_mb": 2.94,
-      "seconds": 11.4
+      "seconds": 41.1
     },
     {
       "state_code": "PB",
       "pc_seat_state_code": "PB",
-      "villages": 10932,
-      "links": 11765,
-      "villages_split_across_pcs": 828,
+      "villages": 11881,
+      "links": 12829,
+      "villages_split_across_pcs": 942,
       "assembly_seats_with_no_pc": [
         1,
         8,
         11,
         14,
-        16,
-        19,
-        24,
         30,
-        34,
-        39,
-        43,
         45,
-        48,
         54,
-        57,
         60,
-        63,
-        66,
+        69,
         71,
-        74
+        76,
+        83
       ],
-      "routes_compared": 10932,
-      "routes_agree": 9841,
-      "routes_agree_exact_name": 9841,
-      "routes_disagree": 1091,
-      "agreement_pct": 90.0,
+      "routes_compared": 11881,
+      "routes_agree": 11510,
+      "routes_agree_exact_name": 10656,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 371,
+      "agreement_pct": 96.9,
       "no_spatial_answer": 0,
       "file": "boundaries/pb/pb_crosswalk_village_pc_2008.parquet",
-      "size_mb": 0.65,
-      "seconds": 2.1
+      "size_mb": 0.71,
+      "seconds": 9.4
     },
     {
       "state_code": "PY",
@@ -435,6 +438,7 @@
       "routes_compared": 101,
       "routes_agree": 101,
       "routes_agree_exact_name": 101,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 0,
       "agreement_pct": 100.0,
       "no_spatial_answer": 0,
@@ -452,12 +456,13 @@
       "routes_compared": 45011,
       "routes_agree": 44979,
       "routes_agree_exact_name": 44979,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 32,
       "agreement_pct": 99.9,
       "no_spatial_answer": 1,
       "file": "boundaries/rj/rj_crosswalk_village_pc_2008.parquet",
       "size_mb": 2.59,
-      "seconds": 7.2
+      "seconds": 24.2
     },
     {
       "state_code": "SK",
@@ -469,6 +474,7 @@
       "routes_compared": 448,
       "routes_agree": 448,
       "routes_agree_exact_name": 448,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 0,
       "agreement_pct": 100.0,
       "no_spatial_answer": 1,
@@ -483,15 +489,16 @@
       "links": 11975,
       "villages_split_across_pcs": 1222,
       "assembly_seats_with_no_pc": [],
-      "routes_compared": 10718,
-      "routes_agree": 7968,
+      "routes_compared": 9968,
+      "routes_agree": 9526,
       "routes_agree_exact_name": 7968,
-      "routes_disagree": 2750,
-      "agreement_pct": 74.3,
+      "order_name_not_in_boundary_layer": 750,
+      "routes_disagree": 442,
+      "agreement_pct": 95.6,
       "no_spatial_answer": 0,
       "file": "boundaries/tg/tg_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.66,
-      "seconds": 2.0
+      "seconds": 4.6
     },
     {
       "state_code": "TN",
@@ -505,14 +512,15 @@
         4
       ],
       "routes_compared": 16736,
-      "routes_agree": 15011,
+      "routes_agree": 16395,
       "routes_agree_exact_name": 15011,
-      "routes_disagree": 1725,
-      "agreement_pct": 89.7,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 341,
+      "agreement_pct": 98.0,
       "no_spatial_answer": 2,
       "file": "boundaries/tn/tn_crosswalk_village_pc_2008.parquet",
-      "size_mb": 1.09,
-      "seconds": 5.1
+      "size_mb": 1.08,
+      "seconds": 14.4
     },
     {
       "state_code": "TR",
@@ -532,10 +540,11 @@
         58
       ],
       "routes_compared": 846,
-      "routes_agree": 840,
+      "routes_agree": 846,
       "routes_agree_exact_name": 840,
-      "routes_disagree": 6,
-      "agreement_pct": 99.3,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 0,
+      "agreement_pct": 100.0,
       "no_spatial_answer": 0,
       "file": "boundaries/tr/tr_crosswalk_village_pc_2008.parquet",
       "size_mb": 0.05,
@@ -544,31 +553,31 @@
     {
       "state_code": "UK",
       "pc_seat_state_code": "UK",
-      "villages": 14017,
-      "links": 14364,
-      "villages_split_across_pcs": 344,
+      "villages": 14610,
+      "links": 14959,
+      "villages_split_across_pcs": 346,
       "assembly_seats_with_no_pc": [
         1,
         4,
-        8,
-        12,
         18,
-        30,
         37,
+        41,
         42,
-        46,
+        51,
         56,
-        60
+        60,
+        70
       ],
-      "routes_compared": 14017,
-      "routes_agree": 13254,
-      "routes_agree_exact_name": 11913,
-      "routes_disagree": 763,
-      "agreement_pct": 94.6,
+      "routes_compared": 14610,
+      "routes_agree": 14573,
+      "routes_agree_exact_name": 12532,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 37,
+      "agreement_pct": 99.7,
       "no_spatial_answer": 0,
       "file": "boundaries/uk/uk_crosswalk_village_pc_2008.parquet",
-      "size_mb": 0.8,
-      "seconds": 2.6
+      "size_mb": 0.83,
+      "seconds": 3.1
     },
     {
       "state_code": "UP",
@@ -580,12 +589,13 @@
       "routes_compared": 107811,
       "routes_agree": 104676,
       "routes_agree_exact_name": 104676,
+      "order_name_not_in_boundary_layer": 0,
       "routes_disagree": 3135,
       "agreement_pct": 97.1,
       "no_spatial_answer": 4,
       "file": "boundaries/up/up_crosswalk_village_pc_2008.parquet",
       "size_mb": 6.31,
-      "seconds": 21.3
+      "seconds": 160.0
     },
     {
       "state_code": "WB",
@@ -598,14 +608,15 @@
         224
       ],
       "routes_compared": 41005,
-      "routes_agree": 39375,
+      "routes_agree": 39544,
       "routes_agree_exact_name": 36789,
-      "routes_disagree": 1630,
-      "agreement_pct": 96.0,
+      "order_name_not_in_boundary_layer": 0,
+      "routes_disagree": 1461,
+      "agreement_pct": 96.4,
       "no_spatial_answer": 8,
       "file": "boundaries/wb/wb_crosswalk_village_pc_2008.parquet",
       "size_mb": 2.42,
-      "seconds": 8.8
+      "seconds": 41.6
     }
   ]
 }

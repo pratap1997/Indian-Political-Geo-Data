@@ -13,6 +13,7 @@ from pathlib import Path
 
 from pipelines.build_village_pc_crosswalk import (
     GRADE,
+    directions,
     METHOD,
     PREDECESSOR,
     fold,
@@ -94,3 +95,24 @@ class TestReport(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDirectionalSeats(unittest.TestCase):
+    """Sibling seats differing only by direction must never be conflated."""
+
+    def test_opposite_directions_are_different_seats(self) -> None:
+        # "northgoa" and "southgoa" are two characters apart, so the
+        # transliteration tolerance would otherwise merge them.
+        self.assertFalse(same_seat("North Goa", "South Goa"))
+        self.assertFalse(same_seat("Tripura West", "Tripura East"))
+        self.assertFalse(same_seat("Arunachal West", "Arunachal East"))
+
+    def test_a_truncated_name_does_not_match_either_sibling(self) -> None:
+        # The order yields "ARUNACHAL" with the qualifier lost. Matching it to
+        # a sibling by prefix would count a parse failure as agreement with
+        # whichever seat happened to be there.
+        self.assertFalse(same_seat("ARUNACHAL", "Arunachal West"))
+        self.assertFalse(same_seat("ARUNACHAL", "Arunachal East"))
+
+    def test_matching_directions_still_match(self) -> None:
+        self.assertTrue(same_seat("Tripura West", "TRIPURA  WEST"))
