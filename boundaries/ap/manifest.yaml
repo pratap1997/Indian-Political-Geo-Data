@@ -16,15 +16,16 @@ layers:
     rebuild: python -m pipelines.ingest_nwic_villages "Andhra Pradesh" --fetch
     status: verified
     notes: >-
-      Survey of India village boundaries for Andhra Pradesh, 18,100 polygons
-      across 13 districts, every one carrying an LGD village code. The first
-      village geometry in the archive from the national mapping authority and
-      under terms that permit redistribution. Reprojected from the source's
-      EPSG:7755 to EPSG:4326 on ingest; bounds check out at lon 76.8-84.8,
-      lat 12.6-19.2. valid_from is stated, not published: the portal gives no
-      vintage, and this file predates the April 2022 reorganisation of Andhra
-      Pradesh into 26 districts, so 13 districts places it no later than 2022.
-      Grade C until the vintage and positional accuracy are established -
-      the producer's authority is not by itself evidence about this file.
+      Survey of India village boundaries for Andhra Pradesh: 18,100 polygons
+      across 13 districts, 18,100 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 20.0 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
       Attribution is a licence condition: the National Water Data Portal and
       Survey of India must be acknowledged wherever this layer is published.

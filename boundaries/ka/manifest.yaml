@@ -1,0 +1,31 @@
+state_code: KA
+layers:
+  - layer_id: ka-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 29789
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/ka/ka_village_soi.parquet
+    tracked: false
+    size_mb: 20.4
+    source_archive: vb_soi_ka_geojson.zip
+    source_sha256: 217a4d8e1f7e609f465e994d3bc622d6e69645eae01fc88dda30d844f290d752
+    build_sha256: 4529260428507db571e4faac143427c37948849d506737a55f5a72a09a19ca34
+    rebuild: python -m pipelines.ingest_nwic_villages "Karnataka" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Karnataka: 29,789 polygons across
+      30 districts, 29,789 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 20.4
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

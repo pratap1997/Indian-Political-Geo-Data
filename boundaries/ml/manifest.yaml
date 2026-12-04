@@ -1,0 +1,31 @@
+state_code: ML
+layers:
+  - layer_id: ml-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 6897
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/ml/ml_village_soi.parquet
+    tracked: false
+    size_mb: 3.9
+    source_archive: vb_soi_ml_geojson.zip
+    source_sha256: 1e2e4079d55b8d76df5b38c3001f9bbe9682096469367c96c59783952a538f4a
+    build_sha256: 5ef851ae8b10ca6a1db1d501573a70494c27ee48c675a24bec1a8da4dcd5a184
+    rebuild: python -m pipelines.ingest_nwic_villages "Meghalaya" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Meghalaya: 6,897 polygons across
+      11 districts, 6,897 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 3.9
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

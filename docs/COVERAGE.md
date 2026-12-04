@@ -6,7 +6,19 @@ Generated from `boundaries/*/manifest.yaml` and `sources/*/sources.yaml`.
 
 | State | Layer ID | Type | Edition | Valid From | Valid To | Expected Count | Status | Source |
 | --- | --- | --- | --- | --- | --- | ---: | --- | --- |
+| AN | `an-village-soi` | `village` | soi | 2011-03-01 | present | 669 | `verified` | `nwic-soi-village-boundaries` |
 | AP | `ap-village-soi` | `village` | soi | 2011-03-01 | present | 18100 | `verified` | `nwic-soi-village-boundaries` |
+| AR | `ar-village-soi` | `village` | soi | 2011-03-01 | present | 5803 | `verified` | `nwic-soi-village-boundaries` |
+| AS | `as-village-soi` | `village` | soi | 2011-03-01 | present | 26662 | `verified` | `nwic-soi-village-boundaries` |
+| BR | `br-village-soi` | `village` | soi | 2011-03-01 | present | 45063 | `verified` | `nwic-soi-village-boundaries` |
+| CH | `ch-village-soi` | `village` | soi | 2011-03-01 | present | 13 | `verified` | `nwic-soi-village-boundaries` |
+| CT | `ct-village-soi` | `village` | soi | 2011-03-01 | present | 20811 | `verified` | `nwic-soi-village-boundaries` |
+| DH | `dh-village-soi` | `village` | soi | 2011-03-01 | present | 101 | `verified` | `nwic-soi-village-boundaries` |
+| DL | `dl-village-soi` | `village` | soi | 2011-03-01 | present | 254 | `verified` | `nwic-soi-village-boundaries` |
+| GA | `ga-village-soi` | `village` | soi | 2011-03-01 | present | 412 | `verified` | `nwic-soi-village-boundaries` |
+| GJ | `gj-village-soi` | `village` | soi | 2011-03-01 | present | 18838 | `verified` | `nwic-soi-village-boundaries` |
+| HP | `hp-village-soi` | `village` | soi | 2011-03-01 | present | 20773 | `verified` | `nwic-soi-village-boundaries` |
+| HR | `hr-village-soi` | `village` | soi | 2011-03-01 | present | 7010 | `verified` | `nwic-soi-village-boundaries` |
 | IN | `in-ac-2008` | `ac` | 2008 | 2008-05-19 | present | 4095 | `incomplete` | `datameet-maps-in-ac-2008` |
 | IN | `in-ac-2008-unassigned` | `unassigned_area` | 2008 | 2008-05-19 | present | 34 | `verified` | `datameet-maps-in-ac-2008` |
 | IN | `in-pc-2008` | `pc` | 2008 | 2008-05-19 | present | 543 | `verified` | `datameet-maps-in-pc-2019` |
@@ -14,8 +26,28 @@ Generated from `boundaries/*/manifest.yaml` and `sources/*/sources.yaml`.
 | IN | `in-district-2011` | `district` | 2011 | 2011-03-01 | present | 641 | `verified` | `datameet-districts-in-2011` |
 | IN | `in-pc-2024` | `pc` | 2024 | 2023-08-11 | present | 543 | `verified` | `shijithpk-2024-maps-supplement` |
 | IN | `in-pc-2024-unassigned` | `unassigned_area` | 2024 | 2023-08-11 | present | 2 | `verified` | `shijithpk-2024-maps-supplement` |
+| JH | `jh-village-soi` | `village` | soi | 2011-03-01 | present | 32678 | `verified` | `nwic-soi-village-boundaries` |
 | JK | `jk-ac-2022` | `ac` | 2022 | 2022-05-05 | present | 90 | `verified` | `shijithpk-2024-maps-supplement` |
 | JK | `jk-ac-2022-unassigned` | `unassigned_area` | 2022 | 2022-05-05 | present | 1 | `verified` | `shijithpk-2024-maps-supplement` |
+| JK | `jk-village-soi` | `village` | soi | 2011-03-01 | present | 6593 | `verified` | `nwic-soi-village-boundaries` |
+| KA | `ka-village-soi` | `village` | soi | 2011-03-01 | present | 29789 | `verified` | `nwic-soi-village-boundaries` |
+| KL | `kl-village-soi` | `village` | soi | 2011-03-01 | present | 1556 | `verified` | `nwic-soi-village-boundaries` |
+| LA | `la-village-soi` | `village` | soi | 2011-03-01 | present | 250 | `verified` | `nwic-soi-village-boundaries` |
+| LD | `ld-village-soi` | `village` | soi | 2011-03-01 | present | 34 | `verified` | `nwic-soi-village-boundaries` |
+| MH | `mh-village-soi` | `village` | soi | 2011-03-01 | present | 44468 | `verified` | `nwic-soi-village-boundaries` |
+| ML | `ml-village-soi` | `village` | soi | 2011-03-01 | present | 6897 | `verified` | `nwic-soi-village-boundaries` |
+| MN | `mn-village-soi` | `village` | soi | 2011-03-01 | present | 2674 | `verified` | `nwic-soi-village-boundaries` |
+| MP | `mp-village-soi` | `village` | soi | 2011-03-01 | present | 55937 | `verified` | `nwic-soi-village-boundaries` |
+| MZ | `mz-village-soi` | `village` | soi | 2011-03-01 | present | 881 | `verified` | `nwic-soi-village-boundaries` |
+| NL | `nl-village-soi` | `village` | soi | 2011-03-01 | present | 1564 | `verified` | `nwic-soi-village-boundaries` |
+| OR | `or-village-soi` | `village` | soi | 2011-03-01 | present | 53320 | `verified` | `nwic-soi-village-boundaries` |
+| PB | `pb-village-soi` | `village` | soi | 2011-03-01 | present | 12860 | `verified` | `nwic-soi-village-boundaries` |
+| PY | `py-village-soi` | `village` | soi | 2011-03-01 | present | 101 | `verified` | `nwic-soi-village-boundaries` |
+| RJ | `rj-village-soi` | `village` | soi | 2011-03-01 | present | 45012 | `verified` | `nwic-soi-village-boundaries` |
+| SK | `sk-village-soi` | `village` | soi | 2011-03-01 | present | 484 | `verified` | `nwic-soi-village-boundaries` |
+| TG | `tg-village-soi` | `village` | soi | 2011-03-01 | present | 10718 | `verified` | `nwic-soi-village-boundaries` |
+| TN | `tn-village-soi` | `village` | soi | 2011-03-01 | present | 17119 | `verified` | `nwic-soi-village-boundaries` |
+| TR | `tr-village-soi` | `village` | soi | 2011-03-01 | present | 917 | `verified` | `nwic-soi-village-boundaries` |
 | UK | `uk-ac-2008` | `ac` | 2008 | 2008-05-19 | present | 70 | `verified` | `datameet-maps-uk-2008` |
 | UK | `uk-pc-2008` | `pc` | 2008 | 2008-05-19 | present | 5 | `verified` | `datameet-maps-uk-2008` |
 | UK | `uk-district-2001` | `district` | 2001 | 2001-03-01 | 2011-03-01 | 13 | `verified` | `datameet-districts-uk-2001` |
@@ -28,6 +60,7 @@ Generated from `boundaries/*/manifest.yaml` and `sources/*/sources.yaml`.
 | UP | `up-ac-1976-undivided` | `ac` | 1976 | 1976-12-01 | 2000-11-09 | 425 | `missing_geometry` | `boundaries-in-up-1976` |
 | UP | `up-ac-2000-post-split` | `ac` | 2000 | 2000-11-09 | 2008-05-19 | 403 | `missing_geometry` | `boundaries-in-up-1976` |
 | UP | `up-village-soi` | `village` | soi | 2011-03-01 | present | 107816 | `verified` | `nwic-soi-village-boundaries` |
+| WB | `wb-village-soi` | `village` | soi | 2011-03-01 | present | 41188 | `verified` | `nwic-soi-village-boundaries` |
 
 ## Source Audit & Gaps
 

@@ -80,6 +80,17 @@ CKAN_PACKAGE = "https://nwdp.nwic.gov.in/api/3/action/package_show?id=village-bo
 SOURCE_CRS = "EPSG:7755"
 TARGET_CRS = "EPSG:4326"
 
+# The source names its files by its own abbreviations, which mostly match this
+# archive's state codes but not always. Recorded rather than guessed, so an
+# offline rerun finds an already-downloaded archive instead of refetching it.
+ARCHIVE_STEM = {
+    "LA": "lk",      # Ladakh
+    "TG": "ts",      # Telangana
+    "DH": "dh_dd",   # Dadra and Nagar Haveli and Daman and Diu
+    "CT": "cg",      # Chhattisgarh
+    "OR": "or",      # Odisha - matches, listed so the set is readable
+}
+
 _SLUG = re.compile(r"[^a-z0-9]+")
 # Several property names in the source carry a trailing newline inside the key
 # itself - "total_population_village\n" - so lookups strip before comparing.
@@ -91,7 +102,11 @@ class VillageIngestError(RuntimeError):
 
 
 def slug(value: str) -> str:
-    return _SLUG.sub("-", str(value or "").lower()).strip("-") or "unnamed"
+    # "&" folds to "and" first: the portal writes "Dadra and Nagar Haveli and
+    # Daman & Diu" where the registry writes it out in full, and without this
+    # the two never match.
+    text_in = str(value or "").lower().replace("&", " and ")
+    return _SLUG.sub("-", text_in).strip("-") or "unnamed"
 
 
 def stable_uuid(key: str) -> str:
@@ -119,10 +134,24 @@ def list_resources(fmt: str = "GeoJSON") -> list[dict[str, Any]]:
     Resource ids are UUIDs that change when the portal is republished, so the
     catalogue is read live and the download URL taken from it.
     """
+    import urllib.error
     import urllib.request
 
-    with urllib.request.urlopen(CKAN_PACKAGE, timeout=120) as fh:
-        payload = json.loads(fh.read().decode("utf-8"))
+    payload = None
+    last: Exception | None = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(CKAN_PACKAGE, timeout=120) as fh:
+                payload = json.loads(fh.read().decode("utf-8"))
+            break
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last = exc
+            if attempt < 3:
+                wait = 5 * (attempt + 1)
+                print(f"  catalogue unreachable ({exc}); retrying in {wait}s")
+                time.sleep(wait)
+    if payload is None:
+        raise VillageIngestError(f"could not read the portal catalogue: {last}")
     if not payload.get("success"):
         raise VillageIngestError("CKAN package_show did not succeed")
     out = []
@@ -150,8 +179,23 @@ def fetch(state_name: str, dest_dir: Path = RAW) -> Path:
     if out.exists():
         return out
     print(f"  downloading {res['state_name']} ({(res['size'] or 0)/1e6:.0f} MB)")
-    urllib.request.urlretrieve(res["url"], out)
-    return out
+    import urllib.error
+
+    partial = out.with_suffix(out.suffix + ".part")
+    last: Exception | None = None
+    for attempt in range(4):
+        try:
+            urllib.request.urlretrieve(res["url"], partial)
+            partial.replace(out)
+            return out
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last = exc
+            partial.unlink(missing_ok=True)
+            if attempt < 3:
+                wait = 10 * (attempt + 1)
+                print(f"  download failed ({exc}); retrying in {wait}s")
+                time.sleep(wait)
+    raise VillageIngestError(f"could not download {res['state_name']}: {last}")
 
 
 def extract_geojson(archive: Path) -> Path:
@@ -322,9 +366,12 @@ def write_layer(rows: list[dict[str, Any]], path: Path) -> None:
     pq.write_table(table, path, compression="zstd")
 
 
-def ingest_state(state: str, valid_from: date, do_fetch: bool) -> dict[str, Any]:
+def ingest_state(
+    state: str, valid_from: date, do_fetch: bool, write_manifest: bool = True
+) -> dict[str, Any]:
     resolved = resolve_state(state)
-    archives = sorted(RAW.glob(f"vb_soi_{resolved.state_code.lower()}*_geojson.zip"))
+    stem = ARCHIVE_STEM.get(resolved.state_code, resolved.state_code.lower())
+    archives = sorted(RAW.glob(f"vb_soi_{stem}_geojson.zip"))
     if not archives:
         if not do_fetch:
             raise VillageIngestError(
@@ -347,6 +394,9 @@ def ingest_state(state: str, valid_from: date, do_fetch: bool) -> dict[str, Any]
     write_layer(rows, out)
     report.update(
         {
+            "size_mb": round(out.stat().st_size / 1e6, 1),
+            "source_sha256": sha256(archives[0]),
+            "build_sha256": sha256(out),
             "state_code": resolved.state_code,
             "layer_id": f"{resolved.state_code.lower()}-village-soi",
             "file": str(out.relative_to(ROOT)).replace("\\", "/"),
@@ -413,6 +463,139 @@ def verify() -> int:
     return 1 if problems else 0
 
 
+
+MANIFEST_NOTE = (
+    "Survey of India village boundaries for {name}: {villages:,} polygons across "
+    "{districts} districts, {coded:,} carrying an LGD village code. Reprojected "
+    "from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: "
+    "at {size_mb} MB this layer is rebuilt from the published source with the "
+    "command below, and the two checksums above distinguish the reproducibility "
+    "anchor (source_sha256, a mismatch is an error) from a fingerprint of one "
+    "build (build_sha256, which can differ with the GEOS version and is not). "
+    "valid_from is stated, not published: the portal gives no vintage for any "
+    "state, so it is a placeholder to be replaced once the vintage is "
+    "established, and the layer stays grade C until then - the producer's "
+    "authority is not evidence about this particular file. Attribution is a "
+    "licence condition: the National Water Data Portal and Survey of India must "
+    "be acknowledged wherever this layer is published."
+)
+
+
+def update_manifest(report: dict[str, Any], state_name: str, valid_from: date) -> None:
+    """Write this layer's manifest entry, replacing any previous one.
+
+    Generated rather than hand-written because the untracked-layer contract has
+    six required fields across thirty-six states. A manual entry would drift
+    from it silently, and validation would then refuse the layer.
+    """
+    import textwrap
+
+    code = report["state_code"].lower()
+    layer_id = report["layer_id"]
+    path = ROOT / "boundaries" / code / "manifest.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    note = MANIFEST_NOTE.format(
+        name=state_name,
+        villages=report["villages"],
+        districts=report["districts"],
+        coded=report["with_lgd_village_code"],
+        size_mb=report["size_mb"],
+    )
+    fields = [
+        f"  - layer_id: {layer_id}",
+        "    unit_type: village",
+        '    edition: "soi"',
+        f'    valid_from: "{valid_from.isoformat()}"',
+        "    valid_to: null",
+        f"    expected_count: {report['villages']}",
+        f"    source_id: {SOURCE_ID}",
+        f"    file: {report['file']}",
+        "    tracked: false",
+        f"    size_mb: {report['size_mb']}",
+        f"    source_archive: {report['archive']}",
+        f"    source_sha256: {report['source_sha256']}",
+        f"    build_sha256: {report['build_sha256']}",
+        f'    rebuild: python -m pipelines.ingest_nwic_villages "{state_name}" --fetch',
+        "    status: verified",
+        "    notes: >-",
+        textwrap.fill(note, width=78, initial_indent="      ", subsequent_indent="      "),
+    ]
+    entry = "\n".join(fields) + "\n"
+
+    if not path.exists():
+        header = f"state_code: {report['state_code']}\nlayers:\n"
+        path.write_text(header + entry, encoding="utf-8")
+        return
+
+    text_in = path.read_text(encoding="utf-8")
+    marker = f"  - layer_id: {layer_id}\n"
+    if marker in text_in:
+        start = text_in.index(marker)
+        nxt = text_in.find("\n  - layer_id: ", start + 1)
+        end = len(text_in) if nxt == -1 else nxt + 1
+        text_in = text_in[:start] + entry + text_in[end:]
+    else:
+        text_in = text_in.rstrip("\n") + "\n" + entry
+    path.write_text(text_in, encoding="utf-8")
+
+
+def backfill_manifests(valid_from: date) -> int:
+    """Write manifest entries for every village layer already built on disk.
+
+    Separate from ingest because rebuilding a hundred-megabyte layer just to
+    regenerate twenty lines of YAML would be absurd, and because the checksums
+    must describe the file that is actually there rather than one produced by a
+    second run. Everything here is read back from the built layer and its
+    source archive.
+    """
+    written = 0
+    for parquet in sorted((ROOT / "boundaries").glob("*/*_village_soi.parquet")):
+        code = parquet.parent.name.upper()
+        try:
+            resolved = resolve_state(code)
+        except UnknownStateError:
+            print(f"  {code}: not a registry code, skipped")
+            continue
+
+        table = pq.read_table(parquet, columns=["official_codes"])
+        districts: set[str] = set()
+        coded = 0
+        for raw in table["official_codes"].to_pylist():
+            codes = json.loads(raw)
+            if codes.get("lgd_village_code"):
+                coded += 1
+            if codes.get("lgd_district_code"):
+                districts.add(codes["lgd_district_code"])
+
+        stem = ARCHIVE_STEM.get(resolved.state_code, resolved.state_code.lower())
+        archive = RAW / f"vb_soi_{stem}_geojson.zip"
+        if not archive.exists():
+            print(f"  {resolved.state_code}: source archive missing, skipped")
+            continue
+
+        report = {
+            "state_code": resolved.state_code,
+            "layer_id": f"{resolved.state_code.lower()}-village-soi",
+            "file": str(parquet.relative_to(ROOT)).replace("\\", "/"),
+            "archive": archive.name,
+            "villages": table.num_rows,
+            "districts": len(districts),
+            "with_lgd_village_code": coded,
+            "size_mb": round(parquet.stat().st_size / 1e6, 1),
+            "source_sha256": sha256(archive),
+            "build_sha256": sha256(parquet),
+        }
+        update_manifest(report, resolved.name_en, valid_from)
+        written += 1
+        print(
+            f"  {resolved.state_code}: {report['villages']:>7,} villages, "
+            f"{report['districts']:>3} districts, {report['size_mb']:>6} MB"
+        )
+    print(f"wrote {written} manifest entr{'y' if written == 1 else 'ies'}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("states", nargs="*", help="registry names or codes; omit to list")
@@ -422,10 +605,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--list", action="store_true", help="list what the portal offers")
     ap.add_argument("--verify", action="store_true",
                     help="check built layers against the checksums in their manifests")
+    ap.add_argument("--manifests-only", action="store_true",
+                    help="regenerate manifest entries from layers already built")
     args = ap.parse_args(argv)
 
     if args.verify:
         return verify()
+
+    if args.manifests_only:
+        return backfill_manifests(date.fromisoformat(args.valid_from))
 
     if args.list or not args.states:
         for res in list_resources():
@@ -434,11 +622,17 @@ def main(argv: list[str] | None = None) -> int:
 
     valid_from = date.fromisoformat(args.valid_from)
     reports = []
+    failures: list[tuple[str, str]] = []
     for state in args.states:
         try:
             rep = ingest_state(state, valid_from, args.fetch)
         except (VillageIngestError, UnknownStateError) as exc:
             print(f"{state}: {exc}")
+            failures.append((state, str(exc)))
+            continue
+        except Exception as exc:  # noqa: BLE001 - a batch of 36 must not die on one
+            print(f"{state}: {type(exc).__name__}: {exc}")
+            failures.append((state, f"{type(exc).__name__}: {exc}"))
             continue
         reports.append(rep)
         print(

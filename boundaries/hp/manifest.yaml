@@ -1,0 +1,31 @@
+state_code: HP
+layers:
+  - layer_id: hp-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 20773
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/hp/hp_village_soi.parquet
+    tracked: false
+    size_mb: 10.3
+    source_archive: vb_soi_hp_geojson.zip
+    source_sha256: cadd31323e477e1e0dae317bb6d20101d86dbace87d0138966cde0bf6e07da2a
+    build_sha256: 3e299c9988af7f6632b674f6abda407497878da9b1da330f12025d51e41087a1
+    rebuild: python -m pipelines.ingest_nwic_villages "Himachal Pradesh" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Himachal Pradesh: 20,773 polygons
+      across 12 districts, 20,773 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 10.3 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

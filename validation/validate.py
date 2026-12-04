@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 from collections import Counter
 from datetime import date
@@ -253,11 +254,17 @@ def validate_boundaries(
                 else:
                     validate_geoparquet(geom_path, layer, vocab, required_cols, errors)
                     geoparquet_checked += 1
+                    # Hashing every untracked layer costs half a gigabyte of
+                    # reads on each run, for a signal that is informational
+                    # rather than an error. It is therefore opt-in: the
+                    # pipeline's own --verify does it on demand, and
+                    # IPGC_CHECK_BUILD_SHA=1 turns it on here.
                     expected = layer.get("build_sha256")
-                    if expected and _sha256(geom_path) != expected:
-                        # Not an error: repaired geometry depends on the GEOS
-                        # build, so a rebuild elsewhere can differ byte for byte
-                        # while being correct. Reported so it is never silent.
+                    if (
+                        expected
+                        and os.environ.get("IPGC_CHECK_BUILD_SHA") == "1"
+                        and _sha256(geom_path) != expected
+                    ):
                         checksum_drift.append(lid)
 
     return geoparquet_checked, not_built, checksum_drift

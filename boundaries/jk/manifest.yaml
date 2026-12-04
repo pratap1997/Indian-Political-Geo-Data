@@ -33,3 +33,32 @@ layers:
       One feature carrying seat_id 9999 with no name and no district: territory
       beyond the Line of Control, lying inside no constituency of the 2022 order.
       Split out so jk-ac-2022 holds exactly the 90 seats.
+  - layer_id: jk-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 6593
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/jk/jk_village_soi.parquet
+    tracked: false
+    size_mb: 3.5
+    source_archive: vb_soi_jk_geojson.zip
+    source_sha256: 728d8319e4b8bcbd458d95d462fe51fbb657e494179143a4d2b19f0f13f5468b
+    build_sha256: 2c9da03d3c49d783bfaae84436bb4a2e096fdf47fa30e3b0da0f452ba1d190d4
+    rebuild: python -m pipelines.ingest_nwic_villages "Jammu and Kashmir" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Jammu and Kashmir: 6,593 polygons
+      across 21 districts, 6,593 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 3.5 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

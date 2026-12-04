@@ -77,17 +77,15 @@ layers:
     status: verified
     notes: >-
       Survey of India village boundaries for Uttar Pradesh: 107,816 polygons
-      across 75 districts, every one carrying an LGD village code. The first
-      village geometry this archive has held for Uttar Pradesh, from the
-      national mapping authority, under terms that permit redistribution.
-      Reprojected from the source's EPSG:7755 to EPSG:4326 on ingest; bounds
-      check out at lon 77.1-84.5, lat 23.9-30.3, and every geometry is valid.
-      75 districts is the current structure and is more recent than this
-      archive's up-district-2011 layer, which holds 71; the four additional
-      districts were created after the 2011 census. valid_from is stated, not
-      published: the portal gives no vintage for any state, so this date is a
-      placeholder that must be replaced once the vintage is established. Grade
-      C until vintage and positional accuracy are checked - the producer's
-      authority is not by itself evidence about this file. Attribution is a
-      licence condition: the National Water Data Portal and Survey of India
-      must be acknowledged wherever this layer is published.
+      across 75 districts, 107,816 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 96.3 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

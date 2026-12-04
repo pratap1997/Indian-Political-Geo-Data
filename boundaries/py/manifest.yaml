@@ -1,0 +1,31 @@
+state_code: PY
+layers:
+  - layer_id: py-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 101
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/py/py_village_soi.parquet
+    tracked: false
+    size_mb: 0.1
+    source_archive: vb_soi_py_geojson.zip
+    source_sha256: 9b21bec727dcda1481a84ee0ab1323f1ae6192c4d7b72ea9ac3ae3de7a8ee461
+    build_sha256: 2712ae4f5d66de8102630d673324dc3c65f878334094049d60a78e6f9c970106
+    rebuild: python -m pipelines.ingest_nwic_villages "Puducherry" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Puducherry: 101 polygons across 4
+      districts, 101 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 0.1
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

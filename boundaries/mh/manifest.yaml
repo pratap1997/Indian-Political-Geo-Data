@@ -1,0 +1,31 @@
+state_code: MH
+layers:
+  - layer_id: mh-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 44468
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/mh/mh_village_soi.parquet
+    tracked: false
+    size_mb: 38.5
+    source_archive: vb_soi_mh_geojson.zip
+    source_sha256: 74ecd5b147ed7630344091802218799c99984e60b054fbc1e89b18039bd440b7
+    build_sha256: 9bb84dcf2471772dcd1f540352735885f32f002c6d1a10b0c01b062769c69e1c
+    rebuild: python -m pipelines.ingest_nwic_villages "Maharashtra" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Maharashtra: 44,468 polygons
+      across 36 districts, 44,468 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 38.5 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

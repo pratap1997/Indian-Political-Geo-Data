@@ -1,0 +1,31 @@
+state_code: MN
+layers:
+  - layer_id: mn-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 2674
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/mn/mn_village_soi.parquet
+    tracked: false
+    size_mb: 1.5
+    source_archive: vb_soi_mn_geojson.zip
+    source_sha256: 51c322e32839eaa5ae52597cb2ff423fcbe9cc7e673651c875e9f0b3a1503c16
+    build_sha256: 29e4161176df3c5fc245e719796bfb0b74240087febd2d22d72fb6caafb6e975
+    rebuild: python -m pipelines.ingest_nwic_villages "Manipur" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Manipur: 2,674 polygons across 16
+      districts, 2,674 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 1.5
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

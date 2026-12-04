@@ -1,0 +1,31 @@
+state_code: DH
+layers:
+  - layer_id: dh-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 101
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/dh/dh_village_soi.parquet
+    tracked: false
+    size_mb: 0.1
+    source_archive: vb_soi_dh_dd_geojson.zip
+    source_sha256: 55e93c95b697cfb5f9ebf353109b47c90ac7301fe6756f4254d568d21cf5cffa
+    build_sha256: d0175ddd2f768ddc4545d328c2b34087d9311a59844a0e8c3526c06bb2207f42
+    rebuild: python -m pipelines.ingest_nwic_villages "Dadra and Nagar Haveli and Daman and Diu" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Dadra and Nagar Haveli and Daman
+      and Diu: 101 polygons across 3 districts, 101 carrying an LGD village
+      code. Reprojected from the source's EPSG:7755 to EPSG:4326 on ingest.
+      Not committed to git: at 0.1 MB this layer is rebuilt from the published
+      source with the command below, and the two checksums above distinguish
+      the reproducibility anchor (source_sha256, a mismatch is an error) from
+      a fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.
