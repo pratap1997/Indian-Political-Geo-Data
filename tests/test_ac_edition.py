@@ -80,11 +80,26 @@ class TestAcEdition(unittest.TestCase):
         table = pq.read_table(AC, columns=["seat_no"])
         self.assertTrue(all(s for s in table["seat_no"].to_pylist()))
 
-    def test_legal_reference_is_marked_unverified(self) -> None:
-        # The ECI order itself is still pending_ingest, so the reference table
-        # must not claim to be authoritative.
-        self.assertEqual(EXPECTED["status"], "unverified")
-        self.assertEqual(EXPECTED["source_id"], "eci-delimitation-2008")
+    def test_legal_reference_is_verified_against_the_order(self) -> None:
+        # This table was carried at "unverified" from the start, because its
+        # per-state seat counts had been assembled from secondary sources and
+        # the order itself had never been read. Parsing the order's Table A
+        # schedules yields 4,119 assembly constituencies, matching
+        # territorial_total exactly, and every state's count agrees.
+        self.assertEqual(EXPECTED["status"], "verified")
+        self.assertEqual(EXPECTED["source_id"], "eci-delimitation-order-2008")
+        self.assertEqual(EXPECTED["territorial_total"], 4119)
+        self.assertEqual(EXPECTED["total"], 4120)
+
+    def test_the_one_seat_difference_is_explained(self) -> None:
+        # 4,120 in law against 4,119 with territory: Sikkim's Sangha seat is
+        # elected by monasteries and has none.
+        non_territorial = EXPECTED.get("non_territorial_seats") or {}
+        self.assertIn("SK", non_territorial)
+        self.assertEqual(
+            EXPECTED["total"] - EXPECTED["territorial_total"],
+            sum(len(v) for v in non_territorial.values()),
+        )
 
     def test_gates_pass_on_the_committed_layers(self) -> None:
         errors: list[str] = []

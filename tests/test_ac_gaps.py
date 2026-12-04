@@ -41,10 +41,19 @@ class TestGapRegister(unittest.TestCase):
             for seat in gap["seats"]:
                 self.assertTrue(gap["seat_names"][str(seat)].strip())
 
-    def test_names_are_marked_unverified_and_kept_out_of_the_layers(self) -> None:
-        self.assertEqual(GAPS["names_status"], "unverified")
-        self.assertEqual(GAPS["names_source"], "wikipedia-ac-lists")
-        # No share-alike name may appear in the published CC BY 4.0 geometry.
+    def test_names_now_come_from_the_order_itself(self) -> None:
+        # These names were read off Wikipedia list pages until the 2008 order
+        # was parsed. The order is a government order and therefore public
+        # domain, so the share-alike problem that kept these names out of the
+        # CC BY 4.0 core is gone, and the authority is the law rather than an
+        # encyclopaedia.
+        self.assertEqual(GAPS["names_status"], "verified")
+        self.assertEqual(GAPS["names_source"], "eci-delimitation-order-2008")
+        self.assertEqual(GAPS["previous_names_source"], "wikipedia-ac-lists")
+
+    def test_absent_seats_are_still_absent_from_the_layer(self) -> None:
+        # Naming a seat is not the same as having its geometry. The 24 seats
+        # remain missing from in-ac-2008 and this file still describes a gap.
         gap_names = {
             name.lower()
             for gap in GAPS["gaps"]
@@ -59,7 +68,7 @@ class TestGapAttributes(unittest.TestCase):
         for gap in GAPS["gaps"]:
             for seat in gap["seats"]:
                 key = str(seat)
-                self.assertIn(gap["reservation"][key], ("GEN", "SC", "ST"))
+                self.assertIn(gap["reservation"][key], ("GEN", "SC", "ST", "BL"))
                 self.assertTrue(gap["pc_assignment"][key].strip())
 
     def test_reservation_matches_the_two_known_sc_seats(self) -> None:
@@ -67,11 +76,15 @@ class TestGapAttributes(unittest.TestCase):
         sc = {k for k, v in ahmedabad["reservation"].items() if v == "SC"}
         self.assertEqual(sc, {"54", "56"})
 
-    def test_name_variants_are_recorded_rather_than_silently_picked(self) -> None:
+    def test_the_order_settles_the_disputed_spellings(self) -> None:
+        # Seat 164 was "Udhana" from Wikipedia and "Udhna" in the order, and
+        # the variant was recorded here precisely because neither source could
+        # settle it. The order can, and does.
         surat = next(g for g in GAPS["gaps"] if g["seats"][0] == 160)
-        # Two sources spell seat 164 differently; both are kept.
+        self.assertEqual(surat["seat_names"]["164"], "Udhna")
         self.assertEqual(surat["name_variants"]["164"], "Udhna")
-        self.assertEqual(surat["seat_names"]["164"], "Udhana")
+        ahmedabad = next(g for g in GAPS["gaps"] if g["seats"][0] == 45)
+        self.assertEqual(ahmedabad["seat_names"]["52"], "Jamalpur-Khadia")
 
     def test_attributes_source_is_a_registered_source(self) -> None:
         import yaml

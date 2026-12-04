@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "layer_id": "in-ac-2008",
   "investigated_on": "2026-12-03",
-  "names_source": "wikipedia-ac-lists",
-  "names_status": "unverified",
-  "names_licence_note": "Seat names below were read from Wikipedia list pages (CC BY-SA 4.0) as a cross-check on seat numbering. They are recorded here, in a reference file, and are deliberately NOT written into the published CC BY 4.0 geometry layers: a share-alike compilation must not be merged into the open core. They are factual constituency names from the 2008 order and must be replaced by the order itself once source 'eci-delimitation-2008' is ingested.",
+  "names_source": "eci-delimitation-order-2008",
+  "names_status": "verified",
+  "names_licence_note": "Seat names and reservations are now taken from the Delimitation Order, 2008 itself - a government order, so public domain - replacing the Wikipedia list pages used before, which were CC BY-SA and could not be merged into the CC BY 4.0 core. Both an authority and a licence upgrade. The two sources agreed on 22 of the 24 names; where they differ the order governs, which is why seat 52 is 'Jamalpur-Khadia' not 'Jamalpur-Khadiya', and seat 164 'Udhna' not 'Udhana' - the latter was already recorded here as a name variant.",
   "failure_modes": {
     "attributes_lost": "The seat's territory is present in the source file but carries AC_NO 0 and a blank AC_NAME, so it lands in the unassigned_area layer. A point query returns 'unassigned', which is honest but incomplete. Recoverable only by splitting the envelope with the order's ward-level schedule.",
     "absorbed_into_neighbours": "The seat's territory is inside neighbouring AC polygons, which are therefore too large. A point query returns the WRONG constituency. More serious than a gap, because the layer is positively incorrect rather than silent."
@@ -35,7 +35,7 @@
         "49": "Bapunagar",
         "50": "Amraiwadi",
         "51": "Dariapur",
-        "52": "Jamalpur-Khadiya",
+        "52": "Jamalpur-Khadia",
         "53": "Maninagar",
         "54": "Danilimda",
         "55": "Sabarmati",
@@ -78,7 +78,8 @@
         "54": "8 Ahmedabad West",
         "55": "6 Gandhinagar",
         "56": "8 Ahmedabad West"
-      }
+      },
+      "district_official": "AHMEDABAD"
     },
     {
       "state_code": "GJ",
@@ -97,7 +98,7 @@
         "161": "Varachha Road",
         "162": "Karanj",
         "163": "Limbayat",
-        "164": "Udhana",
+        "164": "Udhna",
         "165": "Majura",
         "166": "Katargam",
         "167": "Surat West"
@@ -134,7 +135,9 @@
       },
       "name_variants": {
         "164": "Udhna"
-      }
+      },
+      "district_official": "SURAT",
+      "name_variants_note": "Wikipedia spelled this seat 'Udhana'. The order spells it 'Udhna', and the order governs; the variant is kept so the earlier spelling is still findable."
     },
     {
       "state_code": "MP",
@@ -178,9 +181,11 @@
         "206": "26 Indore",
         "207": "26 Indore",
         "208": "26 Indore"
-      }
+      },
+      "district_official": "INDORE"
     }
   ],
   "attributes_source": "local-eci-scraper-pc-ac",
-  "attributes_note": "Reservation and PC assignment per seat were cross-checked on 2026-12-03 against a local ECI-scraper table (data/wikipedia_pc_ac/pc_to_ac_mapping.csv, 4056 rows), which is itself Wikipedia-derived and carries a wiki_url per row. It is the current edition, not the 2008 one (Andhra Pradesh 175 + Telangana 112, J&K 90), but Gujarat, Madhya Pradesh and Sikkim were not redelimited after 2008, so their rows apply to this edition. Still share-alike and still not authoritative: the ECI order supersedes it."
+  "attributes_note": "Reservation and PC assignment per seat were cross-checked on 2026-12-03 against a local ECI-scraper table (data/wikipedia_pc_ac/pc_to_ac_mapping.csv, 4056 rows), which is itself Wikipedia-derived and carries a wiki_url per row. It is the current edition, not the 2008 one (Andhra Pradesh 175 + Telangana 112, J&K 90), but Gujarat, Madhya Pradesh and Sikkim were not redelimited after 2008, so their rows apply to this edition. Still share-alike and still not authoritative: the ECI order supersedes it.",
+  "previous_names_source": "wikipedia-ac-lists"
 }

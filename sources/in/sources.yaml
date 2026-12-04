@@ -71,7 +71,7 @@ sources:
       - pc
     edition: "2008"
     expected_grade: A
-    status: pending_ingest
+    status: verified
     notes: >-
       Fetched and probed 2026-12-05. THE AUTHORITATIVE LEGAL DEFINITION of
       every constituency in the 2008 edition, and it is fully machine-

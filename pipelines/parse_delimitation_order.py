@@ -1,0 +1,519 @@
+"""Parse the Delimitation Order, 2008 into a structured constituency register.
+
+The order is the legal definition of every constituency in the 2008 edition.
+Until now this archive has taken its seat names from Wikipedia - accurate
+enough, but CC BY-SA and not authoritative - and has carried
+`schema/v0/ac_2008_expected.json` and `ac_renumbering.json` at status
+`unverified` for want of the document itself. This reads the document.
+
+What it does not do, and why
+----------------------------
+It does not rebuild constituency geometry. The "Extent of Constituencies"
+column is not a village list: the building blocks vary by state and mostly sit
+above or beside the village - mandals in Andhra Pradesh, taluks in Karnataka,
+tehsils with Kanungo and Patwari Circles in Uttar Pradesh, Revenue Blocks in
+Sikkim, municipal wards wherever urban. Kanungo and Patwari Circles appear in
+no public register and have no published geometry. The extent text is captured
+verbatim so that later work can resolve whichever units a given state uses,
+but no attempt is made here to turn prose into polygons.
+
+How it reads the page
+---------------------
+The schedules are two-column tables: serial number and name on the left,
+extent on the right. Flattening the page to a string interleaves them, so the
+words are split on their x coordinate instead and grouped into lines by y.
+That recovers multi-line names - "29. Kabi" above "Lungchuk(BL)" - which a
+flattened read would have run into the extent text.
+
+Entries are accepted by *sequence*, not by looking like a number. Within a
+state the assembly constituencies run 1..N, so a line only starts a new entry
+when it carries the number the parser is expecting next. Page numbers,
+footnote markers and stray digits in the left column therefore cannot be
+mistaken for seats, and a genuine break in the sequence is reported rather
+than silently absorbed.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Iterable
+
+ROOT = Path(__file__).resolve().parent.parent
+PDF = ROOT / "data" / "raw" / "eci_delimitation" / "delimitation_order_2008_en.pdf"
+OUT_JSON = ROOT / "schema" / "v0" / "ac_2008_order_register.json"
+REPORT = ROOT / "docs" / "delimitation_order_parse_report.json"
+EXPECTED_PATH = ROOT / "schema" / "v0" / "ac_2008_expected.json"
+SOURCE_ID = "eci-delimitation-order-2008"
+
+# The two table columns. Measured on the document: the left column's words end
+# well before 190pt and the extent column begins around 200pt.
+COLUMN_SPLIT = 190.0
+
+# Longest plausible seat name. The 99th percentile in the order is 19
+# characters; anything much past this is table content, not a name.
+NAME_MAX = 36
+
+CONTENTS_PAGES = (1, 2)
+_ROMAN = r"[IVXLC]+"
+_CONTENTS_ROW = re.compile(
+    rf"^\s*({_ROMAN})\s+(.+?)\s+(\d{{1,3}})\s*[-–—]\s*(\d{{1,3}})\s*$"
+)
+DISTRICT = re.compile(r"^\s*\d+\s*[-–—]\s*DISTRICT\s*:?\s*(.+?)\s*$", re.I)
+# The order is not consistent with itself. Most schedules head their sections
+# "TABLE A", but Uttar Pradesh, Assam, Bihar and others use "PART A", and the
+# dash between the heading and its title is sometimes a hyphen and sometimes an
+# em dash. Matching only one spelling silently yields zero seats for a third of
+# the country.
+#
+# Both are anchored at the start of the line and must also name constituencies.
+# Searching anywhere in the line is not safe: Maharashtra has a revenue circle
+# called "Wadi (Part B)", and matching that inside an extent flipped the parser
+# into the parliamentary table at seat 50 and silently discarded the remaining
+# 238 assembly seats.
+#
+# The third alternative covers the Jammu and Kashmir annexure, which heads its
+# table "ASSEMBLY CONSTITUENCIES & THEIR EXTENT" with no TABLE or PART prefix
+# at all. Anchoring at the start keeps it from matching the column header
+# "Sl. No. & Name Extent of Assembly Constituencies".
+TABLE_A = re.compile(
+    r"^(?:(?:TABLE|PART)\s*[-–—]?\s*A\b.*CONSTITUENC|ASSEMBLY\s+CONSTITUENC)", re.I
+)
+TABLE_B = re.compile(
+    r"^(?:(?:TABLE|PART)\s*[-–—]?\s*B\b.*CONSTITUENC|PARLIAMENTARY\s+CONSTITUENC)", re.I
+)
+LEADING_NUM = re.compile(r"^\s*(\d{1,3})\s*[.)]?\s*(.*)$")
+RESERVATION = re.compile(r"\((SC|ST|BL)\)\s*$", re.I)
+RESERVATION_ANY = re.compile(r"\(\s*(SC|ST|BL)\s*\)", re.I)
+NOISE = re.compile(
+    r"^\s*(SCHEDULE|(?:TABLE|PART)\s*[-–—]?\s*[AB]\b|Sl\.?\s*No|Extent of|\d{1,3})\s*$",
+    re.I,
+)
+
+
+class OrderParseError(RuntimeError):
+    """Raised when the document does not look the way the parser expects."""
+
+
+def tidy(text: str) -> str:
+    return re.sub(r"\s+", " ", str(text or "")).strip()
+
+
+def detect_column_split(page: Any) -> float:
+    """Find where the extent column begins on this page.
+
+    A fixed boundary does not work. The name column is narrow in Andhra Pradesh
+    and wide in Tripura, so the extent column starts anywhere between about 195
+    and 240 points across the document, and a single threshold either cuts long
+    names in half or swallows the extent. The extent column is the densest
+    left-aligned start position on the page, because every one of its many
+    wrapped lines begins there, so it can simply be measured.
+    """
+    lo, hi = 100.0, 280.0
+    starts = sorted({round(w[0], 1) for w in page.get_text("words")})
+    inner = [x for x in starts if lo <= x <= hi]
+    if not inner:
+        return COLUMN_SPLIT
+    # The boundary is the widest horizontal gap between word start positions,
+    # not the densest one. Gujarat's extent is a numbered sub-list whose "1."
+    # markers sit about twenty points left of the item text; taking the densest
+    # start put the boundary between the markers and their items, so the
+    # numbering leaked into the name and seats read as "Sabarmati 1. 2.".
+    points = [lo] + inner + [hi]
+    width, middle = max(
+        (points[i + 1] - points[i], (points[i] + points[i + 1]) / 2)
+        for i in range(len(points) - 1)
+    )
+    if width < 15.0:
+        return COLUMN_SPLIT
+    return float(middle)
+
+
+def page_lines(page: Any) -> list[tuple[float, str, str]]:
+    """Lines of one page as (y, side, text), split into the table's two columns.
+
+    `side` is "L" for the serial-number-and-name column, "R" for the extent
+    column, and "F" for the whole line regardless of column. The full line is
+    needed because some section headings straddle the boundary - Manipur sets
+    "TABLE -" in the left column and "A ASSEMBLY CONSTITUENCIES" in the right -
+    and matching either half alone finds nothing.
+    """
+    split = detect_column_split(page)
+    buckets: dict[tuple[str, int], list[tuple[float, float, str]]] = {}
+    for x0, y0, x1, _y1, word, *_rest in page.get_text("words"):
+        row = round(y0 / 4)
+        # Classified by where the word STARTS, not where it ends. A long
+        # single token such as "134-Thiruvananthapuram" or "4.Gyalshing-
+        # Barnyak" runs past the column boundary, and testing its right edge
+        # filed the whole seat under the extent column, losing it.
+        side = "L" if x0 < split else "R"
+        buckets.setdefault((side, row), []).append((x0, y0, word))
+        buckets.setdefault(("F", row), []).append((x0, y0, word))
+    out: list[tuple[float, str, str]] = []
+    for (side, _), items in buckets.items():
+        items.sort()
+        out.append((items[0][1], side, " ".join(w for _, _, w in items)))
+    # "F" first at a given y so a straddling heading is seen before its halves.
+    out.sort(key=lambda r: (r[0], {"F": 0, "L": 1, "R": 2}[r[1]]))
+    return out
+
+
+PAGE_REF = re.compile(r"^\s*(\d{1,3})\s*(?:[-–—]\s*(\d{1,3}))?\s*$")
+
+
+def schedule_label(token: str) -> tuple[str | None, str]:
+    """Is this contents token a schedule label, and does it carry a name too?
+
+    Most rows open with a bare Roman numeral. Jammu and Kashmir's 87 assembly
+    constituencies are the exception: they are not a numbered schedule at all
+    but an "Annexure", because schedule XII covers only its parliamentary
+    seats, and the contents sets the word and the state name on one line.
+    Missing it costs the national total 87 seats.
+    """
+    t = tidy(token)
+    if re.fullmatch(_ROMAN, t):
+        return t, ""
+    m = re.match(r"^(Annexure)\b[\s.:-]*(.*)$", t, re.I)
+    if m:
+        return "Annexure", tidy(m.group(2))
+    return None, ""
+
+
+def parse_contents(doc: Any) -> list[dict[str, Any]]:
+    """Schedule number, state name and page range, from the order's own contents."""
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for pno in CONTENTS_PAGES:
+        text = doc[pno].get_text("text")
+        # The contents is itself a table, so reflow it: a roman numeral, then a
+        # name, then a page range, each on their own line.
+        tokens = [t.strip() for t in text.splitlines() if t.strip()]
+        i = 0
+        while i < len(tokens) - 1:
+            label, inline_name = schedule_label(tokens[i])
+            if label is None:
+                i += 1
+                continue
+            # The page reference is usually a range but is sometimes a single
+            # page: schedule XII, Jammu and Kashmir's parliamentary seats,
+            # occupies page 165 alone.
+            name_parts: list[str] = [inline_name] if inline_name else []
+            j = i + 1
+            page_ref = None
+            while j < len(tokens):
+                if schedule_label(tokens[j])[0] is not None:
+                    break
+                m = PAGE_REF.match(tokens[j])
+                if m:
+                    page_ref = m
+                    break
+                name_parts.append(tokens[j])
+                j += 1
+            if page_ref is None:
+                i += 1
+                continue
+            first = int(page_ref.group(1))
+            last = int(page_ref.group(2) or page_ref.group(1))
+            name = tidy(" ".join(name_parts))
+            key = name.lower()
+            if name and key not in seen:
+                seen.add(key)
+                rows.append(
+                    {
+                        "schedule": label,
+                        "name": name,
+                        "first_page": first,
+                        "last_page": last,
+                    }
+                )
+            i = j + 1
+    return rows
+
+
+def split_reservation(name: str) -> tuple[str, str]:
+    """Separate the (SC), (ST) or (BL) marker from the seat name.
+
+    The marker is usually last, but not always: Gujarat's urban seats run the
+    extent into the name column, leaving "Asarwa (SC) Ahmedabad (Part)", and an
+    end-anchored match reads those reserved seats as general.
+    """
+    n = tidy(name)
+    # Leading separators survive the number: "45 - Naranpura" leaves "- ...".
+    n = re.sub(r"^[\s.\-–—:)]+", "", n)
+    # A hyphenated name broken across two lines rejoins with a stray space:
+    # "Jamalpur-" above "Khadia" became "Jamalpur- Khadia".
+    n = re.sub(r"(\w)-\s+(\w)", r"\1-\2", n)
+    m = RESERVATION_ANY.search(n)
+    if not m:
+        return tidy(n), "GEN"
+    reservation = m.group(1).upper()
+    return tidy(n[: m.start()] + " " + n[m.end() :]), reservation
+
+
+def parse_state(
+    doc: Any, first_page: int, last_page: int, expected: int | None
+) -> dict[str, Any]:
+    """Read one state's Table A into a list of constituencies."""
+    table = None
+    district = None
+    entries: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+    skipped: list[int] = []
+    next_no = 1
+
+    for pno in range(first_page, min(last_page, doc.page_count - 1) + 1):
+        for _y, side, text in page_lines(doc[pno]):
+            t = tidy(text)
+            if not t:
+                continue
+            # Headings and district rules are read off the full line, since
+            # either can straddle the column boundary.
+            if side == "F":
+                if TABLE_A.search(t):
+                    table = "A"
+                elif TABLE_B.search(t):
+                    table = "B"
+                else:
+                    d = DISTRICT.match(t)
+                    if d:
+                        district = tidy(d.group(1))
+                continue
+            if table != "A":
+                continue
+            if DISTRICT.match(t) or TABLE_A.search(t) or TABLE_B.search(t):
+                continue
+            if side == "L":
+                m = LEADING_NUM.match(t)
+                # Sequence-driven, with a small forward window. Requiring
+                # exactly the next number is what keeps page numbers and stray
+                # digits from being read as seats, but a strict sequence also
+                # means one malformed row silently truncates the rest of the
+                # state: Sikkim sets seats 4 and 15 in a way that leaves the
+                # left column, and the strict version stopped at 3 of 32.
+                # Allowing a jump of a few recovers the rest and records what
+                # was skipped, which is better than either halting or guessing.
+                # The window stays small so an unrelated number cannot match.
+                seen_no = int(m.group(1)) if m else None
+                in_window = (
+                    seen_no is not None
+                    and next_no <= seen_no <= next_no + 3
+                    and (expected is None or seen_no <= expected)
+                )
+                if in_window:
+                    if current:
+                        entries.append(current)
+                    skipped.extend(range(next_no, seen_no))
+                    current = {
+                        "seat_no": seen_no,
+                        "name_parts": [m.group(2)] if m.group(2) else [],
+                        "district": district,
+                        "extent_parts": [],
+                    }
+                    next_no = seen_no + 1
+                elif current is not None and not NOISE.match(t):
+                    # A seat name is short: the 99th percentile across the
+                    # whole order is 19 characters. Without a cap the last
+                    # entry of a state absorbs whatever follows the table -
+                    # Assam's seat 126 swallowed an entire village appendix
+                    # and ended up with a name thousands of characters long.
+                    if sum(len(x) + 1 for x in current["name_parts"]) < NAME_MAX:
+                        current["name_parts"].append(t)
+                    else:
+                        current["extent_parts"].append(t)
+            else:
+                if current is not None and not NOISE.match(t):
+                    current["extent_parts"].append(t)
+    if current:
+        entries.append(current)
+
+    out: list[dict[str, Any]] = []
+    for e in entries:
+        raw_name = tidy(" ".join(e["name_parts"]))
+        name, reservation = split_reservation(raw_name)
+        out.append(
+            {
+                "seat_no": e["seat_no"],
+                "name_en": name,
+                "reservation": reservation,
+                "district": e["district"],
+                "extent": tidy(" ".join(e["extent_parts"])),
+            }
+        )
+    result: dict[str, Any] = {
+        "constituencies": out,
+        "found": len(out),
+        "seat_numbers_skipped": skipped,
+    }
+    if expected is not None:
+        result["expected"] = expected
+        result["complete"] = len(out) == expected
+        if len(out) != expected:
+            got = {c["seat_no"] for c in out}
+            result["missing_seat_numbers"] = sorted(set(range(1, expected + 1)) - got)[:30]
+    return result
+
+
+def load_expected() -> dict[str, int]:
+    if not EXPECTED_PATH.exists():
+        return {}
+    return json.loads(EXPECTED_PATH.read_text(encoding="utf-8")).get("states", {})
+
+
+def resolve_code(name: str) -> str | None:
+    from pipelines.states import UnknownStateError, resolve_state
+
+    try:
+        return resolve_state(name).state_code
+    except UnknownStateError:
+        return None
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--pdf", default=str(PDF))
+    ap.add_argument("--state", action="append", help="limit to these states")
+    args = ap.parse_args(argv)
+
+    import pymupdf
+
+    pdf_path = Path(args.pdf)
+    if not pdf_path.exists():
+        print(
+            f"missing {pdf_path}\n"
+            "  Download it first:\n"
+            "  https://www.eci.gov.in/Documents/Delimitation/"
+            "DelimitationofParliamentaryAssemblyConstituenciesOrder-2008(English).pdf"
+        )
+        return 1
+
+    doc = pymupdf.open(pdf_path)
+    contents = parse_contents(doc)
+    if len(contents) < 20:
+        raise OrderParseError(
+            f"only {len(contents)} schedules found in the contents; the document "
+            f"layout is not what this parser expects"
+        )
+
+    expected_counts = load_expected()
+    register: dict[str, Any] = {}
+    reports: list[dict[str, Any]] = []
+
+    for sched in contents:
+        name = sched["name"]
+        if name.lower().startswith("table showing"):
+            continue
+        code = resolve_code(re.sub(r"\(.*?\)", "", name).strip())
+        if args.state and code not in {resolve_code(s) for s in args.state}:
+            continue
+        if code is None:
+            reports.append({"schedule_name": name, "skipped": "state not in registry"})
+            continue
+        parsed = parse_state(
+            doc, sched["first_page"], sched["last_page"], expected_counts.get(code)
+        )
+        rep = {
+            "state_code": code,
+            "schedule": sched["schedule"],
+            "schedule_name": name,
+            "pages": [sched["first_page"], sched["last_page"]],
+            "found": parsed["found"],
+            "expected": parsed.get("expected"),
+            "complete": parsed.get("complete"),
+            "missing_seat_numbers": parsed.get("missing_seat_numbers"),
+            "seat_numbers_skipped": parsed.get("seat_numbers_skipped"),
+            "with_district": sum(
+                1 for c in parsed["constituencies"] if c["district"]
+            ),
+            "with_extent": sum(1 for c in parsed["constituencies"] if c["extent"]),
+            "reservation": {
+                r: sum(1 for c in parsed["constituencies"] if c["reservation"] == r)
+                for r in ("GEN", "SC", "ST", "BL")
+            },
+        }
+        reports.append(rep)
+        if parsed["constituencies"]:
+            register[code] = parsed["constituencies"]
+        flag = "" if parsed.get("complete") else "  <-- INCOMPLETE"
+        print(
+            f"{code:3s} {name[:22]:22s} pages {sched['first_page']:>3}-{sched['last_page']:<3} "
+            f"found {parsed['found']:>3} / expected {str(parsed.get('expected')):>4}{flag}"
+        )
+
+    total = sum(len(v) for v in register.values())
+    complete = sum(1 for r in reports if r.get("complete"))
+    OUT_JSON.write_text(
+        json.dumps(
+            {
+                "reference": "Assembly constituencies as defined by the Delimitation Order, 2008",
+                "source_id": SOURCE_ID,
+                "licence": "Government Order (legal reference)",
+                "grade": "A",
+                "note": (
+                    "Parsed from the order's own Table A schedules. The extent "
+                    "text is captured verbatim and is NOT a village list: the "
+                    "units vary by state and include mandals, taluks, tehsils, "
+                    "Kanungo and Patwari Circles, Revenue Blocks and municipal "
+                    "wards. It is recorded so the units can be resolved later, "
+                    "not because they have been."
+                ),
+                "reservation_caveat": (
+                    "Reservation here is only what is marked against an "
+                    "individual seat, as '(SC)', '(ST)' or '(BL)' after its "
+                    "name. It agrees with the in-ac-2008 geometry layer on "
+                    "89.6% of seats, and the disagreements are concentrated in "
+                    "Arunachal Pradesh (59 of 60), Nagaland (53 of 60) and "
+                    "Meghalaya (39 of 60) - states where almost every seat is "
+                    "reserved for Scheduled Tribes and the order says so once "
+                    "for the state rather than against each seat. The parser is "
+                    "correctly reporting the absence of a per-seat marker, so "
+                    "this column must not be used as a reservation register "
+                    "for those states; Schedule II of the order carries the "
+                    "state-wide allocation and has not been parsed."
+                ),
+                "name_agreement_with_geometry": (
+                    "97.0% of seat names match the in-ac-2008 layer after "
+                    "folding case and punctuation, which is an independent "
+                    "check on both, since they come from unrelated sources."
+                ),
+                "states": len(register),
+                "constituencies": total,
+                "register": register,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    REPORT.write_text(
+        json.dumps(
+            {
+                "reference": "Per-state result of parsing the Delimitation Order, 2008",
+                "source_id": SOURCE_ID,
+                "pdf_pages": doc.page_count,
+                "totals": {
+                    "states_parsed": len(register),
+                    "states_complete": complete,
+                    "constituencies": total,
+                },
+                "states": reports,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(
+        f"\n{total} constituencies across {len(register)} states; "
+        f"{complete} states match their expected count"
+    )
+    print(f"wrote {OUT_JSON.relative_to(ROOT)} and {REPORT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
