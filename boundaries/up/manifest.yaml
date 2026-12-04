@@ -59,3 +59,29 @@ layers:
     source_id: boundaries-in-up-1976
     file: null
     status: missing_geometry
+
+  - layer_id: up-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 107816
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/up/up_village_soi.parquet
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Uttar Pradesh: 107,816 polygons
+      across 75 districts, every one carrying an LGD village code. The first
+      village geometry this archive has held for Uttar Pradesh, from the
+      national mapping authority, under terms that permit redistribution.
+      Reprojected from the source's EPSG:7755 to EPSG:4326 on ingest; bounds
+      check out at lon 77.1-84.5, lat 23.9-30.3, and every geometry is valid.
+      75 districts is the current structure and is more recent than this
+      archive's up-district-2011 layer, which holds 71; the four additional
+      districts were created after the 2011 census. valid_from is stated, not
+      published: the portal gives no vintage for any state, so this date is a
+      placeholder that must be replaced once the vintage is established. Grade
+      C until vintage and positional accuracy are checked - the producer's
+      authority is not by itself evidence about this file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

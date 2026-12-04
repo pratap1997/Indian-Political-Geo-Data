@@ -39,3 +39,27 @@ layers:
     source_id: datameet-districts-uk-2011
     file: boundaries/uk/uk_district_2011.parquet
     status: verified
+
+  - layer_id: uk-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 16920
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/uk/uk_village_soi.parquet
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Uttarakhand: 16,920 polygons
+      across 13 districts, every one carrying an LGD village code. The first
+      village geometry this archive has held for Uttarakhand, from the
+      national mapping authority, under terms that permit redistribution.
+      Reprojected from the source's EPSG:7755 to EPSG:4326 on ingest; bounds
+      check out at lon 77.7-80.9, lat 28.8-31.1, and every geometry is valid.
+      13 districts matches Uttarakhand's long-standing structure. valid_from
+      is stated, not published: the portal gives no vintage for any state, so
+      this date is a placeholder that must be replaced once the vintage is
+      established. Grade C until vintage and positional accuracy are checked -
+      the producer's authority is not by itself evidence about this file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

@@ -1,0 +1,51 @@
+{
+  "reference": "Survey of India village boundaries ingested from the National Water Data Portal",
+  "source_id": "nwic-soi-village-boundaries",
+  "licence": "Government open data, attribution required (NWDP Copyright Policy)",
+  "grade": "C",
+  "states": [
+    {
+      "villages": 18100,
+      "districts": 13,
+      "geometries_repaired": 8,
+      "unnamed": 0,
+      "duplicate_keys_disambiguated": 489,
+      "with_lgd_village_code": 18100,
+      "state_code": "AP",
+      "layer_id": "ap-village-soi",
+      "file": "boundaries/ap/ap_village_soi.parquet",
+      "archive": "vb_soi_ap_geojson.zip",
+      "seconds": 12.2
+    },
+    {
+      "villages": 16920,
+      "districts": 13,
+      "geometries_repaired": 2,
+      "unnamed": 0,
+      "duplicate_keys_disambiguated": 0,
+      "with_lgd_village_code": 16920,
+      "state_code": "UK",
+      "layer_id": "uk-village-soi",
+      "file": "boundaries/uk/uk_village_soi.parquet",
+      "archive": "vb_soi_uk_geojson.zip",
+      "seconds": 7.4
+    },
+    {
+      "villages": 107816,
+      "districts": 75,
+      "geometries_repaired": 13,
+      "unnamed": 0,
+      "duplicate_keys_disambiguated": 63,
+      "with_lgd_village_code": 107816,
+      "state_code": "UP",
+      "layer_id": "up-village-soi",
+      "file": "boundaries/up/up_village_soi.parquet",
+      "archive": "vb_soi_up_geojson.zip",
+      "seconds": 88.1
+    }
+  ],
+  "totals": {
+    "states": 3,
+    "villages": 142836
+  }
+}

@@ -57,6 +57,177 @@ sources:
     expected_grade: B
     status: verified
 
+  - source_id: nwic-soi-village-boundaries
+    publisher: National Water Informatics Centre, Ministry of Jal Shakti (data producer Survey of India)
+    title: "Village Boundary - National Water Data Portal"
+    url: https://nwdp.nwic.gov.in/dataset/village-boundary
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: Government open data, attribution required (NWDP Copyright Policy)
+    licence_category: open_permissive
+    redistributable: true
+    layers:
+      - village
+    edition: "unpublished"
+    expected_grade: C
+    status: verified
+    notes: >-
+      Audited 2026-12-04 by reading the portal's Copyright Policy, its
+      Disclaimer and its CKAN catalogue, and by ingesting the Andhra Pradesh
+      file. THE FIRST AUTHORITATIVE VILLAGE GEOMETRY IN THIS REGISTER THAT MAY
+      BE REDISTRIBUTED. Every feature carries src_agency "Survey of India
+      (SOI)", the national mapping authority. LICENCE: the Copyright Policy
+      states material "may be reproduced free of charge in any format or media
+      without requiring specific permission", subject to accurate
+      reproduction, no derogatory or misleading use, and the source being
+      "prominently acknowledged" when published onward; the CKAN record
+      declares license_id other-open. Permissive with attribution, no share-
+      alike, no non-commercial clause. TWO RESIDUAL QUESTIONS, not yet
+      resolved with either agency: the policy excludes material "explicitly
+      identified as being the copyright of a third party", and the Disclaimer
+      directs users to the producing agency for clarification - Survey of
+      India is a Government of India body, but the interaction of those
+      statements is unconfirmed. COVERAGE: all 36 states and UTs, 3 formats
+      each (KML, GeoJSON, SHP), 108 resources, 658 MB of GeoJSON in total;
+      both pilot states are present (Uttar Pradesh 124 MB, Uttarakhand 15 MB).
+      CODES: LGD, not census - village, gram panchayat, block, subdistrict and
+      district codes are supplied, and NWIC gives Chittoor dtcode 503 where
+      the 2011 census code is 554. The ramseraph-lgd-boundaries audit
+      concluded LGD codes were unobtainable; they are obtainable here, which
+      also offers a route to the null lgd fields in schema/v0/states.json. CRS
+      is EPSG:7755 (WGS 84 / India NSF LCC) and is reprojected to EPSG:4326 on
+      ingest. VINTAGE IS NOT PUBLISHED and must be established per state: the
+      Andhra Pradesh file has 13 districts, the structure before the April
+      2022 reorganisation into 26, so it is no later than 2022. Graded C until
+      vintage and positional accuracy are checked, despite the authority of
+      the producer. CAUTION: the portal's metadata is internally inconsistent
+      - the owning organisation reads "Geological Survey of India" while the
+      data producer is given as Survey of India with a blurb describing GSI's
+      remit. Attributes also include village population, households and land
+      use, which are aggregate statistics and not personal data. Resource
+      UUIDs change on republication, so pipelines/ingest_nwic_villages.py
+      reads the CKAN catalogue live rather than hardcoding URLs.
+
+  - source_id: urbanmorph-bharatlas
+    publisher: Urban Morph / bharatlas
+    title: "bharatlas: India's open geo data"
+    url: https://github.com/urbanmorph/geodata
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: MIT (code); data per-layer CC0-1.0 or CC BY 4.0
+    licence_category: open_permissive
+    redistributable: false
+    layers:
+      - state
+      - district
+      - subdistrict
+      - block
+      - village
+    status: indexed_only
+    notes: >-
+      Audited 2026-12-04 from the repository metadata and its catalog.json.
+      The closest peer project found so far, and a serious one: 204 layers
+      published as both GeoParquet and PMTiles from data.bharatlas.com, with
+      an MCP server and a machine-readable catalogue. It carries several
+      INDEPENDENT geometries per administrative level - lgd_states 36,
+      soi_states 40, bhuvan_states 37; lgd_districts 785, soi_districts 742,
+      bhuvan_districts 663 - sourced from the Local Government Directory,
+      Survey of India, NRSC/ISRO Bhuvan, PMGSY and geoBoundaries. Its
+      catalogue declares subdistricts, blocks and villages as CC0-1.0 and
+      states/districts as CC0-1.0 or CC BY 4.0, crediting yashveeeeeeer/india-
+      geodata. WHAT IT MEANS FOR THIS PROJECT: it already does multi-source
+      Indian admin boundaries in our target formats, so the claim to be
+      building something unique must be narrowed honestly to what it does not
+      appear to carry - the temporal model (valid_from/valid_to, change_event,
+      lineage across reorganisations), electoral constituencies tied to
+      delimitation editions, and polling geography. Those divergent district
+      counts are also the best available cross-check on our own layers.
+      Redistributable is left false pending a per-layer licence read: a
+      catalogue summary is not the licence, and the MIT LICENSE covers the
+      code.
+
+  - source_id: mchittineni-village-finder
+    publisher: M. Chittineni
+    title: India Village Finder (LGD administrative hierarchy)
+    url: https://github.com/mchittineni/india-village-finder
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: GODL-India (data); MIT (code)
+    licence_category: open_permissive
+    redistributable: false
+    layers:
+      - village
+    status: indexed_only
+    notes: >-
+      Audited 2026-12-04 from the repository metadata and DATA_LICENSE.md.
+      Notable for doing licensing properly: a DATA_LICENSE.md separate from
+      the code LICENSE, naming the Government Open Data License - India with
+      the gazette notification, and a required attribution string. Useful
+      precedent for how this archive should state its own terms. As a source
+      it is derivative and narrow: boundaries are 'derived from the
+      ramSeraph/indian_admin_boundaries compilation of LGD/Survey of India
+      data', which this register already audited and found to share its
+      upstream with DataMeet, and coverage is five southern states (Andhra
+      Pradesh, Telangana, Karnataka, Tamil Nadu, Kerala) against nwic-soi-
+      village-boundaries' 36. It is superseded for villages. One thing in it
+      is NOT available elsewhere in this register: land parcel (cadastre)
+      indexes from state GIS agencies - APSAC, TRACGIS and KGIS - which is a
+      level below village and worth revisiting if parcel geography ever enters
+      scope. It also mixes in live mandi prices and scheme data, which are not
+      geography.
+
+  - source_id: gggodhwani-village-boundaries
+    publisher: G. Godhwani
+    title: Indian village boundaries in WKT
+    url: https://github.com/gggodhwani/indian_village_boundaries
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: CC0-1.0 as declared (contested)
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers:
+      - village
+    status: pending_licence_review
+    notes: >-
+      Audited 2026-12-04 from repository metadata only. 212 MB of village
+      boundaries in WKT, declared CC0-1.0, last pushed 2015. REGISTERED AS
+      UNCLEAR DESPITE THE CC0 DECLARATION, deliberately: it shares its name
+      and apparently its contents with datameet/indian_village_boundaries,
+      which is ODbL-1.0, and ODbL data cannot be relicensed as CC0 by a
+      downstream republisher. Either it is an independent collection that
+      happens to share a name, or the CC0 claim is not the licence that
+      governs the data. Until which of those is true has been established,
+      taking the CC0 claim at face value would risk laundering a share-alike
+      dataset into the open core, which is exactly the failure this register
+      exists to prevent. Superseded in any case by nwic-soi-village-
+      boundaries, so there is no reason to resolve it urgently.
+
+  - source_id: geohacker-india-admin
+    publisher: Sajjad Anwar (geohacker)
+    title: India admin boundaries (state, district, taluk)
+    url: https://github.com/geohacker/india
+    retrieved_at: "2026-12-04"
+    checksum_sha256: null
+    licence: MIT
+    licence_category: open_permissive
+    redistributable: false
+    layers:
+      - state
+      - district
+      - subdistrict
+    status: indexed_only
+    notes: >-
+      Audited 2026-12-04 from repository metadata and the top-level tree.
+      CONTAINS NO VILLAGE DATA: the repository holds state, district and taluk
+      directories only, so it does not address the gap it was suggested for.
+      MIT licensed and widely used (165 stars), but DataMeet-derived, as the
+      author's companion geohacker/kerala repository states ('Based on
+      datameet.org/maps'); that Kerala repository carries NO licence file at
+      all and was last pushed in 2018. The taluk layer is of some interest as
+      a subdistrict cross-check, since this archive has no subdistrict
+      geometry, but it is a secondary redraw of an upstream already held and
+      is indexed only.
+
   - source_id: datameet-villages-odbl-9states
     publisher: DataMeet
     title: DataMeet Indian Village Boundaries (9 states subset)

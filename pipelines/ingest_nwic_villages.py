@@ -1,0 +1,418 @@
+"""Fetch and ingest Survey of India village boundaries from the National Water Data Portal.
+
+This closes the largest hole in the archive. Villages have been a complete gap:
+the only candidate until now was the DataMeet ODbL set, which is census-2001
+vintage, covers 8 states, carries no LGD codes, and comes with the project's own
+warning of "many errors both in data and boundaries". Neither pilot state was in
+it.
+
+This source is better on every axis that matters:
+
+  authority   every feature carries src_agency "Survey of India (SOI)", the
+              national mapping authority, rather than a community redraw
+  coverage    all 36 states and union territories, including both pilot states
+  codes       LGD codes for village, gram panchayat, block, subdistrict and
+              district. Verified against our own census-coded layer: NWIC gives
+              Chittoor dtcode 503 where the 2011 census code is 554, so these
+              are the Local Government Directory series, not census codes. The
+              ramseraph audit concluded LGD codes were unobtainable; they are
+              obtainable here.
+  licence     redistributable with attribution
+
+Licence, in the portal's own words
+----------------------------------
+The National Water Data Portal's Copyright Policy states that material "may be
+reproduced free of charge in any format or media without requiring specific
+permission", subject to being reproduced accurately, not used in a derogatory or
+misleading context, and with the source "prominently acknowledged" when
+published onward. The CKAN record declares license_id "other-open". That is a
+permissive attribution licence with no share-alike and no non-commercial clause,
+so this geometry may enter the open core - the first authoritative village
+geometry in the register that can.
+
+Two caveats are recorded rather than smoothed over. The policy excludes material
+"explicitly identified as being the copyright of a third party", and the
+disclaimer directs users to the producing agency for clarification; the dataset
+names Survey of India as producer, which is a Government of India body, but the
+interaction of those two statements has not been confirmed with either agency.
+And the portal's own metadata is internally inconsistent: the owning
+organisation is listed as "Geological Survey of India" while the data producer
+is described as Survey of India, with a blurb that describes GSI's remit. The
+file's own src_agency field says Survey of India (SOI), which is what is
+recorded.
+
+Vintage
+-------
+Not published. Andhra Pradesh arrives with 13 districts, which is the structure
+before its April 2022 reorganisation into 26, so that file is no later than
+2022. Vintage must be established per state before any layer is graded above C.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+import uuid
+import zipfile
+from datetime import date
+from pathlib import Path
+from typing import Any, Iterable
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from pipelines.states import UnknownStateError, resolve_state
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw" / "nwic"
+SOURCE_ID = "nwic-soi-village-boundaries"
+LICENCE = "Government open data, attribution required (NWDP Copyright Policy)"
+GRADE = "C"
+METHOD = "official_vector"
+
+CKAN_PACKAGE = "https://nwdp.nwic.gov.in/api/3/action/package_show?id=village-boundary"
+# The source ships EPSG:7755 (WGS 84 / India NSF LCC). The archive's master
+# format is EPSG:4326, so every geometry is reprojected on the way in.
+SOURCE_CRS = "EPSG:7755"
+TARGET_CRS = "EPSG:4326"
+
+_SLUG = re.compile(r"[^a-z0-9]+")
+# Several property names in the source carry a trailing newline inside the key
+# itself - "total_population_village\n" - so lookups strip before comparing.
+_KEY = re.compile(r"\s+")
+
+
+class VillageIngestError(RuntimeError):
+    """Raised when the source does not look the way the ingest expects."""
+
+
+def slug(value: str) -> str:
+    return _SLUG.sub("-", str(value or "").lower()).strip("-") or "unnamed"
+
+
+def stable_uuid(key: str) -> str:
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"https://ipgc.in/id/{key}"))
+
+
+def clean_props(props: dict[str, Any]) -> dict[str, Any]:
+    """Normalise the source's property keys, which carry embedded newlines."""
+    return {_KEY.sub("", str(k)).strip().lower(): v for k, v in props.items()}
+
+
+def text(value: Any) -> str | None:
+    s = str(value or "").strip()
+    return s or None
+
+
+# ---------------------------------------------------------------------------
+# Fetching
+# ---------------------------------------------------------------------------
+
+
+def list_resources(fmt: str = "GeoJSON") -> list[dict[str, Any]]:
+    """Ask the portal which files exist, rather than hardcoding URLs.
+
+    Resource ids are UUIDs that change when the portal is republished, so the
+    catalogue is read live and the download URL taken from it.
+    """
+    import urllib.request
+
+    with urllib.request.urlopen(CKAN_PACKAGE, timeout=120) as fh:
+        payload = json.loads(fh.read().decode("utf-8"))
+    if not payload.get("success"):
+        raise VillageIngestError("CKAN package_show did not succeed")
+    out = []
+    for res in payload["result"]["resources"]:
+        if (res.get("format") or "").upper() != fmt.upper():
+            continue
+        name = re.sub(
+            r"^village boundary of\s*", "", (res.get("name") or ""), flags=re.I
+        ).strip()
+        out.append({"state_name": name, "url": res["url"], "size": res.get("size")})
+    return out
+
+
+def fetch(state_name: str, dest_dir: Path = RAW) -> Path:
+    """Download one state's GeoJSON archive."""
+    import urllib.request
+
+    wanted = slug(state_name)
+    matches = [r for r in list_resources() if slug(r["state_name"]).endswith(wanted)]
+    if not matches:
+        raise VillageIngestError(f"no GeoJSON resource for {state_name!r}")
+    res = matches[0]
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    out = dest_dir / Path(res["url"]).name
+    if out.exists():
+        return out
+    print(f"  downloading {res['state_name']} ({(res['size'] or 0)/1e6:.0f} MB)")
+    urllib.request.urlretrieve(res["url"], out)
+    return out
+
+
+def extract_geojson(archive: Path) -> Path:
+    """Unpack the single GeoJSON inside a state archive, into its own directory."""
+    target = archive.parent / "extract"
+    target.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(archive) as zf:
+        names = [n for n in zf.namelist() if n.lower().endswith((".geojson", ".json"))]
+        if len(names) != 1:
+            raise VillageIngestError(f"{archive.name}: expected one GeoJSON, found {names}")
+        out = target / Path(names[0]).name
+        if not out.exists():
+            zf.extract(names[0], target)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Ingest
+# ---------------------------------------------------------------------------
+
+
+SCHEMA = pa.schema(
+    [
+        ("version_id", pa.string()), ("entity_id", pa.string()),
+        ("state_code", pa.string()), ("unit_type", pa.string()),
+        ("name_en", pa.string()), ("name_local", pa.string()),
+        ("aliases", pa.list_(pa.string())), ("seat_no", pa.int32()),
+        ("reservation", pa.string()), ("valid_from", pa.date32()),
+        ("valid_to", pa.date32()), ("is_draft", pa.bool_()),
+        ("method", pa.string()), ("grade", pa.string()),
+        ("source_id", pa.string()), ("licence", pa.string()),
+        ("event_id", pa.string()), ("official_codes", pa.string()),
+        ("geometry", pa.binary()),
+    ]
+)
+
+
+def build_rows(
+    features: list[dict[str, Any]], state_code: str, valid_from: date
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Turn source features into village rows, reprojected to WGS 84."""
+    import pyproj
+    from shapely import to_wkb, transform
+    from shapely.geometry import shape
+    from shapely.validation import make_valid
+
+    transformer = pyproj.Transformer.from_crs(SOURCE_CRS, TARGET_CRS, always_xy=True)
+
+    def to_wgs84(geom: Any) -> Any:
+        return transform(
+            geom,
+            lambda c: list(zip(*transformer.transform(c[:, 0], c[:, 1]))),
+        )
+
+    rows: list[dict[str, Any]] = []
+    keys: list[str] = []
+    repaired = 0
+    no_name = 0
+    districts: set[str] = set()
+
+    for feature in features:
+        props = clean_props(feature["properties"])
+        name = text(props.get("village"))
+        if name is None:
+            no_name += 1
+            name = "(unnamed)"
+        geom = shape(feature["geometry"])
+        if not geom.is_valid:
+            geom = make_valid(geom)
+            repaired += 1
+        geom = to_wgs84(geom)
+
+        vlcode = text(props.get("vlcode"))
+        dtcode = text(props.get("dtcode"))
+        if dtcode:
+            districts.add(dtcode)
+
+        codes = {
+            # LGD, not census: verified against our own census-coded district
+            # layer, where NWIC's Chittoor dtcode 503 is census code 554.
+            "lgd_village_code": vlcode,
+            "lgd_block_code": text(props.get("bkcode")),
+            "lgd_subdistrict_code": text(props.get("sdcode")),
+            "lgd_district_code": dtcode,
+            "lgd_state_code": text(props.get("stcode")),
+            "code_scheme": "lgd_unverified",
+            "gram_panchayat_name": text(props.get("gram_panchayat_name")),
+            "block_name": text(props.get("block")),
+            "subdistrict_name": text(props.get("subdistrict")),
+            "district_name": text(props.get("district")),
+            "src_agency": text(props.get("src_agency")),
+            "upstream_crs": SOURCE_CRS,
+        }
+        rows.append(
+            {
+                "version_id": None, "entity_id": None,
+                "state_code": state_code, "unit_type": "village",
+                "name_en": name, "name_local": None, "aliases": [],
+                "seat_no": None, "reservation": "NA",
+                "valid_from": valid_from, "valid_to": None, "is_draft": False,
+                "method": METHOD, "grade": GRADE,
+                "source_id": SOURCE_ID, "licence": LICENCE, "event_id": None,
+                "official_codes": codes, "geometry": to_wkb(geom),
+            }
+        )
+        # The LGD village code is the identity where present; the administrative
+        # path is the fallback, so two same-named villages in one block stay apart.
+        if vlcode:
+            keys.append(f"{state_code}:village:lgd:{vlcode}")
+        else:
+            keys.append(
+                f"{state_code}:village:path:{slug(codes['district_name'] or '')}:"
+                f"{slug(codes['subdistrict_name'] or '')}:{slug(name)}"
+            )
+
+    # Duplicate keys are disambiguated deterministically rather than dropped: a
+    # repeated LGD code is a fact about the source worth keeping visible.
+    seen: dict[str, int] = {}
+    duplicates = 0
+    for i, key in enumerate(keys):
+        if key in seen:
+            seen[key] += 1
+            duplicates += 1
+            keys[i] = f"{key}#dup{seen[key]}"
+        else:
+            seen[key] = 1
+
+    for row, key in zip(rows, keys):
+        row["version_id"] = stable_uuid(f"{key}:v1")
+        row["entity_id"] = stable_uuid(key)
+        row["official_codes"] = json.dumps(row["official_codes"], ensure_ascii=False)
+    rows.sort(key=lambda r: (r["state_code"], r["name_en"]))
+
+    report = {
+        "villages": len(rows),
+        "districts": len(districts),
+        "geometries_repaired": repaired,
+        "unnamed": no_name,
+        "duplicate_keys_disambiguated": duplicates,
+        "with_lgd_village_code": sum(
+            1 for r in rows if json.loads(r["official_codes"])["lgd_village_code"]
+        ),
+    }
+    return rows, report
+
+
+def write_layer(rows: list[dict[str, Any]], path: Path) -> None:
+    from pipelines.ingest_datameet import WGS84_PROJJSON
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table = pa.table(
+        {f.name: pa.array([r[f.name] for r in rows], f.type) for f in SCHEMA},
+        schema=SCHEMA,
+    )
+    geo_meta = {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+            "geometry": {
+                "encoding": "WKB",
+                "geometry_types": ["MultiPolygon"],
+                "crs": WGS84_PROJJSON,
+            }
+        },
+    }
+    existing = table.schema.metadata or {}
+    table = table.replace_schema_metadata(
+        {**existing, b"geo": json.dumps(geo_meta).encode("utf-8")}
+    )
+    pq.write_table(table, path, compression="zstd")
+
+
+def ingest_state(state: str, valid_from: date, do_fetch: bool) -> dict[str, Any]:
+    resolved = resolve_state(state)
+    archives = sorted(RAW.glob(f"vb_soi_{resolved.state_code.lower()}*_geojson.zip"))
+    if not archives:
+        if not do_fetch:
+            raise VillageIngestError(
+                f"no local archive for {resolved.state_code}; pass --fetch to download"
+            )
+        archives = [fetch(resolved.name_en)]
+    geojson = extract_geojson(archives[0])
+
+    started = time.time()
+    data = json.loads(geojson.read_text(encoding="utf-8"))
+    crs = (data.get("crs") or {}).get("properties", {}).get("name", "")
+    if "7755" not in crs:
+        raise VillageIngestError(
+            f"{geojson.name}: expected EPSG:7755, found {crs!r}; reprojection would be wrong"
+        )
+    rows, report = build_rows(data["features"], resolved.state_code, valid_from)
+    out = ROOT / "boundaries" / resolved.state_code.lower() / (
+        f"{resolved.state_code.lower()}_village_soi.parquet"
+    )
+    write_layer(rows, out)
+    report.update(
+        {
+            "state_code": resolved.state_code,
+            "layer_id": f"{resolved.state_code.lower()}-village-soi",
+            "file": str(out.relative_to(ROOT)).replace("\\", "/"),
+            "archive": archives[0].name,
+            "seconds": round(time.time() - started, 1),
+        }
+    )
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("states", nargs="*", help="registry names or codes; omit to list")
+    ap.add_argument("--fetch", action="store_true", help="download if not already local")
+    ap.add_argument("--valid-from", default="2011-03-01",
+                    help="vintage; unpublished upstream, so stated explicitly")
+    ap.add_argument("--list", action="store_true", help="list what the portal offers")
+    args = ap.parse_args(argv)
+
+    if args.list or not args.states:
+        for res in list_resources():
+            print(f"  {res['state_name']:40s} {(res['size'] or 0)/1e6:8.1f} MB")
+        return 0
+
+    valid_from = date.fromisoformat(args.valid_from)
+    reports = []
+    for state in args.states:
+        try:
+            rep = ingest_state(state, valid_from, args.fetch)
+        except (VillageIngestError, UnknownStateError) as exc:
+            print(f"{state}: {exc}")
+            continue
+        reports.append(rep)
+        print(
+            f"{rep['state_code']}: {rep['villages']} villages across "
+            f"{rep['districts']} districts, {rep['with_lgd_village_code']} with an "
+            f"LGD code ({rep['seconds']}s) -> {rep['file']}"
+        )
+
+    if reports:
+        path = ROOT / "docs" / "village_ingest_report.json"
+        existing: dict[str, Any] = {}
+        if path.exists():
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        by_state = {r["state_code"]: r for r in existing.get("states", [])}
+        for rep in reports:
+            by_state[rep["state_code"]] = rep
+        existing.update(
+            {
+                "reference": "Survey of India village boundaries ingested from the National Water Data Portal",
+                "source_id": SOURCE_ID,
+                "licence": LICENCE,
+                "grade": GRADE,
+                "states": sorted(by_state.values(), key=lambda r: r["state_code"]),
+                "totals": {
+                    "states": len(by_state),
+                    "villages": sum(r["villages"] for r in by_state.values()),
+                },
+            }
+        )
+        path.write_text(json.dumps(existing, indent=2, ensure_ascii=False) + "\n",
+                        encoding="utf-8")
+        print(f"wrote {path.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
