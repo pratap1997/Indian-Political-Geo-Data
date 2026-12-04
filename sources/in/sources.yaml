@@ -57,6 +57,53 @@ sources:
     expected_grade: B
     status: verified
 
+  - source_id: eci-delimitation-order-2008
+    publisher: Election Commission of India
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 2008
+    url: https://www.eci.gov.in/Documents/Delimitation/DelimitationofParliamentaryAssemblyConstituenciesOrder-2008(English).pdf
+    retrieved_at: "2026-12-05"
+    checksum_sha256: 9e1ac49aa952febc8e4f57ed23abd28218a21887f355f8dad1502ab5c0d65e69
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers:
+      - ac
+      - pc
+    edition: "2008"
+    expected_grade: A
+    status: pending_ingest
+    notes: >-
+      Fetched and probed 2026-12-05. THE AUTHORITATIVE LEGAL DEFINITION of
+      every constituency in the 2008 edition, and it is fully machine-
+      readable: 572 pages carrying a complete text layer, 1,045,318
+      characters, no OCR needed. No digitised version was found anywhere -
+      GitHub, the ramSeraph releases, bharatlas, LGD and the local ECI corpus
+      were all checked - so parsing it would be new. Structure: a numbered
+      schedule per state, each with Table A for assembly and Table B for
+      parliamentary constituencies, grouped under district headings, with an
+      'Extent of Constituencies' column. IMPORTANT FINDING ABOUT WHAT THE
+      EXTENTS CONTAIN: they are NOT village lists, which defeats the obvious
+      plan of rebuilding constituency geometry by unioning villages. The
+      building blocks differ by state and are mostly ABOVE or BESIDE the
+      village level: mandals in Andhra Pradesh; tehsils and revenue circles in
+      Bihar, Madhya Pradesh and Rajasthan; taluks in Karnataka and Tamil Nadu;
+      tehsils with Kanungo Circles (KC) and Patwari Circles (PC) in Uttar
+      Pradesh and Gujarat; Revenue Blocks and Ward Nos in Sikkim; municipal
+      wards everywhere urban. Kanungo and Patwari Circles are revenue units
+      that appear in no LGD register and have no published geometry, so for
+      the largest state the extents cannot be resolved to villages at all with
+      any source in this register. WHAT IT IS GOOD FOR, which is a great deal:
+      an authoritative register of all 4,120 constituencies with number, name,
+      district and reservation. That would supply legal names for the 24 seats
+      absent from in-ac-2008, replacing the Wikipedia-derived names currently
+      in schema/v0/ac_2008_gaps.json - an upgrade in both authority and
+      licence, since those names are CC BY-SA and this is a government order.
+      It would also let schema/v0/ac_2008_expected.json and
+      ac_renumbering.json move off status 'unverified'. Partial geometric
+      reconstruction remains possible where an extent is whole tehsils or
+      mandals, because the village layer carries lgd_subdistrict_code; it is
+      not possible where the extent is sub-tehsil.
+
   - source_id: nwic-soi-village-boundaries
     publisher: National Water Informatics Centre, Ministry of Jal Shakti (data producer Survey of India)
     title: "Village Boundary - National Water Data Portal"
