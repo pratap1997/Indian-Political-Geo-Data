@@ -321,6 +321,20 @@ sources:
       per station and no elector-level fields, which is consistent with the
       no-personal-data rule, but every file must be checked before ingest. Licence
       terms for CEO-published Form 20 PDFs are unconfirmed.
+      PDF CORPUS AUDITED 2026-12-04: the downloaded sheets live under "ECI
+      scraper/pdfs/form20", not under data/ - 24,463 PDFs, 42 GB, across 31
+      state directories, against 3,468 URLs in the committed index, so the local
+      holding is far larger than the index. A 78-file sample stratified across
+      every state directory measured: 50% carry a text layer and need no OCR at
+      all, 47% are page images, and 40% are rotated 90 or 270 degrees. Page
+      /Rotate metadata cannot be trusted - the Andhra Pradesh 2014 sheets report
+      270 and still render on their side - so orientation is recovered from the
+      printed ruling. Layouts differ by state: Himachal prints candidate names
+      only, Andhra Pradesh prints a party code above each name (INC, TDP, BSP,
+      NNP, YSRCP, JSP, IND), and Tamil Nadu 2021 stores its vertical header text
+      REVERSED in the text layer ("tnednepednI" for "Independent") while
+      printing two leading serial columns. These sheets carry per-booth votes
+      per candidate, which no CSV extract in this register holds.
 
   - source_id: local-chanakyya-booths
     publisher: Chanakyya (third-party booth results product), via the operator's scraper

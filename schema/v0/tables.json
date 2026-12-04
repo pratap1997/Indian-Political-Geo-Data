@@ -6,46 +6,137 @@
   "tables": [
     {
       "name": "entity",
-      "required_columns": ["entity_id", "unit_type", "state_code", "official_codes"]
+      "required_columns": [
+        "entity_id",
+        "unit_type",
+        "state_code",
+        "official_codes"
+      ]
     },
     {
       "name": "boundary_version",
       "required_columns": [
-        "version_id", "entity_id", "name_en", "reservation",
-        "valid_from", "valid_to", "is_draft", "geometry",
-        "method", "grade", "source_id", "licence"
+        "version_id",
+        "entity_id",
+        "name_en",
+        "reservation",
+        "valid_from",
+        "valid_to",
+        "is_draft",
+        "geometry",
+        "method",
+        "grade",
+        "source_id",
+        "licence"
       ]
     },
     {
       "name": "change_event",
       "required_columns": [
-        "event_id", "event_type", "title", "legal_order",
-        "effective_date", "is_draft", "source_id"
+        "event_id",
+        "event_type",
+        "title",
+        "legal_order",
+        "effective_date",
+        "is_draft",
+        "source_id"
       ]
     },
     {
       "name": "lineage",
-      "required_columns": ["lineage_id", "from_version", "to_version", "event_id"]
+      "required_columns": [
+        "lineage_id",
+        "from_version",
+        "to_version",
+        "event_id"
+      ]
     },
     {
       "name": "crosswalk",
-      "required_columns": ["crosswalk_id", "from_version", "to_version", "area_share", "method"]
+      "required_columns": [
+        "crosswalk_id",
+        "from_version",
+        "to_version",
+        "area_share",
+        "method"
+      ]
     },
     {
       "name": "source",
-      "required_columns": ["source_id", "publisher", "title", "url", "licence", "licence_category", "redistributable"]
+      "required_columns": [
+        "source_id",
+        "publisher",
+        "title",
+        "url",
+        "licence",
+        "licence_category",
+        "redistributable"
+      ]
     },
     {
       "name": "polling_station",
-      "required_columns": ["station_id", "ac_version_id", "station_no", "station_name", "point", "reference_date", "grade", "source_id"]
+      "required_columns": [
+        "station_id",
+        "ac_version_id",
+        "station_no",
+        "station_name",
+        "point",
+        "reference_date",
+        "grade",
+        "source_id"
+      ]
     },
     {
       "name": "polling_part",
-      "required_columns": ["part_id", "station_id", "part_no", "section_names", "reference_date", "source_id"]
+      "required_columns": [
+        "part_id",
+        "station_id",
+        "part_no",
+        "section_names",
+        "reference_date",
+        "source_id"
+      ]
+    },
+    {
+      "name": "booth_result",
+      "required_columns": [
+        "result_id",
+        "station_id",
+        "candidate_slot",
+        "candidate_name_raw",
+        "votes",
+        "extraction_method",
+        "grade",
+        "source_id"
+      ],
+      "note": "Votes cast for one candidate at one polling station, in long form: one row per (station, candidate). candidate_name_raw is the column header as printed on the sheet and is NOT authoritative - Form 20 headers are typeset vertically and smear under extraction, so the name must be cross-checked against a candidate list before it is relied on. A candidate is a person standing for public election, not an elector, so the name is public; no elector-level field may ever appear here."
+    },
+    {
+      "name": "booth_tally",
+      "required_columns": [
+        "tally_id",
+        "station_id",
+        "valid_votes",
+        "rejected_votes",
+        "nota_votes",
+        "total_votes",
+        "checksum_ok",
+        "checksum_rule",
+        "extraction_method",
+        "grade",
+        "source_id"
+      ],
+      "note": "The per-station totals printed alongside the candidate columns, kept apart from booth_result so the arithmetic that validates an extraction lives in one place. checksum_ok records whether the printed figures are self-consistent: the candidate votes must sum to valid_votes, and valid + rejected + NOTA must equal total_votes. A row that fails is retained and graded D rather than dropped, because a failure is evidence about the sheet or the extraction, not an absence of data."
     },
     {
       "name": "quality_report",
-      "required_columns": ["report_id", "version_id", "checked_at", "passed", "checks"]
+      "required_columns": [
+        "report_id",
+        "version_id",
+        "checked_at",
+        "passed",
+        "checks"
+      ]
     }
   ]
 }

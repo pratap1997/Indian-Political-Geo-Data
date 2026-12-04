@@ -390,6 +390,90 @@ def validate_polling_inventory(errors: list[str]) -> None:
     _ = tracked
 
 
+def validate_form20_pdf_inventory(errors: list[str]) -> None:
+    """Gate the Form 20 PDF digitisation inventory.
+
+    Three things must hold. The extracted tables stay unpublished, because the
+    CEO reuse terms are unconfirmed. The inventory carries counts only, never
+    rows. And every document states its checksum outcome: a digitised sheet
+    without an arithmetic verdict is an unverified claim about an election, and
+    this repository does not publish those.
+    """
+    inv_path = ROOT / "docs" / "form20_pdf_inventory.json"
+    if not inv_path.exists():
+        return
+
+    gitignore = [
+        line.strip()
+        for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+    ]
+    if "data/polling/" not in gitignore:
+        errors.append(
+            ".gitignore: 'data/polling/' must stay ignored - digitised Form 20 "
+            "tables are not redistributable"
+        )
+
+    inv = json.loads(inv_path.read_text(encoding="utf-8"))
+    if inv.get("redistributable") is not False:
+        errors.append(f"{inv_path}: must declare redistributable: false")
+
+    record_level = {
+        "station_id", "result_id", "tally_id", "station_no", "votes",
+        "candidate_name_resolved", "point",
+    }
+    for doc in inv.get("documents", []):
+        label = doc.get("file", "?")
+        for key in ("file", "stations", "result_rows", "checksum_ok", "checksum_failed"):
+            if key not in doc:
+                errors.append(f"{inv_path} [{label}]: missing '{key}'")
+        leaked = sorted(record_level & set(doc))
+        if leaked:
+            errors.append(
+                f"{inv_path} [{label}]: carries record-level fields {leaked}; "
+                f"the inventory may hold counts only"
+            )
+        stations = doc.get("stations", 0)
+        ok = doc.get("checksum_ok", 0)
+        bad = doc.get("checksum_failed", 0)
+        if stations and ok + bad != stations:
+            errors.append(
+                f"{inv_path} [{label}]: {stations} stations but {ok + bad} checksum "
+                f"verdicts; every digitised row must be either verified or flagged"
+            )
+        if stations and not doc.get("ac_no_source"):
+            errors.append(
+                f"{inv_path} [{label}]: rows registered without an ac_no_source; "
+                f"how the seat number was obtained must be stated"
+            )
+        if doc.get("result_rows", 0) and not doc.get("engines"):
+            errors.append(f"{inv_path} [{label}]: missing 'engines'")
+
+    totals = inv.get("totals") or {}
+    if inv.get("documents") and not totals:
+        errors.append(f"{inv_path}: missing totals block")
+    for key in ("documents", "stations", "result_rows", "checksum_ok", "checksum_failed"):
+        if totals and key not in totals:
+            errors.append(f"{inv_path}: totals missing '{key}'")
+    if totals:
+        summed = sum(d.get("stations", 0) for d in inv.get("documents", []))
+        if totals.get("stations") != summed:
+            errors.append(
+                f"{inv_path}: totals.stations {totals.get('stations')} does not "
+                f"match the sum of the documents ({summed})"
+            )
+
+
+def validate_booth_tables(errors: list[str]) -> None:
+    """The new booth tables must be declared in the schema before use."""
+    tables = json.loads(
+        (ROOT / "schema" / "v0" / "tables.json").read_text(encoding="utf-8")
+    )
+    names = {t["name"] for t in tables.get("tables", [])}
+    for required in ("booth_result", "booth_tally"):
+        if required not in names:
+            errors.append(f"schema/v0/tables.json: missing table '{required}'")
+
+
 def main() -> int:
     """Run all validation gates and print a summary."""
     vocab = load_vocabularies()
@@ -402,6 +486,8 @@ def main() -> int:
     validate_manifest_counts(errors)
     validate_ac_renumbering(errors)
     validate_polling_inventory(errors)
+    validate_form20_pdf_inventory(errors)
+    validate_booth_tables(errors)
 
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):")

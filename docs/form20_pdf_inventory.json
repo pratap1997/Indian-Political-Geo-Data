@@ -1,0 +1,644 @@
+{
+  "reference": "Counts from digitising Form 20 PDFs. The extracted tables are not redistributable and live in the gitignored data/polling directory; only these aggregates are committed.",
+  "redistributable": false,
+  "source_id": "local-eci-scraper-form20",
+  "documents": [
+    {
+      "file": "001_1_Kangra.pdf",
+      "relative_path": "C:/Users/hp/Desktop/Uttarpradesh/ECI scraper/data/hp_form20_2024LS/001_1_Kangra.pdf",
+      "state_code": "HP",
+      "ac_no": 1,
+      "ac_no_source": "filename",
+      "election": "unknown",
+      "year": 2024,
+      "pages": 1,
+      "pages_text_layer": 1,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 17,
+      "candidate_columns": 10,
+      "candidate_names_raw": [
+        "su ANAND ADM A",
+        "DR RAJEEV",
+        "REKHA",
+        "No KUMA JEEVAN of Valid . R",
+        "DEV Votes RAJ Cast",
+        "D S in O IN G favour G RA H",
+        "BHUVNESHACHAI KUMAR of",
+        "H",
+        "SIN DR HAR GH",
+        "!ADVOCATE S S H AN ARM JAY A"
+      ],
+      "result_rows": 169,
+      "checksum_ok": 16,
+      "checksum_failed": 1,
+      "checksum_rules": {
+        "nota_outside_valid": 16,
+        "incomplete": 1
+      },
+      "skipped": {
+        "no_station_no": 9
+      },
+      "page_notes": [],
+      "candidate_resolution": {
+        "attempted": true,
+        "candidate_columns": 10,
+        "resolved": 4,
+        "unresolved": 6,
+        "declined_reasons": [
+          "name_too_weak"
+        ],
+        "name_source_id": "local-eci-scraper-pc-ac",
+        "name_licence_note": "Resolved names come from a Wikipedia-derived table and are share-alike; they must not be written into the CC BY 4.0 core."
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "100_modakkurichi_fce22921.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/100_modakkurichi_fce22921.pdf",
+      "state_code": "TN",
+      "ac_no": 100,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 19,
+      "pages_text_layer": 19,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 333,
+      "candidate_columns": 15,
+      "candidate_names_raw": [
+        "ytraP atanaJ ayitarahB SARASWATHI.C.",
+        "NASEEDAGEJ Kazhagam Munnetra Dravida",
+        "ytraP jamaS najuhaB BOOPATHI.R.",
+        "ammA lakkaM magazaK arttennuM THANGARAJ.D.",
+        "IHCTAK RALIMAT PRAKASH.G.",
+        "aidnI ytraP yM MAHESWARAN.A.",
+        "aidnI ihctaK lakkaM adivarD artennuM MANI.P.",
+        "ytraP aidnI fO ma gnasanaG MANICKAM.R.",
+        "ugnoK uhtamaN artennuM magahzaK RAMESH.M.",
+        "maiaM ihdeeN lakkaM RAJESHKUMAR.M.",
+        "Independent THANGAVEL.K.S. GOVANAM",
+        "Independent",
+        "Independent BHARATHI.L.",
+        "Independent MAYILSAMY.P.",
+        "Independent VIJAYAKUMAR.M."
+      ],
+      "result_rows": 4994,
+      "checksum_ok": 331,
+      "checksum_failed": 2,
+      "checksum_rules": {
+        "mismatch": 2,
+        "nota_outside_valid": 331
+      },
+      "skipped": {
+        "no_station_no": 28,
+        "duplicate_station": 19
+      },
+      "page_notes": [],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "101_dharapuram_sc_be471351.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/101_dharapuram_sc_be471351.pdf",
+      "state_code": "TN",
+      "ac_no": 101,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 16,
+      "pages_text_layer": 16,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 16,
+      "candidate_columns": 6,
+      "candidate_names_raw": [
+        "Polling",
+        ".N ,IHZIVLAYAK DMK",
+        ".L ,NAGURUM BJP",
+        ".S ,YMASAGNAR BSP",
+        ".C ,INARALAK AMMK",
+        ".A ,ILRAHC MNM"
+      ],
+      "result_rows": 94,
+      "checksum_ok": 0,
+      "checksum_failed": 16,
+      "checksum_rules": {
+        "mismatch": 14,
+        "incomplete": 2
+      },
+      "skipped": {
+        "no_station_no": 1,
+        "page_without_layout": 15
+      },
+      "page_notes": [
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "102_kangayam_9548b684.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/102_kangayam_9548b684.pdf",
+      "state_code": "TN",
+      "ac_no": 102,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 17,
+      "pages_text_layer": 17,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 18,
+      "candidate_columns": 10,
+      "candidate_names_raw": [
+        "Polling",
+        "BSP",
+        "P.M.NAHTANIMAS DMK",
+        "S.A.MAGNILAMAR AIADMK",
+        "K.MAHTNANAVIS NTK",
+        "S.NARAHONAM",
+        "C.HSEMAR",
+        "IND",
+        "IND",
+        "IND"
+      ],
+      "result_rows": 177,
+      "checksum_ok": 0,
+      "checksum_failed": 18,
+      "checksum_rules": {
+        "mismatch": 15,
+        "incomplete": 3
+      },
+      "skipped": {
+        "no_station_no": 1,
+        "page_without_layout": 16
+      },
+      "page_notes": [
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "103_perundurai_d0df018a.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/103_perundurai_d0df018a.pdf",
+      "state_code": "TN",
+      "ac_no": 103,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 7,
+      "pages_text_layer": 7,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 0,
+      "candidate_columns": 0,
+      "candidate_names_raw": [],
+      "result_rows": 0,
+      "checksum_ok": 0,
+      "checksum_failed": 0,
+      "checksum_rules": {},
+      "skipped": {
+        "page_without_layout": 7
+      },
+      "page_notes": [
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout",
+        "no_layout"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "104_bhavani_325f56d5.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/104_bhavani_325f56d5.pdf",
+      "state_code": "TN",
+      "ac_no": 104,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 11,
+      "pages_text_layer": 11,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 310,
+      "candidate_columns": 29,
+      "candidate_names_raw": [
+        "",
+        "Munnetra Dravida Anna",
+        "",
+        "Bahujan Samaj Party",
+        "",
+        "kazhagam Munnetra .",
+        "",
+        "Marumalarc hi Desa Makkal",
+        "",
+        "Maiam. Makkal Needhi",
+        "",
+        ")ihtamurihT( Tamilar Katchi. Naam",
+        "",
+        "Kazagam. Munnetra Makkal",
+        "",
+        "Thannuri Makkal mai",
+        "",
+        "Independ ent",
+        "",
+        "Independ ent",
+        "",
+        "Independ ent",
+        "",
+        "Independ ent",
+        "",
+        "Independ ent",
+        "",
+        "Independ ent",
+        ""
+      ],
+      "result_rows": 4562,
+      "checksum_ok": 0,
+      "checksum_failed": 310,
+      "checksum_rules": {
+        "incomplete": 307,
+        "mismatch": 3
+      },
+      "skipped": {
+        "page_without_layout": 1,
+        "no_station_no": 17,
+        "duplicate_station": 10
+      },
+      "page_notes": [
+        "no_layout"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "105_anthiyur_299a3fd1.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/105_anthiyur_299a3fd1.pdf",
+      "state_code": "TN",
+      "ac_no": 105,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 7,
+      "pages_text_layer": 7,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 303,
+      "candidate_columns": 43,
+      "candidate_names_raw": [
+        "S t a t i o n",
+        "S.K.levagumnahS K M A D a u l A r l z a n n h I v n n n g i d",
+        "e d a a i r a m a a",
+        "G.nattaP B S a P a h a m u rt j a y a",
+        "j n M K",
+        "G.A.malahcatakneV D u a r n z a m h n v a i e",
+        "d g t a r a a",
+        "M.nahtanuruG M M ne a a e k ia t k h m a",
+        "i l",
+        "M.nanavaraS T K N a a a m t a c i m l h",
+        "a i r M K",
+        "R.S.mavleS M u A a n z a m a n k m g e k a t a a",
+        "t m l r a M",
+        "M.mayikkaB D M K u I r n a n a a d k t n v c k i i e a h d",
+        "a t a i r l a S",
+        "A.nabahtarP A o P h c a i i m r a t l s y",
+        "is a t G a",
+        "K.nardnejaR o a m f n I a P n s a d a r i",
+        "n a ty g",
+        "K.nagalabnA Ind e e n p t",
+        "end",
+        "R.nayekihtraK Ind e e n p t",
+        "end",
+        "M.ahteeG Ind e e n p t",
+        "end",
+        "R.ymasaramuK Ind e e n p t",
+        "end",
+        "K.magumnahS Ind e e n p t",
+        "end",
+        "R.M.navuttugneS Ind e e n p t",
+        "end",
+        "M.levagnahT Ind e e n p t",
+        "end",
+        "S.nardnahcanrooP Ind e e n p t",
+        "end",
+        "T.ymasayireP Ind e e n p t",
+        "end",
+        "M.ymasuhtuM Ind e e n p t",
+        "end",
+        "M.A.doovadkiehS Ind e e n p t",
+        "end"
+      ],
+      "result_rows": 6279,
+      "checksum_ok": 0,
+      "checksum_failed": 303,
+      "checksum_rules": {
+        "incomplete": 303
+      },
+      "skipped": {
+        "no_station_no": 14,
+        "duplicate_station": 7
+      },
+      "page_notes": [],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "106_gobichettipalayam_c25c3ce3.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/106_gobichettipalayam_c25c3ce3.pdf",
+      "state_code": "TN",
+      "ac_no": 106,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 9,
+      "pages_text_layer": 9,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 314,
+      "candidate_columns": 39,
+      "candidate_names_raw": [
+        "",
+        "A.K.NAYIATTOGNES DRAVIDA MUNNET ANNA",
+        "",
+        "BAHUJAN SAMAJ PARTY",
+        "",
+        "MUNNET KAZHAG RA",
+        "",
+        "MUNNETR DRAVIDA MAKKAL",
+        "",
+        "IMHSKALAHTEES TAMILAR KATCHI NAAM",
+        "",
+        "MUNNETR MAKKAL A",
+        "",
+        "MAKKAL NEEDHI MAIAM",
+        "",
+        "D RAMUK INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "JAARYMASINALAP INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "RADANAGNAR INDEPEN DENT",
+        "",
+        "INDEPEN DENT",
+        "",
+        "R INDEPEN DENT",
+        ""
+      ],
+      "result_rows": 6182,
+      "checksum_ok": 0,
+      "checksum_failed": 314,
+      "checksum_rules": {
+        "incomplete": 314
+      },
+      "skipped": {
+        "page_without_layout": 2,
+        "no_station_no": 7,
+        "duplicate_station": 6
+      },
+      "page_notes": [
+        "no_layout",
+        "no_layout"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "107_bhavanisagar_sc_b79ec486.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/107_bhavanisagar_sc_b79ec486.pdf",
+      "state_code": "TN",
+      "ac_no": 107,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 18,
+      "pages_text_layer": 18,
+      "pages_ocr": 0,
+      "rotations_applied": [],
+      "engines": [
+        "text_layer"
+      ],
+      "stations": 368,
+      "candidate_columns": 6,
+      "candidate_names_raw": [
+        "the Assembly LEVIHTKAS .G BAHUJAN SAMAJ PARTY",
+        "FO YTRAP TSINUMMOC P.L. SUNDARAM ycneutitsnoC",
+        ".A ANNA DRAVIDA MUNNETRA",
+        "107-BHAVANISAGAR MURPOKKU DRAVIDA KAZHAGAM",
+        "(SC) KIHTRAK MAKKAL NEEDHI MAIAM",
+        ".V NAAM TAMILAR KATCHI"
+      ],
+      "result_rows": 2205,
+      "checksum_ok": 365,
+      "checksum_failed": 3,
+      "checksum_rules": {
+        "mismatch": 3,
+        "nota_outside_valid": 365
+      },
+      "skipped": {
+        "no_station_no": 21,
+        "duplicate_station": 27
+      },
+      "page_notes": [],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "108_udhagamandalam_df6bfba4.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/108_udhagamandalam_df6bfba4.pdf",
+      "state_code": "TN",
+      "ac_no": 108,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 20,
+      "pages_text_layer": 0,
+      "pages_ocr": 20,
+      "rotations_applied": [],
+      "engines": [],
+      "stations": 0,
+      "candidate_columns": 0,
+      "candidate_names_raw": [],
+      "result_rows": 0,
+      "checksum_ok": 0,
+      "checksum_failed": 0,
+      "checksum_rules": {},
+      "skipped": {
+        "page_without_layout": 20
+      },
+      "page_notes": [
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    },
+    {
+      "file": "109_gudalur_sc_44218d1d.pdf",
+      "relative_path": "tamil_nadu/assembly/2021/109_gudalur_sc_44218d1d.pdf",
+      "state_code": "TN",
+      "ac_no": 109,
+      "ac_no_source": "filename",
+      "election": "assembly",
+      "year": 2021,
+      "pages": 10,
+      "pages_text_layer": 0,
+      "pages_ocr": 10,
+      "rotations_applied": [],
+      "engines": [],
+      "stations": 0,
+      "candidate_columns": 0,
+      "candidate_names_raw": [],
+      "result_rows": 0,
+      "checksum_ok": 0,
+      "checksum_failed": 0,
+      "checksum_rules": {},
+      "skipped": {
+        "page_without_layout": 10
+      },
+      "page_notes": [
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable",
+        "ocr_unavailable"
+      ],
+      "candidate_resolution": {
+        "attempted": false,
+        "reason": "no_candidate_list_supplied"
+      },
+      "source_id": "local-eci-scraper-form20"
+    }
+  ],
+  "failures": [],
+  "totals": {
+    "documents": 11,
+    "stations": 1679,
+    "result_rows": 24662,
+    "checksum_ok": 712,
+    "checksum_failed": 967,
+    "failures": 0
+  }
+}
