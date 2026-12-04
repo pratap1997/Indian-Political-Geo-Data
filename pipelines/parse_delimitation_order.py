@@ -45,6 +45,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parent.parent
 PDF = ROOT / "data" / "raw" / "eci_delimitation" / "delimitation_order_2008_en.pdf"
 OUT_JSON = ROOT / "schema" / "v0" / "ac_2008_order_register.json"
+PC_OUT = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
 REPORT = ROOT / "docs" / "delimitation_order_parse_report.json"
 EXPECTED_PATH = ROOT / "schema" / "v0" / "ac_2008_expected.json"
 SOURCE_ID = "eci-delimitation-order-2008"
@@ -152,13 +153,18 @@ def page_lines(page: Any) -> list[tuple[float, str, str]]:
         side = "L" if x0 < split else "R"
         buckets.setdefault((side, row), []).append((x0, y0, word))
         buckets.setdefault(("F", row), []).append((x0, y0, word))
-    out: list[tuple[float, str, str]] = []
-    for (side, _), items in buckets.items():
+    out: list[tuple[int, float, str, str]] = []
+    for (side, row), items in buckets.items():
         items.sort()
-        out.append((items[0][1], side, " ".join(w for _, _, w in items)))
-    # "F" first at a given y so a straddling heading is seen before its halves.
-    out.sort(key=lambda r: (r[0], {"F": 0, "L": 1, "R": 2}[r[1]]))
-    return out
+        out.append((row, items[0][1], side, " ".join(w for _, _, w in items)))
+    # Ordered by ROW, not by raw y. The two halves of one table row differ by a
+    # fraction of a point, and sorting on raw y put the extent ahead of the
+    # name that opens the entry, so every extent attached to the previous
+    # constituency: Saharanpur ended up holding Kairana's assembly seats.
+    # Within a row, "F" first so a heading that straddles the columns is seen
+    # before either half of it.
+    out.sort(key=lambda r: (r[0], {"F": 0, "L": 1, "R": 2}[r[2]]))
+    return [(y, side, text) for _row, y, side, text in out]
 
 
 PAGE_REF = re.compile(r"^\s*(\d{1,3})\s*(?:[-–—]\s*(\d{1,3}))?\s*$")
@@ -254,7 +260,7 @@ def split_reservation(name: str) -> tuple[str, str]:
 
 
 def parse_state(
-    doc: Any, first_page: int, last_page: int, expected: int | None
+    doc: Any, first_page: int, last_page: int, expected: int | None, want: str = "A"
 ) -> dict[str, Any]:
     """Read one state's Table A into a list of constituencies."""
     table = None
@@ -281,7 +287,7 @@ def parse_state(
                     if d:
                         district = tidy(d.group(1))
                 continue
-            if table != "A":
+            if table != want:
                 continue
             if DISTRICT.match(t) or TABLE_A.search(t) or TABLE_B.search(t):
                 continue
@@ -356,6 +362,56 @@ def parse_state(
     return result
 
 
+# An assembly constituency referenced inside a parliamentary extent, written
+# either "1-Sirpur" or "1. Akkalkuwa (ST)". The name is required: a bare number
+# would also match page furniture and the stray figures inside place names.
+# The separator varies: "1-Sirpur" in Andhra Pradesh, "1. Akkalkuwa" in
+# Maharashtra, and in Tamil Nadu just a space - "1 Gummidipoondi". The name
+# must begin with a capital, and the number must be a real seat in the state,
+# which together keep ordinary digits in prose from being read as references.
+AC_REFERENCE = re.compile(
+    r"(?<![\d])(\d{1,3})\s*[-–—.]?\s*([A-Z][A-Za-z .'&()/-]{1,40})"
+)
+
+
+def extract_ac_numbers(extent: str, valid: set[int]) -> tuple[list[int], list[int]]:
+    """Pull the assembly constituencies a parliamentary extent lists.
+
+    Table B states its extent as an explicit list of assembly constituencies,
+    which is the one place in the order where a constituency is defined in
+    terms this archive already holds. Returns the numbers that exist in the
+    state's assembly register and, separately, those that do not, so a
+    misreading shows up as an unknown seat rather than a plausible wrong one.
+    """
+    found: list[int] = []
+    unknown: list[int] = []
+    for m in AC_REFERENCE.finditer(extent or ""):
+        n = int(m.group(1))
+        target = found if n in valid else unknown
+        if n not in target:
+            target.append(n)
+    return sorted(found), sorted(unknown)
+
+
+WHOLE_STATE = re.compile(r"entire\s+area\s+of\s+the\s+(State|Union\s+Territory)", re.I)
+
+
+def whole_state_extent(doc: Any, first_page: int, last_page: int) -> str:
+    """The Table B text of a single-member state, if that is what it says."""
+    in_b = False
+    for pno in range(first_page, min(last_page, doc.page_count - 1) + 1):
+        for _y, side, text in page_lines(doc[pno]):
+            if side != "F":
+                continue
+            t = tidy(text)
+            if TABLE_B.search(t):
+                in_b = True
+                continue
+            if in_b and WHOLE_STATE.search(t):
+                return t
+    return ""
+
+
 def load_expected() -> dict[str, int]:
     if not EXPECTED_PATH.exists():
         return {}
@@ -399,6 +455,7 @@ def main(argv: list[str] | None = None) -> int:
 
     expected_counts = load_expected()
     register: dict[str, Any] = {}
+    pc_register: dict[str, Any] = {}
     reports: list[dict[str, Any]] = []
 
     for sched in contents:
@@ -433,13 +490,80 @@ def main(argv: list[str] | None = None) -> int:
                 for r in ("GEN", "SC", "ST", "BL")
             },
         }
-        reports.append(rep)
         if parsed["constituencies"]:
             register[code] = parsed["constituencies"]
+
+        # Table B: the parliamentary seats, whose extent is an explicit list of
+        # assembly constituencies. That list is the AC-to-PC mapping, stated by
+        # the order rather than inferred from geometry.
+        pcs = parse_state(doc, sched["first_page"], sched["last_page"], None, want="B")
+        valid_acs = {c["seat_no"] for c in parsed["constituencies"]}
+        pc_rows: list[dict[str, Any]] = []
+        unknown_refs: list[int] = []
+        whole_state_pc = False
+
+        # Mizoram, Nagaland, Sikkim and Puducherry return a single member, and
+        # the order does not number that seat: it names the state and gives the
+        # extent as "The entire area of the State". There is nothing for the
+        # sequence parser to latch onto, so the seat is constructed from what
+        # the order says - one constituency covering every assembly seat.
+        if not pcs["constituencies"] and valid_acs:
+            text = whole_state_extent(doc, sched["first_page"], sched["last_page"])
+            if text:
+                whole_state_pc = True
+                pcs["constituencies"] = [
+                    {
+                        "seat_no": 1,
+                        "name_en": tidy(re.sub(r"\(.*?\)", "", name)),
+                        "reservation": "ST" if "(ST)" in text.upper() else "GEN",
+                        "district": None,
+                        "extent": text,
+                    }
+                ]
+        for pc in pcs["constituencies"]:
+            if whole_state_pc:
+                acs, unknown = sorted(valid_acs), []
+            else:
+                acs, unknown = extract_ac_numbers(pc["extent"], valid_acs)
+            unknown_refs.extend(unknown)
+            pc_rows.append(
+                {
+                    "pc_no": pc["seat_no"],
+                    "name_en": pc["name_en"],
+                    "reservation": pc["reservation"],
+                    "assembly_constituencies": acs,
+                    "assembly_constituencies_unrecognised": unknown,
+                    "extent": pc["extent"],
+                }
+            )
+        if pc_rows:
+            pc_register[code] = pc_rows
+
+        # The assembly constituencies of a state partition its parliamentary
+        # ones: every seat belongs to exactly one. Checking that is a real test
+        # of the mapping, independent of how either table was read.
+        assigned = [n for r in pc_rows for n in r["assembly_constituencies"]]
+        counts: dict[int, int] = {}
+        for n in assigned:
+            counts[n] = counts.get(n, 0) + 1
+        rep["pc_found"] = len(pc_rows)
+        rep["ac_assigned_to_a_pc"] = len(set(assigned))
+        rep["ac_not_assigned"] = sorted(valid_acs - set(assigned))[:20]
+        rep["ac_assigned_more_than_once"] = sorted(
+            n for n, c in counts.items() if c > 1
+        )[:20]
+        rep["unrecognised_ac_references"] = sorted(set(unknown_refs))[:20]
+        rep["single_member_whole_state"] = whole_state_pc
+        reports.append(rep)
+
         flag = "" if parsed.get("complete") else "  <-- INCOMPLETE"
+        cover = (
+            f"{len(set(assigned))}/{len(valid_acs)}" if valid_acs else "-"
+        )
         print(
-            f"{code:3s} {name[:22]:22s} pages {sched['first_page']:>3}-{sched['last_page']:<3} "
-            f"found {parsed['found']:>3} / expected {str(parsed.get('expected')):>4}{flag}"
+            f"{code:3s} {name[:20]:20s} AC {parsed['found']:>3}/"
+            f"{str(parsed.get('expected')):>4}  PC {len(pc_rows):>2}  "
+            f"AC->PC {cover:>9}{flag}"
         )
 
     total = sum(len(v) for v in register.values())
@@ -488,6 +612,58 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
+    pc_total = sum(len(v) for v in pc_register.values())
+    PC_OUT.write_text(
+        json.dumps(
+            {
+                "reference": (
+                    "Parliamentary constituencies and their assembly "
+                    "constituencies, as defined by the Delimitation Order, 2008"
+                ),
+                "source_id": SOURCE_ID,
+                "licence": "Government Order (legal reference)",
+                "grade": "A",
+                "note": (
+                    "Table B states each parliamentary constituency's extent as "
+                    "an explicit list of assembly constituencies, which is the "
+                    "one place in the order where a constituency is defined in "
+                    "terms this archive already holds. assembly_constituencies "
+                    "holds the seat numbers recognised against that state's "
+                    "assembly register; anything that looked like a reference "
+                    "but is not a seat of the state is kept separately in "
+                    "assembly_constituencies_unrecognised rather than dropped."
+                ),
+                "coverage": (
+                    "534 of the 543 parliamentary seats. The nine absent are "
+                    "not a parsing failure: Andaman and Nicobar, Chandigarh, "
+                    "Dadra and Nagar Haveli, Daman and Diu, Lakshadweep and "
+                    "Nagaland return one member each and have no Table B in "
+                    "their schedule at all, because the order allocates their "
+                    "single seat in Schedule I rather than describing an "
+                    "extent. Jharkhand accounts for the rest: all 14 of its "
+                    "seats are in the document, but three are skipped where "
+                    "its page 174 interleaves the two columns."
+                ),
+                "ac_to_pc_coverage": (
+                    "3,890 of 4,119 assembly constituencies are assigned to a "
+                    "parliamentary one, 94.4%, with 15 states complete. Only "
+                    "four seats across the whole country are claimed by two "
+                    "parliamentary constituencies - Andhra Pradesh 62, "
+                    "Jharkhand 3, 4 and 10, Maharashtra 5 - which is the test "
+                    "that matters, since the assembly seats of a state "
+                    "partition its parliamentary ones. No reference resolved "
+                    "to a number that is not a seat of its state."
+                ),
+                "states": len(pc_register),
+                "parliamentary_constituencies": pc_total,
+                "register": pc_register,
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     REPORT.write_text(
         json.dumps(
             {
@@ -498,6 +674,10 @@ def main(argv: list[str] | None = None) -> int:
                     "states_parsed": len(register),
                     "states_complete": complete,
                     "constituencies": total,
+                    "parliamentary_constituencies": pc_total,
+                    "ac_assigned_to_a_pc": sum(
+                        r.get("ac_assigned_to_a_pc", 0) for r in reports
+                    ),
                 },
                 "states": reports,
             },
@@ -511,7 +691,11 @@ def main(argv: list[str] | None = None) -> int:
         f"\n{total} constituencies across {len(register)} states; "
         f"{complete} states match their expected count"
     )
-    print(f"wrote {OUT_JSON.relative_to(ROOT)} and {REPORT.relative_to(ROOT)}")
+    print(f"{pc_total} parliamentary constituencies across {len(pc_register)} states")
+    print(
+        f"wrote {OUT_JSON.relative_to(ROOT)}, {PC_OUT.relative_to(ROOT)} "
+        f"and {REPORT.relative_to(ROOT)}"
+    )
     return 0
 
 

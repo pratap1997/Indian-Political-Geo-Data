@@ -5,7 +5,9 @@
   "totals": {
     "states_parsed": 30,
     "states_complete": 29,
-    "constituencies": 4119
+    "constituencies": 4119,
+    "parliamentary_constituencies": 534,
+    "ac_assigned_to_a_pc": 3890
   },
   "states": [
     {
@@ -28,7 +30,17 @@
         "SC": 36,
         "ST": 16,
         "BL": 0
-      }
+      },
+      "pc_found": 42,
+      "ac_assigned_to_a_pc": 293,
+      "ac_not_assigned": [
+        162
+      ],
+      "ac_assigned_more_than_once": [
+        62
+      ],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "AR",
@@ -50,7 +62,18 @@
         "SC": 0,
         "ST": 59,
         "BL": 0
-      }
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 56,
+      "ac_not_assigned": [
+        1,
+        5,
+        34,
+        37
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "AS",
@@ -72,7 +95,16 @@
         "SC": 8,
         "ST": 16,
         "BL": 0
-      }
+      },
+      "pc_found": 14,
+      "ac_assigned_to_a_pc": 124,
+      "ac_not_assigned": [
+        48,
+        89
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "BR",
@@ -88,13 +120,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 243,
-      "with_extent": 241,
+      "with_extent": 242,
       "reservation": {
         "GEN": 204,
         "SC": 37,
         "ST": 2,
         "BL": 0
-      }
+      },
+      "pc_found": 40,
+      "ac_assigned_to_a_pc": 243,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "CT",
@@ -110,13 +148,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 90,
-      "with_extent": 89,
+      "with_extent": 90,
       "reservation": {
         "GEN": 60,
         "SC": 10,
         "ST": 20,
         "BL": 0
-      }
+      },
+      "pc_found": 11,
+      "ac_assigned_to_a_pc": 90,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "GA",
@@ -138,7 +182,13 @@
         "SC": 1,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 40,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "GJ",
@@ -160,7 +210,13 @@
         "SC": 13,
         "ST": 22,
         "BL": 0
-      }
+      },
+      "pc_found": 26,
+      "ac_assigned_to_a_pc": 182,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "HR",
@@ -176,13 +232,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 90,
-      "with_extent": 88,
+      "with_extent": 90,
       "reservation": {
         "GEN": 73,
         "SC": 17,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 10,
+      "ac_assigned_to_a_pc": 90,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "HP",
@@ -198,13 +260,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 68,
-      "with_extent": 67,
+      "with_extent": 68,
       "reservation": {
         "GEN": 48,
         "SC": 17,
         "ST": 3,
         "BL": 0
-      }
+      },
+      "pc_found": 4,
+      "ac_assigned_to_a_pc": 68,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "JK",
@@ -257,7 +325,13 @@
         "SC": 0,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 6,
+      "ac_assigned_to_a_pc": 0,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "JH",
@@ -279,7 +353,34 @@
         "SC": 8,
         "ST": 25,
         "BL": 0
-      }
+      },
+      "pc_found": 11,
+      "ac_assigned_to_a_pc": 65,
+      "ac_not_assigned": [
+        1,
+        7,
+        32,
+        36,
+        37,
+        43,
+        44,
+        48,
+        50,
+        51,
+        54,
+        57,
+        65,
+        66,
+        76,
+        78
+      ],
+      "ac_assigned_more_than_once": [
+        3,
+        4,
+        10
+      ],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "KA",
@@ -295,13 +396,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 224,
-      "with_extent": 221,
+      "with_extent": 224,
       "reservation": {
         "GEN": 182,
         "SC": 27,
         "ST": 15,
         "BL": 0
-      }
+      },
+      "pc_found": 28,
+      "ac_assigned_to_a_pc": 224,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "KL",
@@ -323,7 +430,15 @@
         "SC": 9,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 20,
+      "ac_assigned_to_a_pc": 139,
+      "ac_not_assigned": [
+        95
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "MP",
@@ -339,13 +454,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 230,
-      "with_extent": 219,
+      "with_extent": 228,
       "reservation": {
         "GEN": 156,
         "SC": 32,
         "ST": 42,
         "BL": 0
-      }
+      },
+      "pc_found": 29,
+      "ac_assigned_to_a_pc": 230,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "MH",
@@ -361,13 +482,26 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 288,
-      "with_extent": 287,
+      "with_extent": 288,
       "reservation": {
         "GEN": 238,
         "SC": 28,
         "ST": 22,
         "BL": 0
-      }
+      },
+      "pc_found": 48,
+      "ac_assigned_to_a_pc": 284,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        25
+      ],
+      "ac_assigned_more_than_once": [
+        5
+      ],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "MN",
@@ -389,7 +523,15 @@
         "SC": 1,
         "ST": 19,
         "BL": 0
-      }
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 59,
+      "ac_not_assigned": [
+        41
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "ML",
@@ -411,7 +553,13 @@
         "SC": 0,
         "ST": 17,
         "BL": 0
-      }
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 60,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "MZ",
@@ -433,7 +581,13 @@
         "SC": 0,
         "ST": 29,
         "BL": 0
-      }
+      },
+      "pc_found": 1,
+      "ac_assigned_to_a_pc": 40,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": true
     },
     {
       "state_code": "NL",
@@ -455,7 +609,34 @@
         "SC": 0,
         "ST": 53,
         "BL": 0
-      }
+      },
+      "pc_found": 0,
+      "ac_assigned_to_a_pc": 0,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "OR",
@@ -471,13 +652,22 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 147,
-      "with_extent": 145,
+      "with_extent": 147,
       "reservation": {
         "GEN": 127,
         "SC": 12,
         "ST": 8,
         "BL": 0
-      }
+      },
+      "pc_found": 21,
+      "ac_assigned_to_a_pc": 145,
+      "ac_not_assigned": [
+        142,
+        147
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "PB",
@@ -499,7 +689,34 @@
         "SC": 34,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 13,
+      "ac_assigned_to_a_pc": 91,
+      "ac_not_assigned": [
+        1,
+        8,
+        11,
+        14,
+        16,
+        19,
+        24,
+        30,
+        34,
+        39,
+        43,
+        45,
+        48,
+        54,
+        57,
+        60,
+        63,
+        66,
+        71,
+        74
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "RJ",
@@ -521,7 +738,13 @@
         "SC": 34,
         "ST": 25,
         "BL": 0
-      }
+      },
+      "pc_found": 25,
+      "ac_assigned_to_a_pc": 200,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "SK",
@@ -545,7 +768,13 @@
         "SC": 1,
         "ST": 0,
         "BL": 12
-      }
+      },
+      "pc_found": 1,
+      "ac_assigned_to_a_pc": 31,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": true
     },
     {
       "state_code": "TN",
@@ -561,13 +790,23 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 234,
-      "with_extent": 233,
+      "with_extent": 234,
       "reservation": {
         "GEN": 205,
         "SC": 27,
         "ST": 2,
         "BL": 0
-      }
+      },
+      "pc_found": 39,
+      "ac_assigned_to_a_pc": 231,
+      "ac_not_assigned": [
+        1,
+        2,
+        4
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "TR",
@@ -589,7 +828,23 @@
         "SC": 5,
         "ST": 11,
         "BL": 0
-      }
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 51,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        4,
+        22,
+        25,
+        34,
+        56,
+        58
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "UP",
@@ -605,13 +860,19 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 403,
-      "with_extent": 402,
+      "with_extent": 400,
       "reservation": {
         "GEN": 324,
         "SC": 79,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 80,
+      "ac_assigned_to_a_pc": 403,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "UK",
@@ -633,7 +894,25 @@
         "SC": 7,
         "ST": 1,
         "BL": 0
-      }
+      },
+      "pc_found": 5,
+      "ac_assigned_to_a_pc": 59,
+      "ac_not_assigned": [
+        1,
+        4,
+        8,
+        12,
+        18,
+        30,
+        37,
+        42,
+        46,
+        56,
+        60
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "WB",
@@ -649,13 +928,22 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 294,
-      "with_extent": 286,
+      "with_extent": 294,
       "reservation": {
         "GEN": 262,
         "SC": 29,
         "ST": 3,
         "BL": 0
-      }
+      },
+      "pc_found": 42,
+      "ac_assigned_to_a_pc": 292,
+      "ac_not_assigned": [
+        133,
+        224
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "DL",
@@ -677,7 +965,13 @@
         "SC": 12,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 7,
+      "ac_assigned_to_a_pc": 70,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     },
     {
       "state_code": "PY",
@@ -699,7 +993,13 @@
         "SC": 5,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 1,
+      "ac_assigned_to_a_pc": 30,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": true
     },
     {
       "state_code": "JK",
@@ -715,13 +1015,40 @@
       "missing_seat_numbers": null,
       "seat_numbers_skipped": [],
       "with_district": 87,
-      "with_extent": 86,
+      "with_extent": 87,
       "reservation": {
         "GEN": 80,
         "SC": 7,
         "ST": 0,
         "BL": 0
-      }
+      },
+      "pc_found": 0,
+      "ac_assigned_to_a_pc": 0,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
     }
   ]
 }

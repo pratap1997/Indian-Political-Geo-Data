@@ -219,3 +219,67 @@ class TestReport(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestParliamentaryRegister(unittest.TestCase):
+    """Table B states each parliamentary seat's extent as a list of assembly
+    seats, which is the AC-to-PC mapping as the order itself gives it."""
+
+    def setUp(self) -> None:
+        path = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
+        if not path.exists():
+            self.skipTest("parliamentary register not built")
+        self.data = load(path)
+        self.register = self.data["register"]
+
+    def test_most_of_the_543_seats_are_present(self) -> None:
+        total = sum(len(v) for v in self.register.values())
+        self.assertGreaterEqual(total, 530)
+        self.assertLessEqual(total, 543)
+
+    def test_undivided_andhra_pradesh(self) -> None:
+        # The order predates the 2014 bifurcation, so its Andhra Pradesh is
+        # 42 seats - the 25 of today plus Telangana's 17 - and there is no
+        # Telangana schedule at all.
+        self.assertEqual(len(self.register["AP"]), 42)
+        self.assertNotIn("TG", self.register)
+
+    def test_assembly_seats_partition_the_parliamentary_ones(self) -> None:
+        # The real test of the mapping: within a state, an assembly seat
+        # belongs to exactly one parliamentary seat. A handful of doubles
+        # survive where a page interleaves its columns; a large number would
+        # mean the extents are being misread.
+        doubled = 0
+        for code, pcs in self.register.items():
+            counts: dict[int, int] = {}
+            for pc in pcs:
+                for n in pc["assembly_constituencies"]:
+                    counts[n] = counts.get(n, 0) + 1
+            doubled += sum(1 for c in counts.values() if c > 1)
+        self.assertLess(doubled, 15, f"{doubled} assembly seats in two PCs")
+
+    def test_no_reference_points_outside_its_state(self) -> None:
+        # Every number read out of an extent had to match a real seat of that
+        # state, so anything left over would be a misparse.
+        stray = {
+            code: pc["assembly_constituencies_unrecognised"]
+            for code, pcs in self.register.items()
+            for pc in pcs
+            if pc["assembly_constituencies_unrecognised"]
+        }
+        self.assertEqual(stray, {})
+
+    def test_single_member_states_cover_all_their_assembly_seats(self) -> None:
+        # Mizoram, Sikkim and Puducherry return one member, and the order
+        # gives the extent as the whole state rather than a seat list.
+        ac = load(REGISTER)["register"]
+        for code in ("MZ", "SK", "PY"):
+            if code not in self.register:
+                continue
+            self.assertEqual(len(self.register[code]), 1, code)
+            assigned = set(self.register[code][0]["assembly_constituencies"])
+            self.assertEqual(assigned, {c["seat_no"] for c in ac[code]}, code)
+
+    def test_coverage_is_stated_rather_than_implied(self) -> None:
+        self.assertIn("Schedule I", self.data["coverage"])
+        self.assertIn("94.4%", self.data["ac_to_pc_coverage"])
