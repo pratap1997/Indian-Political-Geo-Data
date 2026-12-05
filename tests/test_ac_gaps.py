@@ -127,3 +127,44 @@ class TestGapAnnotations(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWardExtents(unittest.TestCase):
+    """The order defines each absent seat by municipal ward, and those lists
+    are the specification for rebuilding it once 2008-era wards are found."""
+
+    def gaps(self):
+        return GAPS["gaps"]
+
+    def test_every_absent_seat_has_its_wards(self) -> None:
+        for gap in self.gaps():
+            for seat in gap["seats"]:
+                self.assertIn(str(seat), gap["municipal_wards"], f"{gap['state_code']} {seat}")
+                self.assertTrue(gap["legal_extent"][str(seat)].strip())
+
+    def test_ward_lists_do_not_overlap_within_a_city(self) -> None:
+        # A ward belongs to one constituency. An overlap would mean the lists
+        # were misread - which is how a stray list marker was caught being
+        # read as ward 1 of Asarwa.
+        for gap in self.gaps():
+            seen: dict[int, str] = {}
+            for seat, wards in gap["municipal_wards"].items():
+                for w in wards:
+                    self.assertNotIn(w, seen, f"{gap['state_code']} ward {w} in {seen.get(w)} and {seat}")
+                    seen[w] = seat
+
+    def test_ward_numbers_are_plausible(self) -> None:
+        for gap in self.gaps():
+            for wards in gap["municipal_wards"].values():
+                for w in wards:
+                    self.assertGreater(w, 0)
+                    self.assertLessEqual(w, 200)
+
+    def test_the_failed_reconstruction_is_recorded_with_its_evidence(self) -> None:
+        # A negative result is only useful if it says what was tried and what
+        # would change the answer.
+        r = GAPS["reconstruction_attempt"]
+        self.assertIn("not_possible", r["verdict"])
+        self.assertIn("Naranpura", r["why_it_fails"])
+        self.assertTrue(r["what_would_unblock_it"].strip())
+        self.assertGreaterEqual(len(r["ward_layers_checked"]), 3)

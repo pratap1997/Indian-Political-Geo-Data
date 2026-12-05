@@ -79,7 +79,87 @@
         "55": "6 Gandhinagar",
         "56": "8 Ahmedabad West"
       },
-      "district_official": "AHMEDABAD"
+      "district_official": "AHMEDABAD",
+      "legal_extent": {
+        "45": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 11, 12, 13, 14.",
+        "46": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 31, 34, 35.",
+        "47": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 23, 24, 27, Ahmedabad Cantonment (CB).",
+        "48": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 22, 25, 26 and Asarva (OG) Ward No. – 44.",
+        "49": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 21, 28, 29.",
+        "50": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 32, 33, 41.",
+        "51": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 2, 3, 4, 16.",
+        "52": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 1, 5, 6, 39.",
+        "53": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 36, 37, 43.",
+        "54": "Ahmedabad City Taluka (Part) Villages - Piplaj, Shahwadi , Saijpur - Gopalpur Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 30, 38, 40.",
+        "55": "1. Ahmedabad City Taluka (Part) Villages - Kali (M), Ranip (M), Chandlodiya (M). 2. Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. – 15.",
+        "56": "Ahmedabad City Taluka (Part) - Ahmedabad Municipal Corporation (Part) Ward No. - 17, 18, 19, 20. 1."
+      },
+      "municipal_wards": {
+        "45": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "46": [
+          31,
+          34,
+          35
+        ],
+        "47": [
+          23,
+          24,
+          27
+        ],
+        "48": [
+          22,
+          25,
+          26,
+          44
+        ],
+        "49": [
+          21,
+          28,
+          29
+        ],
+        "50": [
+          32,
+          33,
+          41
+        ],
+        "51": [
+          2,
+          3,
+          4,
+          16
+        ],
+        "52": [
+          1,
+          5,
+          6,
+          39
+        ],
+        "53": [
+          36,
+          37,
+          43
+        ],
+        "54": [
+          30,
+          38,
+          40
+        ],
+        "55": [
+          15
+        ],
+        "56": [
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "extent_source": "eci-delimitation-order-2008"
     },
     {
       "state_code": "GJ",
@@ -137,7 +217,92 @@
         "164": "Udhna"
       },
       "district_official": "SURAT",
-      "name_variants_note": "Wikipedia spelled this seat 'Udhana'. The order spells it 'Udhna', and the order governs; the variant is kept so the earlier spelling is still findable."
+      "name_variants_note": "Wikipedia spelled this seat 'Udhana'. The order spells it 'Udhna', and the order governs; the variant is kept so the earlier spelling is still findable.",
+      "legal_extent": {
+        "160": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 4, 6, 7, 29, 31, 32.",
+        "161": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 28, 43, 44, 45.",
+        "162": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 36, 46, 47, 48.",
+        "163": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 35, 49, 50, 51, 52.",
+        "164": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 53, 54, 55, 56, 66.",
+        "165": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 13, 33, 34, 37, 57, 58, 59, 60, 61 ,62.",
+        "166": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No. - 38, 39, 40, 41, 42.",
+        "167": "Surat City Taluka (Part) - Surat Municipal Corporation (Part) Ward No.-14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 63, 64, 65."
+      },
+      "municipal_wards": {
+        "160": [
+          4,
+          6,
+          7,
+          29,
+          31,
+          32
+        ],
+        "161": [
+          28,
+          43,
+          44,
+          45
+        ],
+        "162": [
+          36,
+          46,
+          47,
+          48
+        ],
+        "163": [
+          35,
+          49,
+          50,
+          51,
+          52
+        ],
+        "164": [
+          53,
+          54,
+          55,
+          56,
+          66
+        ],
+        "165": [
+          13,
+          33,
+          34,
+          37,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62
+        ],
+        "166": [
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "167": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          63,
+          64,
+          65
+        ]
+      },
+      "extent_source": "eci-delimitation-order-2008"
     },
     {
       "state_code": "MP",
@@ -182,10 +347,94 @@
         "207": "26 Indore",
         "208": "26 Indore"
       },
-      "district_official": "INDORE"
+      "district_official": "INDORE",
+      "legal_extent": {
+        "205": "Ward Nos.7 to 8, 10 to 16 and 32 to 33 of Indore (M Corp+OG) of Indore Tehsil.",
+        "206": "Ward No.18, 26 to 30, 41 to 45 and 57 to 61 of Indore (M Corp+OG) of Indore Tehsil.",
+        "207": "Ward Nos.22 to 23, 46 to 56 and 66 of Indore (M Corp+OG) of Indore Tehsil.",
+        "208": "Ward No.9, 31, 34 to 40 and 62 to 65 of Indore (M Corp+OG) of Indore Tehsil."
+      },
+      "municipal_wards": {
+        "205": [
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          32,
+          33
+        ],
+        "206": [
+          18,
+          26,
+          27,
+          28,
+          29,
+          30,
+          41,
+          42,
+          43,
+          44,
+          45,
+          57,
+          58,
+          59,
+          60,
+          61
+        ],
+        "207": [
+          22,
+          23,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          66
+        ],
+        "208": [
+          9,
+          31,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          62,
+          63,
+          64,
+          65
+        ]
+      },
+      "extent_source": "eci-delimitation-order-2008"
     }
   ],
   "attributes_source": "local-eci-scraper-pc-ac",
   "attributes_note": "Reservation and PC assignment per seat were cross-checked on 2026-12-03 against a local ECI-scraper table (data/wikipedia_pc_ac/pc_to_ac_mapping.csv, 4056 rows), which is itself Wikipedia-derived and carries a wiki_url per row. It is the current edition, not the 2008 one (Andhra Pradesh 175 + Telangana 112, J&K 90), but Gujarat, Madhya Pradesh and Sikkim were not redelimited after 2008, so their rows apply to this edition. Still share-alike and still not authoritative: the ECI order supersedes it.",
-  "previous_names_source": "wikipedia-ac-lists"
+  "previous_names_source": "wikipedia-ac-lists",
+  "reconstruction_attempt": {
+    "attempted_on": "2026-12-05",
+    "verdict": "not_possible_with_any_ward_geometry_available",
+    "what_the_order_gives": "Each of the 24 absent seats is defined by an explicit list of municipal ward numbers - 150 ward references in all, almost perfectly disjoint - now recorded per seat in municipal_wards, with the verbatim clause in legal_extent. Gujarat seat 55 Sabarmati additionally names three villages (Kali, Ranip, Chandlodiya) which this archive does hold.",
+    "why_it_fails": "Reconstruction needs the ward boundaries AS THEY STOOD IN 2008, and every ward layer found is the current scheme. Surat is impossible on its face: the order cites wards up to 66 and the available layer has 30. Indore's layer has 85 wards against a maximum reference of 66, the corporation having expanded since. Ahmedabad looked plausible at 48 wards against a maximum of 44, so it was tested rather than assumed: of five seats whose name should appear among its own wards, zero did. The layer puts Naranpura at ward 9 where the order's Naranpura seat is wards 11-14, and Naroda at ward 12 where the order's Naroda seat is wards 23, 24 and 27. The wards the order numbers 23, 24 and 27 are today named Thakkarbapa Nagar, Nikol and Saraspur - themselves names of other 2008 constituencies. The numbering is wholly different.",
+    "what_would_unblock_it": "Ahmedabad, Surat and Indore municipal ward boundaries as they stood at the 2008 order, from the corporations or the state election commission. With those, the lists in municipal_wards are a complete specification: dissolve the named wards and the seat follows, with no estimation.",
+    "ward_references": 149,
+    "ward_layers_checked": [
+      "urbanmorph/geodata bharatlas wards_ahmedabad (48 wards, OpenCity)",
+      "urbanmorph/geodata bharatlas wards_surat (30 wards, datta07)",
+      "urbanmorph/geodata bharatlas wards_indore (85 wards, OpenCity)"
+    ]
+  }
 }
