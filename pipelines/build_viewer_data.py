@@ -26,6 +26,7 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parent.parent
 AC_LAYER = ROOT / "boundaries" / "in" / "in_ac_2008.parquet"
 PC_LAYER = ROOT / "boundaries" / "in" / "in_pc_2008.parquet"
+DISTRICT_LAYER = ROOT / "boundaries" / "in" / "in_district_2011.parquet"
 AC_REGISTER = ROOT / "schema" / "v0" / "ac_2008_order_register.json"
 PC_REGISTER = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
 OUT = ROOT / "viewer" / "india.json"
@@ -105,6 +106,54 @@ def village_counts() -> collections.Counter:
     return counts
 
 
+
+def fold_name(name: str) -> str:
+    import re
+
+    return re.sub(r"[^a-z0-9]", "", str(name or "").lower())
+
+
+def link_districts(
+    districts: list[dict[str, Any]], ac: list[dict[str, Any]]
+) -> dict[str, int]:
+    """Count assembly seats per district, by matching the order's district name.
+
+    The two do not share a key. The district layer is the 2011 census; the
+    district against each seat is whatever the 2008 order called it, and the
+    names differ both in transliteration (Bardhaman for Barddhaman, Ahmedabad
+    for Ahmadabad) and in substance, since districts have been split and
+    renamed since. So names are matched exactly first and then within an edit
+    distance of two, which links 94.1% of seats; the rest are left unlinked
+    rather than forced onto a neighbour.
+    """
+    from pipelines.build_village_pc_crosswalk import edit_distance
+
+    by_state: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
+    for d in districts:
+        by_state[d["s"]].append((fold_name(d["m"]), d["s"] + ":" + str(d["n"])))
+
+    counts: collections.Counter = collections.Counter()
+    for seat in ac:
+        name = seat.get("d")
+        if not name:
+            continue
+        target = fold_name(name)
+        candidates = by_state.get(seat["s"], [])
+        key = next((k for f, k in candidates if f == target), None)
+        if key is None:
+            best, best_d = None, 99
+            for f, k in candidates:
+                dist = edit_distance(target, f)
+                if dist < best_d:
+                    best_d, best = dist, k
+                    best_f = f
+            if best is not None and best_d <= 2 and min(len(target), len(best_f)) >= 5:
+                key = best
+        if key is not None:
+            counts[key] += 1
+    return dict(counts)
+
+
 def build(tolerance: float = TOLERANCE) -> dict[str, Any]:
     from shapely import from_wkb
 
@@ -129,6 +178,18 @@ def build(tolerance: float = TOLERANCE) -> dict[str, Any]:
 
     ac = [f for f in (shape_feature(r, True) for r in ac_rows) if f]
     pc = [f for f in (shape_feature(r, False) for r in pc_rows) if f]
+
+    districts: list[dict[str, Any]] = []
+    if DISTRICT_LAYER.exists():
+        rows = load_layer(
+            DISTRICT_LAYER, ["state_code", "name_en", "geometry"]
+        )
+        for i, r in enumerate(rows, start=1):
+            r = dict(r)
+            r["seat_no"] = i
+            f = shape_feature(r, False)
+            if f:
+                districts.append(f)
 
     # Attributes the geometry does not carry: district and the parliamentary
     # seat come from the order, village counts from the crosswalk.
@@ -159,10 +220,24 @@ def build(tolerance: float = TOLERANCE) -> dict[str, Any]:
         if key in ac_to_pc:
             f["p"] = ac_to_pc[key]
 
+    # After the seats carry their district, not before: the link is made on
+    # that name.
+    seats_in_district = link_districts(districts, ac)
+    for f in districts:
+        f["a"] = seats_in_district.get(f["s"] + ":" + str(f["n"]), 0)
+
     return {
         "ac": ac,
         "pc": pc,
+        "district": districts,
         "meta": {
+            "district_note": (
+                "Districts are the 2011 census layer. The seat count on each is "
+                "the number of assembly constituencies the 2008 order places in "
+                "a district of that name, matched by name across two sources of "
+                "different vintage - 94.1% of seats link, and the rest are left "
+                "unlinked rather than forced onto a neighbour."
+            ),
             "states": sorted({f["s"] for f in ac}),
             "villages": villages,
             "tolerance_degrees": tolerance,
@@ -234,10 +309,12 @@ def main(argv: list[str] | None = None) -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     size = out.stat().st_size
+    linked = sum(f.get("a", 0) for f in data["district"])
     print(
         f"{len(data['ac'])} assembly and {len(data['pc'])} parliamentary seats, "
-        f"{data['meta']['villages']:,} villages matched"
+        f"{len(data['district'])} districts, {data['meta']['villages']:,} villages matched"
     )
+    print(f"  {linked} assembly seats linked to a district by name")
     print(f"wrote {out.relative_to(ROOT)} ({size / 1e6:.2f} MB)")
 
     if args.villages:

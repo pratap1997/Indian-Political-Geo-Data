@@ -120,6 +120,7 @@
     <div class="seg" role="group" aria-label="Which constituencies to draw">
       <button type="button" id="mAc" aria-pressed="true">Assembly</button>
       <button type="button" id="mPc" aria-pressed="false">Parliamentary</button>
+      <button type="button" id="mDt" aria-pressed="false">District</button>
     </div>
     <button type="button" id="mVill" class="villtoggle" aria-pressed="false" disabled>Villages</button>
     <div class="legend" id="legend"></div>
@@ -156,7 +157,8 @@
       listEl = document.getElementById("list"), stateSel = document.getElementById("state"),
       countsEl = document.getElementById("counts"), legendEl = document.getElementById("legend"),
       regTitle = document.getElementById("regTitle"), regHint = document.getElementById("regHint"),
-      bAc = document.getElementById("mAc"), bPc = document.getElementById("mPc");
+      bAc = document.getElementById("mAc"), bPc = document.getElementById("mPc"),
+      bDt = document.getElementById("mDt");
   var DATA = null, mode = "ac", state = "ALL", selected = null;
   var bVill = document.getElementById("mVill");
   var villages = null, villagesFor = null, showVillages = false, villageIndex = null;
@@ -220,7 +222,8 @@
           d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
         d += "Z";
       });
-      var fill = mode === "ac" ? (RES_COLOR[f.r] || "var(--gen)") : "var(--gen)";
+      var fill = mode === "ac" ? (RES_COLOR[f.r] || "var(--gen)")
+               : mode === "district" ? "var(--st)" : "var(--gen)";
       // With villages beneath, the constituencies become outlines so both read.
       var op = showVillages && villagesFor === state ? "0.10" : "0.62";
       parts.push('<path class="unit" d="' + d + '" fill="' + fill +
@@ -244,6 +247,7 @@
     // seat, so the twenty-odd assembly seats inside one of them read as a
     // single constituency rather than a patchwork.
     var unit = mode === "pc" ? acToPc[state + ":" + v.a] : v.a;
+    if (mode === "district") unit = v.a;
     if (unit == null) return "var(--ink-soft)";
     return VILL_TINTS[unit % VILL_TINTS.length];
   }
@@ -288,15 +292,24 @@
 
   function renderList() {
     var feats = featuresFor().slice().sort(function (a, b) {
-      return a.s === b.s ? a.n - b.n : (a.s < b.s ? -1 : 1);
+      if (a.s !== b.s) return a.s < b.s ? -1 : 1;
+      return mode === "district" ? (a.m < b.m ? -1 : a.m > b.m ? 1 : 0) : a.n - b.n;
     });
-    regTitle.textContent = mode === "ac" ? "Assembly constituencies" : "Parliamentary constituencies";
+    regTitle.textContent = mode === "ac" ? "Assembly constituencies"
+      : mode === "pc" ? "Parliamentary constituencies" : "Districts";
     regHint.textContent = mode === "ac"
       ? "Village counts show coverage, not size: none means urban or unmapped."
-      : "Which assembly seats compose each is the order's own; counts are coverage.";
+      : mode === "pc"
+        ? "Which assembly seats compose each is the order's own; counts are coverage."
+        : "Census 2011 districts. Seat counts are matched by name to the 2008 order.";
     var html = feats.map(function (f) {
       var sub, right;
-      if (mode === "ac") {
+      if (mode === "district") {
+        // The seat count is a name match across two sources of different
+        // vintage, so a district with none says so rather than showing zero.
+        sub = f.a ? "assembly seats in the 2008 order" : "no seat of that name in the order";
+        right = f.a ? f.a + " seats" : '<span class="none">unlinked</span>';
+      } else if (mode === "ac") {
         sub = f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded";
         // Zero is a finding, not a blank: it means the seat is urban, or its
         // geometry is one of the 24 the boundary layer is missing.
@@ -313,7 +326,7 @@
           (vv ? '<br><span class="sub2">' + vv.toLocaleString("en-IN") + " villages</span>" : "");
       }
       return '<button class="row" type="button" data-k="' + keyOf(f) + '" aria-pressed="false">' +
-        '<span class="no">' + esc(f.s) + " " + f.n + "</span>" +
+        '<span class="no">' + esc(f.s) + (mode === "district" ? "" : " " + f.n) + "</span>" +
         '<span class="nm">' + esc(f.m) + "<small>" + sub + "</small></span>" +
         '<span class="ct">' + right + "</span></button>";
     }).join("");
@@ -350,6 +363,10 @@
         (f.d ? esc(String(f.d).toLowerCase()) + " district &middot; " : "") +
         (f.v ? f.v.toLocaleString("en-IN") + " villages"
              : "no villages mapped — urban, or geometry missing") + "</span>";
+    } else if (mode === "district") {
+      readout.innerHTML = "<b>" + esc(f.s) + " " + esc(f.m) + "</b><span>" +
+        (f.a ? f.a + " assembly seats in the 2008 order, matched by name"
+             : "no district of this name in the 2008 order") + "</span>";
     } else {
       var acs = acsOf(f);
       readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
@@ -377,6 +394,7 @@
     mode = m; selected = null;
     bAc.setAttribute("aria-pressed", String(m === "ac"));
     bPc.setAttribute("aria-pressed", String(m === "pc"));
+    bDt.setAttribute("aria-pressed", String(m === "district"));
     legendEl.innerHTML = m === "ac"
       ? '<span><i style="background:var(--gen)"></i>General</span>' +
         '<span><i style="background:var(--sc)"></i>SC</span>' +
@@ -387,6 +405,7 @@
   }
   bAc.addEventListener("click", function () { setMode("ac"); });
   bPc.addEventListener("click", function () { setMode("pc"); });
+  bDt.addEventListener("click", function () { setMode("district"); });
   stateSel.addEventListener("change", function () {
     state = stateSel.value; selected = null;
     if (villagesFor !== state) { showVillages = false; bVill.setAttribute("aria-pressed", "false"); }
