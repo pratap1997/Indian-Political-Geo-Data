@@ -826,8 +826,8 @@ SHORT_TOKEN = re.compile(
     r"\s*[.,;:\]\)]?$")
 
 
-def _count_columns(words: list[Any], width: float,
-                   needed: int) -> list[float] | None:
+def _count_columns(words: list[Any], width: float, needed: int,
+                   band: float | None = None) -> list[float] | None:
     """Boundaries separating the right-hand count columns, from their content.
 
     Found by what they hold rather than by the gaps around them, for the same
@@ -840,9 +840,17 @@ def _count_columns(words: list[Any], width: float,
     The count columns, by contrast, are the only columns on the page whose
     whole vocabulary is known: a digit or two, or Nil, or a dash. Clustering
     those tokens in the right half of the measure finds the columns directly.
+
+    `band` is how far across the page the search starts, as a share of the
+    width, and it has to be given for a page set narrower than the 1953-55
+    volume's. Those are wide double-page scans where half the measure is extent
+    and the counts have the rest; the 1951 gazette pages are 441 points across
+    with all three count columns inside the rightmost sixty, so a search from
+    the halfway mark there clusters extent prose instead and puts the
+    boundaries in mid-sentence.
     """
     xs = sorted(word[0] for word in words
-                if word[0] > width * COUNT_BAND
+                if word[0] > width * (COUNT_BAND if band is None else band)
                 and SHORT_TOKEN.match(word[4].strip()))
     clusters: list[list[float]] = []
     for x in xs:

@@ -1388,10 +1388,10 @@ sources:
     licence: Government Order (legal reference)
     licence_category: public_domain
     redistributable: true
-    layers: []
+    layers: ['ac', 'pc']
     edition: '1951'
     expected_grade: D
-    status: inventoried
+    status: verified
     notes: >-
       The Presidential orders made under sections 6 and 9 of the Representation
       of the People Act, 1950, which delimited the constituencies for India's
@@ -1455,6 +1455,124 @@ sources:
       4 - 1 1 -". Positional extraction is mandatory, and the six-column
       machinery in pipelines/delimitation_common.py is there for it.
 
+
+      ATTEMPTED AND REFUSED, 2026-12-05, and two things said above are wrong.
+      pipelines/parse_dpaco_1951.py now surveys this volume; the measurements
+      are in docs/dpaco_1951_parse_report.json and the registers
+      schema/v0/ac_1951_order_register.json and pc_1951_order_register.json
+      publish nothing.
+
+      THE FIRST CORRECTION: THIS VOLUME HOLDS TWENTY-FIVE STATES, not sixteen.
+      The sixteen were the ones whose orders cover both houses - the nine Part
+      A and seven Part B states, delimited under sections 6 and 9 of the
+      Representation of the People Act, 1950 and given one order with a
+      lettered Table A and Table B. The other nine are Part C states, and
+      they come in two kinds, which is the second thing a search for "TABLE B"
+      cannot see.
+
+      Six of them - Ajmer, Bhopal, Coorg, Delhi, Himachal Pradesh and Vindhya
+      Pradesh - were delimited under section 4(2) of the Government of Part C
+      States Act, 1951 and given an ASSEMBLY ORDER ALONE. Having one table
+      they do not letter it: they head it plain "TABLE", sometimes "TABLE 1",
+      with no house named anywhere near it, so the column headings "Name of
+      Constituency" and "Extent of Constituency" are what find it. Their
+      having no Table A is constitutional history and not a gap in the scan.
+
+      The other three - Kutch, Manipur and Tripura - had no Legislative
+      Assembly at all, and what they were given is a DELIMITATION OF COUNCIL
+      OF STATES CONSTITUENCIES ORDER under section 27C of the Representation
+      of the People Act, 1950: the upper house of Parliament, neither the
+      House of the People nor any Legislative Assembly. Those orders have
+      neither a Table A nor a Table B to find. Bilaspur, the fourth state
+      without an assembly, has no order in this volume at all. So the volume
+      is the whole Union as it stood before the States Reorganisation Act,
+      1956, under four different delimiting powers - sections 6 and 9 and
+      section 27C of the 1950 Act, section 4(2) of the Part C States Act, and
+      section 11 for the Legislative Council orders at the end.
+
+      THE SECOND CORRECTION: THE REFEREE WAS NOT THE BLOCKER. The note above
+      says acquiring the Act's original schedules "is the work that would
+      unblock this edition". A referee has since been obtained - not those
+      schedules, which do not appear to survive in public, but the Election
+      Commission's own seat figures for the first general election, in
+      schema/v0/first_general_election_seats_1951.json - and this edition is
+      still blocked. What the referee did was identify the real blocker, which
+      is the scan, and that is worth more than the guess it replaced.
+
+      WHAT THE REFEREE SHOWS. Every state's total seats are known
+      independently, so the seats read off the tables can be checked, and only
+      one table range in the volume yields its own total. The misses go both
+      ways: Uttar Pradesh's assembly tables give 199 of its 430 seats, West
+      Bengal 81 of 238, Punjab 59 of 126, Bombay 167 of 315, while Madras
+      gives 362 against 375 and Orissa 167 against 140.
+
+      THE ONE THAT CLOSES IS WORTH MORE THAN THE REST, because it shows what
+      is wrong. Ajmer's assembly table reads 30 seats against the 30 Ajmer is
+      known to have had - exactly right - and it is three pages on which the
+      scan kept column 3 on all three. Where the column survives, the
+      arithmetic closes. So the method is sound and the scan is the defect,
+      which is the whole finding here. Ajmer is still withheld, because 67
+      rows carry name-column text against 30 seats and there is no way to cut
+      three pages into thirty constituencies: the gate asks both that the
+      seats add up and that the entries be separable, and a total is not a
+      register.
+
+      The shortfalls are the OCR losing the column. Column 3 holds the total
+      number of seats, and for a single-member constituency that is the single
+      character "1", a thin stroke in the rightmost sixty points of a
+      441-point page. Page 260, in the middle of the Uttar Pradesh assembly
+      order, carries seven constituencies whose extents run out to x=318 and
+      then nothing - no column 3, no column 4, no column 5, on a page 434
+      points wide.
+
+      How much of the column survives matters more than how many pages keep
+      some of it, and the two readings differ. Just over half the table pages
+      (260 of 489) carry at least one count token, so the column is not
+      usually absent outright; but only about three fifths of the seats come
+      through - 2,254 against the 3,657 the checkable tables are known to
+      hold - and the median table reads 58 per cent of its own seats. A column
+      present but missing two rows in five is no more usable than an absent
+      one, because nothing says which rows lost theirs. This is a property of
+      the printing and the filming rather than of one bad copy: counted across
+      the whole volume the same way, the 613-page scan has 157 pages carrying
+      count tokens and the superseded 468-page one has 173, so acquiring
+      another copy of the same compilation will not help.
+
+      The excesses are extent prose reaching into the count band. These
+      extents cite numbered appendix items and numbered thana circles - "such
+      of the patwari circles as are specified in item (22) of the Appendix",
+      "Circles Nos. 14, 17, 19, 34, 35, 48 and 48A" - so the right-hand side
+      of a page is full of small integers that are not seat counts.
+
+      WHY LOSING THAT COLUMN IS FATAL AND NOT MERELY COSTLY. In this order the
+      seat count is the only thing marking where one constituency ends and the
+      next begins. There are no serials, so there is no sequence to check, and
+      an extent runs over as many lines as it needs while a name may itself
+      wrap - so a row carrying name-column text is not the same thing as a new
+      constituency. Count those rows and Madhya Bharat's assembly gives 450
+      against the 79 constituencies it must have, and Rajasthan 597 against
+      140. No anchor, no entries.
+
+      A THIRD PROBLEM THAT WOULD SURVIVE A PERFECT SCAN. The tables here are
+      the orders "as modified by Parliament", and from page 541 the volume
+      carries Ministry of Law corrigenda that alter them - one reads, in full,
+      "At page 22, against the Akola-Sangamner constituency, insert '1' in
+      column 5." Those were issued in October 1951 and the election was held
+      that winter, so the referee's figures are the tables PLUS the
+      corrigenda, and a correct parse of the tables alone should be expected
+      to differ from it by a small margin. The corrigenda are identified by
+      the survey and are not applied. Pages 612 on are Legislative COUNCIL
+      orders, made under section 11 of the Act, which are a different house
+      and not part of this edition.
+
+      WHAT WOULD ACTUALLY UNBLOCK IT: a better scan, or the original Gazette
+      of India Extraordinary issues these orders were first published in
+      (archive.org indexes the 1951 Extraordinary Gazette by number, and the
+      S.R.O. numbers are legible throughout this volume - Ajmer is S.R.O.
+      1787, Vindhya Pradesh 1755, Delhi 1790 - so the issues can be addressed
+      directly). What is already published and does not need redoing is the
+      structure: the twenty-five orders, the houses each covers and the page
+      ranges of their tables.
   - source_id: aourednik-historical-basemaps
     publisher: André Ourednik
     title: Historical basemaps - world country and cultural-region boundaries

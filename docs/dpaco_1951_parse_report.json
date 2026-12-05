@@ -1,0 +1,981 @@
+{
+  "source_id": "eci-dpaco-1951",
+  "document": "dpaco_assam_1951.pdf",
+  "pages": 613,
+  "orders_run_to_page": 540,
+  "amendments_and_council_orders_from_page": 541,
+  "orders": [
+    {
+      "state_name": "Assam",
+      "state_code": "AS",
+      "first_page": 0,
+      "last_page": 15,
+      "tables": {
+        "TABLE A": {
+          "first_page": 1,
+          "last_page": 2,
+          "pages": 2,
+          "pages_measured": 2,
+          "pages_carrying_any_count_token": 1,
+          "count_tokens_found": 12,
+          "seats_read": 16,
+          "rows_carrying_name_column_text": 13,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 16 seats against the 12 this state is known to have had. The scan lost column 3 on 1 of 2 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "13 rows carry name-column text, more than the 12 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 12,
+            "seats_read": 16
+          }
+        },
+        "TABLE B": {
+          "first_page": 3,
+          "last_page": 15,
+          "pages": 13,
+          "pages_measured": 13,
+          "pages_carrying_any_count_token": 8,
+          "count_tokens_found": 33,
+          "seats_read": 45,
+          "rows_carrying_name_column_text": 165,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 45 seats against the 108 this state is known to have had. The scan lost column 3 on 5 of 13 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "165 rows carry name-column text, more than the 108 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 108,
+            "seats_read": 45
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Bihar",
+      "state_code": "BR",
+      "first_page": 16,
+      "last_page": 50,
+      "tables": {
+        "TABLE A": {
+          "first_page": 17,
+          "last_page": 23,
+          "pages": 7,
+          "pages_measured": 7,
+          "pages_carrying_any_count_token": 2,
+          "count_tokens_found": 4,
+          "seats_read": 6,
+          "rows_carrying_name_column_text": 92,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 6 seats against the 55 this state is known to have had. The scan lost column 3 on 5 of 7 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "92 rows carry name-column text, more than the 55 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 55,
+            "seats_read": 6
+          }
+        },
+        "TABLE B": {
+          "first_page": 24,
+          "last_page": 50,
+          "pages": 27,
+          "pages_measured": 27,
+          "pages_carrying_any_count_token": 22,
+          "count_tokens_found": 105,
+          "seats_read": 135,
+          "rows_carrying_name_column_text": 458,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 135 seats against the 330 this state is known to have had. The scan lost column 3 on 5 of 27 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "458 rows carry name-column text, more than the 330 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 330,
+            "seats_read": 135
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Bombay",
+      "state_code": "MH",
+      "first_page": 51,
+      "last_page": 123,
+      "tables": {
+        "TABLE A": {
+          "first_page": 52,
+          "last_page": 61,
+          "pages": 10,
+          "pages_measured": 10,
+          "pages_carrying_any_count_token": 4,
+          "count_tokens_found": 10,
+          "seats_read": 13,
+          "rows_carrying_name_column_text": 112,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 13 seats against the 45 this state is known to have had. The scan lost column 3 on 6 of 10 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "112 rows carry name-column text, more than the 45 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 45,
+            "seats_read": 13
+          }
+        },
+        "TABLE B": {
+          "first_page": 62,
+          "last_page": 123,
+          "pages": 62,
+          "pages_measured": 61,
+          "pages_carrying_any_count_token": 23,
+          "count_tokens_found": 131,
+          "seats_read": 167,
+          "rows_carrying_name_column_text": 1160,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 167 seats against the 315 this state is known to have had. The scan lost column 3 on 38 of 61 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "1160 rows carry name-column text, more than the 315 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 315,
+            "seats_read": 167
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Madhya Pradesh",
+      "state_code": "MP",
+      "first_page": 124,
+      "last_page": 153,
+      "tables": {
+        "TABLE A": {
+          "first_page": 125,
+          "last_page": 129,
+          "pages": 5,
+          "pages_measured": 5,
+          "pages_carrying_any_count_token": 2,
+          "count_tokens_found": 2,
+          "seats_read": 3,
+          "rows_carrying_name_column_text": 17,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 3 seats against the 29 this state is known to have had. The scan lost column 3 on 3 of 5 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean."
+            ],
+            "seats_expected": 29,
+            "seats_read": 3
+          }
+        },
+        "TABLE B": {
+          "first_page": 130,
+          "last_page": 153,
+          "pages": 24,
+          "pages_measured": 23,
+          "pages_carrying_any_count_token": 13,
+          "count_tokens_found": 104,
+          "seats_read": 141,
+          "rows_carrying_name_column_text": 300,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 141 seats against the 232 this state is known to have had. The scan lost column 3 on 10 of 23 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "300 rows carry name-column text, more than the 232 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 232,
+            "seats_read": 141
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Madras",
+      "state_code": "TN",
+      "first_page": 154,
+      "last_page": 205,
+      "tables": {
+        "TABLE A": {
+          "first_page": 155,
+          "last_page": 167,
+          "pages": 13,
+          "pages_measured": 13,
+          "pages_carrying_any_count_token": 7,
+          "count_tokens_found": 31,
+          "seats_read": 44,
+          "rows_carrying_name_column_text": 72,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 44 seats against the 75 this state is known to have had. The scan lost column 3 on 6 of 13 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean."
+            ],
+            "seats_expected": 75,
+            "seats_read": 44
+          }
+        },
+        "TABLE B": {
+          "first_page": 168,
+          "last_page": 205,
+          "pages": 38,
+          "pages_measured": 38,
+          "pages_carrying_any_count_token": 28,
+          "count_tokens_found": 275,
+          "seats_read": 362,
+          "rows_carrying_name_column_text": 583,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 362 seats against the 375 this state is known to have had. The scan lost column 3 on 10 of 38 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "583 rows carry name-column text, more than the 375 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 375,
+            "seats_read": 362
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Orissa",
+      "state_code": "OR",
+      "first_page": 206,
+      "last_page": 221,
+      "tables": {
+        "TABLE A": {
+          "first_page": 207,
+          "last_page": 209,
+          "pages": 3,
+          "pages_measured": 3,
+          "pages_carrying_any_count_token": 2,
+          "count_tokens_found": 7,
+          "seats_read": 10,
+          "rows_carrying_name_column_text": 43,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 10 seats against the 20 this state is known to have had. The scan lost column 3 on 1 of 3 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "43 rows carry name-column text, more than the 20 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 20,
+            "seats_read": 10
+          }
+        },
+        "TABLE B": {
+          "first_page": 210,
+          "last_page": 221,
+          "pages": 12,
+          "pages_measured": 12,
+          "pages_carrying_any_count_token": 12,
+          "count_tokens_found": 129,
+          "seats_read": 167,
+          "rows_carrying_name_column_text": 137,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 167 seats against the 140 this state is known to have had. The scan lost column 3 on 0 of 12 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean."
+            ],
+            "seats_expected": 140,
+            "seats_read": 167
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Punjab",
+      "state_code": "PB",
+      "first_page": 222,
+      "last_page": 238,
+      "tables": {
+        "TABLE A": {
+          "first_page": 223,
+          "last_page": 225,
+          "pages": 3,
+          "pages_measured": 3,
+          "pages_carrying_any_count_token": 2,
+          "count_tokens_found": 10,
+          "seats_read": 13,
+          "rows_carrying_name_column_text": 48,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 13 seats against the 18 this state is known to have had. The scan lost column 3 on 1 of 3 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "48 rows carry name-column text, more than the 18 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 18,
+            "seats_read": 13
+          }
+        },
+        "TABLE B": {
+          "first_page": 226,
+          "last_page": 238,
+          "pages": 13,
+          "pages_measured": 13,
+          "pages_carrying_any_count_token": 10,
+          "count_tokens_found": 41,
+          "seats_read": 59,
+          "rows_carrying_name_column_text": 154,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 59 seats against the 126 this state is known to have had. The scan lost column 3 on 3 of 13 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "154 rows carry name-column text, more than the 126 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 126,
+            "seats_read": 59
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Uttar Pradesh",
+      "state_code": "UP",
+      "first_page": 239,
+      "last_page": 308,
+      "tables": {
+        "TABLE A": {
+          "first_page": 240,
+          "last_page": 250,
+          "pages": 11,
+          "pages_measured": 11,
+          "pages_carrying_any_count_token": 5,
+          "count_tokens_found": 19,
+          "seats_read": 33,
+          "rows_carrying_name_column_text": 241,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 33 seats against the 86 this state is known to have had. The scan lost column 3 on 6 of 11 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "241 rows carry name-column text, more than the 86 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 86,
+            "seats_read": 33
+          }
+        },
+        "TABLE B": {
+          "first_page": 251,
+          "last_page": 308,
+          "pages": 58,
+          "pages_measured": 57,
+          "pages_carrying_any_count_token": 29,
+          "count_tokens_found": 157,
+          "seats_read": 199,
+          "rows_carrying_name_column_text": 1270,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 199 seats against the 430 this state is known to have had. The scan lost column 3 on 28 of 57 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "1270 rows carry name-column text, more than the 430 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 430,
+            "seats_read": 199
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "West Bengal",
+      "state_code": "WB",
+      "first_page": 309,
+      "last_page": 344,
+      "tables": {
+        "TABLE A": {
+          "first_page": 310,
+          "last_page": 313,
+          "pages": 4,
+          "pages_measured": 4,
+          "pages_carrying_any_count_token": 0,
+          "count_tokens_found": 0,
+          "seats_read": 0,
+          "rows_carrying_name_column_text": 26,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 0 seats against the 34 this state is known to have had. The scan lost column 3 on 4 of 4 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean."
+            ],
+            "seats_expected": 34,
+            "seats_read": 0
+          }
+        },
+        "TABLE B": {
+          "first_page": 314,
+          "last_page": 344,
+          "pages": 31,
+          "pages_measured": 30,
+          "pages_carrying_any_count_token": 8,
+          "count_tokens_found": 60,
+          "seats_read": 81,
+          "rows_carrying_name_column_text": 316,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 81 seats against the 238 this state is known to have had. The scan lost column 3 on 22 of 30 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "316 rows carry name-column text, more than the 238 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 238,
+            "seats_read": 81
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Hyderabad",
+      "state_code": null,
+      "first_page": 345,
+      "last_page": 358,
+      "tables": {
+        "TABLE A": {
+          "first_page": 346,
+          "last_page": 347,
+          "pages": 2,
+          "pages_measured": 2,
+          "pages_carrying_any_count_token": 2,
+          "count_tokens_found": 20,
+          "seats_read": 25,
+          "rows_carrying_name_column_text": 21,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "no independently known seat total for this state and house, so a read of it could not be checked at all."
+            ]
+          }
+        },
+        "TABLE B": {
+          "first_page": 348,
+          "last_page": 358,
+          "pages": 11,
+          "pages_measured": 11,
+          "pages_carrying_any_count_token": 8,
+          "count_tokens_found": 110,
+          "seats_read": 139,
+          "rows_carrying_name_column_text": 205,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 139 seats against the 175 this state is known to have had. The scan lost column 3 on 3 of 11 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "205 rows carry name-column text, more than the 175 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 175,
+            "seats_read": 139
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Madhya Bharat",
+      "state_code": null,
+      "first_page": 359,
+      "last_page": 382,
+      "tables": {
+        "TABLE A": {
+          "first_page": 360,
+          "last_page": 360,
+          "pages": 1,
+          "pages_measured": 1,
+          "pages_carrying_any_count_token": 0,
+          "count_tokens_found": 0,
+          "seats_read": 0,
+          "rows_carrying_name_column_text": 10,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "no independently known seat total for this state and house, so a read of it could not be checked at all."
+            ]
+          }
+        },
+        "TABLE B": {
+          "first_page": 361,
+          "last_page": 382,
+          "pages": 22,
+          "pages_measured": 22,
+          "pages_carrying_any_count_token": 10,
+          "count_tokens_found": 92,
+          "seats_read": 125,
+          "rows_carrying_name_column_text": 450,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 125 seats against the 99 this state is known to have had. The scan lost column 3 on 12 of 22 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "450 rows carry name-column text, more than the 99 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 99,
+            "seats_read": 125
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Mysore",
+      "state_code": "KA",
+      "first_page": 383,
+      "last_page": 392,
+      "tables": {
+        "TABLE A": {
+          "first_page": 384,
+          "last_page": 384,
+          "pages": 1,
+          "pages_measured": 1,
+          "pages_carrying_any_count_token": 1,
+          "count_tokens_found": 2,
+          "seats_read": 3,
+          "rows_carrying_name_column_text": 9,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "no independently known seat total for this state and house, so a read of it could not be checked at all."
+            ]
+          }
+        },
+        "TABLE B": {
+          "first_page": 385,
+          "last_page": 392,
+          "pages": 8,
+          "pages_measured": 8,
+          "pages_carrying_any_count_token": 6,
+          "count_tokens_found": 44,
+          "seats_read": 57,
+          "rows_carrying_name_column_text": 113,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 57 seats against the 99 this state is known to have had. The scan lost column 3 on 2 of 8 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "113 rows carry name-column text, more than the 99 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 99,
+            "seats_read": 57
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Pepsu",
+      "state_code": null,
+      "first_page": 393,
+      "last_page": 400,
+      "tables": {
+        "TABLE A": {
+          "first_page": 394,
+          "last_page": 394,
+          "pages": 1,
+          "pages_measured": 1,
+          "pages_carrying_any_count_token": 0,
+          "count_tokens_found": 0,
+          "seats_read": 0,
+          "rows_carrying_name_column_text": 5,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "no independently known seat total for this state and house, so a read of it could not be checked at all."
+            ]
+          }
+        },
+        "TABLE B": {
+          "first_page": 395,
+          "last_page": 400,
+          "pages": 6,
+          "pages_measured": 6,
+          "pages_carrying_any_count_token": 4,
+          "count_tokens_found": 12,
+          "seats_read": 18,
+          "rows_carrying_name_column_text": 86,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 18 seats against the 60 this state is known to have had. The scan lost column 3 on 2 of 6 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "86 rows carry name-column text, more than the 60 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 60,
+            "seats_read": 18
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Rajasthan",
+      "state_code": "RJ",
+      "first_page": 401,
+      "last_page": 436,
+      "tables": {
+        "TABLE A": {
+          "first_page": 402,
+          "last_page": 409,
+          "pages": 8,
+          "pages_measured": 8,
+          "pages_carrying_any_count_token": 3,
+          "count_tokens_found": 3,
+          "seats_read": 5,
+          "rows_carrying_name_column_text": 190,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "no independently known seat total for this state and house, so a read of it could not be checked at all."
+            ]
+          }
+        },
+        "TABLE B": {
+          "first_page": 410,
+          "last_page": 436,
+          "pages": 27,
+          "pages_measured": 26,
+          "pages_carrying_any_count_token": 10,
+          "count_tokens_found": 80,
+          "seats_read": 99,
+          "rows_carrying_name_column_text": 597,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 99 seats against the 160 this state is known to have had. The scan lost column 3 on 16 of 26 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "597 rows carry name-column text, more than the 160 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 160,
+            "seats_read": 99
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Saurashtra",
+      "state_code": null,
+      "first_page": 437,
+      "last_page": 444,
+      "tables": {
+        "TABLE A": {
+          "first_page": 438,
+          "last_page": 438,
+          "pages": 1,
+          "pages_measured": 1,
+          "pages_carrying_any_count_token": 1,
+          "count_tokens_found": 9,
+          "seats_read": 11,
+          "rows_carrying_name_column_text": 7,
+          "house": "House of the People",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "no independently known seat total for this state and house, so a read of it could not be checked at all."
+            ]
+          }
+        },
+        "TABLE B": {
+          "first_page": 439,
+          "last_page": 444,
+          "pages": 6,
+          "pages_measured": 6,
+          "pages_carrying_any_count_token": 4,
+          "count_tokens_found": 16,
+          "seats_read": 19,
+          "rows_carrying_name_column_text": 52,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 19 seats against the 60 this state is known to have had. The scan lost column 3 on 2 of 6 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean."
+            ],
+            "seats_expected": 60,
+            "seats_read": 19
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Travancore-Cochin",
+      "state_code": null,
+      "first_page": 445,
+      "last_page": 470,
+      "tables": {
+        "TABLE B": {
+          "first_page": 449,
+          "last_page": 470,
+          "pages": 22,
+          "pages_measured": 22,
+          "pages_carrying_any_count_token": 12,
+          "count_tokens_found": 70,
+          "seats_read": 94,
+          "rows_carrying_name_column_text": 160,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 94 seats against the 108 this state is known to have had. The scan lost column 3 on 10 of 22 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "160 rows carry name-column text, more than the 108 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 108,
+            "seats_read": 94
+          }
+        }
+      },
+      "houses_the_order_covers": "PARLIAMENTARY AND ASSEMBLY",
+      "tables_not_found": [
+        "A"
+      ]
+    },
+    {
+      "state_name": "Ajmer",
+      "state_code": null,
+      "first_page": 471,
+      "last_page": 474,
+      "tables": {
+        "TABLE B": {
+          "first_page": 472,
+          "last_page": 474,
+          "pages": 3,
+          "pages_measured": 3,
+          "pages_carrying_any_count_token": 3,
+          "count_tokens_found": 22,
+          "seats_read": 30,
+          "rows_carrying_name_column_text": 67,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "67 rows carry name-column text, more than the 30 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 30,
+            "seats_read": 30
+          }
+        }
+      },
+      "houses_the_order_covers": "ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Bhopal",
+      "state_code": null,
+      "first_page": 475,
+      "last_page": 481,
+      "tables": {
+        "TABLE B": {
+          "first_page": 476,
+          "last_page": 481,
+          "pages": 6,
+          "pages_measured": 6,
+          "pages_carrying_any_count_token": 3,
+          "count_tokens_found": 33,
+          "seats_read": 45,
+          "rows_carrying_name_column_text": 162,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 45 seats against the 30 this state is known to have had. The scan lost column 3 on 3 of 6 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "162 rows carry name-column text, more than the 30 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 30,
+            "seats_read": 45
+          }
+        }
+      },
+      "houses_the_order_covers": "ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Coorg",
+      "state_code": null,
+      "first_page": 482,
+      "last_page": 485,
+      "tables": {
+        "TABLE B": {
+          "first_page": 483,
+          "last_page": 485,
+          "pages": 3,
+          "pages_measured": 3,
+          "pages_carrying_any_count_token": 1,
+          "count_tokens_found": 11,
+          "seats_read": 15,
+          "rows_carrying_name_column_text": 25,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 15 seats against the 24 this state is known to have had. The scan lost column 3 on 2 of 3 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "25 rows carry name-column text, more than the 24 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 24,
+            "seats_read": 15
+          }
+        }
+      },
+      "houses_the_order_covers": "ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Kutch",
+      "state_code": null,
+      "first_page": 486,
+      "last_page": 493,
+      "tables": {},
+      "houses_the_order_covers": "COUNCIL OF STATES",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Manipur",
+      "state_code": "MN",
+      "first_page": 494,
+      "last_page": 498,
+      "tables": {},
+      "houses_the_order_covers": "COUNCIL OF STATES",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Tripura",
+      "state_code": "TR",
+      "first_page": 499,
+      "last_page": 505,
+      "tables": {},
+      "houses_the_order_covers": "COUNCIL OF STATES",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Vindhya Pradesh",
+      "state_code": null,
+      "first_page": 506,
+      "last_page": 513,
+      "tables": {
+        "TABLE B": {
+          "first_page": 507,
+          "last_page": 513,
+          "pages": 7,
+          "pages_measured": 7,
+          "pages_carrying_any_count_token": 6,
+          "count_tokens_found": 50,
+          "seats_read": 72,
+          "rows_carrying_name_column_text": 58,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 72 seats against the 60 this state is known to have had. The scan lost column 3 on 1 of 7 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean."
+            ],
+            "seats_expected": 60,
+            "seats_read": 72
+          }
+        }
+      },
+      "houses_the_order_covers": "ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Delhi",
+      "state_code": "DL",
+      "first_page": 514,
+      "last_page": 536,
+      "tables": {
+        "TABLE B": {
+          "first_page": 515,
+          "last_page": 536,
+          "pages": 22,
+          "pages_measured": 20,
+          "pages_carrying_any_count_token": 5,
+          "count_tokens_found": 7,
+          "seats_read": 14,
+          "rows_carrying_name_column_text": 93,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 14 seats against the 48 this state is known to have had. The scan lost column 3 on 15 of 20 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "93 rows carry name-column text, more than the 48 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 48,
+            "seats_read": 14
+          }
+        }
+      },
+      "houses_the_order_covers": "ASSEMBLY",
+      "tables_not_found": []
+    },
+    {
+      "state_name": "Himachal Pradesh",
+      "state_code": "HP",
+      "first_page": 537,
+      "last_page": 540,
+      "tables": {
+        "TABLE B": {
+          "first_page": 538,
+          "last_page": 540,
+          "pages": 3,
+          "pages_measured": 3,
+          "pages_carrying_any_count_token": 3,
+          "count_tokens_found": 24,
+          "seats_read": 33,
+          "rows_carrying_name_column_text": 67,
+          "house": "Legislative Assembly",
+          "verdict": {
+            "published": false,
+            "reasons": [
+              "the count band yields 33 seats against the 36 this state is known to have had. The scan lost column 3 on 0 of 3 measured pages, and the extents cite numbered appendix items and thana circles in the same band, so the figure is neither complete nor clean.",
+              "67 rows carry name-column text, more than the 36 seats this state held, so rows cannot stand in for constituencies and there is no serial column and no usable count column to bound an entry by."
+            ],
+            "seats_expected": 36,
+            "seats_read": 33
+          }
+        }
+      },
+      "houses_the_order_covers": "ASSEMBLY",
+      "tables_not_found": []
+    }
+  ],
+  "published": {
+    "pc": 0,
+    "ac": 0
+  },
+  "tables_surveyed": 37,
+  "tables_whose_seats_match_but_whose_entries_cannot_be_bounded": [
+    "Ajmer TABLE B"
+  ]
+}

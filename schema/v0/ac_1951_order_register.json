@@ -1,0 +1,12 @@
+{
+  "register": "ac_1951_order",
+  "edition": "1951",
+  "source_id": "eci-dpaco-1951",
+  "quality_grade": "D",
+  "licence_category": "public_domain",
+  "house": "Legislative Assembly",
+  "rows": [],
+  "parts_withheld": 22,
+  "coverage": "This register publishes nothing. All 22 of the Legislative Assembly tables in the 1951 Order are withheld, each with its measurements in docs/dpaco_1951_parse_report.json. The seat figures are checkable - the Election Commission's own totals for the first general election are in schema/v0/first_general_election_seats_1951.json - and they do not check out, because the scan lost column 3 of the tables on most pages. That column is also the only thing marking where one constituency ends and the next begins, since this Order has no serial numbers, so its loss leaves no way to cut the pages into entries. What this pipeline does publish is the volume's structure: the twenty-five state orders and the page ranges of their tables.",
+  "what_would_unblock_this": "A better scan, or the Gazette of India issues these orders were first published in. Not a referee: this archive now holds one and it is what established that the scan is the problem. Both copies in the ECI archive are equally affected, so another copy of the same compilation will not help."
+}
