@@ -1,77 +1,118 @@
-"""Read the 1951 delimitation orders from the Gazette issues they were published in.
+"""Read the 1951 delimitation orders from the Gazette issues they appeared in.
 
 WHY THIS EXISTS. pipelines/parse_dpaco_1951.py surveyed the Election
 Commission's bound compilation of these orders and refused to publish anything
-from it: the scan loses column 3 - the total number of seats - on enough rows
-that only about three fifths of the seats come through, and in an order with no
-serial numbers that column is also the only thing marking where one
-constituency ends and the next begins. The conclusion recorded there was that
-what would unblock the edition is a better scan, and specifically the Gazette
-of India Extraordinary issues the orders were first published in, which
-archive.org holds.
+from it: the scan loses column 3 - the total number of seats - on about two
+rows in five, and in an order with no serial numbers that column is also the
+only thing marking where one constituency ends and the next begins. What that
+survey did produce is the structure: twenty-five orders under four delimiting
+powers, with the page range of each. This reads the same orders from the
+Gazette of India Extraordinary instead, one order on a few pages rather than
+twenty-five on six hundred.
 
-That is what this reads, and it works. The same order off the Gazette scan
-reads completely and checks out on three counts at once.
+WHERE THE ORDERS ARE, which is the durable result of this work and took the
+longest to establish. archive.org holds 316 items identified in.gazette.e.1951.N
+for the 1951 Extraordinary Gazette, and N IS NOT THE GAZETTE'S OWN ISSUE
+NUMBER: Ajmer's order is in Gazette No. 182 and lives in item 231, while item
+182 is a different issue dated 7 December. The real number is the fourth field
+of the PDF filename inside the item - E-2436-1951-0182-112430.pdf is No. 182.
+Nor is the gazette's number unique: it restarts, so No. 72 is both 15 May and
+29 September. The S.R.O. number is the only unique handle, and the issue is
+found by date and then proved by what it prints.
 
-HOW THE ISSUES ARE FOUND, because it is not obvious and cost some trial.
-archive.org holds 316 items with identifiers of the form in.gazette.e.1951.N,
-and N is NOT the gazette's own issue number: in.gazette.e.1951.182 is dated 7
-December and is 29 KB. The gazette's number is in the FILENAME inside the item,
-as the fourth field - in.gazette.e.1951.231 contains
-E-2436-1951-0182-112430.pdf, which is Extraordinary Gazette No. 182 of 18
-November 1951. So an issue is located by its date, which the item metadata does
-carry, and then confirmed by the number in the filename and by the S.R.O.
-number printed on its first page. Every one of these orders is addressable this
-way, because the compilation prints the S.R.O. number and the date of each
-(Ajmer S.R.O. 1787 of 18 November 1951, Vindhya Pradesh 1755, Delhi 1790).
+Reading the text layer of all 316 issues locates every one of these orders:
 
-WHAT MAKES THE READ TRUSTWORTHY. Three checks, and they are independent of one
-another:
+  15 to 18 May 1951, the ORIGINAL orders under sections 6 and 9 of the
+  Representation of the People Act, 1950, one state to an issue, both houses
+  in each - Gazette No. 71 to 80 carrying S.R.O. 696 to 705 consecutively
+  (Assam, Bihar, Orissa, West Bengal, Hyderabad, Madhya Bharat, Patiala and
+  East Punjab States Union, Rajasthan, Saurashtra, Travancore-Cochin), and
+  then Gazette No. 81 and 83 to 88. Those last six are NOT separately
+  numbered: they are lettered subdivisions of one S.R.O. 706 - 706A Bombay,
+  706B Madhya Pradesh, 706C Madras, 706D Mysore, 706E Punjab, 706F Uttar
+  Pradesh - while S.R.O. 706 itself, in No. 81, is the Delimitation of
+  Parliamentary Constituencies (Part C States) Order, which delimits the
+  House of the People seats of all nine Part C states in a single table and
+  is absent from the compilation entirely.
 
-  the seats read must equal the seats the state is known to have had, from
-  schema/v0/first_general_election_seats_1951.json, which comes from the
-  Election Commission's own statistical report and not from this document;
+  6 September, 15 November, 18 November and 19 November 1951, the Part C
+  assembly orders under section 4(2) of the Government of Part C States Act,
+  1951: Himachal Pradesh (No. 133), then Bhopal, Coorg and Vindhya Pradesh
+  together in No. 176 with the Council of States orders for Kutch, Manipur
+  and Tripura (S.R.O. 1750 to 1755), then Ajmer (No. 182, S.R.O. 1787) and
+  Delhi (No. 184, S.R.O. 1790).
 
-  the constituencies must account for the seats - one seat from a
-  single-member constituency, two from a double, three from a triple - which
-  is an identity internal to the read and catches a lost or doubled row that
-  happens to leave the total intact;
+  20 September and 2 November 1951, the AMENDING orders, S.R.O. 1418 to 1423
+  and 1691 to 1696, which altered the tables before the election was held.
+  Those two issues are held and are not applied; see AMENDMENTS.
 
-  every entry must have a name, an extent and a seat count. An entry missing
-  any of the three is not an entry, and a table with one is not published.
+WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and ONE
+is published: Ajmer's assembly order, 24 constituencies holding 30 seats
+against the 30 Ajmer is independently known to have had. Every other table is
+withheld, and the reasons divide into three kinds, all of them stated per
+table in docs/dpaco_1951_gazette_parse_report.json.
 
-For Ajmer all three hold: 24 constituencies, 30 seats, 18 single-member and 6
-double-member, and 18 + 2x6 = 30 = the 30 seats Ajmer is independently known
-to have had.
+  Most are short of their own seats, because pages are refused. The gate asks
+  that EVERY page of a table be read on a grid its own content confirms, and
+  on these scans about half are not. Uttar Pradesh's assembly table reads 276
+  of its 430 seats, Bombay's 174 of 315, Assam's 42 of 108. A partial table
+  is not a register: without the seat column there is nothing to say which
+  rows are missing.
 
-A CORROBORATION THAT IS NOT A CHECK. The read gives Ajmer 6 seats reserved for
-the Scheduled Castes. The Election Commission's Table 10 yields 6 for Ajmer
-too - but that whole Part C column is withheld in the seats register, because
-its own figures add to 29 against the 34 printed for them, so it is not
-something this archive publishes and cannot be used to verify anything. The
-agreement is worth recording and is not counted among the checks above.
+  Five issues - Madras, Patiala and East Punjab States Union, Rajasthan,
+  Saurashtra and Travancore-Cochin - lost the word TABLE from every page, and
+  those orders cover both houses. Nothing in the document then says where the
+  parliamentary table ends and the assembly table begins, so both are refused
+  as a pair rather than guessed at. Guessing would put parliamentary
+  constituencies into the assembly register.
 
-WHAT THE GAZETTE SCAN DOES BETTER. It is a different OCR pass over the same
-printing, and the count columns survive it. Ajmer-I (South West) is "B 1" in
-the compilation's flattened text and 2 seats with 1 reserved in the Gazette
-scan's positional read, which the pattern confirms - every two-member
-constituency in this order reserves one of its seats. The structure is the
-same four or five columns, and the printed column-number row is present.
+  Some have no referee at all. The seats register verified the House of the
+  People column for the nine Part A states only, so the seven Part B states'
+  parliamentary tables and the Part C states' joint parliamentary table are
+  read and withheld however well they read, there being nothing outside those
+  documents to check them against. The three Council of States orders are
+  identified and not read: that house has no referee here.
 
-TWO ARTEFACTS OF THIS PRINTING THAT HAD TO BE HANDLED. Names are sometimes
-letter-spaced, so Kekri arrives as the five words "K e k r i" and has to be
-rejoined; and a constituency's figures sometimes sit on the text row above its
-name rather than beside it, so an entry is assembled from a block of rows
-rather than from one row.
+HOW A TABLE IS VERIFIED. Eight checks, and the one that does the work comes
+from outside the document: the seats read must equal the seats the state is
+independently known to have had, from
+schema/v0/first_general_election_seats_1951.json, which is the Election
+Commission's own statistical report and owes nothing to this read. Then: the
+constituencies must account for the seats; every entry must have a name, an
+extent and a seat count; the order in the issue must be the order the issue
+was fetched for, proved by its own title naming the state with a printed
+identifier agreeing as well; no constituency may hold more than three seats
+nor reserve more than it holds; and every table page must have been read on a
+grid its own content confirms.
+
+HOW A PAGE IS MEASURED, which is where the work went. Each boundary is taken
+from the witness that can see it, because neither sees them all. The full
+height white bands between words give the true boundaries, including for the
+wide and unequal name and extent columns, but a band exists only where no row
+bridges the gap - so a dense page closes it, and a reservation column that is
+empty on the page leaves nothing to measure. The column numbers the table
+prints beneath its headings survive on most pages and speak for empty columns
+too, but they are CENTRES: midway between Ajmer's "1" at x=121 and its "2" at
+x=277 is x=199, inside the extent text. So the geometry of each table is
+learnt from its own pages where the bands place every boundary, and carried to
+the rest by the printed numbers. A third method - carrying the learnt
+boundaries to a page that printed no numbers at all, registered on the left
+edge of its text - was tried and taken out, because the content witness cannot
+tell a wrongly placed grid from a right one, and a page read wrongly is worse
+than a page refused.
+
+TWO ARTEFACTS OF THIS PRINTING. Names are sometimes letter-spaced, so Kekri
+arrives as the five words "K e k r i" and has to be rejoined; and a
+constituency's figures sometimes sit on the text row above its name, so an
+entry is assembled from a block of rows rather than from one row.
 
 THE COLUMN COUNT IS READ OFF THE ORDER, NOT ASSUMED. Ajmer's recital speaks of
 "the number of seats, if any, reserved for the Scheduled Castes" and says
 nothing of the Scheduled Tribes, and its table accordingly has four columns
-rather than five. An order whose recital mentions the Tribes has a fifth
-column. Getting this from the recital matters because a four-column table read
-as five puts the Scheduled Caste figures in the Scheduled Tribe column, and
-the result would be wrong about reservation while remaining perfectly
-well-formed.
+rather than five. Getting this from the recital matters because a four-column
+table read as five puts the Scheduled Caste figures in the Scheduled Tribe
+column, and the result would be wrong about reservation while remaining
+perfectly well-formed.
 """
 
 from __future__ import annotations
@@ -95,37 +136,256 @@ GRADE = "B"
 EDITION = "1951"
 RAW = ROOT / "data" / "raw" / "gazette_1951"
 REFEREE = ROOT / "schema" / "v0" / "first_general_election_seats_1951.json"
-OUT = ROOT / "schema" / "v0" / "ac_1951_gazette_register.json"
+
 REPORT = ROOT / "docs" / "dpaco_1951_gazette_parse_report.json"
 
 # The issues read so far. One entry per state order, keyed by the state name
 # the seats register uses. `archive_item` and `archive_file` are enough to
 # fetch it again; `gazette_number` and `sro` are what the document says about
 # itself and are checked against its own first page.
-ISSUES: dict[str, dict[str, Any]] = {
-    "AJMER": {
+def _ab(state: str, code: str | None, item: int, archive_file: str,
+        number: int, date: str, sro: str, sha: str,
+        title_state: str | None = None) -> dict[str, Any]:
+    """A Part A or Part B state's issue: one order, both houses."""
+    name = title_state or state.title()
+    return {
+        "local": f"{state.lower().replace(' ', '_').replace('-', '_')}"
+                 f"_1951_{item}.pdf",
+        "archive_item": f"in.gazette.e.1951.{item}",
+        "archive_file": archive_file,
+        "sha256": sha,
+        "gazette_number": number,
+        "gazette_date": date,
+        "orders": [{
+            "state": state, "state_code": code, "house": house, "sro": sro,
+            "title_state": name,
+            "order_title": f"Delimitation of Parliamentary and Assembly "
+                           f"Constituencies ({name}) Order, 1951",
+            "made_under": "sections 6 and 9 of the Representation of the "
+                          "People Act, 1950",
+        } for house in ("pc", "ac")],
+    }
+
+
+def _ac(state: str, code: str | None, sro: str | None,
+        title_state: str) -> dict[str, Any]:
+    """A Part C state's assembly order."""
+    return {
+        "state": state, "state_code": code, "house": "ac", "sro": sro,
+        "title_state": title_state,
+        "order_title": f"Delimitation of Assembly Constituencies "
+                       f"({title_state}) Order, 1951",
+        "made_under": "section 4(2) of the Government of Part C States Act, "
+                      "1951",
+    }
+
+
+ISSUES: list[dict[str, Any]] = [
+    # The sixteen Part A and Part B states, 15 and 18 May 1951, one order per
+    # issue and one issue per state, made under sections 6 and 9 of the
+    # Representation of the People Act, 1950 and so covering both houses: a
+    # lettered Table A for the House of the People and Table B for the
+    # Legislative Assembly.
+    _ab("ASSAM", "AS", 183, "E-2323-1951-0071-108361.pdf", 71, "1951-05-15",
+        "696",
+        "a102225df61e4855810d6fcc2e453cf8f2fccd5c7d4f873c0aa69b5cf494c1d7"),
+    _ab("BIHAR", "BR", 184, "E-2323-1951-0072-108362.pdf", 72, "1951-05-15",
+        "697",
+        "e4bfd1064356541a846e9d453b2c79cf8847718344799d6f9cd9a5040bdc8373"),
+    _ab("ORISSA", "OR", 185, "E-2323-1951-0073-108363.pdf", 73, "1951-05-15",
+        "698",
+        "fc0c3ee34245363ebff62df0c1739299a3c695d1b23702cf46d2b7044ee85453"),
+    _ab("WEST BENGAL", "WB", 186, "E-2323-1951-0074-108364.pdf", 74,
+        "1951-05-15", "699",
+        "26772b9ab40b3a9af209a9b82475cf6a5a2240effb64d1b872bfd98755ce9642"),
+    _ab("HYDERABAD", None, 187, "E-2323-1951-0075-108365.pdf", 75,
+        "1951-05-15", "700",
+        "ead88f4ce649a886817c704fc7e4ce7cb600702f8d672c13f160fb09fd9ac570"),
+    _ab("MADHYA BHARAT", None, 188, "E-2323-1951-0076-108366.pdf", 76,
+        "1951-05-15", "701",
+        "a19a3c197585a96f15b6fc0b2793a39122b818b291ef016a927d03ac0b434535"),
+    _ab("PEPSU", None, 189, "E-2323-1951-0077-108367.pdf", 77, "1951-05-15",
+        "702",
+        "911bf98578ace28c1cf66ac883bc54f8b5628a9a1ba50a0c44230762d4ebaa89",
+        title_state="Patiala and East Punjab States Union"),
+    _ab("RAJASTHAN", "RJ", 190, "E-2323-1951-0078-108368.pdf", 78,
+        "1951-05-15", "703",
+        "a0e84fb77c49b69d229d1eb3ba4345987a695cd2a55dd01a10ac7bffb29dfb9a"),
+    _ab("SAURASHTRA", None, 191, "E-2323-1951-0079-108369.pdf", 79,
+        "1951-05-15", "704",
+        "0d396575457bc14a49b7caec87d53323cc71e72eadfa6f534bb05d834c683951"),
+    _ab("TRAVANCORE-COCHIN", None, 192, "E-2323-1951-0080-108370.pdf", 80,
+        "1951-05-15", "705",
+        "81075e4e6d4b4e56dbaec118341625f9c1d0d33fc1aada829fe5e7cf250326da"),
+    _ab("BOMBAY", "MH", 194, "E-2323-1951-0083-108373.pdf", 83, "1951-05-18",
+        "706A",
+        "4f8afa751a010de73f63001a6356afd5a2a26fc6e97089f75125f25c58604f80"),
+    _ab("MADHYA PRADESH", "MP", 195, "E-2323-1951-0084-108374.pdf", 84,
+        "1951-05-18", "706B",
+        "ffe276d082050e4e6f7b4f8e37b11590612f10f6f7281bb7a757106c14a19493"),
+    _ab("MADRAS", "TN", 196, "E-2323-1951-0085-108375.pdf", 85, "1951-05-15",
+        "706C",
+        "ded5774acc5fe9c66528cee139a68c3d274ef8571417a258adfb1d8c55490749"),
+    _ab("MYSORE", "KA", 197, "E-2323-1951-0086-108376.pdf", 86, "1951-05-18",
+        "706D",
+        "3a91ff5872d3b7390e53080dddd4f6a971e71d772f426bff37b226b778d153d7"),
+    _ab("PUNJAB", "PB", 198, "E-2323-1951-0087-108377.pdf", 87, "1951-05-18",
+        "706E",
+        "1ee8b75bb59f2e78c16d2694c814b27df35052aa6f633eead6dfb736876c28cc"),
+    _ab("UTTAR PRADESH", "UP", 199, "E-2323-1951-0088-108378.pdf", 88,
+        "1951-05-18", "706F",
+        "b8561e1079b7b97061fe42bb95f2f824d4597b30e80e57cb668250f62cb4222f"),
+    # The Part C states. Having no representation in a state upper house and
+    # being delimited under a different power, they come separately: one
+    # parliamentary order for all nine of them together under section 6 of
+    # the 1950 Act, and an assembly order each under section 4(2) of the
+    # Government of Part C States Act, 1951 for the six that had an assembly.
+    {
+        "local": "part_c_states_1951_193.pdf",
+        "archive_item": "in.gazette.e.1951.193",
+        "archive_file": "E-2323-1951-0081-108371.pdf",
+        "sha256": "aaf8634f55c96adf246d17b5ec44ebbef8f56485ba0ab25990dd4c315b5dca76",
+        "gazette_number": 81,
+        "gazette_date": "1951-05-15",
+        "orders": [{
+            "state": "PART C STATES", "state_code": None, "house": "pc",
+            "sro": "706", "title_state": "Part C States",
+            "order_title": "Delimitation of Parliamentary Constituencies "
+                           "(Part C States) Order, 1951",
+            "made_under": "section 6 of the Representation of the People "
+                          "Act, 1950",
+            "many_states_in_one_table": True,
+        }],
+    },
+    {
+        "local": "himachal_pradesh_1951_252.pdf",
+        "archive_item": "in.gazette.e.1951.252",
+        "archive_file": "E-2436-1951-0133-112381.pdf",
+        "sha256": "ee4fc0dbb2f4918df2da11d69536e4c7cd42fda092e6529c092b2b22428f131f",
+        "gazette_number": 133,
+        "gazette_date": "1951-09-06",
+        "orders": [_ac("HIMACHAL PRADESH", "HP", None,
+                       "Himachal Pradesh")],
+    },
+    {
+        "local": "part_c_november_1951_240.pdf",
+        "archive_item": "in.gazette.e.1951.240",
+        "archive_file": "E-2436-1951-0176-112424.pdf",
+        "sha256": "ab90fa31756a3476dbc4cbbb1d25bfa31804361c76fc1cc84dcaceae8fd83c04",
+        "gazette_number": 176,
+        "gazette_date": "1951-11-15",
+        # Six orders in one issue, S.R.O. 1750 to 1755. Three are assembly
+        # orders and are read. The other three - Kutch, Manipur and Tripura -
+        # are Delimitation of Council of States Constituencies Orders under
+        # section 27C of the 1950 Act: those three states had no Legislative
+        # Assembly at all, and the Council of States is a house this archive
+        # holds no referee for, so they are identified and not read.
+        "orders": [_ac("BHOPAL", None, "1750", "Bhopal"),
+                   _ac("COORG", None, "1751", "Coorg"),
+                   _ac("VINDHYA PRADESH", None, "1755", "Vindhya Pradesh")],
+        "also_in_this_issue": [
+            "Delimitation of Council of States Constituencies (Kutch) "
+            "Order, 1951, S.R.O. 1752",
+            "Delimitation of Council of States Constituencies (Manipur) "
+            "Order, 1951, S.R.O. 1753",
+            "Delimitation of Council of States Constituencies (Tripura) "
+            "Order, 1951, S.R.O. 1754",
+        ],
+    },
+    {
         "local": "ajmer_1951_sro1787_gazette_182.pdf",
         "archive_item": "in.gazette.e.1951.231",
         "archive_file": "E-2436-1951-0182-112430.pdf",
         "sha256": "d9ff05706e93217ffe590cd13fffcd0e022b813249638a7c06daaaa8991f3e29",
         "gazette_number": 182,
         "gazette_date": "1951-11-18",
-        "sro": "1787",
-        "house": "ac",
-        "state_code": None,
-        "order_title": "Delimitation of Assembly Constituencies (Ajmer) "
-                       "Order, 1951",
-        "made_under": "section 4(2) of the Government of Part C States Act, "
-                      "1951",
+        "orders": [_ac("AJMER", None, "1787", "Ajmer")],
     },
-}
+    {
+        "local": "delhi_1951_233.pdf",
+        "archive_item": "in.gazette.e.1951.233",
+        "archive_file": "E-2436-1951-0184-112432.pdf",
+        "sha256": "cc6e84d93644b588f8fee31f6fc918dbd42f6f6a8b468c9d2840c4b1d1320ddd",
+        "gazette_number": 184,
+        "gazette_date": "1951-11-19",
+        "orders": [_ac("DELHI", "DL", "1790", "Delhi")],
+    },
+]
 
-# What the first page must say about itself, so a wrong issue cannot be read
-# as a right one.
-SRO_LINE = re.compile(r"S\.?\s?R\.?\s?O\.?\s*,?\s*(\d{3,5})")
-GAZETTE_NUMBER = re.compile(r"\bN[o0]\.?\s*(\d{2,4})\s*\]")
+# The amendment issues. These alter the orders above rather than making them,
+# and they are NOT applied: they are recorded so that the gap between this
+# register and the election as actually held is visible rather than silent.
+AMENDMENTS = [
+    {"gazette_number": 146, "gazette_date": "1951-09-20",
+     "archive_item": "in.gazette.e.1951.257", "sro_range": "1418 to 1423",
+     "states": ["Assam", "Bihar", "Bombay", "Madras", "West Bengal",
+                "Uttar Pradesh"]},
+    {"gazette_number": 169, "gazette_date": "1951-11-02",
+     "archive_item": "in.gazette.e.1951.229", "sro_range": "1691 to 1696",
+     "states": ["Assam", "Bombay", "Himachal Pradesh", "Madhya Pradesh",
+                "Madras", "Mysore", "Orissa", "Punjab", "Rajasthan",
+                "Travancore-Cochin", "Uttar Pradesh"]},
+]
+
 # Whether the order reserves seats for the Scheduled Tribes as well as the
 # Scheduled Castes, which is what decides the table's column count.
+# What the issue must say about itself, so a wrong issue cannot be read as a
+# right one.
+#
+# The S.R.O. number, with the letter some of them carry. The six orders of 18
+# May 1951 are not separately numbered: they are lettered subdivisions of one
+# S.R.O. 706 - 706A Bombay, 706B Madhya Pradesh, 706C Madras, 706D Mysore,
+# 706E Punjab, 706F Uttar Pradesh - and dropping the letter would make six
+# different orders indistinguishable from each other and from the Part C
+# parliamentary order, which is S.R.O. 706 itself.
+SRO_LINE = re.compile(r"[S8]\.?\s?[RB]\.?\s?[O0Q]\.?\s*,?\s*"
+                      r"(\d{3,5}\s?[A-F]?)(?![0-9])")
+# The number in the masthead. The closing bracket is often lost and the N is
+# sometimes read as an H, so neither is required; what anchors it instead is
+# the place of publication that follows it on the same line.
+GAZETTE_NUMBER = re.compile(r"\b[NH][o0]\.?\s*(\d{2,4})\s*\]?\s*"
+                            r"(?=NEW\s+DELHI)", re.I)
+# The order's own title, which is how an issue proves it holds the order it
+# was fetched for. This is the check that does not depend on a number
+# surviving the scan, and it is the primary one: a wrong issue carries a
+# different state's title.
+ORDER_TITLE = re.compile(
+    r"DELIMITATI[O0]N?\b.{0,16}?\b(?:O[FP]\s+)?"
+    r"(PARLIAMENTARY\s+AND\s+ASSEMBLY|COUNCIL\s+O[FP]\s+STATES"
+    r"|ASSEMBLY|PARLIAMENTARY)\s+C[O0]NSTITUENC\w{0,3}\s*"
+    r"[\(\[]?\s*([A-Z][A-Za-z&.\-\s]{2,34}?)\s*[\)\]]?\s*[,.]?\s*"
+    r"[O0]RDER", re.I | re.S)
+# A table's heading, matched loosely, because very little of it survives
+# intact. What the scans actually give includes "TABLE A . - *-PAKLIAMENTAIiY
+# CONSTITUENCIES." (Punjab), "TABLE A-PARLIMENTABY CONSTITUENCIES" (Uttar
+# Pradesh) and, where an order has only one table, a bare "TABLE" with the
+# column headings straight after it and no word "constituencies" at all
+# (Bhopal, Coorg). So the letter is optional, the house word is captured
+# loosely and read by distance rather than matched, and the heading may end
+# either at the word constituencies or at the start of the column headings.
+TABLE_HEAD = re.compile(
+    r"\bTAB[LI1]E\b[^A-Za-z0-9]{0,8}"
+    r"(?:([AB])(?![A-Za-z])[^A-Za-z0-9]{0,10})?"
+    r"([A-Za-z]{4,18})?[^A-Za-z0-9]{0,10}"
+    r"(?=\bC[O0]NSTITU|\bNam\w{0,2}\b)", re.I | re.S)
+# Which house each table letter belongs to, fixed by the orders themselves
+# rather than inferred from the order the tables appear in.
+HOUSE_OF_LETTER = {"A": "pc", "B": "ac"}
+HOUSE_OF_WORD = {"PARLIAMENTARY": "pc", "ASSEMBLY": "ac"}
+# How far a scanned house word may be from the real one and still be it.
+HOUSE_WORD_SLACK = {"PARLIAMENTARY": 4, "ASSEMBLY": 3}
+
+
+def house_of_word(word: str | None) -> str | None:
+    """Which house a scanned heading word names, by distance not by match."""
+    seen = normalise(word or "")
+    if not seen:
+        return None
+    for real, slack in HOUSE_WORD_SLACK.items():
+        if distance(seen, real) <= slack:
+            return HOUSE_OF_WORD[real]
+    return None
+
 TRIBES = re.compile(r"Scheduled\s+Tribes", re.I | re.S)
 # Where the table stops.
 APPENDIX = re.compile(r"^[^a-z]*\bAPPENDIX\b", re.M)
@@ -244,39 +504,201 @@ def stitch(left: str, right: str) -> str:
     return left + " " + right
 
 
-def table_pages(doc: Any) -> list[int]:
-    """The pages carrying the table, the appendix excluded."""
-    out: list[int] = []
-    for number, page in enumerate(doc):
-        text = page.get_text()
+def normalise(name: str) -> str:
+    """A name reduced to its letters, upper case.
+
+    Everything that is not a letter goes, so that the title's "Patiala and
+    East Punjab States Union" and a scan that prints it with stray commas or
+    broken spacing compare equal, and so that P.E.P.S.U. and PEPSU do.
+    """
+    return "".join(ch for ch in name.upper() if ch.isalpha())
+
+
+def distance(left: str, right: str) -> int:
+    """Levenshtein distance, for comparing a scanned name with a known one."""
+    if left == right:
+        return 0
+    previous = list(range(len(right) + 1))
+    for i, a in enumerate(left, start=1):
+        current = [i]
+        for j, b in enumerate(right, start=1):
+            current.append(min(previous[j] + 1, current[j - 1] + 1,
+                               previous[j - 1] + (a != b)))
+        previous = current
+    return previous[-1]
+
+
+def page_texts(doc: Any) -> list[str]:
+    return [page.get_text() for page in doc]
+
+
+def sections(doc: Any, issue: dict[str, Any]) -> list[dict[str, Any]]:
+    """The tables in this issue, each with the order and house it belongs to.
+
+    An issue may carry one order or six. A table belongs to the order whose
+    TITLE last appeared before it, which is how the six orders of 15 November
+    are told apart: each prints its own title and then its own table, and
+    three of those tables are headed nothing but "TABLE", so position in the
+    issue is the only thing that says which order a table belongs to.
+
+    A table runs from the page its heading is printed on to the page before
+    the next heading, the next order's title, or an appendix - and every page
+    between those is part of it, whether or not the repeated column headings
+    survived the scan there. Relying on those headings to find the
+    continuation pages does not work: Assam's fourth assembly page reads
+    "T^ame of Constituency" and its eighth "Nome of Oonstitunuoy", and a page
+    dropped from the middle of a table is a hole in the register rather than
+    a visible refusal.
+
+    An order whose table carries no legible heading takes every page from its
+    title to the appendix - but only where the order has a single table. In
+    five of these issues the word TABLE does not survive anywhere at all, and
+    those orders cover both houses, so there is nothing in the document to
+    say where the parliamentary table ends and the assembly table begins.
+    Those are refused as a pair rather than guessed at, and the refusal is
+    reported.
+    """
+    texts = page_texts(doc)
+    wanted = issue["orders"]
+    titles = {normalise(order["title_state"]): order for order in wanted}
+    marks: list[dict[str, Any]] = []
+    for number, text in enumerate(texts):
         if APPENDIX.search(text):
-            break
-        if NAME_HEAD.search(text):
-            out.append(number)
-    return out
+            marks.append({"kind": "appendix", "page": number})
+        for letter, word in TABLE_HEAD.findall(text):
+            marks.append({"kind": "table", "page": number,
+                          "letter": (letter or "").upper(),
+                          "house": (HOUSE_OF_LETTER.get((letter or "").upper())
+                                    or house_of_word(word))})
+        for houses, state in ORDER_TITLE.findall(text):
+            seen = normalise(state)
+            order = next((o for name, o in titles.items()
+                          if distance(name, seen) <= 2), None)
+            marks.append({"kind": "title", "page": number, "order": order,
+                          "state": " ".join(state.split()).upper()})
+    stops = sorted({m["page"] for m in marks
+                    if m["kind"] in ("table", "appendix")}
+                   | {m["page"] for m in marks
+                      if m["kind"] == "title" and m["order"] is not None})
+    # Which order is in force at each page, from the titles seen so far.
+    in_force: dict[int, dict[str, Any] | None] = {}
+    current = wanted[0] if len(wanted) == 1 else None
+    for number in range(len(texts)):
+        for mark in marks:
+            if (mark["kind"] == "title" and mark["page"] == number
+                    and mark["order"] is not None):
+                current = mark["order"]
+        in_force[number] = current
+    out: list[dict[str, Any]] = []
+    taken: set[tuple[str, str]] = set()
+    for mark in marks:
+        if mark["kind"] != "table":
+            continue
+        order = in_force.get(mark["page"])
+        if order is None:
+            continue
+        house = mark["house"]
+        if house is None:
+            # A heading with neither a letter nor a legible house word. An
+            # order covering one house has only one table for it to be, and
+            # an order covering two does not, so it is left alone.
+            siblings = [o for o in wanted if o["state"] == order["state"]]
+            if len(siblings) != 1:
+                continue
+            house = order["house"]
+        if house != order["house"]:
+            match = next((o for o in wanted if o["state"] == order["state"]
+                          and o["house"] == house), None)
+            if match is None:
+                continue
+            order = match
+        key = (order["state"], house)
+        if key in taken:
+            continue
+        taken.add(key)
+        later = [s for s in stops if s > mark["page"]]
+        last = (min(later) - 1) if later else len(texts) - 1
+        out.append({"order": order, "house": house,
+                    "first_page": mark["page"],
+                    "last_page": max(last, mark["page"]),
+                    "found_by": "its own table heading"})
+    for order in wanted:
+        if (order["state"], order["house"]) in taken:
+            continue
+        if len([o for o in wanted if o["state"] == order["state"]]) != 1:
+            continue
+        pages = [m["page"] for m in marks
+                 if m["kind"] == "title" and m["order"] is order]
+        appendix = [m["page"] for m in marks if m["kind"] == "appendix"]
+        first = (min(pages) + 1) if pages else 1
+        last = (min(a for a in appendix if a > first) - 1
+                if any(a > first for a in appendix) else len(texts) - 1)
+        if last >= first:
+            out.append({"order": order, "house": order["house"],
+                        "first_page": first, "last_page": last,
+                        "found_by": "no legible table heading: every page "
+                                    "from the order to the appendix"})
+    return sorted(out, key=lambda section: section["first_page"])
 
 
-def column_count(doc: Any) -> int:
+
+def column_count(doc: Any, section: dict[str, Any]) -> int:
     """Four columns, or five where the order reserves for the Tribes too."""
-    opening = "".join(doc[page].get_text() for page in range(min(2, len(doc))))
+    first = max(0, section["first_page"] - 2)
+    opening = "".join(doc[page].get_text()
+                      for page in range(first, section["first_page"] + 1))
     return 5 if TRIBES.search(opening) else 4
 
 
-def identify(doc: Any, issue: dict[str, Any]) -> dict[str, Any]:
-    """What the document says about itself, against what it was fetched as."""
-    first = doc[0].get_text()
-    sro = SRO_LINE.search(first)
-    number = GAZETTE_NUMBER.search(first)
+def identify(doc: Any, issue: dict[str, Any], order: dict[str, Any],
+             section: dict[str, Any] | None = None) -> dict[str, Any]:
+    """What the document says about itself, against what it was fetched as.
+
+    Three things are looked for and they are not of equal weight. The order's
+    own TITLE must name the state expected: that is the check, because a wrong
+    issue carries a different state's order and no amount of OCR damage turns
+    Bihar into Bombay. The masthead number and the S.R.O. number are
+    corroboration, and they are reported whether or not they survived the
+    scan, because a number the scan lost is not evidence of anything either
+    way and pretending otherwise would be the same mistake as treating a
+    blank cell as a nought.
+    """
+    # The masthead is on the issue's first page; the order's own title is
+    # wherever in the issue that order begins, which for the fourth order of
+    # a six-order issue is not near the front. The 15 November issue carries
+    # Coorg's title on its eighth page, and reading only the first few pages
+    # of the issue could not find it.
+    looked = [0]
+    if section is not None:
+        looked += [n for n in range(max(0, section["first_page"] - 4),
+                                    section["first_page"] + 2)
+                   if n < len(doc)]
+    else:
+        looked += [n for n in range(1, min(6, len(doc)))]
+    head = "".join(doc[page].get_text() for page in sorted(set(looked)))
+    sro = SRO_LINE.findall(head)
+    number = GAZETTE_NUMBER.search(head)
+    titles = {" ".join(state.split()).upper()
+              for _, state in ORDER_TITLE.findall(head)}
+    expected = order["title_state"].upper()
+    printed = [" ".join(value.split()).upper() for value in sro]
     return {
-        "sro_printed": sro.group(1) if sro else None,
-        "sro_expected": issue["sro"],
-        "sro_agrees": bool(sro) and sro.group(1) == issue["sro"],
+        "order_title_states_printed": sorted(titles),
+        "order_title_state_expected": expected,
+        "title_names_expected_state": any(
+            distance(normalise(seen), normalise(expected)) <= 2
+            for seen in titles),
+        "sro_printed": printed[:8],
+        "sro_expected": order["sro"],
+        "sro_agrees": order["sro"] is not None
+        and order["sro"].upper() in printed,
         "gazette_number_printed": int(number.group(1)) if number else None,
         "gazette_number_expected": issue["gazette_number"],
         "gazette_number_agrees": (bool(number)
                                   and int(number.group(1))
                                   == issue["gazette_number"]),
     }
+
 
 
 ALPHANUMERIC = re.compile(r"[0-9A-Za-z]")
@@ -286,6 +708,114 @@ COLUMN_NUMBER = re.compile(r"^[\[\(]?[0-9IilO]{1,2}[.,;:\]\)]?$")
 MIN_COLUMN_NUMBERS = 2
 # The narrowest white band that may be taken for a column boundary.
 MIN_BAND = 3.0
+# The fewest cells a count column needs before its content is judged. One -
+# that is, every column with anything in it is judged, and none abstains.
+# Three was tried, the thought being that a single speck of dirt in an empty
+# reservation column should not veto a page whose other columns are plainly
+# right. It admitted pages, and what those pages did was not uniform:
+# Assam's assembly table went from 42 seats to 53 and Bombay's from 174 to
+# 185, while Delhi fell from 22 constituencies to 6. Delhi is the
+# informative one. Reading MORE pages made it read FEWER constituencies,
+# which means the admitted pages were gridded wrongly and their rows, having
+# no seat count where one was expected, were folded into the entries above
+# them as wrapped names. So the lesson is not about the threshold. It is that
+# the content witness is not strong enough to police a grid it did not
+# measure, and the strict form is kept because a page refused costs coverage
+# while a page wrongly admitted costs correctness.
+MIN_CELLS_TO_JUDGE = 1
+
+
+# How far down the page the stacked column headings and the column-number row
+# may reach, as a share of the height. The headings of these tables run to
+# four lines - "Total number of seats", "Seats reserved for Scheduled Castes",
+# "Scheduled Tribes" - so the number row beneath them can sit a long way
+# down, while anything in the lower half of the page is data or dirt.
+HEADING_REGION = 0.40
+
+
+def _candidate_rows(page: Any) -> list[list[Any]]:
+    """Rows in the heading region holding only numbers and punctuation."""
+    limit = float(page.rect.height) * HEADING_REGION
+    rows: dict[int, list[Any]] = {}
+    for word in page.get_text("words"):
+        if word[1] < limit:
+            rows.setdefault(int(word[1] / C.ROW_HEIGHT), []).append(word)
+    out: list[list[Any]] = []
+    for key in sorted(rows):
+        tokens = sorted(rows[key], key=lambda word: word[0])
+        texts = [word[4].strip() for word in tokens]
+        numbers = [t for t in texts if COLUMN_NUMBER.match(t)]
+        plain = [t for t in texts if not ALPHANUMERIC.search(t)]
+        if (len(numbers) >= MIN_COLUMN_NUMBERS
+                and len(numbers) + len(plain) == len(texts)):
+            out.append(tokens)
+    return out
+
+
+def _anchors_in(tokens: list[Any], columns: int) -> dict[int, float]:
+    """Read one candidate row as column numbers, keeping what is consistent.
+
+    A number is taken as column k only if it reads as k and lies to the right
+    of every number already accepted. Requiring both means a misread digit is
+    skipped rather than allowed to put a column in the wrong place: Assam's
+    second assembly page prints 1, 2, 3, 4 and then a 9 where the 5 should
+    be, and the 9 is dropped because 9 is not 5 - not because it looks wrong.
+    """
+    out: dict[int, float] = {}
+    for word in tokens:
+        text = word[4].strip()
+        if not COLUMN_NUMBER.match(text):
+            continue
+        value = digits(text)
+        if value is None:
+            continue
+        index = value - 1
+        centre = (word[0] + word[2]) / 2
+        if not 0 <= index < columns or index in out:
+            continue
+        if out and (index <= max(out) or centre <= max(out.values())):
+            continue
+        out[index] = centre
+    return out
+
+
+def number_row(page: Any, columns: int = 5) -> list[Any] | None:
+    """The row of column numbers the table prints beneath its headings.
+
+    This is the table saying where its own columns are, and it is the only
+    witness that speaks for a column which is EMPTY on the page in hand. That
+    is why it is needed: the white bands of `white_bands` are measured between
+    words, so a reservation column with nothing in it leaves no band to find.
+
+    It is looked for by scanning the whole heading region, not by walking down
+    from the first row below the headings and stopping at the first row that
+    is not numbers. Stopping was one bug: delimitation_common's header_bottom
+    clears the running head and the rule but leaves the stacked column
+    headings, so the first row below it holds the word "Scheduled" and the
+    scan gave up before reaching the numbers, on seven of Assam's ten
+    assembly pages.
+
+    Taking the FIRST qualifying row was the other bug, and a quieter one. The
+    second Ajmer page carries a stray pair of ones at y=160, six points above
+    its real number row, both of them over in the count band; read as column
+    numbers they give a single anchor in the wrong place, the page could not
+    be measured, and Ajmer silently halved. So every candidate is read and
+    the one that behaves most like a row of column numbers is taken: the most
+    anchors that ascend in step with their own values, and on a tie the one
+    spanning the most of the page, since the real row runs from the name
+    column to the last count column while a stray sits in one place.
+    """
+    best: tuple[int, float] | None = None
+    chosen: list[Any] | None = None
+    for tokens in _candidate_rows(page):
+        anchors = _anchors_in(tokens, columns)
+        if not anchors:
+            continue
+        span = max(anchors.values()) - min(anchors.values())
+        score = (len(anchors), span)
+        if best is None or score > best:
+            best, chosen = score, tokens
+    return chosen
 
 
 def start_of_data(page: Any) -> float:
@@ -298,27 +828,49 @@ def start_of_data(page: Any) -> float:
     the column's left edge eleven points to the left, closes the white band
     between the extent and the figures to under two points, and the boundary
     is then not found at all.
-
-    Only a row of column numbers is skipped, not a row of stray marks: the
-    marks cannot define a column anyway, since the band measurement ignores
-    anything without a letter or a digit in it, and skipping them was eating
-    the first line of a district heading.
     """
+    limit = float(page.rect.height) * HEADING_REGION
     start_y = C._header_bottom(page)
-    rows: dict[int, list[Any]] = {}
-    for word in page.get_text("words"):
-        if word[1] > start_y:
-            rows.setdefault(int(word[1] / C.ROW_HEIGHT), []).append(word)
-    for key in sorted(rows):
-        tokens = [word[4].strip() for word in rows[key]]
-        numbers = [token for token in tokens if COLUMN_NUMBER.match(token)]
-        plain = [token for token in tokens if not ALPHANUMERIC.search(token)]
-        if (len(numbers) >= MIN_COLUMN_NUMBERS
-                and len(numbers) + len(plain) == len(tokens)):
-            start_y = max(start_y, max(word[3] for word in rows[key]))
-            continue
-        break
+    if start_y > limit:
+        # delimitation_common's header_bottom looks for the rule under the
+        # running head and on these scans sometimes finds something near the
+        # foot instead - y=601 on a 660-point page, which leaves nine words
+        # of the table to read. A header cannot be most of the page, so a
+        # figure past the heading region is not a header and is discarded.
+        start_y = 0.0
+    row = number_row(page)
+    if row is not None:
+        start_y = max(start_y, max(word[3] for word in row))
     return start_y
+
+
+def anchors_of(page: Any, columns: int) -> dict[int, float]:
+    """This page's printed column numbers, as column index to x centre."""
+    row = number_row(page, columns)
+    return _anchors_in(row, columns) if row else {}
+
+
+def pitch_of(doc: Any, pages: list[int], columns: int) -> float | None:
+    """How far apart this table's count columns are, in points.
+
+    Measured over the whole table rather than page by page, because a page may
+    print only one of its count-column numbers legibly and one number gives no
+    spacing. The count columns are narrow and set to a common measure - a seat
+    count is one or two digits - so the spacing is a property of the table,
+    while the page's offset is a property of the scanning and is taken from
+    that page's own numbers.
+    """
+    seen: list[float] = []
+    for number in pages:
+        anchors = anchors_of(doc[number], columns)
+        counts = sorted(index for index in anchors if index >= 2)
+        for left, right in zip(counts, counts[1:]):
+            if right - left == 1:
+                seen.append(anchors[right] - anchors[left])
+    if not seen:
+        return None
+    seen.sort()
+    return seen[len(seen) // 2]
 
 
 def white_bands(words: list[Any]) -> list[tuple[float, float]]:
@@ -356,7 +908,183 @@ def white_bands(words: list[Any]) -> list[tuple[float, float]]:
     return [(a, b) for a, b in out if b - a >= MIN_BAND]
 
 
-def grid(page: Any, columns: int) -> tuple[list[float], float] | None:
+class Geometry:
+    """What a table's own good pages teach about where its columns sit.
+
+    The problem this solves is that neither witness to a column boundary
+    works on every page, and the reasons are different.
+
+    The white bands - the full-height gaps between words - give the true
+    boundaries, including for the wide and unequal name and extent columns
+    whose printed numbers say nothing about where they divide. But a band
+    exists only where NO row bridges the gap, so on a dense page a single
+    long extent closes it, and on a page where a reservation column is empty
+    there is no gap to find at all. Over this set of orders the bands alone
+    place every boundary on about a third of the pages.
+
+    The printed column numbers survive on most pages and speak for empty
+    columns too, but they are centres, not boundaries: midway between the "1"
+    and the "2" of Ajmer's table is x=199, well inside the extent text.
+
+    So the geometry of the table is learnt from the pages where the bands DO
+    place every boundary, and expressed in terms the numbers can carry to the
+    other pages: where each boundary falls between its two column numbers, as
+    a fraction of the distance between them, and where each column's number
+    sits relative to the first count column, as a fraction of the page width.
+    The first is a property of the printing and is constant down the table;
+    the second lets a page that lost the numbers for its name and extent
+    columns still be read, because it has not lost the geometry, only the
+    print of it. The page's own offset and the scanner's own scale stay with
+    the page, which is where they belong.
+    """
+
+    def __init__(self, columns: int, pitch: float | None) -> None:
+        self.columns = columns
+        self.pitch = pitch
+        self._ratios: dict[int, list[float]] = {}
+        self._offsets: dict[int, list[float]] = {}
+        self._margins: dict[int, list[float]] = {}
+
+    def learn(self, page: Any, anchors: dict[int, float],
+              boundaries: list[float], left_edge: float | None = None) -> None:
+        """Record what one page where the bands worked says about the table."""
+        width = float(page.rect.width)
+        if left_edge is not None:
+            for index, boundary in enumerate(boundaries):
+                self._margins.setdefault(index, []).append(
+                    boundary - left_edge)
+        if 2 in anchors and width:
+            for index, centre in anchors.items():
+                self._offsets.setdefault(index, []).append(
+                    (centre - anchors[2]) / width)
+        for index in range(self.columns - 1):
+            if index not in anchors or index + 1 not in anchors:
+                continue
+            span = anchors[index + 1] - anchors[index]
+            if span <= 0:
+                continue
+            place = (boundaries[index] - anchors[index]) / span
+            if 0.0 < place < 1.0:
+                self._ratios.setdefault(index, []).append(place)
+
+    @staticmethod
+    def _median(values: list[float]) -> float:
+        values = sorted(values)
+        return values[len(values) // 2]
+
+    def ratio(self, index: int) -> float:
+        """Where the boundary sits between two column numbers.
+
+        Halfway, for the count columns, because they are of equal width and
+        their numbers are centred in them - and that is the default for any
+        boundary the good pages never taught, which keeps a table with no
+        good page at all from being read on a guess about its wide columns:
+        such a table has no learnt ratio for boundary 0 or 1 and `place` then
+        declines to measure it.
+        """
+        if index in self._ratios:
+            return self._median(self._ratios[index])
+        return 0.5
+
+    def learnt(self, index: int) -> bool:
+        return index in self._ratios
+
+    def centres(self, page: Any, anchors: dict[int, float]) -> dict[int, float]:
+        """This page's column centres, with the ones it lost filled in."""
+        out = dict(anchors)
+        width = float(page.rect.width)
+        counts = sorted(index for index in out if index >= 2)
+        if counts and self.pitch:
+            for index in range(2, self.columns):
+                if index in out:
+                    continue
+                nearest = min(counts, key=lambda k: abs(k - index))
+                out[index] = out[nearest] + (index - nearest) * self.pitch
+        if 2 in out and width:
+            for index in range(self.columns):
+                if index in out or index not in self._offsets:
+                    continue
+                out[index] = out[2] + self._median(self._offsets[index]) * width
+        return out
+
+    # A third way of placing the boundaries was tried and taken out. For a
+    # page that printed no column numbers at all - about a third of them, the
+    # number row being the topmost line of the table and the first thing a
+    # tight crop takes - this table's measured boundaries were carried over
+    # and registered on the left edge of the page's own text. It is left out
+    # for a reason of principle rather than a measurement: boundaries
+    # inferred from other pages are not a measurement of this one, and the
+    # content witness has been shown unable to tell the difference, so such a
+    # page could be read wrongly without anything noticing. Those pages are
+    # refused instead, and the count of them is in the report.
+
+    def place(self, page: Any, anchors: dict[int, float]) -> list[float] | None:
+        """This page's boundaries, or nothing if it cannot be measured."""
+        centres = self.centres(page, anchors)
+        if any(index not in centres for index in range(self.columns)):
+            return None
+        ordered = [centres[index] for index in range(self.columns)]
+        if any(a >= b for a, b in zip(ordered, ordered[1:])):
+            return None
+        for index in (0, 1):
+            if index < self.columns - 1 and not self.learnt(index):
+                return None
+        out = []
+        for index in range(self.columns - 1):
+            span = ordered[index + 1] - ordered[index]
+            out.append(ordered[index] + self.ratio(index) * span)
+        if any(a >= b for a, b in zip(out, out[1:])):
+            return None
+        return out
+
+
+def banded_grid(page: Any, columns: int, bands: list[tuple[float, float]],
+                anchors: dict[int, float]) -> list[float] | None:
+    """Boundaries from the widest white bands, where there are enough.
+
+    Each boundary is checked to lie between the two column numbers it should
+    divide, where both of those survived on this page. That check is what
+    makes these pages safe to learn from: a page whose widest bands happen to
+    be three gaps inside the extent prose would otherwise teach the table a
+    geometry that is simply wrong.
+    """
+    if len(bands) < columns - 1:
+        return None
+    widest = sorted(bands, key=lambda band: band[1] - band[0],
+                    reverse=True)[:columns - 1]
+    out = sorted((a + b) / 2 for a, b in widest)
+    if any(a >= b for a, b in zip(out, out[1:])):
+        return None
+    for index in range(columns - 1):
+        if index in anchors and out[index] <= anchors[index]:
+            return None
+        if index + 1 in anchors and out[index] >= anchors[index + 1]:
+            return None
+    return out
+
+
+def learn_geometry(doc: Any, pages: list[int], columns: int,
+                   pitch: float | None) -> Geometry:
+    """Measure the table on every page the white bands can measure."""
+    geometry = Geometry(columns, pitch)
+    for number in pages:
+        page = doc[number]
+        anchors = anchors_of(page, columns)
+        start_y = start_of_data(page)
+        words = [w for w in page.get_text("words") if w[1] > start_y]
+        usable = C._measurable(words,
+                               foot=float(page.rect.height) * C.FOOT_MARGIN)
+        if not usable:
+            continue
+        found = banded_grid(page, columns, white_bands(usable), anchors)
+        if found is None:
+            continue
+        geometry.learn(page, anchors, found, min(w[0] for w in usable))
+    return geometry
+
+
+def grid(page: Any, columns: int,
+         geometry: Geometry) -> tuple[list[float], float, str] | None:
     """This page's column boundaries, and the y its data starts below.
 
     The boundaries are the middles of the widest white bands, one per
@@ -372,15 +1100,16 @@ def grid(page: Any, columns: int) -> tuple[list[float], float] | None:
                            foot=float(page.rect.height) * C.FOOT_MARGIN)
     if not usable:
         return None
-    bands = white_bands(usable)
-    if len(bands) < columns - 1:
-        return None
-    widest = sorted(bands, key=lambda band: band[1] - band[0],
-                    reverse=True)[:columns - 1]
-    boundaries = sorted((a + b) / 2 for a, b in widest)
-    if any(a >= b for a, b in zip(boundaries, boundaries[1:])):
-        return None
-    return boundaries, start_y
+    anchors = anchors_of(page, columns)
+    banded = banded_grid(page, columns, white_bands(usable), anchors)
+    if banded is not None:
+        return banded, start_y, "the widest white bands between words"
+    placed = geometry.place(page, anchors)
+    if placed is not None:
+        return (placed, start_y,
+                "the printed column numbers, placed by the geometry this "
+                "table's measurable pages show")
+    return None
 
 
 # How far apart two words may be vertically and still be on one row. The text
@@ -452,10 +1181,18 @@ def witness(rows: list[Any], columns: int) -> dict[str, Any]:
     mean = (sum(len(cell) for cell in extents) / len(extents)
             if extents else None)
     shares: list[float | None] = []
+    counts: list[int] = []
     for index in range(2, columns):
         cells = [row.cells[index].strip() for row in rows
                  if row.cells[index].strip()]
-        shares.append(None if not cells else
+        counts.append(len(cells))
+        # A column with one or two cells on this page cannot witness
+        # anything: a single speck of dirt in it would be a share of nought
+        # and would veto a page whose other columns are plainly right. Three
+        # is the fewest that can show a pattern rather than an accident, and
+        # the cell counts are reported so that an abstention is visible
+        # rather than silent.
+        shares.append(None if len(cells) < MIN_CELLS_TO_JUDGE else
                       sum(1 for cell in cells if digits(cell) is not None)
                       / len(cells))
     judged = [share for share in shares if share is not None]
@@ -468,6 +1205,7 @@ def witness(rows: list[Any], columns: int) -> dict[str, Any]:
         "extent_mean_characters": None if mean is None else round(mean, 1),
         "count_column_numeric_shares": [None if s is None else round(s, 3)
                                         for s in shares],
+        "count_column_cells": counts,
     }
 
 
@@ -565,14 +1303,27 @@ def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
     return out
 
 
+HOUSE_NAME = {"ac": "Legislative Assembly", "pc": "House of the People"}
+
+
 def referee(state: str, house: str) -> dict[str, Any] | None:
+    """The seats this state is independently known to have had, or nothing.
+
+    From schema/v0/first_general_election_seats_1951.json, which comes from
+    the Election Commission's own statistical report. That register publishes
+    only what it could check against a printed subtotal, so what comes back
+    here is sometimes nothing: assembly seats are known for all twenty-two
+    states that had an assembly, because that whole column reconciles to the
+    3,283 printed for the Union, while House of the People seats are known
+    only for the nine Part A states. A table with no referee is read and
+    withheld, not published on the strength of its own arithmetic.
+    """
     if not REFEREE.exists():
         return None
     rows = json.loads(REFEREE.read_text(encoding="utf-8"))["rows"]
-    wanted = "Legislative Assembly" if house == "ac" else "House of the People"
     for row in rows:
-        if (row["house"] == wanted
-                and row["state_name"].upper() == state.upper()):
+        if (row["house"] == HOUSE_NAME[house]
+                and normalise(row["state_name"]) == normalise(state)):
             return row
     return None
 
@@ -587,9 +1338,12 @@ def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
     accounted = by_size[1] + 2 * by_size[2] + 3 * by_size[3]
     complete = [entry for entry in entries
                 if entry["name"] and entry["extent"] and entry["seats"]]
+    corroborated = [identity["sro_agrees"], identity["gazette_number_agrees"]]
     checks = {
-        "the document identifies itself as the issue it was fetched as":
-            identity["sro_agrees"] and identity["gazette_number_agrees"],
+        "the order in this issue is the order it was fetched as":
+            identity["title_names_expected_state"],
+        "a printed identifier of the issue agrees as well":
+            any(corroborated),
         "every entry has a name, an extent and a seat count":
             len(complete) == len(entries) and bool(entries),
         "the constituencies account for the seats": accounted == seats,
@@ -616,26 +1370,30 @@ def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
                                  for entry in entries),
         "seats_reserved_st": sum(entry["seats_reserved_st"] or 0
                                  for entry in entries),
+        "seats_reserved_sc_expected": (None if known is None
+                                       else known.get("seats_reserved_sc")),
+        "constituencies_single_expected": (
+            None if known is None else known.get("constituencies_single")),
         "entries_missing_something": [
             entry["name"] for entry in entries if entry not in complete],
     }
 
 
-def read_issue(state: str, issue: dict[str, Any]) -> dict[str, Any]:
-    path = RAW / issue["local"]
-    if not path.exists():
-        return {"state_name": state.title(), "error": f"missing {path.name}"}
-    checksum = hashlib.sha256(path.read_bytes()).hexdigest()
-    doc = pymupdf.open(path)
-    columns = column_count(doc)
-    pages = table_pages(doc)
-    identity = identify(doc, issue)
+def read_table(doc: Any, section: dict[str, Any],
+               issue: dict[str, Any]) -> dict[str, Any]:
+    """One table of one order: measured, read, and judged."""
+    order = section["order"]
+    columns = column_count(doc, section)
+    pages = list(range(section["first_page"], section["last_page"] + 1))
+    identity = identify(doc, issue, order, section)
+    pitch = pitch_of(doc, pages, columns)
+    geometry = learn_geometry(doc, pages, columns, pitch)
     rows: list[Any] = []
     measured: list[int] = []
-    witnesses: dict[str, Any] = {}
     refused: list[int] = []
+    witnesses: dict[str, Any] = {}
     for number in pages:
-        found = grid(doc[number], columns)
+        found = grid(doc[number], columns, geometry)
         if found is None:
             refused.append(number)
             witnesses[str(number)] = {"confirmed": False,
@@ -643,6 +1401,7 @@ def read_issue(state: str, issue: dict[str, Any]) -> dict[str, Any]:
             continue
         here = read_rows(doc[number], found[0], found[1])
         seen = witness(here, columns)
+        seen["grid_from"] = found[2]
         seen["boundaries"] = [round(x, 1) for x in found[0]]
         witnesses[str(number)] = seen
         if not seen["confirmed"]:
@@ -651,22 +1410,34 @@ def read_issue(state: str, issue: dict[str, Any]) -> dict[str, Any]:
         measured.append(number)
         rows.extend(here)
     entries = blocks(rows, columns)
-    verdict = judge(entries, referee(state, issue["house"]), identity,
-                    measured, refused)
+    known = (None if order.get("many_states_in_one_table")
+             else referee(order["state"], order["house"]))
+    verdict = judge(entries, known, identity, measured, refused)
+    if order.get("many_states_in_one_table"):
+        verdict["published"] = False
+        verdict["checks"]["the seats are the seats this state is known to "
+                          "have had"] = False
+        verdict["why_no_referee"] = (
+            "This order delimits the parliamentary constituencies of all nine "
+            "Part C states in one table, and the seats register holds no "
+            "per-state figure for them: the House of the People column was "
+            "verified for the nine Part A states only. There is therefore "
+            "nothing outside this document to check the read against, and a "
+            "table that only checks itself is not published here.")
     return {
-        "state_name": state.title(),
-        "state_code": issue["state_code"],
-        "house": "Legislative Assembly" if issue["house"] == "ac"
-                 else "House of the People",
-        "order_title": issue["order_title"],
-        "made_under": issue["made_under"],
+        "state_name": order["state"].title(),
+        "state_code": order["state_code"],
+        "house": HOUSE_NAME[order["house"]],
+        "house_key": order["house"],
+        "order_title": order["order_title"],
+        "made_under": order["made_under"],
+        "sro": order["sro"],
         "gazette": f"Gazette of India Extraordinary No. "
                    f"{issue['gazette_number']}, Part II Section 3, "
-                   f"{issue['gazette_date']}, S.R.O. {issue['sro']}",
+                   f"{issue['gazette_date']}"
+                   + (f", S.R.O. {order['sro']}" if order["sro"] else ""),
         "archive_item": issue["archive_item"],
         "archive_file": issue["archive_file"],
-        "checksum_sha256": checksum,
-        "checksum_agrees": checksum == issue["sha256"],
         "columns": columns,
         "columns_decided_by": (
             "the order's own recital: it reserves seats for the Scheduled "
@@ -675,7 +1446,8 @@ def read_issue(state: str, issue: dict[str, Any]) -> dict[str, Any]:
                "Castes only and says nothing of the Tribes, so the table has "
                "four columns and there is no Scheduled Tribe column to "
                "read.")),
-        "pages": len(doc),
+        "table_found_by": section["found_by"],
+        "count_column_pitch": None if pitch is None else round(pitch, 1),
         "table_pages": pages,
         "table_pages_measured": measured,
         "table_pages_refused": refused,
@@ -686,48 +1458,102 @@ def read_issue(state: str, issue: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build() -> dict[str, Any]:
-    read = {state: read_issue(state, issue)
-            for state, issue in ISSUES.items()}
+def read_issue(issue: dict[str, Any]) -> dict[str, Any]:
+    path = RAW / issue["local"]
+    if not path.exists():
+        return {"local": issue["local"], "error": f"missing {path.name}"}
+    checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+    doc = pymupdf.open(path)
+    found = sections(doc, issue)
+    tables = [read_table(doc, section, issue) for section in found]
+    expected = {(order["state"], order["house"]) for order in issue["orders"]}
+    read = {(table["state_name"].upper(), table["house_key"])
+            for table in tables}
     return {
-        "source_id": SOURCE_ID,
-        "edition": EDITION,
-        "states_read": sorted(read),
-        "states_published": sorted(
-            state for state, record in read.items()
-            if record.get("verdict", {}).get("published")),
-        "orders": read,
+        "local": issue["local"],
+        "archive_item": issue["archive_item"],
+        "archive_file": issue["archive_file"],
+        "gazette_number": issue["gazette_number"],
+        "gazette_date": issue["gazette_date"],
+        "pages": len(doc),
+        "checksum_sha256": checksum,
+        "checksum_agrees": checksum == issue["sha256"],
+        "orders_expected": sorted(f"{s} ({h})" for s, h in expected),
+        "orders_whose_table_was_not_found": sorted(
+            f"{s} ({h})" for s, h in expected - read),
+        "also_in_this_issue": issue.get("also_in_this_issue", []),
+        "tables": tables,
     }
 
 
-def write_outputs(built: dict[str, Any]) -> None:
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(built, indent=2, ensure_ascii=False) + "\n",
-                      encoding="utf-8")
-    rows: list[dict[str, Any]] = []
-    for state, record in sorted(built["orders"].items()):
-        if not record.get("verdict", {}).get("published"):
-            continue
-        for order, entry in enumerate(record["entries"], start=1):
-            rows.append({
-                "edition": EDITION,
-                "house": record["house"],
-                "state_name": record["state_name"],
-                "state_code": record["state_code"],
-                "position_in_order": order,
-                "district_or_division": entry["district"],
-                "constituency_name": entry["name"],
-                "constituency_name_ocr_suspect": entry["name_ocr_suspect"],
-                "extent": entry["extent"],
-                "seats": entry["seats"],
-                "seats_reserved_sc": entry["seats_reserved_sc"],
-                "seats_reserved_st": entry["seats_reserved_st"],
-                "legal_order": record["order_title"],
-                "gazette": record["gazette"],
-            })
-    OUT.write_text(json.dumps({
-        "register": "ac_1951_gazette",
+def build() -> dict[str, Any]:
+    issues = [read_issue(issue) for issue in ISSUES]
+    tables = [table for issue in issues for table in issue.get("tables", [])]
+    for issue in issues:
+        for table in issue.get("tables", []):
+            if not issue["checksum_agrees"]:
+                table["verdict"]["published"] = False
+                table["verdict"]["checks"][
+                    "the file is the one whose checksum was recorded"] = False
+    published = [t for t in tables if t["verdict"]["published"]]
+    return {
+        "source_id": SOURCE_ID,
         "edition": EDITION,
+        "issues_read": len(issues),
+        "tables_read": len(tables),
+        "tables_published": len(published),
+        "published": sorted(f"{t['state_name']} ({t['house_key']})"
+                            for t in published),
+        "withheld": sorted(f"{t['state_name']} ({t['house_key']})"
+                           for t in tables if not t["verdict"]["published"]),
+        "amendments_not_applied": AMENDMENTS,
+        "issues": issues,
+    }
+
+
+AC_OUT = ROOT / "schema" / "v0" / "ac_1951_gazette_register.json"
+PC_OUT = ROOT / "schema" / "v0" / "pc_1951_gazette_register.json"
+
+
+def _rows(built: dict[str, Any], house: str) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for issue in built["issues"]:
+        for table in issue.get("tables", []):
+            if table["house_key"] != house:
+                continue
+            if not table["verdict"]["published"]:
+                continue
+            for order, entry in enumerate(table["entries"], start=1):
+                rows.append({
+                    "edition": EDITION,
+                    "house": table["house"],
+                    "state_name": table["state_name"],
+                    "state_code": table["state_code"],
+                    "position_in_order": order,
+                    "district_or_division": entry["district"],
+                    "constituency_name": entry["name"],
+                    "constituency_name_ocr_suspect": entry["name_ocr_suspect"],
+                    "extent": entry["extent"],
+                    "seats": entry["seats"],
+                    "seats_reserved_sc": entry["seats_reserved_sc"],
+                    "seats_reserved_st": entry["seats_reserved_st"],
+                    "legal_order": table["order_title"],
+                    "made_under": table["made_under"],
+                    "gazette": table["gazette"],
+                })
+    return rows
+
+
+def _register(built: dict[str, Any], house: str) -> dict[str, Any]:
+    rows = _rows(built, house)
+    tables = [t for issue in built["issues"]
+              for t in issue.get("tables", []) if t["house_key"] == house]
+    published = sorted(t["state_name"] for t in tables
+                       if t["verdict"]["published"])
+    return {
+        "register": f"{house}_1951_gazette",
+        "edition": EDITION,
+        "house": HOUSE_NAME[house],
         "source_id": SOURCE_ID,
         "quality_grade": GRADE,
         "licence_category": "public_domain",
@@ -741,26 +1567,55 @@ def write_outputs(built: dict[str, Any]) -> None:
             "different OCR pass over the same printing and the column "
             "survives them."),
         "how_a_state_is_verified": (
-            "Three independent checks, all of which must hold. The seats read "
+            "Eight checks, all of which must hold, and the one that decides "
+            "most of them comes from outside the document: the seats read "
             "must equal the seats the state is independently known to have "
-            "had, from schema/v0/first_general_election_seats_1951.json. The "
-            "constituencies must account for the seats, one from a single "
-            "member, two from a double, three from a triple. And every entry "
-            "must have a name, an extent and a seat count. A state failing "
-            "any of them is absent from this register rather than partly in "
-            "it."),
+            "had, from schema/v0/first_general_election_seats_1951.json, "
+            "which is the Election Commission's own statistical report and "
+            "owes nothing to this read. The constituencies must account for "
+            "the seats, one from a single member, two from a double, three "
+            "from a triple. Every entry must have a name, an extent and a "
+            "seat count. The order printed in the issue must be the order "
+            "the issue was fetched for, proved by its own title naming the "
+            "state, with the masthead number or the S.R.O. number agreeing "
+            "as well. No constituency may hold more than three seats nor "
+            "reserve more seats than it holds. And every page of the table "
+            "must have been read on a grid its own content confirms. A state "
+            "failing any of them is absent from this register rather than "
+            "partly in it."),
+        "what_is_not_here_and_why": (
+            "A table with no referee is not published, however well it reads. "
+            "The seats register verified the House of the People column for "
+            "the nine Part A states only, so the seven Part B states' "
+            "parliamentary tables and the Part C states' single joint "
+            "parliamentary table are read and withheld: there is nothing "
+            "outside those documents to check them against, and a table that "
+            "only checks itself is not evidence. The three Council of States "
+            "orders of 15 November 1951 - Kutch, Manipur and Tripura, which "
+            "had no Legislative Assembly - are identified and not read at "
+            "all, that house having no referee here."),
+        "the_amendments_are_not_applied": (
+            "These orders were amended before the election was held, by "
+            "S.R.O. 1418 to 1423 of 20 September 1951 and S.R.O. 1691 to "
+            "1696 of 2 November 1951, and the amending issues are held but "
+            "not applied. So this register is the orders AS FIRST MADE. That "
+            "the seat totals still agree with the Election Commission's "
+            "figures for the election as held means the amendments moved "
+            "boundaries without moving seats between states, which is "
+            "evidence about the amendments and not a reason to think them "
+            "absent. Anything that needs the constituencies as they stood on "
+            "polling day needs those two issues read first."),
         "a_null_reservation_is_not_a_nought": (
             "A nought in a reservation column means the table printed its "
             "nil marker - these tables print a pair of dots - and a null "
             "means the cell came back blank, so nothing is claimed for it. "
             "The distinction is kept rather than flattened, which means the "
             "total of a reservation column is a lower bound. Unlike the "
-            "seats, the reservation figures have no independent referee: the "
-            "Election Commission's Table 10 yields 6 reserved seats for "
-            "Ajmer, agreeing with what is read here, but that whole Part C "
-            "column is withheld in the seats register because its own "
-            "figures add to 29 against the 34 printed for them, so it "
-            "corroborates and does not verify."),
+            "seats, the reservation figures have no verified referee: the "
+            "Election Commission's Table 10 agrees with what is read here "
+            "for the states where both exist, but that column was never "
+            "reconciled to its own printed total, so it corroborates and "
+            "does not verify."),
         "names_are_not_corrected": (
             "Names are given as the scan yields them. Line-break hyphens are "
             "joined and leader dots and dirt are stripped from the ends of a "
@@ -782,34 +1637,52 @@ def write_outputs(built: dict[str, Any]) -> None:
             "in 24 constituencies, 18 single-member and 6 double-member. The "
             "seats column holds the seats of that constituency and is never "
             "assumed to be one."),
-        "states_published": built["states_published"],
-        "states_read": built["states_read"],
-        "verdicts": {state: record.get("verdict")
-                     for state, record in built["orders"].items()},
+        "states_published": published,
+        "states_read": sorted({t["state_name"] for t in tables}),
+        "verdicts": {t["state_name"]: t["verdict"] for t in tables},
         "rows": rows,
-    }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    }
+
+
+def write_outputs(built: dict[str, Any]) -> None:
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(json.dumps(built, indent=2, ensure_ascii=False) + "\n",
+                      encoding="utf-8")
+    AC_OUT.write_text(json.dumps(_register(built, "ac"), indent=2,
+                                 ensure_ascii=False) + "\n",
+                      encoding="utf-8")
+    PC_OUT.write_text(json.dumps(_register(built, "pc"), indent=2,
+                                 ensure_ascii=False) + "\n",
+                      encoding="utf-8")
 
 
 def main() -> int:
     built = build()
     write_outputs(built)
-    for state, record in sorted(built["orders"].items()):
-        if "error" in record:
-            print(f"{state}: {record['error']}")
+    for issue in built["issues"]:
+        if "error" in issue:
+            print(f"{issue['local']}: {issue['error']}")
             continue
-        verdict = record["verdict"]
-        print(f"{record['state_name']}: {verdict['constituencies']} "
-              f"constituencies, {verdict['seats']} seats "
-              f"(expected {verdict['seats_expected']}), "
-              f"{verdict['single_member']} single + "
-              f"{verdict['double_member']} double + "
-              f"{verdict['triple_member']} triple, "
-              f"{verdict['seats_reserved_sc']} SC, "
-              f"{verdict['seats_reserved_st']} ST "
-              f"-> {'PUBLISHED' if verdict['published'] else 'withheld'}")
-        for check, passed in verdict["checks"].items():
-            if not passed:
-                print(f"    failed: {check}")
+        if issue["orders_whose_table_was_not_found"]:
+            print(f"  ! no table found for "
+                  f"{', '.join(issue['orders_whose_table_was_not_found'])}")
+        for table in issue["tables"]:
+            verdict = table["verdict"]
+            print(f"{table['state_name']:<20} {table['house_key']} "
+                  f"pp.{table['table_pages'][0]}-{table['table_pages'][-1]}  "
+                  f"{verdict['constituencies']:>4} constituencies, "
+                  f"{verdict['seats']:>4} seats "
+                  f"(expected {verdict['seats_expected']}), "
+                  f"{verdict['single_member']}+{verdict['double_member']}x2"
+                  f"+{verdict['triple_member']}x3, "
+                  f"{verdict['seats_reserved_sc']} SC, "
+                  f"{verdict['seats_reserved_st']} ST "
+                  f"-> {'PUBLISHED' if verdict['published'] else 'withheld'}")
+            for check, passed in verdict["checks"].items():
+                if not passed:
+                    print(f"      failed: {check}")
+    print(f"\n{built['tables_published']} of {built['tables_read']} tables "
+          f"published from {built['issues_read']} issues")
     return 0
 
 

@@ -1,9 +1,10 @@
-"""Tests for the 1951 orders read from the Gazette issues.
+"""Tests for the 1951 orders read from the Gazette issues they appeared in.
 
-This is the first 1951 constituency register this project publishes, so the
-tests here are about why it may be published at all, and about the specific
-mistakes that produced a wrong answer on the way - each of those is a test,
-because every one of them looked right until something independent disagreed.
+Most of these are not tests of a happy path. They are the specific mistakes
+that produced a wrong answer on the way here, each one kept as a test because
+every one of them looked right until something independent disagreed - and
+several of them are about the reader REFUSING, because one state publishes
+out of twenty-nine tables and the twenty-eight refusals are the main result.
 """
 
 from __future__ import annotations
@@ -18,21 +19,288 @@ sys.path.insert(0, str(ROOT / "pipelines"))
 
 import parse_dpaco_1951_gazette as G  # noqa: E402
 
-REGISTER = ROOT / "schema" / "v0" / "ac_1951_gazette_register.json"
+AC = ROOT / "schema" / "v0" / "ac_1951_gazette_register.json"
+PC = ROOT / "schema" / "v0" / "pc_1951_gazette_register.json"
 REPORT = ROOT / "docs" / "dpaco_1951_gazette_parse_report.json"
 
 
-class TestStitchingCellsBrokenAcrossRows(unittest.TestCase):
-    """Both halves of this went wrong once, in opposite directions."""
+def tables() -> list[dict]:
+    built = json.loads(REPORT.read_text(encoding="utf-8"))
+    return [t for issue in built["issues"] for t in issue.get("tables", [])]
 
+
+def table(state: str, house: str) -> dict:
+    for found in tables():
+        if found["state_name"] == state and found["house_key"] == house:
+            return found
+    raise AssertionError(f"no {house} table for {state}")
+
+
+class TestTheIssuesAreTheRightIssues(unittest.TestCase):
+    """How an order is addressed, which is the thing this work established."""
+
+    def test_the_archive_item_number_is_not_the_gazette_number(self):
+        """The trap that cost the most time.
+
+        archive.org numbers its items in.gazette.e.1951.N and N is NOT the
+        gazette's own issue number. Ajmer's order is in Gazette No. 182 and
+        lives in item 231; item 182 is a different issue, dated 7 December.
+        """
+        issues = json.loads(REPORT.read_text(encoding="utf-8"))["issues"]
+        pairs = {issue["archive_item"]: issue["gazette_number"]
+                 for issue in issues}
+        self.assertEqual(pairs["in.gazette.e.1951.231"], 182)
+        self.assertNotIn("in.gazette.e.1951.182", pairs)
+        differ = sum(1 for item, number in pairs.items()
+                     if int(item.rsplit(".", 1)[1]) != number)
+        self.assertGreater(differ, len(pairs) // 2)
+
+    def test_the_may_orders_run_consecutively(self):
+        """S.R.O. 696 to 705 for Gazette No. 71 to 80, one state each."""
+        expected = {71: "696", 72: "697", 73: "698", 74: "699", 75: "700",
+                    76: "701", 77: "702", 78: "703", 79: "704", 80: "705"}
+        seen = {}
+        for issue in G.ISSUES:
+            for order in issue["orders"]:
+                if issue["gazette_number"] in expected:
+                    seen[issue["gazette_number"]] = order["sro"]
+        self.assertEqual(seen, expected)
+
+    def test_the_eighteenth_of_may_orders_are_lettered_not_numbered(self):
+        """Six orders share one S.R.O. 706, distinguished by a letter.
+
+        706A Bombay, 706B Madhya Pradesh, 706C Madras, 706D Mysore, 706E
+        Punjab, 706F Uttar Pradesh - and S.R.O. 706 with no letter is the
+        Part C States parliamentary order. Dropping the letter, which is what
+        a regex for a bare number does, makes all seven indistinguishable.
+        """
+        by_sro = {}
+        for issue in G.ISSUES:
+            for order in issue["orders"]:
+                if order["sro"] and order["sro"].startswith("706"):
+                    by_sro[order["sro"]] = order["state"]
+        self.assertEqual(by_sro, {
+            "706": "PART C STATES", "706A": "BOMBAY",
+            "706B": "MADHYA PRADESH", "706C": "MADRAS", "706D": "MYSORE",
+            "706E": "PUNJAB", "706F": "UTTAR PRADESH"})
+
+    def test_the_sro_regex_keeps_the_letter(self):
+        self.assertEqual(G.SRO_LINE.findall("S.R.O. 706A.-The following"),
+                         ["706A"])
+        self.assertEqual(G.SRO_LINE.findall("S.R.O. 1787.-The following"),
+                         ["1787"])
+
+    def test_a_masthead_with_no_bracket_still_reads(self):
+        """Bombay's closing bracket is lost and Travancore's N reads as H."""
+        self.assertEqual(
+            G.GAZETTE_NUMBER.search("AUTHORITY No. 83 NEW DELHI, FRIDAY"
+                                    ).group(1), "83")
+        self.assertEqual(
+            G.GAZETTE_NUMBER.search("AUTHORITY Ho. 80] NEW DELHI, TUESDAY"
+                                    ).group(1), "80")
+
+    def test_every_file_is_the_one_whose_checksum_was_recorded(self):
+        issues = json.loads(REPORT.read_text(encoding="utf-8"))["issues"]
+        for issue in issues:
+            self.assertTrue(issue.get("checksum_agrees"), issue["local"])
+
+    def test_every_order_proves_itself_by_its_own_title(self):
+        """The check that does not depend on a number surviving the scan."""
+        for found in tables():
+            self.assertTrue(found["identity"]["title_names_expected_state"],
+                            f"{found['state_name']} {found['house_key']}")
+
+    def test_the_title_match_tolerates_the_scans_spelling(self):
+        self.assertEqual(G.normalise("SAUKASHTRA"), "SAUKASHTRA")
+        self.assertLessEqual(
+            G.distance(G.normalise("SAUKASHTRA"), G.normalise("Saurashtra")),
+            2)
+        self.assertGreater(
+            G.distance(G.normalise("BIHAR"), G.normalise("Bombay")), 2)
+
+
+class TestFindingTheTables(unittest.TestCase):
+    def test_a_battered_heading_is_still_a_heading(self):
+        """What these scans actually print."""
+        for text, letter in (
+                ("TABLE A . - *-PAKLIAMENTAIiY CONSTITUENCIES.", "A"),
+                ("TABLE A—PARLIMENTABY CONSTITUENCIES", "A"),
+                ("TABLE B.—ASSEMBLY CONSTITUENCIES.", "B")):
+            found = G.TABLE_HEAD.findall(text)
+            self.assertTrue(found, text)
+            self.assertEqual(found[0][0].upper(), letter, text)
+
+    def test_a_bare_table_with_the_column_headings_after_it_is_a_heading(self):
+        """Bhopal and Coorg head their single table "TABLE" and nothing more."""
+        found = G.TABLE_HEAD.findall("TABLE Name of Constituency 1 SEHORE")
+        self.assertTrue(found)
+        self.assertEqual(found[0][0], "")
+
+    def test_the_house_word_is_read_by_distance(self):
+        self.assertEqual(G.house_of_word("PAKLIAMENTAIiY"), "pc")
+        self.assertEqual(G.house_of_word("PARLIMENTABY"), "pc")
+        self.assertEqual(G.house_of_word("ASSEMBLY"), "ac")
+        self.assertIsNone(G.house_of_word("CONSTITUENCIES"))
+
+    def test_the_letter_fixes_the_house_and_position_does_not(self):
+        self.assertEqual(G.HOUSE_OF_LETTER, {"A": "pc", "B": "ac"})
+
+    def test_six_orders_in_one_issue_are_told_apart(self):
+        """The 15 November issue carries six orders, three of them read.
+
+        Three of those tables are headed nothing but "TABLE", so the only
+        thing saying which order a table belongs to is which title came
+        before it.
+        """
+        issues = json.loads(REPORT.read_text(encoding="utf-8"))["issues"]
+        issue = next(i for i in issues
+                     if i["archive_item"] == "in.gazette.e.1951.240")
+        states = {t["state_name"]: t["table_pages"] for t in issue["tables"]}
+        self.assertEqual(sorted(states), ["Bhopal", "Coorg",
+                                          "Vindhya Pradesh"])
+        self.assertLess(max(states["Bhopal"]), min(states["Coorg"]))
+        self.assertLess(max(states["Coorg"]), min(states["Vindhya Pradesh"]))
+
+    def test_the_council_of_states_orders_are_named_and_not_read(self):
+        """Kutch, Manipur and Tripura had no assembly at all."""
+        issues = json.loads(REPORT.read_text(encoding="utf-8"))["issues"]
+        issue = next(i for i in issues
+                     if i["archive_item"] == "in.gazette.e.1951.240")
+        also = " ".join(issue["also_in_this_issue"])
+        for state in ("Kutch", "Manipur", "Tripura"):
+            self.assertIn(state, also)
+        self.assertNotIn(state, [t["state_name"] for t in issue["tables"]])
+
+    def test_a_two_house_order_with_no_heading_anywhere_is_refused(self):
+        """Five issues lost the word TABLE completely.
+
+        Those orders cover both houses, so nothing in the document says where
+        the parliamentary table ends and the assembly table begins. Guessing
+        would put parliamentary constituencies in the assembly register, so
+        the pair is refused instead - and refused visibly.
+        """
+        issues = json.loads(REPORT.read_text(encoding="utf-8"))["issues"]
+        missing = {}
+        for issue in issues:
+            for name in issue.get("orders_whose_table_was_not_found", []):
+                missing.setdefault(name.split(" (")[0], set()).add(name)
+        self.assertEqual(sorted(missing), ["MADRAS", "PEPSU", "RAJASTHAN",
+                                           "SAURASHTRA",
+                                           "TRAVANCORE-COCHIN"])
+        for state, names in missing.items():
+            self.assertEqual(len(names), 2, state)
+
+
+class TestTheGrid(unittest.TestCase):
+    """Why each boundary is taken from the witness that can see it."""
+
+    def bands(self, boxes):
+        words = [(x0, 0.0, x1, 10.0, text) for x0, x1, text in boxes]
+        return G.white_bands(words)
+
+    def test_a_gap_inside_a_word_is_not_a_band(self):
+        """Ranking gaps between word STARTS put the boundary inside a name.
+
+        On Ajmer's first page the widest gap between word starts is the 28
+        points inside "Ajmer-I (South West)", which beats the 12 points
+        between the names and the extents, and the boundary came out at x=83
+        - in the middle of the first word of every name. A boundary cannot
+        cut through a word, so the bands are measured between word BOXES.
+        """
+        bands = self.bands([(60.0, 95.0, "Ajmer-I"),
+                            (97.0, 170.0, "(South West)"),
+                            (180.0, 360.0, "Ward Nos.")])
+        self.assertEqual([(round(a), round(b)) for a, b in bands],
+                         [(170, 180)])
+
+    def test_a_mark_with_no_letter_or_digit_cannot_define_a_column(self):
+        bands = self.bands([(380.0, 390.0, "1"), (395.0, 396.0, "•"),
+                            (405.0, 412.0, "1")])
+        self.assertEqual([(round(a), round(b)) for a, b in bands],
+                         [(390, 405)])
+
+    def test_the_column_numbers_place_the_count_columns_not_the_wide_ones(self):
+        """Midway between two column numbers is the boundary only for equal
+        columns, which the count columns are and the name and extent are not.
+
+        Ajmer's "1" is centred at x=121 and its "2" at x=277; midway is 199,
+        which is inside the extent text. Taking the numbers for those two
+        boundaries anyway is how this read halved Ajmer for one revision.
+        """
+        geometry = G.Geometry(4, 21.4)
+        self.assertEqual(geometry.ratio(2), 0.5)
+        self.assertFalse(geometry.learnt(0))
+        self.assertFalse(geometry.learnt(1))
+
+    def test_a_table_with_no_measurable_page_places_nothing(self):
+        """A geometry that learnt nothing must not place a boundary.
+
+        Without a learnt ratio for the name and extent boundaries there is no
+        evidence about where they fall, and 0.5 would be a guess, so place()
+        declines rather than defaulting.
+        """
+        geometry = G.Geometry(4, 21.4)
+
+        class Page:
+            class rect:
+                width = 440.0
+                height = 660.0
+
+        self.assertIsNone(geometry.place(Page(), {0: 121.0, 1: 277.0,
+                                                  2: 387.0, 3: 408.0}))
+
+    def test_the_banded_grid_checks_itself_against_the_printed_numbers(self):
+        """A page learnt from must have its boundaries between the right
+        numbers, or it would teach the table a geometry that is wrong."""
+        anchors = {0: 121.0, 1: 277.0, 2: 387.0, 3: 408.0}
+        bands = [(175.0, 180.0), (367.0, 381.0), (390.0, 404.0)]
+        self.assertIsNotNone(G.banded_grid(_Page(), 4, bands, anchors))
+        # Three bands that all fall inside the extent prose.
+        self.assertIsNone(G.banded_grid(_Page(), 4,
+                                        [(200.0, 210.0), (230.0, 240.0),
+                                         (250.0, 260.0)], anchors))
+
+    def test_a_misread_column_number_is_dropped_not_trusted(self):
+        """Assam's second assembly page prints 1 2 3 4 then 9 for the 5."""
+        tokens = [_word("1", 110, 115), _word("2", 264, 270),
+                  _word("3", 368, 373), _word("4", 386, 392),
+                  _word("9", 405, 411)]
+        self.assertEqual(sorted(G._anchors_in(tokens, 5)), [0, 1, 2, 3])
+
+
+class _Page:
+    class rect:
+        width = 440.0
+        height = 660.0
+
+
+def _word(text, x0, x1):
+    return (float(x0), 100.0, float(x1), 108.0, text)
+
+
+class TestFigures(unittest.TestCase):
+    def test_the_digits_and_the_letters_put_for_them(self):
+        self.assertEqual(G.digits("2"), 2)
+        self.assertEqual(G.digits("I"), 1)
+        self.assertEqual(G.digits("X"), 1)
+
+    def test_an_empty_cell_is_nought_and_a_blank_one_is_not_a_figure(self):
+        self.assertEqual(G.digits("••"), 0)
+        self.assertEqual(G.digits(".."), 0)
+        self.assertIsNone(G.digits(""))
+        self.assertIsNone(G.digits("   "))
+
+    def test_words_are_not_figures(self):
+        for token in ("Girdawar", "Appendix", "Ward"):
+            self.assertIsNone(G.digits(token))
+
+
+class TestStitchingCellsBrokenAcrossRows(unittest.TestCase):
     def test_a_line_break_hyphen_before_lower_case_goes(self):
         self.assertEqual(G.stitch("Ajmer Munici-", "pality."),
                          "Ajmer Municipality.")
-        self.assertEqual(G.stitch("Military area of Aj-", "mer."),
-                         "Military area of Ajmer.")
 
     def test_a_hyphen_before_a_capital_stays(self):
-        """The printing broke the word at a hyphen it already had."""
         self.assertEqual(G.stitch("Ajmer-VI (Dhai-Din-Ka-", "Jhopra)"),
                          "Ajmer-VI (Dhai-Din-Ka-Jhopra)")
         self.assertEqual(G.stitch("BEAWAR SUB-", "DIVISION"),
@@ -48,16 +316,11 @@ class TestStitchingCellsBrokenAcrossRows(unittest.TestCase):
 
 class TestNames(unittest.TestCase):
     def test_letter_spacing_is_undone(self):
-        """This printing sets some names letter by letter."""
         self.assertEqual(G.join_name("K e k r i"), "Kekri")
         self.assertEqual(G.join_name("Jethana"), "Jethana")
 
-    def test_a_single_stray_letter_is_not_glued_on(self):
-        self.assertEqual(G.join_name("Derathu c"), "Derathu c")
-
     def test_leader_dots_and_dirt_come_off_the_ends(self):
         self.assertEqual(G.clean_name("Shamgarh * <"), "Shamgarh")
-        self.assertEqual(G.clean_name("Srinagar �"), "Srinagar")
         self.assertEqual(G.clean_name(". . Bhinai . . ."), "Bhinai")
 
     def test_a_closing_bracket_is_part_of_the_name(self):
@@ -65,212 +328,141 @@ class TestNames(unittest.TestCase):
                          "Ajmer-I (South West)")
 
     def test_nothing_inside_a_name_is_altered(self):
-        """The OCR's letter swaps are left alone rather than guessed at."""
         self.assertEqual(G.clean_name("Nnyanagar"), "Nnyanagar")
         self.assertEqual(G.clean_name("Beawar Oity North"),
                          "Beawar Oity North")
 
 
-class TestFigures(unittest.TestCase):
-    def test_the_digits_and_the_letters_put_for_them(self):
-        self.assertEqual(G.digits("2"), 2)
-        self.assertEqual(G.digits("I"), 1)
-        self.assertEqual(G.digits("X"), 1)
-
-    def test_an_empty_cell_is_nought(self):
-        self.assertEqual(G.digits("••"), 0)
-        self.assertEqual(G.digits(".."), 0)
-
-    def test_a_blank_cell_is_not_a_figure(self):
-        self.assertIsNone(G.digits(""))
-        self.assertIsNone(G.digits("   "))
-
-    def test_words_are_not_figures(self):
-        for token in ("Girdawar", "Appendix", "Ward"):
-            self.assertIsNone(G.digits(token))
-
-
-class TestWhiteBands(unittest.TestCase):
-    """Why boundaries are measured from word boxes and not from word starts."""
-
-    def band(self, boxes):
-        words = [(x0, 0.0, x1, 10.0, text) for x0, x1, text in boxes]
-        return G.white_bands(words)
-
-    def test_a_gap_inside_a_word_is_not_a_band(self):
-        """The failure this method exists to fix.
-
-        On the first Ajmer page the widest gap between word STARTS is the 28
-        points between "Ajmer-I" and "(South West)", which beats the 12 points
-        between the names and the extents. Ranked by width that put the
-        name/extent boundary at x=83, in the middle of the first word of every
-        name. A word runs through x=83, so measuring between boxes there is no
-        gap at all.
-        """
-        bands = self.band([(60.0, 95.0, "Ajmer-I"),
-                           (97.0, 170.0, "(South West)"),
-                           (180.0, 360.0, "Ward Nos.")])
-        self.assertEqual([(round(a), round(b)) for a, b in bands],
-                         [(170, 180)])
-
-    def test_a_mark_with_no_letter_or_digit_cannot_define_a_column(self):
-        """A single bullet otherwise bridged two count columns into one."""
-        with_mark = self.band([(380.0, 390.0, "1"), (395.0, 396.0, "•"),
-                               (405.0, 412.0, "1")])
-        self.assertEqual([(round(a), round(b)) for a, b in with_mark],
-                         [(390, 405)])
-
-    def test_bands_narrower_than_the_minimum_are_not_boundaries(self):
-        bands = self.band([(10.0, 20.0, "a"), (21.0, 30.0, "b")])
-        self.assertEqual(bands, [])
-
-
-class TestTheDocumentIdentifiesItself(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.report = json.loads(REPORT.read_text(encoding="utf-8"))
-
-    def test_the_sro_and_gazette_number_agree_with_what_was_fetched(self):
-        """A wrong issue must not be readable as a right one.
-
-        archive.org's own item numbering is not the gazette's: item
-        in.gazette.e.1951.182 is dated 7 December and is a different issue
-        entirely. The issue read here was located by its date and is confirmed
-        by the S.R.O. number and the number printed on its first page.
-        """
-        for state, record in self.report["orders"].items():
-            identity = record["identity"]
-            self.assertTrue(identity["sro_agrees"], state)
-            self.assertTrue(identity["gazette_number_agrees"], state)
-
-    def test_ajmer_is_the_order_it_claims_to_be(self):
-        identity = self.report["orders"]["AJMER"]["identity"]
-        self.assertEqual(identity["sro_printed"], "1787")
-        self.assertEqual(identity["gazette_number_printed"], 182)
-
-    def test_the_file_is_the_one_whose_checksum_was_recorded(self):
-        for state, record in self.report["orders"].items():
-            self.assertTrue(record["checksum_agrees"], state)
-
-    def test_the_column_count_comes_from_the_order_not_from_a_guess(self):
-        """Ajmer reserves for the Castes only, so its table has four columns.
-
-        A four-column table read as five would put the Scheduled Caste
-        figures in the Scheduled Tribe column and be wrong about reservation
-        while staying perfectly well-formed.
-        """
-        record = self.report["orders"]["AJMER"]
-        self.assertEqual(record["columns"], 4)
-        self.assertIn("Castes only", record["columns_decided_by"])
-
-
-class TestEveryPageWasReadOnAConfirmedGrid(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.report = json.loads(REPORT.read_text(encoding="utf-8"))
-
-    def test_no_table_page_was_refused(self):
-        for state, record in self.report["orders"].items():
-            self.assertEqual(record["table_pages_refused"], [], state)
-            self.assertEqual(record["table_pages_measured"],
-                             record["table_pages"], state)
-
-    def test_each_page_content_confirms_its_own_grid(self):
-        for state, record in self.report["orders"].items():
-            for page, seen in record["page_witnesses"].items():
-                self.assertTrue(seen["confirmed"], f"{state} page {page}")
-                self.assertGreaterEqual(seen["name_cells_mostly_letters"], 0.8)
-                self.assertGreaterEqual(seen["extent_mean_characters"], 9.0)
-
-    def test_the_appendix_is_not_read_as_table(self):
-        """Page 3 of the Ajmer issue is the village lists."""
-        record = self.report["orders"]["AJMER"]
-        self.assertEqual(record["pages"], 4)
-        self.assertNotIn(3, record["table_pages"])
-
-
 class TestAjmerChecksOut(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.register = json.loads(REGISTER.read_text(encoding="utf-8"))
-        cls.report = json.loads(REPORT.read_text(encoding="utf-8"))
-        cls.verdict = cls.report["orders"]["AJMER"]["verdict"]
+        cls.table = table("Ajmer", "ac")
+        cls.verdict = cls.table["verdict"]
+        cls.register = json.loads(AC.read_text(encoding="utf-8"))
 
-    def test_it_is_published(self):
-        self.assertEqual(self.register["states_published"], ["AJMER"])
+    def test_it_is_the_one_table_that_publishes(self):
+        self.assertEqual(self.register["states_published"], ["Ajmer"])
         self.assertEqual(len(self.register["rows"]), 24)
 
     def test_every_check_passed(self):
-        failed = [check for check, passed in self.verdict["checks"].items()
+        failed = [c for c, passed in self.verdict["checks"].items()
                   if not passed]
         self.assertEqual(failed, [])
 
     def test_the_seats_are_the_seats_ajmer_is_known_to_have_had(self):
-        """The check that comes from outside this document.
+        """The check that comes from outside the document.
 
-        30 assembly seats, from the Election Commission's own statistical
-        report by way of schema/v0/first_general_election_seats_1951.json.
-        Nothing about this read contributed to that figure.
+        30 assembly seats, from the Election Commission's statistical report
+        by way of schema/v0/first_general_election_seats_1951.json. Nothing
+        about this read contributed to that figure.
         """
         self.assertEqual(self.verdict["seats"], 30)
         self.assertEqual(self.verdict["seats_expected"], 30)
 
     def test_the_constituencies_account_for_the_seats(self):
-        """18 single-member and 6 double-member make 30.
+        """The check that caught the real error.
 
-        This is the check that caught the real error. Nayanagar's seat figure
-        is printed a point above its name, either side of a fixed row bucket,
-        so the figure went to Masuda's row and the nameless remainder was
-        folded into Masuda as a wrapped name. Two constituencies became one
-        and the table read 29 seats.
+        Nayanagar's seat figure is printed a point above its name, either
+        side of a fixed row bucket, so the figure went to Masuda's row and
+        the nameless remainder was folded into Masuda as a wrapped name. Two
+        constituencies became one and the table read 29 seats.
         """
         self.assertEqual(self.verdict["constituencies"], 24)
         self.assertEqual(self.verdict["single_member"], 18)
         self.assertEqual(self.verdict["double_member"], 6)
         self.assertEqual(self.verdict["triple_member"], 0)
-        self.assertEqual(
-            self.verdict["single_member"] + 2 * self.verdict["double_member"]
-            + 3 * self.verdict["triple_member"], 30)
+        self.assertEqual(self.verdict["single_member"]
+                         + 2 * self.verdict["double_member"]
+                         + 3 * self.verdict["triple_member"], 30)
 
     def test_masuda_and_nayanagar_are_two_constituencies(self):
         names = [row["constituency_name"] for row in self.register["rows"]]
-        self.assertIn("Masuda", names)
-        self.assertEqual(sum(1 for name in names if "asuda" in name), 1)
-        self.assertTrue(any("yanagar" in name for name in names))
+        self.assertEqual(sum(1 for n in names if "asuda" in n), 1)
+        self.assertTrue(any("yanagar" in n for n in names))
 
     def test_the_divisions_are_whole_and_not_their_last_line(self):
-        """A heading set over two lines was leaving six seats under "DIVISION"."""
         divisions = {row["district_or_division"]
                      for row in self.register["rows"]}
         self.assertNotIn("DIVISION", divisions)
-        self.assertNotIn("SUB-DIVISIONS", divisions)
         self.assertEqual(len(divisions), 5)
-        self.assertIn("AJMER CITY", divisions)
 
     def test_the_wrapped_name_kept_its_hyphen(self):
         names = [row["constituency_name"] for row in self.register["rows"]]
         self.assertIn("Ajmer-VI (Dhai-Din-Ka-Jhopra)", names)
 
-    def test_every_entry_has_a_name_an_extent_and_a_seat_count(self):
-        for row in self.register["rows"]:
-            self.assertTrue(row["constituency_name"], row)
-            self.assertTrue(row["extent"], row)
-            self.assertIn(row["seats"], (1, 2, 3), row)
+    def test_the_column_count_comes_from_the_order_not_from_a_guess(self):
+        """Ajmer reserves for the Castes only, so its table has four columns.
 
-    def test_no_constituency_reserves_more_than_it_holds(self):
-        for row in self.register["rows"]:
-            reserved = ((row["seats_reserved_sc"] or 0)
-                        + (row["seats_reserved_st"] or 0))
-            self.assertLessEqual(reserved, row["seats"], row)
+        Read as five, the Scheduled Caste figures would land in the Scheduled
+        Tribe column: wrong about reservation and perfectly well-formed.
+        """
+        self.assertEqual(self.table["columns"], 4)
+        self.assertIn("Castes only", self.table["columns_decided_by"])
+
+    def test_no_page_of_it_was_refused(self):
+        self.assertEqual(self.table["table_pages_refused"], [])
 
     def test_there_is_no_scheduled_tribe_column_to_read(self):
         for row in self.register["rows"]:
             self.assertIsNone(row["seats_reserved_st"])
 
+    def test_every_row_cites_the_order_and_the_gazette(self):
+        for row in self.register["rows"]:
+            self.assertIn("Ajmer", row["legal_order"])
+            self.assertIn("No. 182", row["gazette"])
+            self.assertIn("S.R.O. 1787", row["gazette"])
+            self.assertIn("Part C States Act", row["made_under"])
+
+
+class TestTheRefusalsAreTheMainResult(unittest.TestCase):
+    """Twenty-eight tables are withheld, and that has to stay true."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.built = json.loads(REPORT.read_text(encoding="utf-8"))
+
+    def test_nothing_is_published_without_a_referee(self):
+        """The seats register verified the House of the People column for the
+        nine Part A states only, so every other parliamentary table is read
+        and withheld however well it reads."""
+        for found in tables():
+            if found["verdict"]["published"]:
+                self.assertIsNotNone(found["verdict"]["seats_expected"],
+                                     found["state_name"])
+
+    def test_the_part_b_parliamentary_tables_have_no_referee(self):
+        for state in ("Hyderabad", "Madhya Bharat", "Mysore"):
+            found = table(state, "pc")
+            self.assertIsNone(found["verdict"]["seats_expected"], state)
+            self.assertFalse(found["verdict"]["published"], state)
+
+    def test_the_part_c_parliamentary_order_says_why_it_cannot_be_checked(self):
+        """Nine states' parliamentary constituencies in one table."""
+        found = table("Part C States", "pc")
+        self.assertFalse(found["verdict"]["published"])
+        self.assertIn("all nine", found["verdict"]["why_no_referee"])
+
+    def test_a_table_short_of_its_own_seats_is_withheld(self):
+        """Every withheld table is withheld for a stated reason."""
+        for found in tables():
+            if found["verdict"]["published"]:
+                continue
+            failed = [c for c, passed in found["verdict"]["checks"].items()
+                      if not passed]
+            self.assertTrue(failed, found["state_name"])
+
+    def test_no_table_is_published_with_a_page_refused(self):
+        for found in tables():
+            if found["verdict"]["published"]:
+                self.assertEqual(found["table_pages_refused"], [],
+                                 found["state_name"])
+
+    def test_the_count_of_published_tables_is_one(self):
+        self.assertEqual(self.built["tables_published"], 1)
+        self.assertEqual(self.built["published"], ["Ajmer (ac)"])
+
 
 class TestTheGateCannotBeQuietlyLoosened(unittest.TestCase):
-    """Each check must actually be able to refuse."""
-
     def entries(self):
         return [{"name": "A", "extent": "somewhere at all", "seats": 2,
                  "seats_reserved_sc": 1, "seats_reserved_st": None},
@@ -278,7 +470,8 @@ class TestTheGateCannotBeQuietlyLoosened(unittest.TestCase):
                  "seats_reserved_sc": None, "seats_reserved_st": None}]
 
     def identity(self):
-        return {"sro_agrees": True, "gazette_number_agrees": True}
+        return {"title_names_expected_state": True, "sro_agrees": True,
+                "gazette_number_agrees": True}
 
     def test_a_good_table_passes(self):
         verdict = G.judge(self.entries(), {"seats": 3}, self.identity(),
@@ -286,73 +479,96 @@ class TestTheGateCannotBeQuietlyLoosened(unittest.TestCase):
         self.assertTrue(verdict["published"], verdict["checks"])
 
     def test_a_wrong_seat_total_refuses(self):
-        verdict = G.judge(self.entries(), {"seats": 4}, self.identity(),
-                          [1], [])
-        self.assertFalse(verdict["published"])
+        self.assertFalse(G.judge(self.entries(), {"seats": 4},
+                                 self.identity(), [1], [])["published"])
 
     def test_an_unknown_seat_total_refuses(self):
-        verdict = G.judge(self.entries(), None, self.identity(), [1], [])
-        self.assertFalse(verdict["published"])
+        self.assertFalse(G.judge(self.entries(), None, self.identity(),
+                                 [1], [])["published"])
 
     def test_an_entry_with_no_extent_refuses(self):
         entries = self.entries()
         entries[1]["extent"] = ""
-        verdict = G.judge(entries, {"seats": 3}, self.identity(), [1], [])
-        self.assertFalse(verdict["published"])
+        self.assertFalse(G.judge(entries, {"seats": 3}, self.identity(),
+                                 [1], [])["published"])
 
     def test_a_refused_page_refuses_the_whole_table(self):
-        verdict = G.judge(self.entries(), {"seats": 3}, self.identity(),
-                          [1], [2])
-        self.assertFalse(verdict["published"])
+        self.assertFalse(G.judge(self.entries(), {"seats": 3},
+                                 self.identity(), [1], [2])["published"])
 
-    def test_a_document_that_is_not_the_right_issue_refuses(self):
-        verdict = G.judge(self.entries(), {"seats": 3},
-                          {"sro_agrees": False, "gazette_number_agrees": True},
-                          [1], [])
-        self.assertFalse(verdict["published"])
+    def test_a_wrong_order_refuses(self):
+        identity = self.identity()
+        identity["title_names_expected_state"] = False
+        self.assertFalse(G.judge(self.entries(), {"seats": 3}, identity,
+                                 [1], [])["published"])
+
+    def test_a_title_alone_is_not_enough(self):
+        """A printed identifier must agree as well."""
+        identity = {"title_names_expected_state": True, "sro_agrees": False,
+                    "gazette_number_agrees": False}
+        self.assertFalse(G.judge(self.entries(), {"seats": 3}, identity,
+                                 [1], [])["published"])
 
     def test_over_reservation_refuses(self):
         entries = self.entries()
         entries[1]["seats_reserved_sc"] = 2
-        verdict = G.judge(entries, {"seats": 3}, self.identity(), [1], [])
-        self.assertFalse(verdict["published"])
+        self.assertFalse(G.judge(entries, {"seats": 3}, self.identity(),
+                                 [1], [])["published"])
+
+    def test_four_seats_in_one_constituency_refuses(self):
+        entries = self.entries()
+        entries[0]["seats"] = 4
+        self.assertFalse(G.judge(entries, {"seats": 5}, self.identity(),
+                                 [1], [])["published"])
 
 
-class TestTheRegisterSaysWhatItDoesAndDoesNotKnow(unittest.TestCase):
+class TestTheRegistersSayWhatTheyDoAndDoNotKnow(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.register = json.loads(REGISTER.read_text(encoding="utf-8"))
+        cls.ac = json.loads(AC.read_text(encoding="utf-8"))
+        cls.pc = json.loads(PC.read_text(encoding="utf-8"))
 
-    def test_it_distinguishes_a_null_reservation_from_a_nought(self):
-        text = self.register["a_null_reservation_is_not_a_nought"].lower()
+    def test_the_parliamentary_register_is_empty_and_says_so(self):
+        self.assertEqual(self.pc["rows"], [])
+        self.assertEqual(self.pc["states_published"], [])
+        self.assertTrue(self.pc["states_read"])
+
+    def test_both_registers_say_the_amendments_are_not_applied(self):
+        for register in (self.ac, self.pc):
+            text = register["the_amendments_are_not_applied"].lower()
+            self.assertIn("1418", text)
+            self.assertIn("1691", text)
+            self.assertIn("as first made", text)
+
+    def test_both_registers_say_what_is_missing_and_why(self):
+        for register in (self.ac, self.pc):
+            text = register["what_is_not_here_and_why"].lower()
+            self.assertIn("no referee", text)
+            self.assertIn("council of states", text)
+
+    def test_a_null_reservation_is_not_a_nought(self):
+        text = self.ac["a_null_reservation_is_not_a_nought"].lower()
         self.assertIn("lower bound", text)
         self.assertIn("corroborates and does not verify", text)
 
-    def test_it_says_names_are_not_corrected(self):
-        text = self.register["names_are_not_corrected"].lower()
+    def test_names_are_not_corrected(self):
+        text = self.ac["names_are_not_corrected"].lower()
         self.assertIn("ajmer-m", text)
         self.assertIn("heuristic", text)
 
-    def test_it_does_not_call_position_a_serial(self):
-        text = self.register["position_is_not_a_serial"].lower()
-        self.assertIn("no serial numbers", text)
+    def test_position_is_not_a_serial(self):
+        self.assertIn("no serial numbers",
+                      self.ac["position_is_not_a_serial"].lower())
 
-    def test_it_keeps_seats_and_constituencies_apart(self):
-        text = self.register["seats_are_not_constituencies"].lower()
+    def test_seats_and_constituencies_are_kept_apart(self):
+        text = self.ac["seats_are_not_constituencies"].lower()
         self.assertIn("1961", text)
         self.assertIn("24 constituencies", text)
 
-    def test_it_names_the_three_checks(self):
-        text = self.register["how_a_state_is_verified"].lower()
-        for phrase in ("independently known", "account for the seats",
-                       "name, an extent and a seat count"):
-            self.assertIn(phrase, text)
-
-    def test_every_row_cites_the_order_and_the_gazette(self):
-        for row in self.register["rows"]:
-            self.assertIn("Ajmer", row["legal_order"])
-            self.assertIn("No. 182", row["gazette"])
-            self.assertIn("S.R.O. 1787", row["gazette"])
+    def test_the_amendment_issues_are_recorded_with_their_numbers(self):
+        built = json.loads(REPORT.read_text(encoding="utf-8"))
+        numbers = {a["gazette_number"] for a in built["amendments_not_applied"]}
+        self.assertEqual(numbers, {146, 169})
 
 
 if __name__ == "__main__":

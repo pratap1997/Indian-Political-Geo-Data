@@ -1,26 +1,415 @@
 {
   "register": "ac_1951_gazette",
   "edition": "1951",
+  "house": "Legislative Assembly",
   "source_id": "in-gazette-extraordinary-1951-delimitation",
   "quality_grade": "B",
   "licence_category": "public_domain",
   "what_this_is": "Constituencies of the 1951 delimitation, read from the Gazette of India Extraordinary issues the Presidential orders were published in rather than from the Election Commission's bound compilation. The compilation's scan loses the seat-count column on enough rows that nothing from it could be published; see docs/dpaco_1951_parse_report.json. The Gazette scans are a different OCR pass over the same printing and the column survives them.",
-  "how_a_state_is_verified": "Three independent checks, all of which must hold. The seats read must equal the seats the state is independently known to have had, from schema/v0/first_general_election_seats_1951.json. The constituencies must account for the seats, one from a single member, two from a double, three from a triple. And every entry must have a name, an extent and a seat count. A state failing any of them is absent from this register rather than partly in it.",
-  "a_null_reservation_is_not_a_nought": "A nought in a reservation column means the table printed its nil marker - these tables print a pair of dots - and a null means the cell came back blank, so nothing is claimed for it. The distinction is kept rather than flattened, which means the total of a reservation column is a lower bound. Unlike the seats, the reservation figures have no independent referee: the Election Commission's Table 10 yields 6 reserved seats for Ajmer, agreeing with what is read here, but that whole Part C column is withheld in the seats register because its own figures add to 29 against the 34 printed for them, so it corroborates and does not verify.",
+  "how_a_state_is_verified": "Eight checks, all of which must hold, and the one that decides most of them comes from outside the document: the seats read must equal the seats the state is independently known to have had, from schema/v0/first_general_election_seats_1951.json, which is the Election Commission's own statistical report and owes nothing to this read. The constituencies must account for the seats, one from a single member, two from a double, three from a triple. Every entry must have a name, an extent and a seat count. The order printed in the issue must be the order the issue was fetched for, proved by its own title naming the state, with the masthead number or the S.R.O. number agreeing as well. No constituency may hold more than three seats nor reserve more seats than it holds. And every page of the table must have been read on a grid its own content confirms. A state failing any of them is absent from this register rather than partly in it.",
+  "what_is_not_here_and_why": "A table with no referee is not published, however well it reads. The seats register verified the House of the People column for the nine Part A states only, so the seven Part B states' parliamentary tables and the Part C states' single joint parliamentary table are read and withheld: there is nothing outside those documents to check them against, and a table that only checks itself is not evidence. The three Council of States orders of 15 November 1951 - Kutch, Manipur and Tripura, which had no Legislative Assembly - are identified and not read at all, that house having no referee here.",
+  "the_amendments_are_not_applied": "These orders were amended before the election was held, by S.R.O. 1418 to 1423 of 20 September 1951 and S.R.O. 1691 to 1696 of 2 November 1951, and the amending issues are held but not applied. So this register is the orders AS FIRST MADE. That the seat totals still agree with the Election Commission's figures for the election as held means the amendments moved boundaries without moving seats between states, which is evidence about the amendments and not a reason to think them absent. Anything that needs the constituencies as they stood on polling day needs those two issues read first.",
+  "a_null_reservation_is_not_a_nought": "A nought in a reservation column means the table printed its nil marker - these tables print a pair of dots - and a null means the cell came back blank, so nothing is claimed for it. The distinction is kept rather than flattened, which means the total of a reservation column is a lower bound. Unlike the seats, the reservation figures have no verified referee: the Election Commission's Table 10 agrees with what is read here for the states where both exist, but that column was never reconciled to its own printed total, so it corroborates and does not verify.",
   "names_are_not_corrected": "Names are given as the scan yields them. Line-break hyphens are joined and leader dots and dirt are stripped from the ends of a cell, both mechanical; nothing inside a name is altered. Where a name carries the fingerprints of OCR damage it is flagged by constituency_name_ocr_suspect rather than guessed at, and that flag is a heuristic: it catches a stray glyph but not a letter swapped for another, so this edition still prints Ajmer-m for Ajmer-III and Nnyanagar for Nayanagar.",
   "position_is_not_a_serial": "These orders carry no serial numbers. position_in_order is where the entry falls in the order as printed, which is useful for citation and is not a number the document assigns. Nothing in this archive should treat it as one.",
   "seats_are_not_constituencies": "Two-member constituencies were lawful until the Two-Member Constituencies (Abolition) Act, 1961, so a state's seats and its constituencies are different numbers. Ajmer's 30 seats sit in 24 constituencies, 18 single-member and 6 double-member. The seats column holds the seats of that constituency and is never assumed to be one.",
   "states_published": [
-    "AJMER"
+    "Ajmer"
   ],
   "states_read": [
-    "AJMER"
+    "Ajmer",
+    "Assam",
+    "Bhopal",
+    "Bihar",
+    "Bombay",
+    "Coorg",
+    "Delhi",
+    "Himachal Pradesh",
+    "Hyderabad",
+    "Madhya Bharat",
+    "Madhya Pradesh",
+    "Mysore",
+    "Orissa",
+    "Punjab",
+    "Uttar Pradesh",
+    "Vindhya Pradesh",
+    "West Bengal"
   ],
   "verdicts": {
-    "AJMER": {
+    "Assam": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 35,
+      "seats": 42,
+      "seats_expected": 108,
+      "single_member": 28,
+      "double_member": 7,
+      "triple_member": 0,
+      "seats_reserved_sc": 2,
+      "seats_reserved_st": 14,
+      "seats_reserved_sc_expected": 5,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Bihar": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 132,
+      "seats": 162,
+      "seats_expected": 330,
+      "single_member": 103,
+      "double_member": 28,
+      "triple_member": 1,
+      "seats_reserved_sc": 27,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": 44,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Orissa": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 46,
+      "seats": 60,
+      "seats_expected": 140,
+      "single_member": 32,
+      "double_member": 14,
+      "triple_member": 0,
+      "seats_reserved_sc": 7,
+      "seats_reserved_st": 12,
+      "seats_reserved_sc_expected": 21,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "West Bengal": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": false,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": false,
+        "no constituency reserves more seats than it holds": false,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 111,
+      "seats": 136,
+      "seats_expected": 238,
+      "single_member": 84,
+      "double_member": 26,
+      "triple_member": 0,
+      "seats_reserved_sc": 17,
+      "seats_reserved_st": 20,
+      "seats_reserved_sc_expected": 40,
+      "constituencies_single_expected": null,
+      "entries_missing_something": [
+        "Darjmalinf District"
+      ]
+    },
+    "Hyderabad": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": false,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": false,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 37,
+      "seats": 50,
+      "seats_expected": 175,
+      "single_member": 31,
+      "double_member": 4,
+      "triple_member": 1,
+      "seats_reserved_sc": 4,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": 31,
+      "constituencies_single_expected": 109,
+      "entries_missing_something": []
+    },
+    "Madhya Bharat": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 14,
+      "seats": 17,
+      "seats_expected": 99,
+      "single_member": 11,
+      "double_member": 3,
+      "triple_member": 0,
+      "seats_reserved_sc": 2,
+      "seats_reserved_st": 6,
+      "seats_reserved_sc_expected": 17,
+      "constituencies_single_expected": 59,
+      "entries_missing_something": []
+    },
+    "Bombay": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 154,
+      "seats": 174,
+      "seats_expected": 315,
+      "single_member": 134,
+      "double_member": 20,
+      "triple_member": 0,
+      "seats_reserved_sc": 13,
+      "seats_reserved_st": 9,
+      "seats_reserved_sc_expected": 27,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Madhya Pradesh": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": false,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 0,
+      "seats": 0,
+      "seats_expected": 232,
+      "single_member": 0,
+      "double_member": 0,
+      "triple_member": 0,
+      "seats_reserved_sc": 0,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": 32,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Mysore": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": true
+      },
+      "constituencies": 10,
+      "seats": 13,
+      "seats_expected": 99,
+      "single_member": 7,
+      "double_member": 3,
+      "triple_member": 0,
+      "seats_reserved_sc": 4,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": 19,
+      "constituencies_single_expected": 61,
+      "entries_missing_something": []
+    },
+    "Punjab": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": false,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": false,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 70,
+      "seats": 83,
+      "seats_expected": 126,
+      "single_member": 55,
+      "double_member": 14,
+      "triple_member": 0,
+      "seats_reserved_sc": 13,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": 21,
+      "constituencies_single_expected": null,
+      "entries_missing_something": [
+        "Hhar DUtrict"
+      ]
+    },
+    "Uttar Pradesh": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": false,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": false,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 228,
+      "seats": 276,
+      "seats_expected": 430,
+      "single_member": 180,
+      "double_member": 45,
+      "triple_member": 2,
+      "seats_reserved_sc": 47,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": 83,
+      "constituencies_single_expected": null,
+      "entries_missing_something": [
+        "Dthra Dan District",
+        "Ham pur Dialrict"
+      ]
+    },
+    "Himachal Pradesh": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": false,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": false,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 11,
+      "seats": 13,
+      "seats_expected": 36,
+      "single_member": 7,
+      "double_member": 3,
+      "triple_member": 0,
+      "seats_reserved_sc": 3,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": null,
+      "constituencies_single_expected": null,
+      "entries_missing_something": [
+        "Mahaau District"
+      ]
+    },
+    "Bhopal": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 8,
+      "seats": 11,
+      "seats_expected": 30,
+      "single_member": 5,
+      "double_member": 3,
+      "triple_member": 0,
+      "seats_reserved_sc": 1,
+      "seats_reserved_st": 2,
+      "seats_reserved_sc_expected": null,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Coorg": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 15,
+      "seats": 20,
+      "seats_expected": 24,
+      "single_member": 10,
+      "double_member": 5,
+      "triple_member": 0,
+      "seats_reserved_sc": 3,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": null,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Vindhya Pradesh": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 38,
+      "seats": 46,
+      "seats_expected": 60,
+      "single_member": 30,
+      "double_member": 8,
+      "triple_member": 0,
+      "seats_reserved_sc": 6,
+      "seats_reserved_st": 2,
+      "seats_reserved_sc_expected": null,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Ajmer": {
       "published": true,
       "checks": {
-        "the document identifies itself as the issue it was fetched as": true,
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
         "every entry has a name, an extent and a seat count": true,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": true,
@@ -36,6 +425,32 @@
       "triple_member": 0,
       "seats_reserved_sc": 6,
       "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": null,
+      "constituencies_single_expected": null,
+      "entries_missing_something": []
+    },
+    "Delhi": {
+      "published": false,
+      "checks": {
+        "the order in this issue is the order it was fetched as": true,
+        "a printed identifier of the issue agrees as well": true,
+        "every entry has a name, an extent and a seat count": true,
+        "the constituencies account for the seats": true,
+        "the seats are the seats this state is known to have had": false,
+        "no constituency holds more than three seats": true,
+        "no constituency reserves more seats than it holds": true,
+        "every table page was read on a grid its own content confirms": false
+      },
+      "constituencies": 22,
+      "seats": 25,
+      "seats_expected": 48,
+      "single_member": 19,
+      "double_member": 3,
+      "triple_member": 0,
+      "seats_reserved_sc": 3,
+      "seats_reserved_st": 0,
+      "seats_reserved_sc_expected": null,
+      "constituencies_single_expected": null,
       "entries_missing_something": []
     }
   },
@@ -54,6 +469,7 @@
       "seats_reserved_sc": 1,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -70,6 +486,7 @@
       "seats_reserved_sc": 1,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -86,6 +503,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -102,6 +520,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -118,6 +537,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -134,6 +554,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -150,6 +571,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -166,6 +588,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -182,6 +605,7 @@
       "seats_reserved_sc": 1,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -198,6 +622,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -214,6 +639,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -230,6 +656,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -246,6 +673,7 @@
       "seats_reserved_sc": 1,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -262,6 +690,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -278,6 +707,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -294,6 +724,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -310,6 +741,7 @@
       "seats_reserved_sc": 1,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -326,6 +758,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -342,6 +775,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -358,6 +792,7 @@
       "seats_reserved_sc": 0,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -374,6 +809,7 @@
       "seats_reserved_sc": 1,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -390,6 +826,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -406,6 +843,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     },
     {
@@ -422,6 +860,7 @@
       "seats_reserved_sc": null,
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
       "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787"
     }
   ]
