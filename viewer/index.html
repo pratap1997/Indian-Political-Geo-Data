@@ -51,6 +51,13 @@
   .seg button { border: 0; border-right: 1px solid var(--rule); border-radius: 0; cursor: pointer; }
   .seg button:last-child { border-right: 0; }
   .seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+  .villtoggle {
+    font: inherit; font-size: .85rem; color: inherit; background: var(--plate);
+    border: 1px solid var(--rule); border-radius: 3px; padding: .35rem .55rem; cursor: pointer;
+  }
+  .villtoggle[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+  .villtoggle:disabled { opacity: .45; cursor: default; }
+  .village { stroke: none; cursor: default; }
   .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); margin-left: auto; align-items: center; }
   .legend i { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .28rem; vertical-align: -1px; }
 
@@ -58,8 +65,14 @@
   @media (max-width: 880px) { .cols { grid-template-columns: 1fr; } }
   .plate { background: var(--plate); border: 1px solid var(--rule); position: relative; min-width: 0; }
   svg { display: block; width: 100%; height: auto; }
-  .unit { stroke: var(--plate); stroke-width: .25; stroke-linejoin: round; cursor: pointer; }
-  .unit.sel { stroke: var(--ink); stroke-width: 1.2; }
+  /* non-scaling-stroke keeps the hairline in screen pixels. Without it the
+     width is in user units, so zooming from all-India to one state made each
+     outline about three per cent of the map wide and ate the seats away. */
+  .unit {
+    stroke: var(--plate); stroke-width: .6; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke; cursor: pointer;
+  }
+  .unit.sel { stroke: var(--ink); stroke-width: 1.6; }
   .dim { opacity: .12; }
   .readout {
     position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper);
@@ -106,6 +119,7 @@
       <button type="button" id="mAc" aria-pressed="true">Assembly</button>
       <button type="button" id="mPc" aria-pressed="false">Parliamentary</button>
     </div>
+    <button type="button" id="mVill" class="villtoggle" aria-pressed="false" disabled>Villages</button>
     <div class="legend" id="legend"></div>
   </div>
 
@@ -142,6 +156,8 @@
       regTitle = document.getElementById("regTitle"), regHint = document.getElementById("regHint"),
       bAc = document.getElementById("mAc"), bPc = document.getElementById("mPc");
   var DATA = null, mode = "ac", state = "ALL", selected = null;
+  var bVill = document.getElementById("mVill");
+  var villages = null, villagesFor = null, showVillages = false, villageIndex = null;
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
@@ -179,6 +195,22 @@
     svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (W + pad * 2) + " " + (H + pad * 2));
 
     var parts = [];
+
+    // Villages first so constituency outlines sit on top of them.
+    if (showVillages && villages && villagesFor === state) {
+      villages.forEach(function (v) {
+        v.pts = v.pts || v.g.map(unpack);
+        var d = "";
+        v.pts.forEach(function (r) {
+          for (var i = 0; i < r.length; i++)
+            d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
+          d += "Z";
+        });
+        parts.push('<path class="village" d="' + d + '" fill="' + villageFill(v) +
+          '" fill-opacity="0.5"></path>');
+      });
+    }
+
     feats.forEach(function (f) {
       var d = "";
       f.pts.forEach(function (r) {
@@ -187,13 +219,57 @@
         d += "Z";
       });
       var fill = mode === "ac" ? (RES_COLOR[f.r] || "var(--gen)") : "var(--gen)";
+      // With villages beneath, the constituencies become outlines so both read.
+      var op = showVillages && villagesFor === state ? "0.10" : "0.62";
       parts.push('<path class="unit" d="' + d + '" fill="' + fill +
-        '" fill-opacity="0.62" data-k="' + f.s + ":" + f.n + '"></path>');
+        '" fill-opacity="' + op + '" data-k="' + f.s + ":" + f.n + '"></path>');
     });
     svg.innerHTML = parts.join("");
   }
 
   function keyOf(f) { return f.s + ":" + f.n; }
+
+  // Alternating tints so neighbouring seats' villages stay distinguishable.
+  var VILL_TINTS = ["var(--gen)", "var(--st)", "var(--sc)", "var(--bl)"];
+  function villageFill(v) {
+    if (v.a == null) return "var(--ink-soft)";
+    return VILL_TINTS[v.a % VILL_TINTS.length];
+  }
+
+  function updateVillageButton() {
+    var entry = villageIndex && state !== "ALL" ? villageIndex[state] : null;
+    bVill.disabled = !entry;
+    bVill.textContent = entry
+      ? "Villages (" + entry.villages.toLocaleString("en-IN") + ")"
+      : "Villages";
+    bVill.title = state === "ALL"
+      ? "Choose a state to load its villages"
+      : (entry ? entry.mb + " MB" : "No village layer for this state");
+    if (!entry) { showVillages = false; bVill.setAttribute("aria-pressed", "false"); }
+  }
+
+  function loadVillages() {
+    if (villagesFor === state && villages) { draw(); return; }
+    bVill.disabled = true;
+    bVill.textContent = "Loading…";
+    fetch("villages/" + state + ".json").then(function (r) { return r.json(); })
+      .then(function (d) {
+        villages = d.villages; villagesFor = state;
+        updateVillageButton(); draw();
+      }).catch(function () {
+        showVillages = false; villages = null; villagesFor = null;
+        bVill.setAttribute("aria-pressed", "false");
+        updateVillageButton();
+        readout.innerHTML = "<span>That state’s village file did not load.</span>";
+      });
+  }
+
+  bVill.addEventListener("click", function () {
+    if (bVill.disabled) return;
+    showVillages = !showVillages;
+    bVill.setAttribute("aria-pressed", String(showVillages));
+    if (showVillages) loadVillages(); else draw();
+  });
 
   function renderList() {
     var feats = featuresFor().slice().sort(function (a, b) {
@@ -285,7 +361,10 @@
   bAc.addEventListener("click", function () { setMode("ac"); });
   bPc.addEventListener("click", function () { setMode("pc"); });
   stateSel.addEventListener("change", function () {
-    state = stateSel.value; selected = null; draw(); renderList(); setReadout(null);
+    state = stateSel.value; selected = null;
+    if (villagesFor !== state) { showVillages = false; bVill.setAttribute("aria-pressed", "false"); }
+    updateVillageButton();
+    draw(); renderList(); setReadout(null);
   });
 
   fetch("india.json").then(function (r) { return r.json(); }).then(function (d) {
@@ -299,6 +378,9 @@
       '<div><dt>States &amp; UTs</dt><dd>' + d.meta.states.length + "</dd></div>" +
       '<div><dt>Villages matched</dt><dd>' + d.meta.villages.toLocaleString("en-IN") + "</dd></div>";
     setMode("ac");
+    fetch("villages/index.json").then(function (r) { return r.json(); })
+      .then(function (idx) { villageIndex = idx; updateVillageButton(); })
+      .catch(function () { villageIndex = null; updateVillageButton(); });
   }).catch(function () {
     readout.innerHTML = "<span>The boundary file did not load.</span>";
     listEl.innerHTML = '<div class="loading">The boundary file did not load.</div>';

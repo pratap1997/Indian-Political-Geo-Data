@@ -29,6 +29,12 @@ PC_LAYER = ROOT / "boundaries" / "in" / "in_pc_2008.parquet"
 AC_REGISTER = ROOT / "schema" / "v0" / "ac_2008_order_register.json"
 PC_REGISTER = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
 OUT = ROOT / "viewer" / "india.json"
+VILLAGE_DIR = ROOT / "viewer" / "villages"
+
+# Villages are drawn far closer in than constituencies, so they keep more
+# detail - about 220 m - and are written one file per state, fetched only when
+# someone asks to see them. All of them in one file would be some 40 MB.
+VILLAGE_TOLERANCE = 0.002
 
 # About 650 m at this latitude: coarse enough to halve the file, fine enough
 # that a seat keeps its recognisable shape on a screen-sized map.
@@ -165,10 +171,62 @@ def build(tolerance: float = TOLERANCE) -> dict[str, Any]:
     }
 
 
+
+def build_villages(tolerance: float = VILLAGE_TOLERANCE) -> list[dict[str, Any]]:
+    """One file per state: every village, tagged with the seat it falls in.
+
+    Written separately from the constituency file because the two are used at
+    different moments. A viewer opens on constituencies and only wants
+    villages once a state has been chosen, by which point fetching a few
+    megabytes for that state alone is reasonable.
+    """
+    from shapely import from_wkb
+
+    VILLAGE_DIR.mkdir(parents=True, exist_ok=True)
+    built: list[dict[str, Any]] = []
+    for layer in sorted((ROOT / "boundaries").glob("*/*_village_soi.parquet")):
+        code = layer.parent.name.upper()
+        crosswalk = layer.parent / f"{code.lower()}_crosswalk_village_ac_2008.parquet"
+        seat_of: dict[str, int] = {}
+        if crosswalk.exists():
+            cw = pq.read_table(
+                crosswalk, columns=["from_version", "to_seat_no", "is_dominant"]
+            ).to_pylist()
+            for r in cw:
+                if r["is_dominant"]:
+                    seat_of[r["from_version"]] = r["to_seat_no"]
+
+        rows = pq.read_table(
+            layer, columns=["version_id", "name_en", "geometry"]
+        ).to_pylist()
+        feats = []
+        for r in rows:
+            rr = rings(from_wkb(r["geometry"]), tolerance)
+            if not rr:
+                continue
+            f: dict[str, Any] = {"m": r["name_en"], "g": [pack(c) for c in rr]}
+            seat = seat_of.get(r["version_id"])
+            if seat is not None:
+                f["a"] = seat
+            feats.append(f)
+        out = VILLAGE_DIR / f"{code}.json"
+        out.write_text(
+            json.dumps({"state": code, "villages": feats}, separators=(",", ":")),
+            encoding="utf-8",
+        )
+        built.append(
+            {"state": code, "villages": len(feats), "mb": round(out.stat().st_size / 1e6, 2)}
+        )
+        print(f"  {code}: {len(feats):>7,} villages  {built[-1]['mb']:>6} MB")
+    return built
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--tolerance", type=float, default=TOLERANCE)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--villages", action="store_true",
+                    help="also write one village file per state (about 40 MB in all)")
     args = ap.parse_args(argv)
 
     data = build(args.tolerance)
@@ -181,6 +239,15 @@ def main(argv: list[str] | None = None) -> int:
         f"{data['meta']['villages']:,} villages matched"
     )
     print(f"wrote {out.relative_to(ROOT)} ({size / 1e6:.2f} MB)")
+
+    if args.villages:
+        print("village layers:")
+        built = build_villages()
+        index = {b["state"]: {"villages": b["villages"], "mb": b["mb"]} for b in built}
+        (VILLAGE_DIR / "index.json").write_text(
+            json.dumps(index, separators=(",", ":")), encoding="utf-8")
+        total = sum(b["mb"] for b in built)
+        print(f"wrote {len(built)} state files and an index ({total:.1f} MB in all)")
     return 0
 
 
