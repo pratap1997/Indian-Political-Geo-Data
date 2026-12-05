@@ -282,6 +282,123 @@ sources:
       firkas, hoblis, circles and wards, and the village lists that qualify
       them are in appendices this parse stops at.
 
+  - source_id: eci-delimitation-orders-1967
+    publisher: Election Commission of India
+    title: Delimitation Orders, 1967 (Delimitation Commission, 1963-1967)
+    url: https://www.eci.gov.in/146-archive-delimitation-orders
+    retrieved_at: "2026-12-05"
+    checksum_sha256: 26140c7b8cec0216524713dc1fad88b665497a052c1ac5b4b11c0d82bcf6071f
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers:
+      - ac
+      - pc
+    edition: "1967"
+    expected_grade: C
+    status: verified
+    notes: >-
+      The second Delimitation Commission's orders, made under the Delimitation
+      Commission Act, 1962, and so the map of the 1967 and 1971 general
+      elections. With this edition the archive holds the legal text of every
+      delimitation India has conducted. 558 pages, 30 MB, fetched 2026-12-05
+      from the same encrypted ECI endpoint as the 1976 and 1961 orders; see
+      eci-dpaco-1976 for how that endpoint works and why no direct URL is
+      recorded here.
+
+      IT IS NOT ONE ORDER. It is a bound compilation of the Gazette of India
+      issues in which the Commission published its work: Order No. 1 of 20
+      March 1963 allocating seats among the States, Order No. 2 on Nagaland,
+      the per-State delimitation orders from No. 3 to No. 22, and between them
+      the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A,
+      13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A. 62 gazette notifications in
+      all. Jammu and Kashmir's order and the Delhi Metropolitan Council's are
+      printed in their own gazettes rather than the Gazette of India, which is
+      why they sit outside the numbering.
+
+      STRUCTURALLY IT IS THE 1976 ORDER, NOT THE 1961 ONE: running prose, one
+      entry a seat, "serial. Name.—extent", so pipelines/parse_dpaco_1967.py
+      uses the same entry machinery, now shared in
+      pipelines/delimitation_common.py. Three boundary problems are specific to
+      a gazette compilation and cost most of the work. First, THE ORDER NUMBERS
+      CANNOT BE TRUSTED: "ORDER NO. 5" and "ORDER NO. 11" do not survive the
+      scan, No. 11 reads as "ORDER NO. I", and Orissa's three amendments all
+      print as "ORDER NO. 12", so a parser keyed on them loses Bihar and Mysore
+      outright. Nor can the publication sentence be trusted - Uttar Pradesh's
+      reads "in respct of ... is hereby publishd". What is reliable is the
+      determining clause, which every order states twice: "The territorial
+      constituencies into which the State of X shall be divided". Second, THE
+      TABLE HEADINGS ARE NOT "TABLE A" AND "TABLE B", which print nine
+      different ways including "TABLE" alone with the letter on the next line
+      and "TABLE." with the letter gone; what is unambiguous is the heading
+      under them, PARLIAMENTARY CONSTITUENCIES or ASSEMBLY CONSTITUENCIES,
+      which also says which table it is. Third, THE SCAN HYPHENATES ACROSS LINE
+      ENDS relentlessly, so the text is de-hyphenated before anything reads it;
+      without that step "Srika-kulam" and "Harischand-rapuram" are two words
+      each and the seats carrying them are lost.
+
+      TWO SERIAL FORMS. Madras, Manipur and Tripura print "28 ARKONAM.—" with
+      no full stop after the serial and the rest print "28. Arkonam.—". Which
+      an order uses is stated nowhere, so both readings are tried and the one
+      that finds more entries is kept. Madras yields 19 assembly seats out of
+      234 without this and 210 with it.
+
+      THE APPENDIX BOUNDARY MATTERS MORE HERE THAN ANYWHERE. Nine of these
+      orders qualify an extent by naming villages or panchayats and print those
+      lists in an APPENDIX after the constituencies, numbered 1..n. Reading
+      into one turns a village list into phantom seats: Gujarat's assembly part
+      reads 1,249 seats instead of 168 without the boundary, and Andhra
+      Pradesh's 822 instead of 287. The match is case-sensitive for the same
+      reason as in the 1976 order - the extents refer to the appendix in almost
+      every line.
+
+      VERIFIED BETTER THAN ANY OTHER EDITION HERE, AND WITH NO OUTSIDE
+      AUTHORITY. Table A states a parliamentary constituency's extent as a list
+      of assembly constituency numbers, as the 2008 order does, so the assembly
+      seats cited across a state's parliamentary seats must account for that
+      state's assembly seats exactly once. The two tables are separately OCR'd
+      passages tens of pages apart. The agreement is measured for 17 states and
+      published per state. The mismatches are kept apart because they do not
+      mean the same thing: a seat the extents never cite is a reference Table A
+      lost, whereas a number Table A cites for which Table B yielded no entry
+      is the other table CONFIRMING a seat this parse missed - Andhra Pradesh's
+      Table B loses entries 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252 and
+      Table A cites every one. Only a citation above the assembly table's
+      highest serial is a real contradiction, and 12 of the 17 measured states
+      have none. Independently, the highest assembly serial read matches the
+      number of seats the order gave the state for Andhra Pradesh (287), Bihar
+      (318), Gujarat (168), Haryana (81), Mysore (216), Orissa (140), Rajasthan
+      (184), Tripura (30), Uttar Pradesh (425) and West Bengal (280).
+
+      PARSED ONLY IN PART. 2,539 assembly seats in 15 states and 383
+      parliamentary seats in 13 states are published; 9 state parts are
+      withheld and measured in docs/dpaco_1967_parse_report.json. MADHYA
+      PRADESH AND KERALA SET THEIR TABLES IN TWO COLUMNS where the rest of the
+      volume sets them as prose, so this parser reads them wrongly and they are
+      withheld rather than published mangled; reading them needs the coordinate
+      approach pipelines/parse_dpaco_1961.py takes. Three orders that DO
+      delimit constituencies were not read at all because no table heading in
+      them was recognised: Pondicherry (pages 486-491) and Jammu and Kashmir
+      (509-519 and 524-543, the latter sharing its run with the Delhi
+      Metropolitan Council order). A STATE ABSENT FROM THIS REGISTER IS NOT A
+      STATE WITH NO SEATS, and a state present is not necessarily complete -
+      not one of the 15 assembly parts is whole, and each carries a
+      'completeness' entry giving the serials not recovered.
+
+      WHAT IS PUBLISHED IS EACH ORDER AS ORIGINALLY MADE. None of the amending
+      orders is applied. For a state that has one, the register holds the order
+      as first made and not the law as it stood at the 1967 election; the
+      amendments are listed with their pages in the parse report.
+
+      Where no heading for a table was recognised, nothing was read from it,
+      and that is all the register claims. Whether the order contains no such
+      table - Delhi was given parliamentary constituencies and no assembly ones
+      - or contains one whose heading the scan destroyed, as Kerala's assembly
+      table does, cannot be told from this text, so neither is asserted.
+
+      No geometry, as with every edition here: the extents are taluks, tahsils,
+      unions, panchayats, circles and municipal wards.
+
   - source_id: eci-delimitation-archive
     publisher: Election Commission of India
     title: Archive Delimitation Orders (ECI file category 146)

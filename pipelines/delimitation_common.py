@@ -203,3 +203,253 @@ def sequence_check(serials: list[int]) -> dict[str, Any]:
         "repeated": repeated,
         "contiguous": not missing and not repeated,
     }
+
+
+#
+# Reading the prose editions
+#
+# The 1976 and 1967 orders both set their constituencies as running prose
+# rather than as a table, and the machinery below reads that shape. It lived in
+# the 1976 parser first and was moved here when the 1967 volume turned out to
+# print the same way, because the judgements in it - what opens an entry, what
+# is a heading, what is a wrapped name - were paid for by reading damaged pages
+# and should not be worked out twice.
+#
+COLUMN_HEAD = re.compile(r"^Serial\s*n[o0]", re.I)
+DISTRICT_LINE = re.compile(r"^[A-Z][A-Z0-9 .,&'\-/()]{1,60}(DISTRICT|REGION)\b.*$")
+# A page number, sometimes OCR'd with a space or a letter in place of a digit.
+PAGE_NUMBER = re.compile(r"^[\(\[]?\s*[0-9ioIlO]{1,4}\s*[0-9ioIlO]{0,3}\s*[\)\]]?$")
+
+# A constituency entry opens with its serial and a full stop. The leading
+# character class absorbs the stray marks these scans sprinkle before a serial
+# (",283." and ".284." both appear on page 295 of the 1976 order). A digit may
+# not follow the full stop: that is how an extent's "45-Lingampalli" is kept
+# from opening a new entry, and a bare number in a table from opening an empty
+# one.
+ENTRY_START = re.compile(r"^[.,;:'‘’\s]*(\d{1,3})\s*\.\s*(?=[^\d])")
+
+# Part A is not uniform across the schedules. Himachal Pradesh and Manipur
+# number their parliamentary seats in ROMAN numerals ("I. Simla (SC)",
+# "II. Outer Manipur (ST)"), and the OCR loses the numeral outright on some,
+# leaving the seat to open with its bare name and an em dash ("Mandi-1-Kinnaur").
+# Both forms are recognised in Part A only: in an assembly list, a name followed
+# by a dash would match fragments of the extents themselves.
+ROMAN_START = re.compile(r"^\s*([IVXL]{1,6})\s*\.\s*(?=[A-Z])")
+
+# The serial is the least reliable part of an entry, because the digits 1 and 0
+# are what the OCR mangles worst. Orissa's first seat prints as "x. Karanjia
+# (ST).-", Kerala's first three as "x.", "a." and "3.", and Orissa's next five
+# lose the serial altogether. What survives in every case is the signature of an
+# entry: a capitalised NAME, then an em dash, then the extent. That is what this
+# matches, with the serial token optional - document order supplies the number
+# anyway, so finding the entry matters and reading its digits does not.
+#
+# The guards against matching a line of extent prose are that the name may not
+# contain a comma or a digit (which excludes "Mediguda, 87-Nemmikal" and
+# "45-Lingampalli"), and that the em dash must follow within one short name.
+ENTRY_LINE = re.compile(
+    r"""^[.,;:'‘’\s]*
+        (?:(?P<serial>\d{1,3}|[IVXLivxl]{1,6}|[a-zA-Z])\s*[.)]\s+)?
+        (?P<name>[A-Z][A-Za-z .'()\-&/]{2,45}?)
+        \s*[.,]?\s*—""",
+    re.X,
+)
+
+# Words that open a heading rather than a constituency, and so must never be
+# read as a seat name even when a dash follows them.
+NOT_A_NAME = {"part", "schedule", "annexure", "appendix", "serial", "note",
+              "district", "region", "subdivision", "division"}
+AC_REF = re.compile(r"(\d{1,3})\s*[-–—]\s*([A-Za-z][A-Za-z .'\-]*)")
+
+# The serial with no full stop after it, used by some of the 1967 orders. The
+# em dash is required, and is the whole guard: see _entry_opening.
+ENTRY_DOTLESS = re.compile(
+    r"""^[.,;:'‘’\s]*
+        (?P<serial>\d{1,3})\s+
+        (?P<name>[A-Z][A-Za-z .'()\-&/]{2,45}?)
+        \s*[.,]?\s*—""",
+    re.X,
+)
+# The 1967 volume writes a parliamentary extent's assembly references as
+# "(1) Ichapuram" in some states and "1-Dhanaha" in others, sometimes both in
+# one order. AC_REF reads the second form; this reads the first. The following
+# word must be capitalised, which is what keeps "item (5) of the Appendix" from
+# being read as a reference to assembly constituency 5.
+AC_REF_PAREN = re.compile(r"\(\s*(\d{1,3})\s*\)\s*([A-Z][A-Za-z .'\-]*)")
+
+
+def _entry_opening(line: str, kind: str,
+                   dotless_serials: bool = False) -> tuple[int | None, int] | None:
+    """Return (serial or None, offset past the opening) if the line starts one.
+
+    dotless_serials admits the form Madras, Manipur and Tripura use in the 1967
+    orders, where the serial is followed by a space and no full stop at all:
+    "28 ARKONAM.<em dash>Arkonam municipality". Without it Madras yields
+    nineteen assembly seats out of two hundred and thirty-four, because only the
+    few entries whose full stop survived the scan are seen.
+
+    It is off by default, and when on it still requires the em dash to follow
+    within a short name. That is what keeps it from firing on extent prose,
+    which is full of bare numbers followed by capitalised names ("58, 71 to 74
+    and 76 in Jatara RIC") but does not carry an em dash.
+    """
+    m = ENTRY_START.match(line)
+    if m:
+        return int(m.group(1)), m.end()
+    if dotless_serials:
+        m = ENTRY_DOTLESS.match(line)
+        if m:
+            name = m.group("name").strip()
+            if name.split()[0].lower().strip(".,") in NOT_A_NAME:
+                return None
+            return int(m.group("serial")), m.start("name")
+    if kind == "pc":
+        m = ROMAN_START.match(line)
+        if m:
+            value = roman_to_int(m.group(1))
+            if value is not None:
+                return value, m.end()
+    m = ENTRY_LINE.match(line)
+    if m:
+        name = m.group("name").strip()
+        if name.split()[0].lower().strip(".,") in NOT_A_NAME:
+            return None
+        token = m.group("serial")
+        serial: int | None = None
+        if token and token.isdigit():
+            serial = int(token)
+        elif token:
+            serial = roman_to_int(token)
+        # The name belongs to the entry, so the opening consumes only the serial
+        # token: start the entry text at the name.
+        return serial, m.start("name")
+    return None
+
+
+def split_entries(lines: Iterable[str], kind: str = "ac",
+                  dotless_serials: bool = False) -> tuple[list[dict[str, Any]], list[str]]:
+    """Group lines into constituency entries, tracking the district heading.
+
+    An entry begins with its serial number and a full stop. Continuation lines
+    are joined, including those that begin with a number, because the extents
+    are full of references like "142-Kuppam" that must not be read as a new
+    entry. Lines before the first entry, and all-caps district headings, are
+    returned as context rather than discarded.
+    """
+    entries: list[dict[str, Any]] = []
+    orphans: list[str] = []
+    district: str | None = None
+    current: dict[str, Any] | None = None
+
+    for line in lines:
+        bare = line.strip()
+        if DISTRICT_LINE.match(bare):
+            district = re.sub(r"\s+", " ", bare).strip(" .")
+            if current is not None:
+                entries.append(current)
+                current = None
+            continue
+        opening = _entry_opening(bare, kind, dotless_serials)
+        if opening is not None and opening[0] is None and current is not None \
+                and EM not in current["text"]:
+            # A candidate with no serial, following an entry that has not yet
+            # reached its em dash, is the rest of that entry's name rather than
+            # a new seat. Pondicherry's "Neravy-Grand Aldee" wraps across two
+            # lines, and reading "Aldee" as a seat of its own shifts every
+            # serial after it by one.
+            opening = None
+        if opening is not None:
+            serial, offset = opening
+            if current is not None:
+                entries.append(current)
+            current = {
+                "serial": serial,
+                "district": district,
+                "text": bare[offset:].strip(),
+            }
+            continue
+        if current is None:
+            orphans.append(bare)
+        else:
+            current["text"] += " " + bare
+    if current is not None:
+        entries.append(current)
+    # An entry with no name is not a constituency: it is a stray number from a
+    # table that survived the page-number filter. Dropping it here is safe
+    # because a real entry always carries at least its name.
+    kept = [e for e in entries if re.search(r"[A-Za-z]{3}", e["text"])]
+    return kept, orphans
+
+
+def split_name_and_extent(text: str) -> tuple[str, str]:
+    """An entry reads "Name.<em dash>extent". Split on the first em dash."""
+    cut = text.find(EM)
+    if cut == -1:
+        # OCR occasionally loses the dash; fall back to the first full stop that
+        # is followed by a space and a capital or digit.
+        m = re.search(r"\.\s+(?=[A-Z0-9])", text)
+        if m:
+            return text[: m.start()].strip(), text[m.end():].strip()
+        return text.strip(), ""
+    return text[:cut].strip(" ."), text[cut + 1:].strip()
+
+
+def parse_pc(entries: list[dict[str, Any]],
+             paren_refs: bool = False) -> list[dict[str, Any]]:
+    """Parliamentary entries, with the assembly seats their extent cites.
+
+    paren_refs adds the "(1) Ichapuram" form of a reference, which the 1967
+    volume uses in about half its states and the 1976 order does not use at
+    all. It is off by default so that reading one edition cannot change how
+    another is read.
+    """
+    out = []
+    for e in entries:
+        name_raw, extent = split_name_and_extent(e["text"])
+        reservation, name = reservation_of(name_raw)
+        refs: list[int] = []
+        unresolved: list[str] = []
+        if paren_refs:
+            for m in AC_REF_PAREN.finditer(extent):
+                refs.append(int(m.group(1)))
+        for m in AC_REF.finditer(extent):
+            try:
+                refs.append(int(m.group(1)))
+            except ValueError:  # pragma: no cover - the regex guarantees digits
+                unresolved.append(m.group(0))
+        # Anything that looks like a reference but whose number the OCR ate.
+        for token in re.findall(r"\b[ilIoO0-9]{1,3}\s*[-–—]\s*[A-Z][a-z]+", extent):
+            if not re.match(r"\s*\d", token):
+                unresolved.append(token.strip())
+        out.append({
+            "pc_no": e["serial"],
+            "pc_no_as_printed": e["serial_as_printed"],
+            "serial_ocr_repaired": e["serial_ocr_repaired"],
+            "name_en": tidy_name(name),
+            "name_raw": name_raw,
+            "reservation": reservation,
+            "assembly_constituencies": sorted(set(refs)),
+            "assembly_constituencies_unreadable": sorted(set(unresolved)),
+            "extent": extent,
+            "name_ocr_suspect": ocr_suspect(tidy_name(name)),
+        })
+    return out
+
+
+def parse_ac(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out = []
+    for e in entries:
+        name_raw, extent = split_name_and_extent(e["text"])
+        reservation, name = reservation_of(name_raw)
+        out.append({
+            "seat_no": e["serial"],
+            "seat_no_as_printed": e["serial_as_printed"],
+            "serial_ocr_repaired": e["serial_ocr_repaired"],
+            "name_en": tidy_name(name),
+            "name_raw": name_raw,
+            "reservation": reservation,
+            "district": e["district"],
+            "extent": extent,
+            "name_ocr_suspect": ocr_suspect(tidy_name(name)),
+        })
+    return out

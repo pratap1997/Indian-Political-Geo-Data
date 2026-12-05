@@ -336,6 +336,7 @@ class TestEveryDelimitationIsAccountedFor(unittest.TestCase):
     def test_the_parsed_editions_are_registered_sources(self) -> None:
         registered = sources()
         for source_id in ("eci-dpaco-1976", "eci-dpaco-1961",
+                          "eci-delimitation-orders-1967",
                           "eci-delimitation-order-2008"):
             with self.subTest(source=source_id):
                 self.assertIn(source_id, registered)

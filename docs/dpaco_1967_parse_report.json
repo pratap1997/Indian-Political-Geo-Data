@@ -1,0 +1,2730 @@
+{
+  "source_id": "eci-delimitation-orders-1967",
+  "pdf": "data/raw/eci_delimitation/delimitation_orders_1967.pdf",
+  "pages": 558,
+  "summary": {
+    "orders_in_the_volume": 62,
+    "orders_not_read": 42,
+    "orders_that_delimit_and_were_not_read": [
+      {
+        "state": "UNRESOLVED:Pondicherrv",
+        "state_name_in_order": "Pondicherrv",
+        "order_number_as_printed": "21",
+        "pages": [
+          486,
+          491
+        ],
+        "why": "it delimits constituencies but no table heading in it was recognised, so nothing was read from it",
+        "delimits_constituencies": true
+      },
+      {
+        "state": "JK",
+        "state_name_in_order": "Jammu and Kashmir",
+        "order_number_as_printed": null,
+        "pages": [
+          509,
+          519
+        ],
+        "why": "it delimits constituencies but no table heading in it was recognised, so nothing was read from it",
+        "delimits_constituencies": true
+      },
+      {
+        "state": "JK",
+        "state_name_in_order": "Jammu and Kashmir",
+        "order_number_as_printed": null,
+        "pages": [
+          524,
+          543
+        ],
+        "why": "it delimits constituencies but no table heading in it was recognised, so nothing was read from it",
+        "delimits_constituencies": true
+      }
+    ],
+    "ac_seats": 2539,
+    "pc_seats": 383,
+    "ac_states": 15,
+    "pc_states": 13,
+    "ac_names_ocr_suspect": 22,
+    "pc_names_ocr_suspect": 11,
+    "serials_repaired": 391,
+    "ac_states_contiguous": 1,
+    "pc_states_contiguous": 5,
+    "partition_agreement_lowest": 0.3333,
+    "partition_agreement_states": 17,
+    "states_with_a_perfect_partition": [
+      "MN"
+    ],
+    "states_with_no_contradiction": 12,
+    "seats_table_a_confirms_table_b_lost": {
+      "AP": [
+        8,
+        97,
+        98,
+        109,
+        118,
+        136,
+        216,
+        229,
+        230,
+        252
+      ],
+      "AS": [
+        5,
+        13,
+        14,
+        49,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        80,
+        81,
+        103,
+        104,
+        109
+      ],
+      "BR": [
+        41,
+        52,
+        64,
+        65,
+        66,
+        76,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        97,
+        137,
+        138,
+        154,
+        159,
+        176,
+        177,
+        183,
+        200,
+        209,
+        223,
+        260,
+        282,
+        305
+      ],
+      "GJ": [
+        3,
+        29,
+        62,
+        63,
+        68,
+        76,
+        84,
+        85,
+        112,
+        113,
+        114,
+        115,
+        136,
+        137,
+        152,
+        163
+      ],
+      "MP": [
+        33,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        80,
+        81
+      ],
+      "TN": [
+        5,
+        32,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        93,
+        94,
+        118,
+        135,
+        168,
+        187,
+        188,
+        194,
+        202,
+        209,
+        220,
+        227
+      ],
+      "MH": [
+        17,
+        67,
+        78,
+        98,
+        112,
+        139,
+        140,
+        149,
+        152,
+        187,
+        211,
+        212,
+        223,
+        228
+      ],
+      "KA": [
+        9,
+        10,
+        43,
+        62,
+        74,
+        104,
+        147,
+        199
+      ],
+      "OR": [
+        4,
+        5,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        49,
+        50,
+        61,
+        62,
+        69,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        101,
+        106,
+        113,
+        119,
+        120,
+        121
+      ],
+      "PB": [
+        14,
+        19,
+        56,
+        63,
+        64,
+        65,
+        87
+      ],
+      "RJ": [
+        9,
+        88,
+        89,
+        125,
+        126,
+        141,
+        142,
+        143,
+        157,
+        169,
+        177
+      ],
+      "UP": [
+        16,
+        38,
+        39,
+        61,
+        62,
+        63,
+        64,
+        72,
+        86,
+        87,
+        88,
+        96,
+        128,
+        140,
+        230,
+        260,
+        261,
+        301,
+        302,
+        344,
+        345,
+        399,
+        403
+      ],
+      "WB": [
+        18,
+        19,
+        55,
+        56,
+        68,
+        79,
+        80,
+        89,
+        90,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        109,
+        119,
+        120,
+        121,
+        124,
+        132,
+        188,
+        189,
+        190,
+        221,
+        222,
+        245,
+        254,
+        256
+      ],
+      "HP": [
+        14,
+        38
+      ],
+      "HR": [
+        36,
+        37,
+        38,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ]
+    },
+    "parts_withheld": 9,
+    "withheld": [
+      {
+        "state": "GJ",
+        "part": "ac",
+        "seats_found": 152,
+        "highest_serial": 168,
+        "pages": [
+          126,
+          158
+        ],
+        "reasons": [
+          "27% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "KL",
+        "part": "pc",
+        "seats_found": 124,
+        "highest_serial": 143,
+        "pages": [
+          163,
+          182
+        ],
+        "reasons": [
+          "77% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "MP",
+        "part": "pc",
+        "seats_found": 32,
+        "highest_serial": 37,
+        "pages": [
+          183,
+          209
+        ],
+        "reasons": [
+          "the parliamentary extents account for only 43% of the assembly seats, below the 60% bar, so one of the two tables was misread",
+          "13 parliamentary extents cite an assembly seat numbered above the assembly table's highest, which is 6% of its seats and above the 5% bar; the two numberings contradict each other"
+        ]
+      },
+      {
+        "state": "MP",
+        "part": "ac",
+        "seats_found": 207,
+        "highest_serial": 245,
+        "pages": [
+          183,
+          209
+        ],
+        "reasons": [
+          "77% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "RJ",
+        "part": "pc",
+        "seats_found": 22,
+        "highest_serial": 22,
+        "pages": [
+          368,
+          382
+        ],
+        "reasons": [
+          "32% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "DL",
+        "part": "pc",
+        "seats_found": 6,
+        "highest_serial": 7,
+        "pages": [
+          457,
+          461
+        ],
+        "reasons": [
+          "33% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "GDD",
+        "part": "pc",
+        "seats_found": 1,
+        "highest_serial": 1,
+        "pages": [
+          463,
+          466
+        ],
+        "reasons": [
+          "the parliamentary extents account for only 33% of the assembly seats, below the 60% bar, so one of the two tables was misread",
+          "8 parliamentary extents cite an assembly seat numbered above the assembly table's highest, which is 53% of its seats and above the 5% bar; the two numberings contradict each other"
+        ]
+      },
+      {
+        "state": "GDD",
+        "part": "ac",
+        "seats_found": 15,
+        "highest_serial": 22,
+        "pages": [
+          463,
+          466
+        ],
+        "reasons": [
+          "27% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "MN",
+        "part": "pc",
+        "seats_found": 3,
+        "highest_serial": 3,
+        "pages": [
+          476,
+          485
+        ],
+        "reasons": [
+          "100% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    ],
+    "reservation_counts": {
+      "ac": {
+        "GEN": 2027,
+        "SC": 355,
+        "ST": 157
+      },
+      "pc": {
+        "GEN": 307,
+        "ST": 21,
+        "SC": 55
+      }
+    }
+  },
+  "per_state_checks": {
+    "AP": {
+      "partition": {
+        "assembly_seats_read": 274,
+        "highest_assembly_serial": 287,
+        "cited_exactly_once": 227,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          11,
+          15,
+          16,
+          23,
+          25,
+          30,
+          31,
+          50,
+          51,
+          52,
+          66,
+          73,
+          91,
+          152,
+          153,
+          154,
+          156,
+          157,
+          160,
+          161,
+          162,
+          163,
+          170,
+          180,
+          181,
+          188,
+          203,
+          218,
+          222,
+          223,
+          227,
+          228,
+          232,
+          233,
+          234,
+          235,
+          246,
+          247,
+          248,
+          269,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          287
+        ],
+        "confirms_a_seat_table_b_lost": [
+          8,
+          97,
+          98,
+          109,
+          118,
+          136,
+          216,
+          229,
+          230,
+          252
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.8285
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 40,
+        "highest": 41,
+        "missing": [
+          29
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 274,
+        "highest": 287,
+        "missing": [
+          8,
+          97,
+          98,
+          109,
+          110,
+          111,
+          118,
+          136,
+          216,
+          229,
+          230,
+          231,
+          252
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "AS": {
+      "partition": {
+        "assembly_seats_read": 104,
+        "highest_assembly_serial": 125,
+        "cited_exactly_once": 87,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          17,
+          19,
+          31,
+          50,
+          51,
+          54,
+          55,
+          56,
+          96,
+          117,
+          118,
+          119,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "confirms_a_seat_table_b_lost": [
+          5,
+          13,
+          14,
+          49,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          80,
+          81,
+          103,
+          104,
+          109
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.8365
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 13,
+        "highest": 14,
+        "missing": [
+          8
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 104,
+        "highest": 125,
+        "missing": [
+          5,
+          13,
+          14,
+          28,
+          49,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          80,
+          81,
+          103,
+          104,
+          109,
+          110,
+          111
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "BR": {
+      "partition": {
+        "assembly_seats_read": 291,
+        "highest_assembly_serial": 318,
+        "cited_exactly_once": 272,
+        "claimed_by_two_or_more": [
+          6
+        ],
+        "claimed_by_none": [
+          1,
+          2,
+          4,
+          5,
+          61,
+          106,
+          109,
+          111,
+          120,
+          122,
+          123,
+          124,
+          125,
+          160,
+          206,
+          268,
+          313,
+          316
+        ],
+        "confirms_a_seat_table_b_lost": [
+          41,
+          52,
+          64,
+          65,
+          66,
+          76,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          97,
+          137,
+          138,
+          154,
+          159,
+          176,
+          177,
+          183,
+          200,
+          209,
+          223,
+          260,
+          282,
+          305
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.9381
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 45,
+        "highest": 51,
+        "missing": [
+          1,
+          7,
+          8,
+          9,
+          21,
+          39
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 291,
+        "highest": 318,
+        "missing": [
+          41,
+          52,
+          64,
+          65,
+          66,
+          76,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          97,
+          137,
+          138,
+          154,
+          159,
+          176,
+          177,
+          183,
+          188,
+          200,
+          209,
+          223,
+          260,
+          282,
+          305
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "GJ": {
+      "partition": {
+        "assembly_seats_read": 152,
+        "highest_assembly_serial": 168,
+        "cited_exactly_once": 138,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          18,
+          56,
+          72,
+          96,
+          104,
+          110,
+          111,
+          119,
+          125,
+          154,
+          155,
+          156,
+          158,
+          159
+        ],
+        "confirms_a_seat_table_b_lost": [
+          3,
+          29,
+          62,
+          63,
+          68,
+          76,
+          84,
+          85,
+          112,
+          113,
+          114,
+          115,
+          136,
+          137,
+          152,
+          163
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.9079
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 21,
+        "highest": 24,
+        "missing": [
+          5,
+          6,
+          18
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 152,
+        "highest": 168,
+        "missing": [
+          3,
+          29,
+          62,
+          63,
+          68,
+          76,
+          84,
+          85,
+          112,
+          113,
+          114,
+          115,
+          136,
+          137,
+          152,
+          163
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "27% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "KL": {
+      "partition": null,
+      "tables_in_the_order": [
+        "pc"
+      ],
+      "pc": {
+        "seats": 124,
+        "highest": 143,
+        "missing": [
+          4,
+          5,
+          27,
+          28,
+          29,
+          30,
+          31,
+          95,
+          96,
+          97,
+          98,
+          99,
+          107,
+          108,
+          109,
+          110,
+          111,
+          120,
+          121
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "77% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      "ac": {
+        "table_heading_recognised": false,
+        "pages_to_check": [
+          163,
+          182
+        ],
+        "note": "no heading for this table was recognised, so nothing was read from it. Whether the order contains no such table or contains one whose heading the scan destroyed cannot be told from this text."
+      }
+    },
+    "MP": {
+      "partition": {
+        "assembly_seats_read": 207,
+        "highest_assembly_serial": 245,
+        "cited_exactly_once": 89,
+        "claimed_by_two_or_more": [
+          75
+        ],
+        "claimed_by_none": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          26,
+          27,
+          28,
+          29,
+          35,
+          36,
+          37,
+          41,
+          85,
+          88,
+          89,
+          90,
+          91,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          163,
+          165,
+          174,
+          177,
+          180,
+          181,
+          191,
+          193,
+          194,
+          198,
+          207,
+          209,
+          212,
+          216,
+          217,
+          225,
+          229,
+          230,
+          233,
+          237,
+          238,
+          239,
+          243,
+          244,
+          245
+        ],
+        "confirms_a_seat_table_b_lost": [
+          33,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          80,
+          81
+        ],
+        "beyond_the_highest_serial": [
+          246,
+          247,
+          249,
+          252,
+          254,
+          255,
+          257,
+          258,
+          259,
+          274,
+          278,
+          279,
+          280
+        ],
+        "agreement": 0.4348
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 32,
+        "highest": 37,
+        "missing": [
+          8,
+          9,
+          21,
+          22,
+          33
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "the parliamentary extents account for only 43% of the assembly seats, below the 60% bar, so one of the two tables was misread",
+          "13 parliamentary extents cite an assembly seat numbered above the assembly table's highest, which is 6% of its seats and above the 5% bar; the two numberings contradict each other"
+        ]
+      },
+      "ac": {
+        "seats": 207,
+        "highest": 245,
+        "missing": [
+          1,
+          2,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          34,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          80,
+          81
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "77% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "TN": {
+      "partition": {
+        "assembly_seats_read": 210,
+        "highest_assembly_serial": 235,
+        "cited_exactly_once": 186,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          1,
+          20,
+          35,
+          50,
+          51,
+          62,
+          70,
+          74,
+          107,
+          110,
+          111,
+          114,
+          122,
+          130,
+          153,
+          172,
+          183,
+          184,
+          192,
+          195,
+          197,
+          223,
+          225,
+          235
+        ],
+        "confirms_a_seat_table_b_lost": [
+          5,
+          32,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          93,
+          94,
+          118,
+          135,
+          168,
+          187,
+          188,
+          194,
+          202,
+          209,
+          220,
+          227
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.8857
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 36,
+        "highest": 39,
+        "missing": [
+          18,
+          19,
+          20
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 210,
+        "highest": 235,
+        "missing": [
+          5,
+          32,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          93,
+          94,
+          113,
+          118,
+          135,
+          168,
+          187,
+          188,
+          194,
+          202,
+          209,
+          220,
+          227
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "MH": {
+      "partition": {
+        "assembly_seats_read": 248,
+        "highest_assembly_serial": 266,
+        "cited_exactly_once": 233,
+        "claimed_by_two_or_more": [
+          39
+        ],
+        "claimed_by_none": [
+          55,
+          57,
+          58,
+          59,
+          60,
+          101,
+          121,
+          162,
+          164,
+          178,
+          179,
+          188,
+          194,
+          195
+        ],
+        "confirms_a_seat_table_b_lost": [
+          17,
+          67,
+          78,
+          98,
+          112,
+          139,
+          140,
+          149,
+          152,
+          187,
+          211,
+          212,
+          223,
+          228
+        ],
+        "beyond_the_highest_serial": [
+          267,
+          268,
+          269,
+          270
+        ],
+        "agreement": 0.9435
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 42,
+        "highest": 44,
+        "missing": [
+          18,
+          39
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 248,
+        "highest": 266,
+        "missing": [
+          17,
+          18,
+          56,
+          67,
+          78,
+          98,
+          111,
+          112,
+          139,
+          140,
+          149,
+          152,
+          187,
+          211,
+          212,
+          222,
+          223,
+          228
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "KA": {
+      "partition": {
+        "assembly_seats_read": 207,
+        "highest_assembly_serial": 216,
+        "cited_exactly_once": 195,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          31,
+          66,
+          87,
+          110,
+          114,
+          117,
+          131,
+          152,
+          153,
+          154,
+          156,
+          213
+        ],
+        "confirms_a_seat_table_b_lost": [
+          9,
+          10,
+          43,
+          62,
+          74,
+          104,
+          147,
+          199
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.942
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 22,
+        "highest": 24,
+        "missing": [
+          14,
+          15
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 207,
+        "highest": 216,
+        "missing": [
+          9,
+          10,
+          11,
+          43,
+          62,
+          74,
+          104,
+          147,
+          199
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "OR": {
+      "partition": {
+        "assembly_seats_read": 109,
+        "highest_assembly_serial": 140,
+        "cited_exactly_once": 101,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          54,
+          55,
+          77,
+          78,
+          86,
+          97,
+          110,
+          111
+        ],
+        "confirms_a_seat_table_b_lost": [
+          4,
+          5,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          49,
+          50,
+          61,
+          62,
+          69,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          101,
+          106,
+          113,
+          119,
+          120,
+          121
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.9266
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 19,
+        "highest": 19,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 109,
+        "highest": 140,
+        "missing": [
+          4,
+          5,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          49,
+          50,
+          61,
+          62,
+          69,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          101,
+          106,
+          113,
+          119,
+          120,
+          121
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "PB": {
+      "partition": {
+        "assembly_seats_read": 96,
+        "highest_assembly_serial": 103,
+        "cited_exactly_once": 89,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          11,
+          46,
+          51,
+          61,
+          66,
+          69,
+          76
+        ],
+        "confirms_a_seat_table_b_lost": [
+          14,
+          19,
+          56,
+          63,
+          64,
+          65,
+          87
+        ],
+        "beyond_the_highest_serial": [
+          104
+        ],
+        "agreement": 0.9271
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 13,
+        "highest": 13,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 96,
+        "highest": 103,
+        "missing": [
+          14,
+          19,
+          56,
+          63,
+          64,
+          65,
+          87
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "RJ": {
+      "partition": {
+        "assembly_seats_read": 172,
+        "highest_assembly_serial": 184,
+        "cited_exactly_once": 158,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          32,
+          36,
+          46,
+          71,
+          87,
+          91,
+          95,
+          97,
+          110,
+          112,
+          127,
+          128,
+          135,
+          154
+        ],
+        "confirms_a_seat_table_b_lost": [
+          9,
+          88,
+          89,
+          125,
+          126,
+          141,
+          142,
+          143,
+          157,
+          169,
+          177
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.9186
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 22,
+        "highest": 22,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "32% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      "ac": {
+        "seats": 172,
+        "highest": 184,
+        "missing": [
+          9,
+          88,
+          89,
+          111,
+          125,
+          126,
+          141,
+          142,
+          143,
+          157,
+          169,
+          177
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "UP": {
+      "partition": {
+        "assembly_seats_read": 396,
+        "highest_assembly_serial": 425,
+        "cited_exactly_once": 366,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          2,
+          3,
+          11,
+          77,
+          108,
+          116,
+          117,
+          131,
+          132,
+          146,
+          162,
+          164,
+          180,
+          181,
+          191,
+          218,
+          243,
+          244,
+          247,
+          252,
+          255,
+          294,
+          313,
+          314,
+          356,
+          357,
+          362,
+          373,
+          405,
+          415
+        ],
+        "confirms_a_seat_table_b_lost": [
+          16,
+          38,
+          39,
+          61,
+          62,
+          63,
+          64,
+          72,
+          86,
+          87,
+          88,
+          96,
+          128,
+          140,
+          230,
+          260,
+          261,
+          301,
+          302,
+          344,
+          345,
+          399,
+          403
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.9242
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 80,
+        "highest": 85,
+        "missing": [
+          6,
+          13,
+          48,
+          59,
+          62
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 396,
+        "highest": 425,
+        "missing": [
+          16,
+          38,
+          39,
+          61,
+          62,
+          63,
+          64,
+          72,
+          86,
+          87,
+          88,
+          96,
+          97,
+          110,
+          111,
+          128,
+          140,
+          158,
+          159,
+          190,
+          230,
+          260,
+          261,
+          301,
+          302,
+          344,
+          345,
+          399,
+          403
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "WB": {
+      "partition": {
+        "assembly_seats_read": 248,
+        "highest_assembly_serial": 280,
+        "cited_exactly_once": 219,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          15,
+          16,
+          17,
+          20,
+          21,
+          22,
+          23,
+          26,
+          31,
+          51,
+          52,
+          61,
+          72,
+          114,
+          117,
+          122,
+          123,
+          145,
+          146,
+          148,
+          191,
+          210,
+          236,
+          237,
+          243,
+          251,
+          252,
+          253,
+          266
+        ],
+        "confirms_a_seat_table_b_lost": [
+          18,
+          19,
+          55,
+          56,
+          68,
+          79,
+          80,
+          89,
+          90,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          109,
+          119,
+          120,
+          121,
+          124,
+          132,
+          188,
+          189,
+          190,
+          221,
+          222,
+          245,
+          254,
+          256
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.8831
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 39,
+        "highest": 40,
+        "missing": [
+          24
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 248,
+        "highest": 280,
+        "missing": [
+          18,
+          19,
+          55,
+          56,
+          68,
+          79,
+          80,
+          89,
+          90,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          109,
+          110,
+          111,
+          119,
+          120,
+          121,
+          124,
+          132,
+          188,
+          189,
+          190,
+          221,
+          222,
+          245,
+          254,
+          255,
+          256
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "DL": {
+      "partition": null,
+      "tables_in_the_order": [
+        "pc"
+      ],
+      "pc": {
+        "seats": 6,
+        "highest": 7,
+        "missing": [
+          1
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "33% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      "ac": {
+        "table_heading_recognised": false,
+        "pages_to_check": [
+          457,
+          461
+        ],
+        "note": "no heading for this table was recognised, so nothing was read from it. Whether the order contains no such table or contains one whose heading the scan destroyed cannot be told from this text."
+      }
+    },
+    "GDD": {
+      "partition": {
+        "assembly_seats_read": 15,
+        "highest_assembly_serial": 22,
+        "cited_exactly_once": 5,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          1,
+          2,
+          3,
+          4,
+          12,
+          13,
+          14,
+          17,
+          21,
+          22
+        ],
+        "confirms_a_seat_table_b_lost": [],
+        "beyond_the_highest_serial": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "agreement": 0.3333
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 1,
+        "highest": 1,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "the parliamentary extents account for only 33% of the assembly seats, below the 60% bar, so one of the two tables was misread",
+          "8 parliamentary extents cite an assembly seat numbered above the assembly table's highest, which is 53% of its seats and above the 5% bar; the two numberings contradict each other"
+        ]
+      },
+      "ac": {
+        "seats": 15,
+        "highest": 22,
+        "missing": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "27% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "HP": {
+      "partition": {
+        "assembly_seats_read": 58,
+        "highest_assembly_serial": 61,
+        "cited_exactly_once": 45,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          12,
+          18,
+          50,
+          51,
+          52,
+          59,
+          61
+        ],
+        "confirms_a_seat_table_b_lost": [
+          14,
+          38
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.7759
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 5,
+        "highest": 6,
+        "missing": [
+          1
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 58,
+        "highest": 61,
+        "missing": [
+          5,
+          14,
+          38
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "MN": {
+      "partition": {
+        "assembly_seats_read": 29,
+        "highest_assembly_serial": 29,
+        "cited_exactly_once": 29,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [],
+        "confirms_a_seat_table_b_lost": [],
+        "beyond_the_highest_serial": [
+          30
+        ],
+        "agreement": 1.0
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 3,
+        "highest": 3,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "table_heading_recognised": true,
+        "published": false,
+        "withheld_because": [
+          "100% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      "ac": {
+        "seats": 29,
+        "highest": 29,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "TR": {
+      "partition": null,
+      "tables_in_the_order": [
+        "ac"
+      ],
+      "pc": {
+        "table_heading_recognised": false,
+        "pages_to_check": [
+          493,
+          507
+        ],
+        "note": "no heading for this table was recognised, so nothing was read from it. Whether the order contains no such table or contains one whose heading the scan destroyed cannot be told from this text."
+      },
+      "ac": {
+        "seats": 28,
+        "highest": 30,
+        "missing": [
+          15,
+          16
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "HR": {
+      "partition": {
+        "assembly_seats_read": 69,
+        "highest_assembly_serial": 81,
+        "cited_exactly_once": 67,
+        "claimed_by_two_or_more": [],
+        "claimed_by_none": [
+          44,
+          48
+        ],
+        "confirms_a_seat_table_b_lost": [
+          36,
+          37,
+          38,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "beyond_the_highest_serial": [],
+        "agreement": 0.971
+      },
+      "tables_in_the_order": [
+        "ac",
+        "pc"
+      ],
+      "pc": {
+        "seats": 8,
+        "highest": 9,
+        "missing": [
+          2
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 69,
+        "highest": 81,
+        "missing": [
+          10,
+          36,
+          37,
+          38,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "table_heading_recognised": true,
+        "published": true,
+        "withheld_because": []
+      }
+    }
+  },
+  "orders_not_read": [
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "1",
+      "pages": [
+        3,
+        6
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "1",
+      "pages": [
+        7,
+        8
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "1",
+      "pages": [
+        9,
+        10
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "2",
+      "pages": [
+        11,
+        15
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "2",
+      "pages": [
+        16,
+        17
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "2",
+      "pages": [
+        18,
+        19
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "AP",
+      "state_name_in_order": "Andhra Pradesh",
+      "order_number_as_printed": "3A",
+      "pages": [
+        51,
+        53
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "BR",
+      "state_name_in_order": "Bihar",
+      "order_number_as_printed": "5A",
+      "pages": [
+        116,
+        118
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "BR",
+      "state_name_in_order": "Bihar",
+      "order_number_as_printed": "5B",
+      "pages": [
+        119,
+        120
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "BR",
+      "state_name_in_order": "Bihar",
+      "order_number_as_printed": "5C",
+      "pages": [
+        121,
+        122
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "5D",
+      "pages": [
+        123,
+        125
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "GJ",
+      "state_name_in_order": "Gujarat",
+      "order_number_as_printed": "6A",
+      "pages": [
+        159,
+        160
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "GJ",
+      "state_name_in_order": "Gujarat",
+      "order_number_as_printed": "6B",
+      "pages": [
+        161,
+        162
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "MP",
+      "state_name_in_order": "Madhya Pradesh",
+      "order_number_as_printed": "8A",
+      "pages": [
+        210,
+        211
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "TN",
+      "state_name_in_order": "Madras",
+      "order_number_as_printed": "9A",
+      "pages": [
+        258,
+        259
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "TN",
+      "state_name_in_order": "Madras",
+      "order_number_as_printed": "9B",
+      "pages": [
+        260,
+        262
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "TN",
+      "state_name_in_order": "Madras",
+      "order_number_as_printed": "9C",
+      "pages": [
+        263,
+        264
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "TN",
+      "state_name_in_order": "Madras",
+      "order_number_as_printed": "9D",
+      "pages": [
+        265,
+        266
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "TN",
+      "state_name_in_order": "Madras",
+      "order_number_as_printed": "9E",
+      "pages": [
+        267,
+        267
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "MH",
+      "state_name_in_order": "Maharashtra",
+      "order_number_as_printed": "10A",
+      "pages": [
+        299,
+        299
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "KA",
+      "state_name_in_order": "Mysore",
+      "order_number_as_printed": "11A",
+      "pages": [
+        331,
+        332
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "OR",
+      "state_name_in_order": "Orissa",
+      "order_number_as_printed": "12A",
+      "pages": [
+        350,
+        351
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "OR",
+      "state_name_in_order": "Orissa",
+      "order_number_as_printed": "12",
+      "pages": [
+        352,
+        354
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "PB",
+      "state_name_in_order": "Punjab",
+      "order_number_as_printed": "13A",
+      "pages": [
+        365,
+        367
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "RJ",
+      "state_name_in_order": "Rajasthan",
+      "order_number_as_printed": "14A",
+      "pages": [
+        383,
+        383
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UP",
+      "state_name_in_order": "Uttar Pradesh",
+      "order_number_as_printed": "15",
+      "pages": [
+        421,
+        424
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": null,
+      "pages": [
+        448,
+        448
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "WB",
+      "state_name_in_order": "West Bengal",
+      "order_number_as_printed": "16A",
+      "pages": [
+        449,
+        449
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "WB",
+      "state_name_in_order": "West Bengal",
+      "order_number_as_printed": "16B",
+      "pages": [
+        450,
+        450
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "WB",
+      "state_name_in_order": "West Bengal",
+      "order_number_as_printed": "16C",
+      "pages": [
+        451,
+        453
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "WB",
+      "state_name_in_order": "West Bengal",
+      "order_number_as_printed": "16D",
+      "pages": [
+        454,
+        454
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "16E",
+      "pages": [
+        455,
+        456
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "DL",
+      "state_name_in_order": "Delhi",
+      "order_number_as_printed": "17A",
+      "pages": [
+        462,
+        462
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "HP",
+      "state_name_in_order": "Himachal Pradesh",
+      "order_number_as_printed": "19A",
+      "pages": [
+        474,
+        475
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNRESOLVED:Pondicherrv",
+      "state_name_in_order": "Pondicherrv",
+      "order_number_as_printed": "21",
+      "pages": [
+        486,
+        491
+      ],
+      "why": "it delimits constituencies but no table heading in it was recognised, so nothing was read from it",
+      "delimits_constituencies": true
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "1",
+      "pages": [
+        492,
+        492
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "TR",
+      "state_name_in_order": "Tripura",
+      "order_number_as_printed": "22A",
+      "pages": [
+        508,
+        508
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "JK",
+      "state_name_in_order": "Jammu and Kashmir",
+      "order_number_as_printed": null,
+      "pages": [
+        509,
+        519
+      ],
+      "why": "it delimits constituencies but no table heading in it was recognised, so nothing was read from it",
+      "delimits_constituencies": true
+    },
+    {
+      "state": "JK",
+      "state_name_in_order": "Jammu and Kashmir",
+      "order_number_as_printed": null,
+      "pages": [
+        520,
+        521
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": null,
+      "pages": [
+        522,
+        523
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    },
+    {
+      "state": "JK",
+      "state_name_in_order": "Jammu and Kashmir",
+      "order_number_as_printed": null,
+      "pages": [
+        524,
+        543
+      ],
+      "why": "it delimits constituencies but no table heading in it was recognised, so nothing was read from it",
+      "delimits_constituencies": true
+    },
+    {
+      "state": "UNNAMED",
+      "state_name_in_order": null,
+      "order_number_as_printed": "14",
+      "pages": [
+        552,
+        558
+      ],
+      "why": "it allocates seats, concerns Nagaland, or amends an order already made; it does not itself divide a state into constituencies",
+      "delimits_constituencies": false
+    }
+  ],
+  "structure_problems": [
+    {
+      "page": 524,
+      "problem": "pages 524 to 543 name more than one state ['Delhi', 'Jammu and Kashmir']; the run is read as 'Jammu and Kashmir', the first named, and the other order in it is NOT read"
+    }
+  ]
+}
