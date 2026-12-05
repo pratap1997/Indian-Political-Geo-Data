@@ -63,6 +63,23 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable, NamedTuple
 
+from pipelines.delimitation_common import (
+    CORROBORATION,
+    EM,
+    LOOKAHEAD,
+    MAX_JUMP,
+    RESERVATION,
+    ROMAN,
+    fold,
+    ocr_suspect,
+    repair_serials,
+    reservation_of,
+    roman_to_int,
+    sequence_check,
+    single_digit_variant,
+    tidy_name,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 PDF = ROOT / "data" / "raw" / "eci_delimitation" / "dpaco_1976.pdf"
 AC_OUT = ROOT / "schema" / "v0" / "ac_1976_order_register.json"
@@ -74,7 +91,6 @@ LICENCE = "Government Order (legal reference)"
 GRADE = "C"
 EDITION = "1976"
 
-EM = "—"
 
 # The schedule and annexure numbering of the order, as printed in its table of
 # contents. The roman numeral is the document's own key; the name is what its
@@ -124,13 +140,6 @@ ANNEXURES: tuple[tuple[str, str, str], ...] = (
 # about the order rather than a silent hole in the parse.
 PC_ONLY = {"IX", "XXV"}
 
-ROMAN = {
-    "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8,
-    "IX": 9, "X": 10, "XI": 11, "XII": 12, "XIII": 13, "XIV": 14, "XV": 15,
-    "XVI": 16, "XVII": 17, "XVIII": 18, "XIX": 19, "XX": 20, "XXI": 21,
-    "XXII": 22, "XXIII": 23, "XXIV": 24, "XXV": 25, "XXVI": 26, "XXVII": 27,
-    "XXVIII": 28,
-}
 
 SCHEDULE_HEAD = re.compile(r"SCHEDULE\s*(?:N[O0]\.?)?\s*[-–—.]?\s*([IVXL]{1,7})\b", re.I)
 ANNEXURE_HEAD = re.compile(r"ANNEXURE\s*(?:N[O0]\.?)?\s*[-–—.]?\s*([IVXL]{1,4})\b", re.I)
@@ -165,17 +174,14 @@ APPENDIX_LINE = re.compile(r"^\s*APPEND[IL1][XK]\s*\.?\s*$")
 # full stop: that is how an extent's "45-Lingampalli" is kept from opening a
 # new entry, and how a bare number in a table is kept from opening an empty one.
 # How many following entries vote on a disputed serial number.
-LOOKAHEAD = 5
 # The largest jump in serial numbers accepted as a real gap rather than a
 # misread digit. Fifteen is the largest genuine gap this document shows, so
 # twenty leaves room without admitting a misread leading digit as ninety lost
 # seats. Raising it readmits the West Bengal failure described in repair_serials.
-MAX_JUMP = 20
 # How many consecutive following serials must corroborate a reading that differs
 # from the expected one by a single digit before it is believed over document
 # order. One successor is not enough: a damaged digit and its damaged neighbour
 # agree with each other.
-CORROBORATION = 3
 
 ENTRY_START = re.compile(r"^[.,;:'‘’\s]*(\d{1,3})\s*\.\s*(?=[^\d])")
 
@@ -210,7 +216,6 @@ ENTRY_LINE = re.compile(
 # read as a seat name even when a dash follows them.
 NOT_A_NAME = {"part", "schedule", "annexure", "appendix", "serial", "note",
               "district", "region", "subdivision", "division"}
-RESERVATION = re.compile(r"\(\s*(S\s*C|S\s*T|SC|ST)\s*\)", re.I)
 AC_REF = re.compile(r"(\d{1,3})\s*[-–—]\s*([A-Za-z][A-Za-z .'\-]*)")
 
 
@@ -224,13 +229,6 @@ class Part(NamedTuple):
     kind: str          # "pc" or "ac"
     first_page: int    # 1-based, inclusive
     last_page: int     # 1-based, inclusive
-
-
-def fold(value: str) -> str:
-    """Case- and punctuation-insensitive form, for comparing OCR'd names."""
-    text = unicodedata.normalize("NFKD", value)
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
 def resolve_code(state_name: str) -> tuple[str | None, str | None]:
@@ -387,31 +385,6 @@ def clean_lines(pages: list[str], part: Part) -> tuple[list[str], int | None]:
     return out, appendix_page
 
 
-def single_digit_variant(a: int, b: int) -> bool:
-    """Whether two serials differ by exactly one digit in the same position.
-
-    This scan's commonest numeric fault by far is a single substituted digit,
-    and usually the leading one: Tamil Nadu's Part A prints 38 and 39 for seats
-    28 and 29, West Bengal prints 389 for 289, and page 295 prints 382 for 282.
-    A reading that differs from the expected one in a single place is therefore
-    far more likely to be damage than a real jump, and is made to clear a higher
-    bar before it is believed.
-    """
-    sa, sb = str(a), str(b)
-    if len(sa) != len(sb):
-        return False
-    return sum(1 for x, y in zip(sa, sb) if x != y) == 1
-
-
-def roman_to_int(text: str) -> int | None:
-    value = ROMAN.get(text.upper())
-    if value is not None:
-        return value
-    # Beyond the schedule numbering we only need small numerals, and an
-    # unrecognised one is better reported than guessed at.
-    return None
-
-
 def _entry_opening(line: str, kind: str) -> tuple[int | None, int] | None:
     """Return (serial or None, offset past the opening) if the line starts one."""
     m = ENTRY_START.match(line)
@@ -494,76 +467,6 @@ def split_entries(lines: Iterable[str], kind: str = "ac") -> tuple[list[dict[str
     return kept, orphans
 
 
-def repair_serials(entries: list[dict[str, Any]], previous: int = 0) -> list[dict[str, Any]]:
-    """Number the entries, trusting document order over the OCR'd digits.
-
-    The scan damages serial numbers in the same way it damages everything else:
-    page 295 prints "382. Sangrul" where the order says 282. Taking those digits
-    at face value put Maharashtra's highest seat at 947. But the ORDER of the
-    entries on the page is not damaged, so the two signals can referee each
-    other: when a serial does not continue the sequence, the following entry
-    decides which reading is right.
-
-    A one-off outlier whose successor continues the expected sequence is OCR
-    damage, and is corrected to the expected number. A serial that its successor
-    continues from is a genuine jump, which means an entry is absent and the gap
-    is real. Every correction is recorded in serial_as_printed, so no repair is
-    silent and nothing is lost.
-
-    previous is the serial the sequence is already known to have reached, and is
-    0 for a whole part, every schedule's list starting at one. It is a seam for
-    tests, which need to state "clean up to here" without listing 280 entries.
-    """
-    out: list[dict[str, Any]] = []
-    for i, entry in enumerate(entries):
-        printed = entry["serial"]
-        expected = previous + 1
-        if printed is None:
-            # The OCR lost the serial outright; document order is all there is.
-            out.append({**entry, "serial": expected, "serial_as_printed": None,
-                        "serial_ocr_repaired": True})
-            previous = expected
-            continue
-        if printed == expected:
-            out.append({**entry, "serial": printed, "serial_as_printed": printed,
-                        "serial_ocr_repaired": False})
-            previous = printed
-            continue
-        # The two readings compete on how well each predicts the serials that
-        # follow. One successor is not enough evidence: a damaged serial at the
-        # end of a list has none, and a damaged serial next to a real gap has a
-        # misleading one. Scoring a window of them settles both, and a tie goes
-        # to document order, which this scan does not damage.
-        ahead = [e["serial"] for e in entries[i + 1: i + 1 + LOOKAHEAD]]
-        scores = {
-            candidate: sum(1 for j, s in enumerate(ahead, start=1) if s == candidate + j)
-            for candidate in (expected, printed)
-        }
-        # The look-ahead alone can be outvoted, because the OCR damages a run of
-        # serials the same way at once: West Bengal's page 596 prints 389, 390
-        # and 391 where the order says 289, 290 and 291, and three consecutive
-        # wrong numbers agree with each other perfectly. The size of the jump is
-        # what gives them away. A gap means entries lost outright, and the
-        # largest real one in this document is fifteen; a leap of a hundred is a
-        # misread leading digit, not a hundred vanished seats.
-        jump = printed - previous
-        needed = CORROBORATION if single_digit_variant(printed, expected) else 1
-        believable = (
-            printed > previous
-            and jump <= MAX_JUMP
-            and scores[printed] > scores[expected]
-            and scores[printed] >= needed
-        )
-        if believable:
-            serial, repaired = printed, False
-        else:
-            serial, repaired = expected, True
-        out.append({**entry, "serial": serial, "serial_as_printed": printed,
-                    "serial_ocr_repaired": repaired})
-        previous = serial
-    return out
-
-
 def split_name_and_extent(text: str) -> tuple[str, str]:
     """An entry reads "Name.<em dash>extent". Split on the first em dash."""
     cut = text.find(EM)
@@ -575,40 +478,6 @@ def split_name_and_extent(text: str) -> tuple[str, str]:
             return text[: m.start()].strip(), text[m.end():].strip()
         return text.strip(), ""
     return text[:cut].strip(" ."), text[cut + 1:].strip()
-
-
-def reservation_of(name: str) -> tuple[str, str]:
-    """Return (reservation, name without the marker)."""
-    m = RESERVATION.search(name)
-    if not m:
-        return "GEN", name.strip()
-    token = re.sub(r"\s+", "", m.group(1)).upper()
-    clean = (name[: m.start()] + " " + name[m.end():]).strip()
-    clean = re.sub(r"\s+", " ", clean).strip(" .,")
-    return token, clean
-
-
-def tidy_name(name: str) -> str:
-    name = re.sub(r"\s+", " ", name).strip(" .,;:")
-    return name
-
-
-def ocr_suspect(name: str) -> bool:
-    """Whether a seat name carries the fingerprints of OCR damage.
-
-    Digits inside a name, a lone letter, or the substitutions this scan makes
-    most often. This flags a name as not-to-be-trusted; it does not correct it,
-    because guessing at a legal name is worse than marking it.
-    """
-    if not name:
-        return True
-    if re.search(r"\d", name):
-        return True
-    if len(name) < 3:
-        return True
-    if re.search(r"[^A-Za-z .'\-()&/,]", name):
-        return True
-    return False
 
 
 def parse_pc(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -659,28 +528,6 @@ def parse_ac(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "name_ocr_suspect": ocr_suspect(tidy_name(name)),
         })
     return out
-
-
-def sequence_check(serials: list[int]) -> dict[str, Any]:
-    """The integrity test: serials must run 1..N with no gap and no repeat.
-
-    This is the whole verification story for this document, so it reports the
-    missing numbers themselves rather than a count. A gap is a seat the OCR
-    cost us, and a reader is entitled to know which one.
-    """
-    if not serials:
-        return {"seats": 0, "highest": 0, "missing": [], "repeated": [], "contiguous": False}
-    counts = Counter(serials)
-    highest = max(serials)
-    missing = [n for n in range(1, highest + 1) if n not in counts]
-    repeated = sorted(n for n, c in counts.items() if c > 1)
-    return {
-        "seats": len(serials),
-        "highest": highest,
-        "missing": missing,
-        "repeated": repeated,
-        "contiguous": not missing and not repeated,
-    }
 
 
 def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:

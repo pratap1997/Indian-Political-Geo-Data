@@ -190,6 +190,144 @@ sources:
       and 294pp). Together with this order and the 2008 one, that is the legal
       record of every delimitation India has conducted.
 
+  - source_id: eci-dpaco-1961
+    publisher: Election Commission of India
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 1961
+    url: https://www.eci.gov.in/146-archive-delimitation-orders
+    retrieved_at: "2026-12-05"
+    checksum_sha256: 41a96bd0007627c3f1c1a66536b9470c504f025542b9a17b326eaaba568141af
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers:
+      - ac
+      - pc
+    edition: "1961"
+    expected_grade: C
+    status: verified
+    notes: >-
+      The 1956 order as amended and revised by the Election Commission under
+      section 7 of the Two-Member Constituencies (Abolition) Act, 1961, and so
+      the map of the 1962 and 1967 general elections. 653 pages, 22 MB, fetched
+      2026-12-05 from the same encrypted ECI endpoint as the 1976 order; see
+      eci-dpaco-1976 for how that endpoint works and why no direct URL is
+      recorded here.
+
+      PRINTED AS A TWO-COLUMN TABLE, which is the difference from the 1976
+      order that governs the parse. The 1976 order runs its entries on as prose,
+      so it can be read line by line; this one sets serial-and-name against
+      extent in two columns, and reading that line by line returns a column of
+      names followed by a column of extents with nothing tying them together.
+      So pipelines/parse_dpaco_1961.py rebuilds the rows from word coordinates:
+      the widest gap in the x positions where words BEGIN gives the column
+      boundary, words are bucketed into lines by y, and each extent line is
+      attached to the last seat name at or above it. An extent's first line
+      often sits a point or two above its name's baseline, so the association
+      allows a small upward tolerance; without it every multi-line extent loses
+      its opening clause.
+
+      THE SCAN HAS MISBOUND LEAVES. Page 54 is 'SCHEDULE VI / Madhya Pradesh /
+      A-Parliamentary Constituencies', sitting in the middle of Assam's pages,
+      while Madhya Pradesh's own run is at 172 to 255. So pages are not sliced
+      into contiguous ranges per state; they are labelled, each taking the state
+      from its running head and the part from the last Part A or Part B heading
+      seen, and pages sharing a label are parsed together wherever they sit.
+
+      PARSED ONLY IN PART, AND THE PARSE SAYS SO. This volume is a compilation
+      of fifteen states' orders, each typeset by its own office, and no single
+      set of rules reads them all. Uttar Pradesh interleaves its village lists
+      with its constituencies instead of appending them; Madhya Pradesh heads
+      its lists 'Annexure' where the others use 'Appendix'; West Bengal has
+      none; Tamil Nadu's Part B heading is not recognised at all, so its forty
+      pages stay labelled Part A and nothing matches. Every state's village
+      lists number their villages 1..n, so reading into one invents hundreds of
+      constituencies. The general fix that works is shape rather than wording -
+      a constituency's extent is a paragraph, a village is a bare name, so a
+      page whose numbered rows are mostly bare names is a village list whatever
+      it calls itself - and it recovers most but not all of the volume.
+
+      What remains is handled by refusing to publish it. Each state part must
+      pass bars on its own coherence (no more entries than serial numbers, under
+      a quarter of serials inferred from position, at least 90% of seats keeping
+      an extent) and a part that fails is named, measured and left out. 1,831
+      assembly seats in 8 states and 265 parliamentary seats in 7 states are
+      published; 9 state parts are withheld and listed in
+      docs/dpaco_1961_parse_report.json. Pooling them would have reported about
+      4,500 assembly seats against a real figure near 3,100. A STATE ABSENT
+      FROM THIS REGISTER IS NOT A STATE WITH NO SEATS: it is one this parse
+      could not read well enough to publish.
+
+      NOR IS A STATE PRESENT A COMPLETE ONE. The bars test whether the rows
+      that were read are coherent, not whether any are missing, and none of the
+      eight published assembly parts is whole. The highest serial is right where
+      it can be checked - Andhra Pradesh 300, Assam 105, Uttar Pradesh 430, each
+      matching that state's assembly size under this order - but only 265 of
+      Andhra Pradesh's 300 numbers were recovered, 85 of Assam's 105 and 404 of
+      Uttar Pradesh's 430. So each register carries a per-state 'completeness'
+      entry giving the seats published, the highest serial the order prints and
+      the serial numbers not recovered, and marks a state complete only when
+      none are missing. At present none is.
+
+      One trap worth recording, because it published a fragment as a whole state
+      until a test caught it: the running head is not typeset consistently.
+      Gujarat's pages 101 to 116 head 'GUJARAT' and pages 105 to 146 head
+      'Gujarat'. Taking the case as given made those two runs two different
+      states, and the 19-seat run passed the bars and went into the register
+      under GJ as though it were Gujarat's assembly part. Karnataka's assembly
+      part and West Bengal's parliamentary part split the same way. The label is
+      now case-folded, and if two runs of pages ever resolve to one state and
+      part again the state is withheld rather than picked between.
+
+      No geometry, as with every edition here: the extents are taluks, tahsils,
+      firkas, hoblis, circles and wards, and the village lists that qualify
+      them are in appendices this parse stops at.
+
+  - source_id: eci-delimitation-archive
+    publisher: Election Commission of India
+    title: Archive Delimitation Orders (ECI file category 146)
+    url: https://www.eci.gov.in/146-archive-delimitation-orders
+    retrieved_at: "2026-12-05"
+    checksum_sha256: null
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers: []
+    edition: "1936-1976"
+    expected_grade: A
+    status: verified
+    notes: >-
+      The ECI category that holds the legal record of every delimitation India
+      has conducted: the Indian Delimitation Committee volumes of 1936, the
+      1951 Presidential orders, the first Delimitation Commission's final order
+      of 1953-1955, the 1956 order and its errata, the 1961 revision, the
+      second Commission's 1964 and 1967 volumes, the 1973 gazette orders, and
+      the 1976 order. Fourteen documents, about 7,000 pages, all carrying a
+      text layer.
+
+      This entry exists because the category's own metadata is wrong about four
+      of its documents, and it is the only published index of the material, so
+      the errors propagate into every citation of it. Each file was opened and
+      identified, and the findings are in
+      schema/v0/delimitation_document_inventory.json with a checksum per
+      document and the string that settles each identification. In short: both
+      files dated 1951 are all-India compilations that merely OPEN with the
+      Assam order, so the one labelled 'DPACO Assam' is not the Assam order;
+      'Delimitation Orders, Vol. Part-II (1956)' is a Gazette of India
+      Extraordinary of 31 May 1973 carrying the orders the 1976 order
+      consolidates, out by seventeen years and a whole delimitation; two
+      different documents are both titled 'DPACO (1956)', one of them being the
+      errata printing; and 'Delimitation of Constituencies' is five pages of
+      narrative on the 1976 constitutional freeze that defines no constituency
+      at all.
+
+      Parsed into seat registers so far: 1976 in full (eci-dpaco-1976) and 1961
+      in part (eci-dpaco-1961). The rest are held as identified, checksummed
+      source documents and are not yet read. The 1956 order is the one that may
+      never be worth parsing: its OCR is the worst in the archive by a wide
+      margin, with a table header reading 'aerial Mo.' for Serial No. and
+      'OTotai finuraber 0 of Oseats' for the seat count, and stray glyphs
+      through every row.
+
   - source_id: datameet-municipal-wards
     publisher: DataMeet India community
     title: Municipal Spatial Data - municipal ward boundaries
