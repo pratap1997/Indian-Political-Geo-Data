@@ -94,7 +94,9 @@
   .row .no { font-variant-numeric: tabular-nums; font-size: .78rem; color: var(--ink-soft); }
   .row .nm { font-weight: 500; min-width: 0; }
   .row .nm small { display: block; font-weight: 400; font-size: .74rem; color: var(--ink-soft); }
-  .row .ct { font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--ink-soft); }
+  .row .ct { font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--ink-soft); text-align: right; }
+  .row .ct .sub2 { font-size: .72rem; opacity: .8; }
+  .row .none { font-style: italic; opacity: .75; }
   footer { margin-top: 1.75rem; border-top: 1px solid var(--rule); padding-top: .9rem; font-size: .8rem; color: var(--ink-soft); max-width: 72ch; }
   footer p { margin: .4rem 0; }
   code { font-size: .92em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: .04rem .25rem; border-radius: 2px; }
@@ -229,14 +231,27 @@
 
   function keyOf(f) { return f.s + ":" + f.n; }
 
-  // Alternating tints so neighbouring seats' villages stay distinguishable.
+  // Alternating tints so neighbouring units' villages stay distinguishable.
   var VILL_TINTS = ["var(--gen)", "var(--st)", "var(--sc)", "var(--bl)"];
+  var acToPc = {};
+  function rebuildAcToPc() {
+    acToPc = {};
+    DATA.ac.forEach(function (a) { if (a.p != null) acToPc[a.s + ":" + a.n] = a.p; });
+  }
   function villageFill(v) {
     if (v.a == null) return "var(--ink-soft)";
-    return VILL_TINTS[v.a % VILL_TINTS.length];
+    // In parliamentary view a village takes the colour of its PARLIAMENTARY
+    // seat, so the twenty-odd assembly seats inside one of them read as a
+    // single constituency rather than a patchwork.
+    var unit = mode === "pc" ? acToPc[state + ":" + v.a] : v.a;
+    if (unit == null) return "var(--ink-soft)";
+    return VILL_TINTS[unit % VILL_TINTS.length];
   }
 
   function updateVillageButton() {
+    // Where no village files are served at all - the published atlas, which
+    // cannot carry 62 MB - the control is removed rather than left dead.
+    bVill.hidden = !villageIndex;
     var entry = villageIndex && state !== "ALL" ? villageIndex[state] : null;
     bVill.disabled = !entry;
     bVill.textContent = entry
@@ -277,15 +292,26 @@
     });
     regTitle.textContent = mode === "ac" ? "Assembly constituencies" : "Parliamentary constituencies";
     regHint.textContent = mode === "ac"
-      ? "Village counts are estimates from overlay."
-      : "Assembly seats listed are the order's own.";
+      ? "Village counts show coverage, not size: none means urban or unmapped."
+      : "Which assembly seats compose each is the order's own; counts are coverage.";
     var html = feats.map(function (f) {
-      var sub = mode === "ac"
-        ? (f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded")
-        : (acsOf(f).length + " assembly seats");
-      var right = mode === "ac"
-        ? (f.v ? f.v.toLocaleString("en-IN") + " villages" : "&mdash;")
-        : "";
+      var sub, right;
+      if (mode === "ac") {
+        sub = f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded";
+        // Zero is a finding, not a blank: it means the seat is urban, or its
+        // geometry is one of the 24 the boundary layer is missing.
+        right = f.v ? f.v.toLocaleString("en-IN") + " villages"
+                    : '<span class="none">no villages mapped</span>';
+      } else {
+        var acs = acsOf(f);
+        var vv = acs.reduce(function (t, a) { return t + (a.v || 0); }, 0);
+        sub = acs.length
+          ? esc(acs.slice(0, 3).map(function (a) { return a.m; }).join(", ")) +
+            (acs.length > 3 ? " and " + (acs.length - 3) + " more" : "")
+          : "assembly seats not listed in the order";
+        right = acs.length + " seats" +
+          (vv ? '<br><span class="sub2">' + vv.toLocaleString("en-IN") + " villages</span>" : "");
+      }
       return '<button class="row" type="button" data-k="' + keyOf(f) + '" aria-pressed="false">' +
         '<span class="no">' + esc(f.s) + " " + f.n + "</span>" +
         '<span class="nm">' + esc(f.m) + "<small>" + sub + "</small></span>" +
@@ -322,7 +348,8 @@
       readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
         (f.r && f.r !== "GEN" ? "reserved " + esc(f.r) + " &middot; " : "") +
         (f.d ? esc(String(f.d).toLowerCase()) + " district &middot; " : "") +
-        (f.v ? f.v.toLocaleString("en-IN") + " villages" : "no village count") + "</span>";
+        (f.v ? f.v.toLocaleString("en-IN") + " villages"
+             : "no villages mapped — urban, or geometry missing") + "</span>";
     } else {
       var acs = acsOf(f);
       readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
@@ -369,6 +396,7 @@
 
   fetch("india.json").then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
+    rebuildAcToPc();
     var opts = ['<option value="ALL">All India</option>'];
     d.meta.states.forEach(function (s) { opts.push('<option value="' + s + '">' + s + "</option>"); });
     stateSel.innerHTML = opts.join("");
