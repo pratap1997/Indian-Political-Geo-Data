@@ -58,6 +58,36 @@
   .villtoggle[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
   .villtoggle:disabled { opacity: .45; cursor: default; }
   .village { stroke: none; cursor: default; }
+  /* Areas the source left unlabelled - the Rann of Kutch, uninhabited tracts.
+     Hatched rather than tinted, so they read as "no district here" instead of
+     as one more district. */
+  .spare { stroke: none; cursor: default; }
+
+  /* The year slider: shown only in district mode, and only when per-year files
+     are being served. Years are a decade apart and unevenly informative, so
+     the control is a stepped range with its ticks labelled, not a free scrub. */
+  .years { display: none; flex-basis: 100%; align-items: center; gap: .6rem; margin-top: .15rem; }
+  .years.on { display: flex; }
+  .years input[type="range"] { flex: 1; min-width: 150px; accent-color: var(--accent); }
+  .years .yr {
+    font-family: var(--display); font-size: 1.15rem; font-variant-numeric: tabular-nums;
+    min-width: 3.2rem;
+  }
+  .ticks {
+    flex-basis: 100%; display: flex; justify-content: space-between;
+    font-size: .64rem; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+    margin-top: -.3rem; padding: 0 .4rem;
+  }
+  .ticks button {
+    background: none; border: 0; padding: 0 .1rem; color: inherit; font: inherit;
+    font-size: .64rem; cursor: pointer;
+  }
+  .ticks button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+  .credit {
+    flex-basis: 100%; font-size: .73rem; color: var(--ink-soft); margin: .1rem 0 0;
+    border-left: 2px solid var(--accent); padding-left: .5rem;
+  }
+  .credit b { color: var(--ink); font-weight: 600; }
   .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); margin-left: auto; align-items: center; }
   .legend i { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .28rem; vertical-align: -1px; }
 
@@ -124,6 +154,14 @@
     </div>
     <button type="button" id="mVill" class="villtoggle" aria-pressed="false" disabled>Villages</button>
     <div class="legend" id="legend"></div>
+    <div class="years" id="years">
+      <span class="yr" id="yrLabel">2011</span>
+      <input type="range" id="yrRange" min="0" max="0" step="1" value="0"
+             aria-label="Census year" list="yrTicks">
+      <span id="yrCount" class="legend"></span>
+      <div class="ticks" id="yrTicks"></div>
+      <p class="credit" id="yrCredit"></p>
+    </div>
   </div>
 
   <div class="cols">
@@ -147,6 +185,7 @@
       boundaries on the constituency layer, graded <code>D</code>. Geometry is simplified for
       drawing and is not survey-accurate; 24 assembly seats are absent from the boundary layer
       altogether, chiefly in Ahmedabad, Surat and Indore.</p>
+    <p id="histNote" hidden></p>
   </footer>
 </div>
 
@@ -163,6 +202,19 @@
   var bVill = document.getElementById("mVill");
   var villages = null, villagesFor = null, showVillages = false, villageIndex = null;
 
+  // District years. The viewer opens on 2011, which is what it showed before
+  // the slider existed, so nothing about the default view changes. If no
+  // per-year files are served - the published atlas serves none, because six
+  // of the eight years may not be redistributed - the slider stays hidden and
+  // the 2011 districts carried in india.json are used, exactly as before.
+  var yearsEl = document.getElementById("years"), yrRange = document.getElementById("yrRange"),
+      yrLabel = document.getElementById("yrLabel"), yrTicks = document.getElementById("yrTicks"),
+      yrCredit = document.getElementById("yrCredit"), yrCount = document.getElementById("yrCount");
+  var districtIndex = null, districtYears = [], year = 2011,
+      districtCache = {}, districtLoading = null;
+
+  function yearPayload() { return districtCache[year] || null; }
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
 
@@ -176,13 +228,22 @@
     return pts;
   }
 
-  function featuresFor() {
-    var all = DATA[mode];
+  // Every district of a chosen year, unlabelled areas included, because they
+  // are territory and leaving them out would punch holes in the country.
+  function districtFeatures() {
+    var p = yearPayload();
+    return p ? p.features : DATA.district;
+  }
+
+  function featuresFor(withSpare) {
+    var all = mode === "district" ? districtFeatures() : DATA[mode];
+    if (mode === "district" && !withSpare)
+      all = all.filter(function (f) { return !f.u; });
     return state === "ALL" ? all : all.filter(function (f) { return f.s === state; });
   }
 
   function draw() {
-    var feats = featuresFor();
+    var feats = featuresFor(true);
     if (!feats.length) { svg.innerHTML = ""; return; }
     var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
     feats.forEach(function (f) {
@@ -222,6 +283,13 @@
           d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
         d += "Z";
       });
+      // An area the source left unlabelled is not a district and must not be
+      // clickable or countable as one: drawn flat and faint, and skipped.
+      if (f.u) {
+        parts.push('<path class="spare" d="' + d + '" fill="var(--ink-soft)" ' +
+          'fill-opacity="0.16"></path>');
+        return;
+      }
       var fill = mode === "ac" ? (RES_COLOR[f.r] || "var(--gen)")
                : mode === "district" ? "var(--st)" : "var(--gen)";
       // With villages beneath, the constituencies become outlines so both read.
@@ -295,20 +363,46 @@
       if (a.s !== b.s) return a.s < b.s ? -1 : 1;
       return mode === "district" ? (a.m < b.m ? -1 : a.m > b.m ? 1 : 0) : a.n - b.n;
     });
+    var p = yearPayload();
     regTitle.textContent = mode === "ac" ? "Assembly constituencies"
-      : mode === "pc" ? "Parliamentary constituencies" : "Districts";
+      : mode === "pc" ? "Parliamentary constituencies"
+      : p ? "Districts, " + p.year : "Districts";
     regHint.textContent = mode === "ac"
       ? "Village counts show coverage, not size: none means urban or unmapped."
       : mode === "pc"
         ? "Which assembly seats compose each is the order's own; counts are coverage."
-        : "Census 2011 districts. Seat counts are matched by name to the 2008 order.";
+        : p && !p.linked
+          ? "Each district under the state, province or princely agency that held it. " +
+            "Only " + (districtYears.length ? districtYears[districtYears.length - 1] : 2011) +
+            " is matched to the 2008 order's seats."
+          : "Census " + (p ? p.year : 2011) +
+            " districts. Seat counts are matched by name to the 2008 order.";
     var html = feats.map(function (f) {
       var sub, right;
       if (mode === "district") {
-        // The seat count is a name match across two sources of different
-        // vintage, so a district with none says so rather than showing zero.
-        sub = f.a ? "assembly seats in the 2008 order" : "no seat of that name in the order";
-        right = f.a ? f.a + " seats" : '<span class="none">unlinked</span>';
+        if (p && !p.linked) {
+          // No seat count: only the latest year is linked to the 2008 order, and showing
+          // a 1961 district as holding 2008 seats would be a lie by layout.
+          // What a reader wants here is who it belonged to - a 1941 district
+          // sat under a province or a princely state, not a state.
+          // A historical year's districts sat under a province or princely
+          // agency worth naming. A census year's sat under the state the row
+          // already shows, so there is nothing to add but the vintage.
+          sub = p.restricted
+            ? (f.h ? esc(f.h) : "parent not recorded")
+            : "census " + p.year + " district";
+          // The modern state is already on the left of the row, so the right
+          // says nothing unless there is something to warn about: a district
+          // that mostly lies outside the state it has been filed under.
+          right = f.q != null
+            ? '<span class="none">' + Math.round(f.q * 100) + "% in " + esc(f.s) + "</span>"
+            : "";
+        } else {
+          // The seat count is a name match across two sources of different
+          // vintage, so a district with none says so rather than showing zero.
+          sub = f.a ? "assembly seats in the 2008 order" : "no seat of that name in the order";
+          right = f.a ? f.a + " seats" : '<span class="none">unlinked</span>';
+        }
       } else if (mode === "ac") {
         sub = f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded";
         // Zero is a finding, not a blank: it means the seat is urban, or its
@@ -364,9 +458,18 @@
         (f.v ? f.v.toLocaleString("en-IN") + " villages"
              : "no villages mapped — urban, or geometry missing") + "</span>";
     } else if (mode === "district") {
-      readout.innerHTML = "<b>" + esc(f.s) + " " + esc(f.m) + "</b><span>" +
-        (f.a ? f.a + " assembly seats in the 2008 order, matched by name"
-             : "no district of this name in the 2008 order") + "</span>";
+      var p = yearPayload();
+      var tail;
+      if (p && !p.linked) {
+        tail = (f.h ? esc(f.h) + " &middot; " : "") + p.year +
+          (f.q != null
+            ? " &middot; only " + Math.round(f.q * 100) + "% of it lies in present-day " + esc(f.s)
+            : "");
+      } else {
+        tail = f.a ? f.a + " assembly seats in the 2008 order, matched by name"
+                   : "no district of this name in the 2008 order";
+      }
+      readout.innerHTML = "<b>" + esc(f.s) + " " + esc(f.m) + "</b><span>" + tail + "</span>";
     } else {
       var acs = acsOf(f);
       readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
@@ -390,8 +493,77 @@
     if (b) select(b.dataset.k);
   });
 
+  function renderYearChrome() {
+    var p = yearPayload(), entry = districtIndex ? districtIndex[String(year)] : null;
+    yrLabel.textContent = year;
+    yrCount.textContent = entry
+      ? entry.districts.toLocaleString("en-IN") + " districts" +
+        (entry.unassigned ? " + " + entry.unassigned + " unassigned" : "")
+      : "";
+    yrTicks.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.y) === year));
+    });
+    if (p && p.restricted) {
+      yrCredit.innerHTML = "<b>" + esc(p.publisher) + ".</b> " + esc(p.caveat) +
+        " Attribution is a condition of use; this year may not be redistributed.";
+      yrCredit.style.display = "";
+    } else if (p) {
+      yrCredit.innerHTML = "<b>" + esc(p.publisher) + ".</b> " + esc(p.caveat);
+      yrCredit.style.display = "";
+    } else {
+      yrCredit.style.display = "none";
+    }
+  }
+
+  function loadYear(y, then) {
+    if (districtCache[y]) { year = y; then(); return; }
+    districtLoading = y;
+    yrLabel.textContent = y;
+    yrCount.textContent = "loading…";
+    fetch("districts/" + y + ".json").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (d) {
+      districtCache[y] = d;
+      if (districtLoading !== y) return;   // the slider moved on while fetching
+      year = y; then();
+    }).catch(function () {
+      if (districtLoading !== y) return;
+      yrCount.textContent = "";
+      readout.innerHTML = "<span>The districts for " + y + " did not load. " +
+        "They are rebuilt on demand: see viewer/districts in the repository.</span>";
+    });
+  }
+
+  function setYear(y) {
+    selected = null;
+    loadYear(y, function () {
+      renderYearChrome();
+      draw(); renderList(); setReadout(null);
+    });
+  }
+
+  function buildYearControl() {
+    if (!districtYears.length) { yearsEl.classList.remove("on"); return; }
+    yrRange.min = 0; yrRange.max = districtYears.length - 1;
+    yrRange.value = districtYears.indexOf(year);
+    yrTicks.innerHTML = districtYears.map(function (y) {
+      return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + "</button>";
+    }).join("");
+    yrTicks.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      yrRange.value = districtYears.indexOf(Number(b.dataset.y));
+      setYear(Number(b.dataset.y));
+    });
+    yrRange.addEventListener("input", function () {
+      setYear(districtYears[Number(yrRange.value)]);
+    });
+  }
+
   function setMode(m) {
     mode = m; selected = null;
+    yearsEl.classList.toggle("on", m === "district" && districtYears.length > 0);
     bAc.setAttribute("aria-pressed", String(m === "ac"));
     bPc.setAttribute("aria-pressed", String(m === "pc"));
     bDt.setAttribute("aria-pressed", String(m === "district"));
@@ -401,6 +573,7 @@
         '<span><i style="background:var(--st)"></i>ST</span>' +
         '<span><i style="background:var(--bl)"></i>Bhutia-Lepcha</span>'
       : "";
+    if (m === "district" && districtYears.length) { setYear(year); return; }
     draw(); renderList(); setReadout(null);
   }
   bAc.addEventListener("click", function () { setMode("ac"); });
@@ -428,6 +601,34 @@
     fetch("villages/index.json").then(function (r) { return r.json(); })
       .then(function (idx) { villageIndex = idx; updateVillageButton(); })
       .catch(function () { villageIndex = null; updateVillageButton(); });
+    fetch("districts/index.json").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (idx) {
+      districtIndex = idx;
+      districtYears = Object.keys(idx).map(Number).sort(function (a, b) { return a - b; });
+      // Open on the latest year, which is what the viewer showed before the
+      // slider existed.
+      if (districtYears.length) year = districtYears[districtYears.length - 1];
+      buildYearControl();
+      var old = districtYears.filter(function (y) { return idx[String(y)].restricted; });
+      if (old.length) {
+        var note = document.getElementById("histNote");
+        note.innerHTML = "<b>Districts before 2001.</b> The " + old[0] + "&ndash;" +
+          old[old.length - 1] + " years are digitised from the Administrative Atlas of " +
+          "India by India State Stories, not official vectors. Their boundaries sit a " +
+          "median 3.7&nbsp;km from the 2001 official layer where the two overlap, which " +
+          "is a few per cent of a large district and most of a small one &mdash; read " +
+          "them for which districts existed and roughly where, never for area. " +
+          "Acknowledgement is a condition of use and they are not redistributable, " +
+          "which is why they are rebuilt on demand rather than carried here.";
+        note.hidden = false;
+      }
+      if (mode === "district") setMode("district");
+    }).catch(function () {
+      districtIndex = null; districtYears = [];
+      yearsEl.classList.remove("on");
+    });
   }).catch(function () {
     readout.innerHTML = "<span>The boundary file did not load.</span>";
     listEl.innerHTML = '<div class="loading">The boundary file did not load.</div>';

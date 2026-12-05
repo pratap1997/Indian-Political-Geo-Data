@@ -31,6 +31,27 @@ AC_REGISTER = ROOT / "schema" / "v0" / "ac_2008_order_register.json"
 PC_REGISTER = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
 OUT = ROOT / "viewer" / "india.json"
 VILLAGE_DIR = ROOT / "viewer" / "villages"
+DISTRICT_DIR = ROOT / "viewer" / "districts"
+
+# Every census the archive holds districts for. 1941-1991 come from the
+# historical snapshots, which are rebuild-on-demand and may simply be absent;
+# 2001 and 2011 are committed. A year is written only if its layer is there, so
+# a checkout that has never run the historical ingest still builds a viewer.
+DISTRICT_YEARS = (1941, 1951, 1961, 1971, 1981, 1991, 2001, 2011)
+
+# Which publisher each year comes from, because one of them imposes a condition
+# on anyone who shows it. India State Stories grants no redistribution right
+# and requires acknowledgement, so the viewer has to name it on screen whenever
+# one of its years is drawn - and these files must never be published.
+DISTRICT_SOURCE = {
+    2001: ("DataMeet", "CC BY 4.0", False),
+    2011: ("DataMeet", "CC BY 4.0", False),
+}
+HISTORICAL_SOURCE = (
+    "India State Stories, from the Administrative Atlas of India",
+    "No redistribution right; attribution required",
+    True,
+)
 
 # Villages are drawn far closer in than constituencies, so they keep more
 # detail - about 220 m - and are written one file per state, fetched only when
@@ -296,12 +317,131 @@ def build_villages(tolerance: float = VILLAGE_TOLERANCE) -> list[dict[str, Any]]
     return built
 
 
+def build_district_years(
+    seats_by_district: dict[str, int] | None = None,
+    tolerance: float = TOLERANCE,
+) -> list[dict[str, Any]]:
+    """One file per census year, so the viewer can run a slider over districts.
+
+    The years are not equivalent and the viewer must not imply they are. 2011
+    is the only one whose districts are linked to assembly seats, and the
+    1941-1991 geometry carries a fixed error of about 3.7 km, measured against
+    the 2001 official vector - which is why each year's file states its own
+    source, licence and caveat rather than leaving the page to generalise.
+
+    Written separately from india.json for two reasons: the historical years
+    may not be built at all, and they may not be redistributed, so they have to
+    be a thing the page asks for rather than a thing it carries.
+    """
+    from shapely import from_wkb
+
+    DISTRICT_DIR.mkdir(parents=True, exist_ok=True)
+    seats = seats_by_district or {}
+    built: list[dict[str, Any]] = []
+
+    for year in DISTRICT_YEARS:
+        layer = ROOT / "boundaries" / "in" / f"in_district_{year}.parquet"
+        if not layer.exists():
+            continue
+        spare_layer = ROOT / "boundaries" / "in" / f"in_district_{year}_unassigned.parquet"
+
+        publisher, licence, restricted = DISTRICT_SOURCE.get(year, HISTORICAL_SOURCE)
+
+        feats: list[dict[str, Any]] = []
+        for path, unnamed in ((layer, False), (spare_layer, True)):
+            if not path.exists():
+                continue
+            cols = ["state_code", "name_en", "official_codes", "geometry"]
+            for i, row in enumerate(pq.read_table(path, columns=cols).to_pylist(), start=1):
+                rr = rings(from_wkb(row["geometry"]), tolerance)
+                if not rr:
+                    continue
+                f: dict[str, Any] = {
+                    "s": row["state_code"],
+                    "n": (10000 if unnamed else 0) + i,
+                    "m": row["name_en"],
+                    "g": [pack(c) for c in rr],
+                }
+                if unnamed:
+                    f["u"] = 1
+                try:
+                    oc = json.loads(row["official_codes"] or "{}")
+                except (TypeError, ValueError):
+                    oc = {}
+                # The historical parent is the whole point of the early years:
+                # in 1941 there were no states, and a district sat under a
+                # province or a princely agency. For 2001 and 2011 the same
+                # field holds nothing but the modern state's own name, which
+                # the state code already says, so it is left out.
+                if restricted and oc.get("state_name_en"):
+                    f["h"] = oc["state_name_en"]
+                share = oc.get("modern_state_share")
+                if isinstance(share, (int, float)) and share < 0.75:
+                    f["q"] = round(float(share), 3)
+                feats.append(f)
+
+        if year == 2011:
+            # Only 2011 has a link to the 2008 order, built elsewhere in this
+            # module. Carrying it on other years would invite the reader to
+            # read a 1961 district as holding 2008 seats.
+            for f in feats:
+                n = seats.get(f["s"] + ":" + fold_name(f["m"]))
+                if n:
+                    f["a"] = n
+
+        named = [f for f in feats if not f.get("u")]
+        payload = {
+            "year": year,
+            "valid_from": f"{year}-03-01",
+            "districts": len(named),
+            "unassigned": len(feats) - len(named),
+            # Only 2011 carries a link to the 2008 order's seats. The viewer
+            # needs to know the difference between "matched and found nothing"
+            # and "never matched": without this flag it showed every 2001
+            # district as unlinked, which reads as a failed join rather than a
+            # join that was never attempted.
+            "linked": any("a" in f for f in feats),
+            "publisher": publisher,
+            "licence": licence,
+            "restricted": restricted,
+            "caveat": (
+                "Digitised from a census atlas: boundaries sit a median 3.7 km from "
+                "an official vector's, so this is the shape of a district, not its "
+                "extent. Not for area or point-in-polygon."
+                if restricted
+                else "Official vector, grade B."
+            ),
+            "features": feats,
+        }
+        out = DISTRICT_DIR / f"{year}.json"
+        out.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+        built.append(
+            {
+                "year": year,
+                "districts": len(named),
+                "unassigned": len(feats) - len(named),
+                "restricted": restricted,
+                "mb": round(out.stat().st_size / 1e6, 2),
+            }
+        )
+        print(
+            f"  {year}: {len(named):>4} districts"
+            + (f" + {len(feats) - len(named)} unassigned" if len(feats) > len(named) else "")
+            + f"  {built[-1]['mb']:>5} MB"
+            + ("  [attribution required]" if restricted else "")
+        )
+    return built
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--tolerance", type=float, default=TOLERANCE)
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--villages", action="store_true",
                     help="also write one village file per state (about 40 MB in all)")
+    ap.add_argument("--districts", action="store_true",
+                    help="also write one district file per census year, 1941-2011, "
+                         "for the viewer's year slider")
     args = ap.parse_args(argv)
 
     data = build(args.tolerance)
@@ -316,6 +456,36 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"  {linked} assembly seats linked to a district by name")
     print(f"wrote {out.relative_to(ROOT)} ({size / 1e6:.2f} MB)")
+
+    if args.districts:
+        print("district years:")
+        seats = {
+            f["s"] + ":" + fold_name(f["m"]): f["a"]
+            for f in data["district"]
+            if f.get("a")
+        }
+        years = build_district_years(seats, args.tolerance)
+        index = {
+            str(y["year"]): {
+                "districts": y["districts"],
+                "unassigned": y["unassigned"],
+                "restricted": y["restricted"],
+                "mb": y["mb"],
+            }
+            for y in years
+        }
+        (DISTRICT_DIR / "index.json").write_text(
+            json.dumps(index, separators=(",", ":")), encoding="utf-8")
+        restricted = [str(y["year"]) for y in years if y["restricted"]]
+        print(
+            f"wrote {len(years)} year files and an index "
+            f"({sum(y['mb'] for y in years):.1f} MB in all)"
+        )
+        if restricted:
+            print(
+                f"  {', '.join(restricted)} may not be redistributed: do not publish "
+                f"viewer/districts/ - see sources/in/sources.yaml"
+            )
 
     if args.villages:
         print("village layers:")

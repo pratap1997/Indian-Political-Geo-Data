@@ -38,3 +38,9 @@ viewer/villages/
 # schema/v0/historical_district_quality.json for what they are fit for.
 boundaries/in/in_district_19[1-9]*.parquet
 lineage/
+
+# The viewer's per-year district files, built by
+#   python -m pipelines.build_viewer_data --districts
+# 1941-1991 come from a source with no redistribution right, so these must not
+# be published with the atlas either.
+viewer/districts/
