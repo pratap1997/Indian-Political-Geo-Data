@@ -22,3 +22,7 @@ boundaries/*/*_village_soi.parquet
 # so it is rebuilt rather than stored:
 #   python -m pipelines.build_village_pc_crosswalk
 boundaries/*/*_crosswalk_village_pc_2008.parquet
+
+# The viewer data file is built from committed layers:
+#   python -m pipelines.build_viewer_data
+viewer/india.json

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India Constituency Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: survey sheet - map plate above a register of seats, side by side when wide. */
+  :root {
+    --paper: #f7f4ed; --ink: #1d1a16; --ink-soft: #5d574c;
+    --rule: #ddd6c7; --plate: #ece7da; --accent: #8c3a1e;
+    --gen: #7d9aa8; --sc: #c08a2e; --st: #4f8f72; --bl: #8f6aa0;
+    --display: "Newsreader", Georgia, serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #16150f; --ink: #ece7d8; --ink-soft: #9a9384;
+      --rule: #343027; --plate: #1d1b15; --accent: #d4714c;
+      --gen: #5c7d8c; --sc: #c49a45; --st: #5fa285; --bl: #a080b0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #16150f; --ink: #ece7d8; --ink-soft: #9a9384;
+    --rule: #343027; --plate: #1d1b15; --accent: #d4714c;
+    --gen: #5c7d8c; --sc: #c49a45; --st: #5fa285; --bl: #a080b0;
+    color-scheme: dark;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; }
+  .sheet {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 1.75rem 3rem; max-width: 1240px; margin: 0 auto;
+  }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.1rem; }
+  .eyebrow { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 4.5vw, 2.5rem); margin: .3rem 0 .3rem; text-wrap: balance; letter-spacing: -.01em; }
+  .standfirst { color: var(--ink-soft); max-width: 64ch; font-size: .95rem; margin: 0; }
+  dl.counts { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0 0; }
+  dl.counts dt { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  dl.counts dd { margin: .1rem 0 0; font-family: var(--display); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.1rem 0 .9rem; }
+  select, .seg button {
+    font: inherit; font-size: .85rem; color: inherit; background: var(--plate);
+    border: 1px solid var(--rule); border-radius: 3px; padding: .35rem .55rem;
+  }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .seg button { border: 0; border-right: 1px solid var(--rule); border-radius: 0; cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+  .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); margin-left: auto; align-items: center; }
+  .legend i { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .28rem; vertical-align: -1px; }
+
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 880px) { .cols { grid-template-columns: 1fr; } }
+  .plate { background: var(--plate); border: 1px solid var(--rule); position: relative; min-width: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  .unit { stroke: var(--plate); stroke-width: .25; stroke-linejoin: round; cursor: pointer; }
+  .unit.sel { stroke: var(--ink); stroke-width: 1.2; }
+  .dim { opacity: .12; }
+  .readout {
+    position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper);
+    border-top: 1px solid var(--rule); padding: .5rem .75rem; font-size: .82rem;
+    display: flex; gap: .55rem; align-items: baseline; flex-wrap: wrap; min-height: 1.2rem;
+  }
+  .readout span { color: var(--ink-soft); }
+  .register h2 { font-family: var(--display); font-size: 1rem; font-weight: 600; margin: 0 0 .15rem; }
+  .register .hint { font-size: .77rem; color: var(--ink-soft); margin: 0 0 .7rem; }
+  .list { max-height: 560px; overflow-y: auto; border-top: 1px solid var(--rule); }
+  .row {
+    width: 100%; text-align: left; background: none; border: 0;
+    border-bottom: 1px solid var(--rule); padding: .55rem .2rem; cursor: pointer;
+    display: grid; grid-template-columns: 2.3rem 1fr auto; gap: .55rem; align-items: baseline;
+    color: inherit; font: inherit;
+  }
+  .row:hover, .row:focus-visible { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .row[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .row .no { font-variant-numeric: tabular-nums; font-size: .78rem; color: var(--ink-soft); }
+  .row .nm { font-weight: 500; min-width: 0; }
+  .row .nm small { display: block; font-weight: 400; font-size: .74rem; color: var(--ink-soft); }
+  .row .ct { font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--ink-soft); }
+  footer { margin-top: 1.75rem; border-top: 1px solid var(--rule); padding-top: .9rem; font-size: .8rem; color: var(--ink-soft); max-width: 72ch; }
+  footer p { margin: .4rem 0; }
+  code { font-size: .92em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: .04rem .25rem; border-radius: 2px; }
+  .loading { padding: 3rem 1rem; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <header>
+    <p class="eyebrow">India Political Geography Commons &middot; Delimitation Order, 2008</p>
+    <h1>India Constituency Atlas</h1>
+    <p class="standfirst">Every assembly and parliamentary constituency of the 2008 delimitation,
+      with the seats each parliamentary constituency is composed of &mdash; as the order itself
+      states them &mdash; and the number of villages inside each assembly seat.</p>
+    <dl class="counts" id="counts"></dl>
+  </header>
+
+  <div class="controls">
+    <select id="state" aria-label="State or union territory"></select>
+    <div class="seg" role="group" aria-label="Which constituencies to draw">
+      <button type="button" id="mAc" aria-pressed="true">Assembly</button>
+      <button type="button" id="mPc" aria-pressed="false">Parliamentary</button>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="cols">
+    <div class="plate">
+      <svg id="map" role="img" aria-label="Map of Indian constituencies"></svg>
+      <div class="readout" id="readout"><span>Loading boundaries&hellip;</span></div>
+    </div>
+    <div class="register">
+      <h2 id="regTitle">Seats</h2>
+      <p class="hint" id="regHint">Select a seat to isolate it on the map.</p>
+      <div class="list" id="list"><div class="loading">Loading&hellip;</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>What is the law here.</b> The seats, their names, their reservation and which assembly
+      seats compose each parliamentary seat are read from the Delimitation of Parliamentary and
+      Assembly Constituencies Order, 2008. Reservation shown is the reconciled value, settled
+      against the order's Schedule&nbsp;II in 24 of 30 states.</p>
+    <p><b>What is an estimate.</b> Village counts come from overlaying Survey of India village
+      boundaries on the constituency layer, graded <code>D</code>. Geometry is simplified for
+      drawing and is not survey-accurate; 24 assembly seats are absent from the boundary layer
+      altogether, chiefly in Ahmedabad, Surat and Indore.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var RES_COLOR = { GEN: "var(--gen)", SC: "var(--sc)", ST: "var(--st)", BL: "var(--bl)", NA: "var(--gen)" };
+  var svg = document.getElementById("map"), readout = document.getElementById("readout"),
+      listEl = document.getElementById("list"), stateSel = document.getElementById("state"),
+      countsEl = document.getElementById("counts"), legendEl = document.getElementById("legend"),
+      regTitle = document.getElementById("regTitle"), regHint = document.getElementById("regHint"),
+      bAc = document.getElementById("mAc"), bPc = document.getElementById("mPc");
+  var DATA = null, mode = "ac", state = "ALL", selected = null;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  // Rings arrive as scaled integer deltas; rebuild absolute degrees once.
+  function unpack(flat) {
+    var pts = new Array(flat.length / 2), x = 0, y = 0;
+    for (var i = 0, j = 0; i < flat.length; i += 2, j++) {
+      x += flat[i]; y += flat[i + 1];
+      pts[j] = [x / 1e4, y / 1e4];
+    }
+    return pts;
+  }
+
+  function featuresFor() {
+    var all = DATA[mode];
+    return state === "ALL" ? all : all.filter(function (f) { return f.s === state; });
+  }
+
+  function draw() {
+    var feats = featuresFor();
+    if (!feats.length) { svg.innerHTML = ""; return; }
+    var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    feats.forEach(function (f) {
+      f.pts = f.pts || f.g.map(unpack);
+      f.pts.forEach(function (r) {
+        for (var i = 0; i < r.length; i++) {
+          if (r[i][0] < minX) minX = r[i][0]; if (r[i][0] > maxX) maxX = r[i][0];
+          if (r[i][1] < minY) minY = r[i][1]; if (r[i][1] > maxY) maxY = r[i][1];
+        }
+      });
+    });
+    var k = Math.cos((minY + maxY) / 2 * Math.PI / 180);
+    var W = (maxX - minX) * k, H = maxY - minY, pad = H * 0.02;
+    svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (W + pad * 2) + " " + (H + pad * 2));
+
+    var parts = [];
+    feats.forEach(function (f) {
+      var d = "";
+      f.pts.forEach(function (r) {
+        for (var i = 0; i < r.length; i++)
+          d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
+        d += "Z";
+      });
+      var fill = mode === "ac" ? (RES_COLOR[f.r] || "var(--gen)") : "var(--gen)";
+      parts.push('<path class="unit" d="' + d + '" fill="' + fill +
+        '" fill-opacity="0.62" data-k="' + f.s + ":" + f.n + '"></path>');
+    });
+    svg.innerHTML = parts.join("");
+  }
+
+  function keyOf(f) { return f.s + ":" + f.n; }
+
+  function renderList() {
+    var feats = featuresFor().slice().sort(function (a, b) {
+      return a.s === b.s ? a.n - b.n : (a.s < b.s ? -1 : 1);
+    });
+    regTitle.textContent = mode === "ac" ? "Assembly constituencies" : "Parliamentary constituencies";
+    regHint.textContent = mode === "ac"
+      ? "Village counts are estimates from overlay."
+      : "Assembly seats listed are the order's own.";
+    var html = feats.map(function (f) {
+      var sub = mode === "ac"
+        ? (f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded")
+        : (acsOf(f).length + " assembly seats");
+      var right = mode === "ac"
+        ? (f.v ? f.v.toLocaleString("en-IN") + " villages" : "&mdash;")
+        : "";
+      return '<button class="row" type="button" data-k="' + keyOf(f) + '" aria-pressed="false">' +
+        '<span class="no">' + esc(f.s) + " " + f.n + "</span>" +
+        '<span class="nm">' + esc(f.m) + "<small>" + sub + "</small></span>" +
+        '<span class="ct">' + right + "</span></button>";
+    }).join("");
+    listEl.innerHTML = html || '<div class="loading">No seats for this selection.</div>';
+  }
+
+  function acsOf(pcFeat) {
+    return DATA.ac.filter(function (a) { return a.s === pcFeat.s && a.p === pcFeat.n; });
+  }
+
+  function select(key) {
+    selected = (selected === key) ? null : key;
+    svg.querySelectorAll(".unit").forEach(function (el) {
+      var on = selected === null || el.dataset.k === selected;
+      el.classList.toggle("dim", !on);
+      el.classList.toggle("sel", selected !== null && on);
+    });
+    listEl.querySelectorAll(".row").forEach(function (el) {
+      el.setAttribute("aria-pressed", String(el.dataset.k === selected));
+    });
+    if (selected === null) { setReadout(null); return; }
+    var f = featuresFor().filter(function (x) { return keyOf(x) === selected; })[0];
+    setReadout(f);
+  }
+
+  function setReadout(f) {
+    if (!f) {
+      readout.innerHTML = "<span>Point at the map, or choose a seat from the list.</span>";
+      return;
+    }
+    if (mode === "ac") {
+      readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
+        (f.r && f.r !== "GEN" ? "reserved " + esc(f.r) + " &middot; " : "") +
+        (f.d ? esc(String(f.d).toLowerCase()) + " district &middot; " : "") +
+        (f.v ? f.v.toLocaleString("en-IN") + " villages" : "no village count") + "</span>";
+    } else {
+      var acs = acsOf(f);
+      readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
+        acs.length + " assembly seats" +
+        (acs.length ? ": " + acs.slice(0, 6).map(function (a) { return esc(a.m); }).join(", ") +
+          (acs.length > 6 ? "&hellip;" : "") : "") + "</span>";
+    }
+  }
+
+  svg.addEventListener("mouseover", function (e) {
+    var t = e.target;
+    if (!t.dataset || !t.dataset.k) return;
+    var f = featuresFor().filter(function (x) { return keyOf(x) === t.dataset.k; })[0];
+    if (f) setReadout(f);
+  });
+  svg.addEventListener("click", function (e) {
+    if (e.target.dataset && e.target.dataset.k) select(e.target.dataset.k);
+  });
+  listEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".row");
+    if (b) select(b.dataset.k);
+  });
+
+  function setMode(m) {
+    mode = m; selected = null;
+    bAc.setAttribute("aria-pressed", String(m === "ac"));
+    bPc.setAttribute("aria-pressed", String(m === "pc"));
+    legendEl.innerHTML = m === "ac"
+      ? '<span><i style="background:var(--gen)"></i>General</span>' +
+        '<span><i style="background:var(--sc)"></i>SC</span>' +
+        '<span><i style="background:var(--st)"></i>ST</span>' +
+        '<span><i style="background:var(--bl)"></i>Bhutia-Lepcha</span>'
+      : "";
+    draw(); renderList(); setReadout(null);
+  }
+  bAc.addEventListener("click", function () { setMode("ac"); });
+  bPc.addEventListener("click", function () { setMode("pc"); });
+  stateSel.addEventListener("change", function () {
+    state = stateSel.value; selected = null; draw(); renderList(); setReadout(null);
+  });
+
+  fetch("india.json").then(function (r) { return r.json(); }).then(function (d) {
+    DATA = d;
+    var opts = ['<option value="ALL">All India</option>'];
+    d.meta.states.forEach(function (s) { opts.push('<option value="' + s + '">' + s + "</option>"); });
+    stateSel.innerHTML = opts.join("");
+    countsEl.innerHTML =
+      '<div><dt>Assembly seats</dt><dd>' + d.ac.length.toLocaleString("en-IN") + "</dd></div>" +
+      '<div><dt>Parliamentary seats</dt><dd>' + d.pc.length.toLocaleString("en-IN") + "</dd></div>" +
+      '<div><dt>States &amp; UTs</dt><dd>' + d.meta.states.length + "</dd></div>" +
+      '<div><dt>Villages matched</dt><dd>' + d.meta.villages.toLocaleString("en-IN") + "</dd></div>";
+    setMode("ac");
+  }).catch(function () {
+    readout.innerHTML = "<span>The boundary file did not load.</span>";
+    listEl.innerHTML = '<div class="loading">The boundary file did not load.</div>';
+  });
+})();
+</script>
+</body>
+</html>
