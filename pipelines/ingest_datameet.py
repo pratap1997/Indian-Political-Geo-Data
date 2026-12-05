@@ -12,11 +12,12 @@ from typing import Any
 
 import pyarrow as pa
 import pyarrow.parquet as pq
-import requests
 import shapefile
 from shapely import make_valid, to_wkb
 from shapely.errors import GEOSException
 from shapely.geometry import GeometryCollection, MultiPolygon, Polygon, shape
+
+from pipelines.states import resolve_state_code
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw" / "datameet"
@@ -37,34 +38,23 @@ DATAMEET_FILES = {
     "2011_Dist.prj": "https://raw.githubusercontent.com/datameet/maps/master/Districts/Census_2011/2011_Dist.prj",
 }
 
-WGS84_PROJJSON = {
-    "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
-    "type": "GeographicCRS",
-    "name": "WGS 84",
-    "datum": {
-        "type": "GeodeticReferenceFrame",
-        "name": "World Geodetic System 1984",
-        "ellipsoid": {
-            "name": "WGS 84",
-            "semi_major_axis": 6378137,
-            "inverse_flattening": 298.257223563,
-        },
-    },
-    "coordinate_system": {
-        "subtype": "ellipsoidal",
-        "axis": [
-            {"name": "Geodetic latitude", "abbreviation": "Lat", "direction": "north", "unit": "degree"},
-            {"name": "Geodetic longitude", "abbreviation": "Lon", "direction": "east", "unit": "degree"},
-        ],
-    },
-    "id": {"authority": "EPSG", "code": 4326},
-}
+# Defined in pipelines/crs.py and re-exported here so existing imports keep
+# working. It moved because this module imports requests, which CI does not
+# install, so importing the constant from here broke every pipeline that
+# needed it.
+from pipelines.crs import WGS84_PROJJSON  # noqa: E402
 
 RES_PATTERN = re.compile(r"\s*\((SC|ST)\)\s*$", re.IGNORECASE)
 
 
 def ensure_raw_files() -> dict[str, str]:
     """Download DataMeet raw files if absent and return SHA-256 checksums."""
+    # Imported here rather than at module level: this is the only function that
+    # needs the network, and a top-level import made the whole module - and the
+    # CRS constant that used to live in it - unimportable wherever requests is
+    # not installed, which is how CI broke.
+    import requests
+
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     checksums: dict[str, str] = {}
     for name, url in DATAMEET_FILES.items():
@@ -171,7 +161,7 @@ def write_geoparquet(rows: list[dict[str, Any]], out_path: Path) -> None:
     pq.write_table(table, out_path, compression="zstd")
 
 
-def ingest_ac(state_filter: str, state_code: str, source_id: str, event_id: str) -> tuple[int, int]:
+def ingest_ac(state_code: str, source_id: str, event_id: str) -> tuple[int, int]:
     """Ingest 2008 AC boundaries for one state from DataMeet India_AC.shp."""
     sf = shapefile.Reader(str(RAW_DIR / "India_AC.shp"))
     rows: list[dict[str, Any]] = []
@@ -179,7 +169,7 @@ def ingest_ac(state_filter: str, state_code: str, source_id: str, event_id: str)
 
     for sr in sf.iterShapeRecords():
         rec = sr.record.as_dict()
-        if str(rec.get("ST_NAME", "")).strip().upper() != state_filter:
+        if resolve_state_code(rec.get("ST_NAME"), rec.get("ST_CODE")) != state_code:
             continue
         seat_no = int(rec["AC_NO"])
         name_en, res, aliases = clean_name_and_reservation(str(rec["AC_NAME"]))
@@ -226,7 +216,7 @@ def ingest_ac(state_filter: str, state_code: str, source_id: str, event_id: str)
     return len(rows), repaired_count
 
 
-def ingest_pc(state_filter: str, state_code: str, source_id: str, event_id: str) -> tuple[int, int]:
+def ingest_pc(state_code: str, source_id: str, event_id: str) -> tuple[int, int]:
     """Ingest 2008 PC boundaries for one state from DataMeet india_pc_2019_simplified.geojson."""
     gj = json.loads((RAW_DIR / "india_pc_2019_simplified.geojson").read_text(encoding="utf-8"))
     rows: list[dict[str, Any]] = []
@@ -234,7 +224,7 @@ def ingest_pc(state_filter: str, state_code: str, source_id: str, event_id: str)
 
     for feat in gj["features"]:
         props = feat["properties"]
-        if str(props.get("st_name", "")).strip().upper() != state_filter:
+        if resolve_state_code(props.get("st_name"), props.get("st_code")) != state_code:
             continue
         seat_no = int(props["pc_no"])
         name_en, res, aliases = clean_name_and_reservation(
@@ -284,7 +274,6 @@ def ingest_pc(state_filter: str, state_code: str, source_id: str, event_id: str)
 
 def ingest_districts(
     year: str,
-    state_filter: str,
     state_code: str,
     source_id: str,
     valid_from: date,
@@ -297,7 +286,7 @@ def ingest_districts(
 
     for sr in sf.iterShapeRecords():
         rec = sr.record.as_dict()
-        if str(rec.get("ST_NM", "")).strip().upper() != state_filter:
+        if resolve_state_code(rec.get("ST_NM"), rec.get("ST_CEN_CD")) != state_code:
             continue
         dt_code = str(rec.get("DT_CEN_CD", "")).strip().zfill(2)
         dist_name = str(rec.get("DISTRICT", "")).strip()
@@ -349,26 +338,26 @@ def main() -> None:
         print(f"  {k}: {v[:16]}...")
 
     targets = [
-        ("AC", "UTTAR PRADESH", "UP", "datameet-maps-up-2008", "up-delimitation-2008"),
-        ("PC", "UTTAR PRADESH", "UP", "datameet-maps-up-2008", "up-delimitation-2008"),
-        ("AC", "UTTARKHAND", "UK", "datameet-maps-uk-2008", "uk-delimitation-2008"),
-        ("PC", "UTTARAKHAND", "UK", "datameet-maps-uk-2008", "uk-delimitation-2008"),
+        ("AC", "UP", "datameet-maps-up-2008", "up-delimitation-2008"),
+        ("PC", "UP", "datameet-maps-up-2008", "up-delimitation-2008"),
+        ("AC", "UK", "datameet-maps-uk-2008", "uk-delimitation-2008"),
+        ("PC", "UK", "datameet-maps-uk-2008", "uk-delimitation-2008"),
     ]
-    for kind, st_filter, st_code, src_id, evt_id in targets:
+    for kind, st_code, src_id, evt_id in targets:
         if kind == "AC":
-            count, rep = ingest_ac(st_filter, st_code, src_id, evt_id)
+            count, rep = ingest_ac(st_code, src_id, evt_id)
         else:
-            count, rep = ingest_pc(st_filter, st_code, src_id, evt_id)
+            count, rep = ingest_pc(st_code, src_id, evt_id)
         print(f"Wrote {st_code} {kind} 2008: {count} features ({rep} geometries repaired)")
 
     district_targets = [
-        ("2001", "UTTAR PRADESH", "UP", "datameet-districts-up-2001", date(2001, 3, 1), date(2011, 3, 1)),
-        ("2011", "UTTAR PRADESH", "UP", "datameet-districts-up-2011", date(2011, 3, 1), None),
-        ("2001", "UTTARAKHAND", "UK", "datameet-districts-uk-2001", date(2001, 3, 1), date(2011, 3, 1)),
-        ("2011", "UTTARAKHAND", "UK", "datameet-districts-uk-2011", date(2011, 3, 1), None),
+        ("2001", "UP", "datameet-districts-up-2001", date(2001, 3, 1), date(2011, 3, 1)),
+        ("2011", "UP", "datameet-districts-up-2011", date(2011, 3, 1), None),
+        ("2001", "UK", "datameet-districts-uk-2001", date(2001, 3, 1), date(2011, 3, 1)),
+        ("2011", "UK", "datameet-districts-uk-2011", date(2011, 3, 1), None),
     ]
-    for yr, st_filter, st_code, src_id, v_from, v_to in district_targets:
-        count, rep = ingest_districts(yr, st_filter, st_code, src_id, v_from, v_to)
+    for yr, st_code, src_id, v_from, v_to in district_targets:
+        count, rep = ingest_districts(yr, st_code, src_id, v_from, v_to)
         print(f"Wrote {st_code} District {yr}: {count} features ({rep} geometries repaired)")
 
 

@@ -1,0 +1,31 @@
+state_code: MZ
+layers:
+  - layer_id: mz-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 881
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/mz/mz_village_soi.parquet
+    tracked: false
+    size_mb: 1.0
+    source_archive: vb_soi_mz_geojson.zip
+    source_sha256: ed16ffcd39339ae5ca7b15c9770bef10c2b81f6a9d6524c7028831cdbf971193
+    build_sha256: 2c136721fa2dbb576e14d07c8066faa1c666a61a626e54d95d31f0b57d6ce8c8
+    rebuild: python -m pipelines.ingest_nwic_villages "Mizoram" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Mizoram: 881 polygons across 8
+      districts, 881 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 1.0
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

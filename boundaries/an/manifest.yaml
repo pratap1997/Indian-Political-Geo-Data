@@ -1,0 +1,31 @@
+state_code: AN
+layers:
+  - layer_id: an-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 669
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/an/an_village_soi.parquet
+    tracked: false
+    size_mb: 1.7
+    source_archive: vb_soi_an_geojson.zip
+    source_sha256: 7cf648fe85c12295eb4b0d2e9a5c53634dd0e7f64cb5cf1b0da56a25b25dfd10
+    build_sha256: 765c411d89f4baf43862008db98fd1b951ee43cbdc9cce1656720b800f569444
+    rebuild: python -m pipelines.ingest_nwic_villages "Andaman and Nicobar Islands" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Andaman and Nicobar Islands: 669
+      polygons across 3 districts, 669 carrying an LGD village code.
+      Reprojected from the source's EPSG:7755 to EPSG:4326 on ingest. Not
+      committed to git: at 1.7 MB this layer is rebuilt from the published
+      source with the command below, and the two checksums above distinguish
+      the reproducibility anchor (source_sha256, a mismatch is an error) from
+      a fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

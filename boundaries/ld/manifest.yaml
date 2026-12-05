@@ -1,0 +1,31 @@
+state_code: LD
+layers:
+  - layer_id: ld-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 34
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/ld/ld_village_soi.parquet
+    tracked: false
+    size_mb: 0.0
+    source_archive: vb_soi_ld_geojson.zip
+    source_sha256: 63c232564bdd3cdac4bb0c967f4b088eb470596e60bd35ef7d54d5bf125ed3fb
+    build_sha256: 4c2313b8f88b642318be78120dc52b3c1d891ca6428f8b600650a08def388415
+    rebuild: python -m pipelines.ingest_nwic_villages "Lakshadweep" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Lakshadweep: 34 polygons across 1
+      districts, 34 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 0.0
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

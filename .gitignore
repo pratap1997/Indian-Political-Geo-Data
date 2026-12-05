@@ -9,3 +9,38 @@ data/exports/
 *.gpkg-journal
 .DS_Store
 Thumbs.db
+data/polling/
+village/
+
+# Village layers are rebuilt from the published source rather than committed:
+# together they exceed what a git repository should carry, and one is already
+# 92 MB against GitHub's 100 MB limit. Their manifests hold the checksums.
+boundaries/*/*_village_soi.parquet
+
+# The village-to-parliamentary crosswalk is derived from two things that ARE
+# committed - the village-to-assembly crosswalk and the order's PC register -
+# so it is rebuilt rather than stored:
+#   python -m pipelines.build_village_pc_crosswalk
+boundaries/*/*_crosswalk_village_pc_2008.parquet
+
+# The viewer data file is built from committed layers:
+#   python -m pipelines.build_viewer_data
+viewer/india.json
+viewer/villages/
+
+# The historical district snapshots (1941-1991), and the change_event and
+# lineage tables derived from the same source, are NOT committed for licence
+# reasons rather than size: India State Stories grants no redistribution right,
+# and the mirror's CC0 claim is not the producer's to make. They are rebuilt
+# from the publisher instead:
+#   python -m pipelines.ingest_historical_districts --fetch --cross-check
+# Their manifests hold the source checksums. See
+# schema/v0/historical_district_quality.json for what they are fit for.
+boundaries/in/in_district_19[1-9]*.parquet
+lineage/
+
+# The viewer's per-year district files, built by
+#   python -m pipelines.build_viewer_data --districts
+# 1941-1991 come from a source with no redistribution right, so these must not
+# be published with the atlas either.
+viewer/districts/

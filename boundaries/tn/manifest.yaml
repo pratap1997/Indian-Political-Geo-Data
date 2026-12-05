@@ -1,0 +1,31 @@
+state_code: TN
+layers:
+  - layer_id: tn-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 17119
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/tn/tn_village_soi.parquet
+    tracked: false
+    size_mb: 18.7
+    source_archive: vb_soi_tn_geojson.zip
+    source_sha256: 52ef4836d5d244cc82a61783808446b5c22ddf8eeaf89eb1e3d5f5ea314d1984
+    build_sha256: c0b49e46451a86a4e90a7e6c44c4da9d1c3e3349c135f4fd27515ece8de09c29
+    rebuild: python -m pipelines.ingest_nwic_villages "Tamil Nadu" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Tamil Nadu: 17,119 polygons
+      across 37 districts, 17,119 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 18.7 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

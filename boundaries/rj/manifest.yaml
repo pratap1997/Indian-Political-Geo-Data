@@ -1,0 +1,31 @@
+state_code: RJ
+layers:
+  - layer_id: rj-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 45012
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/rj/rj_village_soi.parquet
+    tracked: false
+    size_mb: 20.5
+    source_archive: vb_soi_rj_geojson.zip
+    source_sha256: 2352264c3e64fefe21a99cb1231959c5e5da11e9f97022b1969852b5fc26058b
+    build_sha256: cabae8f477bb299c1aba6b178285d9535e45076f5c79f4cbfcb37d9f64dfa9f0
+    rebuild: python -m pipelines.ingest_nwic_villages "Rajasthan" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Rajasthan: 45,012 polygons across
+      33 districts, 45,012 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 20.5
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

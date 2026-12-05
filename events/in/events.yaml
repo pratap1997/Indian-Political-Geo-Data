@@ -1,0 +1,312 @@
+state_code: IN
+# The Acts of Parliament that redrew India's states and union territories.
+#
+# The archive's change_event table held eight events across three states and
+# nothing national, so it could record that a boundary changed but almost never
+# under which law. These are the central statutes, which is the part of that
+# question that has a published answer.
+#
+# What they are not: an explanation of district creation. Districts are made and
+# renamed by state governments under their own land-revenue statutes, by
+# notification in a state gazette, and there is no central register of them. The
+# 758 district change_events built by pipelines/ingest_historical_districts.py
+# therefore keep legal_order "unrecorded", and they are deliberately NOT linked
+# to these Acts by date: the district evolution tables normalise their State/UT
+# column to the modern state, listing "Uttarakhand" for 1960 and "Jharkhand" for
+# 1972, years when neither existed, so matching an event to an Act on state and
+# year would attach the Andhra Pradesh Reorganisation Act, 2014 to district
+# splits in West Bengal. An attribution that cannot be made safely is left
+# unmade.
+#
+# Dates. The appointed day of an Act is usually not the date it was passed or
+# assented to, and secondary sources confuse the two constantly. order_date here
+# is the assent or enactment date and effective_date is the appointed day. Each
+# event carries an evidence field recording how its dates were established, and
+# says plainly where this project could not confirm one.
+#
+# Three Acts that belong to this series are recorded in their own state's file
+# rather than repeated here: the Uttar Pradesh Reorganisation Act, 2000
+# (events/up/events.yaml), and the Jammu and Kashmir Reorganisation Act, 2019
+# with the 2022 delimitation (events/jk/events.yaml).
+events:
+  - event_id: in-reorg-andhra-state-1953
+    event_type: reorganisation
+    title: Andhra State Act, 1953 (separation of Andhra from Madras)
+    legal_order: Andhra State Act, 1953
+    order_date: null
+    effective_date: "1953-10-01"
+    census_reference_year: null
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Carved the Telugu-speaking districts out of Madras State to form Andhra
+      State, the first state drawn on language. Explains the 1951-1961
+      transitions in what are now Andhra Pradesh and Telangana, and the
+      corresponding losses in Tamil Nadu.
+    evidence: >-
+      Effective date NOT CONFIRMED against the Act's own text. Secondary sources
+      divide between 1 October 1953 and 1 November 1953; 1 October is the more
+      common and is used here. The Act number was not established and is
+      therefore not cited. Treat the day as approximate; the year is sound.
+
+  - event_id: in-reorg-states-1956
+    event_type: reorganisation
+    title: States Reorganisation Act, 1956
+    legal_order: States Reorganisation Act, 1956 (Act No. 37 of 1956)
+    order_date: "1956-08-31"
+    effective_date: "1956-11-01"
+    census_reference_year: 1951
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      The largest single redrawing of India's internal map. Abolished the Part A,
+      B, C and D classification, dissolved Hyderabad, Madhya Bharat, PEPSU,
+      Saurashtra, Travancore-Cochin, Vindhya Pradesh, Coorg, Ajmer, Bhopal and
+      Kutch as separate units, and reconstituted the states on linguistic lines.
+      This is why the 1951 snapshot files districts under parent units that have
+      no modern equivalent and the 1961 one does not: the units themselves ceased
+      to exist between the two censuses.
+    evidence: >-
+      Act number, assent and appointed day all confirmed. The Act's definitions
+      section fixes the appointed day as the 1st day of November, 1956; assent is
+      recorded as 31 August 1956. The Constitution (Seventh Amendment) Act, 1956
+      took effect the same day.
+
+  - event_id: in-reorg-bombay-1960
+    event_type: reorganisation
+    title: Bombay Reorganisation Act, 1960 (creation of Gujarat and Maharashtra)
+    legal_order: Bombay Reorganisation Act, 1960 (Act No. 11 of 1960)
+    order_date: "1960-04-25"
+    effective_date: "1960-05-01"
+    census_reference_year: 1951
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Divided Bombay State into Gujarat and Maharashtra. Accounts for the
+      1951-1961 and 1961-1971 district trajectories that begin under "Bombay" and
+      continue under one of the two successors.
+    evidence: >-
+      Act number, assent and appointed day confirmed. The Act's definitions
+      section fixes the appointed day as the 1st day of May, 1960; assent 25 April
+      1960. India Code records the enforcement date as 01-05-1960.
+
+  - event_id: in-reorg-nagaland-1962
+    event_type: reorganisation
+    title: State of Nagaland Act, 1962
+    legal_order: State of Nagaland Act, 1962
+    order_date: null
+    effective_date: "1963-12-01"
+    census_reference_year: 1961
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Separated the Naga Hills-Tuensang Area from Assam as the state of Nagaland.
+      Explains the Assam districts of the 1961 snapshot that appear under Nagaland
+      in 1971.
+    evidence: >-
+      Effective date 1 December 1963 is consistent across secondary sources but
+      was NOT CONFIRMED against the Act's own commencement notification. The Act
+      number was not established and is not cited.
+
+  - event_id: in-reorg-punjab-1966
+    event_type: reorganisation
+    title: Punjab Reorganisation Act, 1966 (creation of Haryana and Chandigarh)
+    legal_order: Punjab Reorganisation Act, 1966 (Act No. 31 of 1966)
+    order_date: "1966-09-18"
+    effective_date: "1966-11-01"
+    census_reference_year: 1961
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Divided Punjab into Punjab and Haryana, made Chandigarh a union territory,
+      and transferred the hill areas to Himachal Pradesh. Three modern states draw
+      districts from the 1961 Punjab snapshot because of this Act.
+    evidence: >-
+      Act number and appointed day confirmed; the Act defines the appointed day as
+      the 1st day of November, 1966. The commonly quoted 18 September 1966 is the
+      enactment date, not the appointed day, and is recorded as order_date.
+
+  - event_id: in-reorg-himachal-1971
+    event_type: reorganisation
+    title: State of Himachal Pradesh Act, 1970
+    legal_order: State of Himachal Pradesh Act, 1970 (Act No. 53 of 1970)
+    order_date: "1970-12-25"
+    effective_date: "1971-01-25"
+    census_reference_year: 1961
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Raised Himachal Pradesh from union territory to state, four years after it
+      received the Punjab hill districts.
+    evidence: >-
+      Act number and appointed day confirmed, including the commencement
+      notification G.S.R. 43 dated 6 January 1971 bringing the Act into force on
+      25 January 1971. Note the Act is 53 of 1970, not of 1971, although it took
+      effect in 1971. India Code gives the enactment date as 25 December 1970
+      while other sources give the date of passage as 18 December 1970.
+
+  - event_id: in-reorg-north-eastern-areas-1971
+    event_type: reorganisation
+    title: North-Eastern Areas (Reorganisation) Act, 1971
+    legal_order: North-Eastern Areas (Reorganisation) Act, 1971 (Act No. 81 of 1971)
+    order_date: "1971-12-30"
+    effective_date: "1972-01-21"
+    census_reference_year: 1971
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Made Manipur, Tripura and Meghalaya full states and created the union
+      territories of Mizoram and Arunachal Pradesh, the latter from the North-East
+      Frontier Agency. The 1941 and 1951 snapshots file all of these under Assam,
+      which is why their districts appear to leave Assam between 1971 and 1981.
+    evidence: >-
+      Act number, enactment and appointed day confirmed. Sections 5, 7 and 8 take
+      effect on 21 January 1972, set by notification G.S.R. 18(E) dated 6 January
+      1972, Gazette of India Extraordinary Part II section 3(i).
+
+  - event_id: in-reorg-sikkim-1975
+    event_type: reorganisation
+    title: Constitution (Thirty-sixth Amendment) Act, 1975 (admission of Sikkim)
+    legal_order: Constitution (Thirty-sixth Amendment) Act, 1975
+    order_date: null
+    effective_date: "1975-05-16"
+    census_reference_year: 1971
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Admitted Sikkim as a state of the Union. It appears as a single unit in the
+      1941 snapshot and as a state with districts from 1981.
+    evidence: >-
+      Effective date 16 May 1975 is consistent across secondary sources but was
+      NOT CONFIRMED here against the amendment's own commencement provision.
+
+  - event_id: in-reorg-mizoram-1987
+    event_type: reorganisation
+    title: State of Mizoram Act, 1986
+    legal_order: State of Mizoram Act, 1986
+    order_date: null
+    effective_date: "1987-02-20"
+    census_reference_year: 1981
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: Raised Mizoram from union territory to state.
+    evidence: >-
+      Effective date 20 February 1987 is consistent across secondary sources but
+      was NOT CONFIRMED against the Act's own commencement notification. The Act
+      number was not established and is not cited.
+
+  - event_id: in-reorg-arunachal-1987
+    event_type: reorganisation
+    title: State of Arunachal Pradesh Act, 1986
+    legal_order: State of Arunachal Pradesh Act, 1986
+    order_date: null
+    effective_date: "1987-02-20"
+    census_reference_year: 1981
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Raised Arunachal Pradesh from union territory to state. The Act provides
+      that on and from the appointed day a new State called Arunachal Pradesh is
+      established.
+    evidence: >-
+      Effective date 20 February 1987 is consistent across secondary sources but
+      was NOT CONFIRMED against the Act's own commencement notification. The Act
+      number was not established and is not cited.
+
+  - event_id: in-reorg-goa-1987
+    event_type: reorganisation
+    title: Goa, Daman and Diu Reorganisation Act, 1987
+    legal_order: Goa, Daman and Diu Reorganisation Act, 1987 (Act No. 18 of 1987)
+    order_date: null
+    effective_date: "1987-05-30"
+    census_reference_year: 1981
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Split the union territory of Goa, Daman and Diu into the state of Goa and
+      the union territory of Daman and Diu, which is why Daman and Diu appear as
+      separate districts from 1991.
+    evidence: >-
+      Act number confirmed. DATES DISAGREE: India Code lists an enforcement date
+      of 23 May 1987, while Goa's statehood day, observed by the state government
+      and reported consistently, is 30 May 1987. The 30 May date is used here as
+      the appointed day; the 23 May date may be the commencement of other
+      provisions. The Constitution (Fifty-sixth Amendment) Act, 1987 accompanied
+      the change.
+
+  - event_id: in-reorg-madhya-pradesh-2000
+    event_type: reorganisation
+    title: Madhya Pradesh Reorganisation Act, 2000 (creation of Chhattisgarh)
+    legal_order: Madhya Pradesh Reorganisation Act, 2000 (Act No. 28 of 2000)
+    order_date: "2000-08-25"
+    effective_date: "2000-11-01"
+    census_reference_year: 1991
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Carved sixteen districts out of Madhya Pradesh to form Chhattisgarh. The
+      first of the three reorganisations of November 2000.
+    evidence: >-
+      Act number, enactment and appointed day confirmed; India Code gives the
+      enforcement date as 01-11-2000, set by notification S.O. 827(E) dated 14
+      September 2000, Gazette of India Extraordinary Part II section 3(ii).
+
+  - event_id: in-reorg-bihar-2000
+    event_type: reorganisation
+    title: Bihar Reorganisation Act, 2000 (creation of Jharkhand)
+    legal_order: Bihar Reorganisation Act, 2000 (Act No. 30 of 2000)
+    order_date: "2000-08-25"
+    effective_date: "2000-11-15"
+    census_reference_year: 1991
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Carved eighteen districts out of southern Bihar to form Jharkhand, the last
+      of the three reorganisations of November 2000.
+    evidence: >-
+      Act number and assent date of 25 August 2000 confirmed. The appointed day of
+      15 November 2000 is from secondary sources and was NOT CONFIRMED against the
+      commencement notification; it is corroborated by the sequence 1, 9 and 15
+      November for the Madhya Pradesh, Uttar Pradesh and Bihar Acts, of which the
+      first two are independently confirmed here and in events/up/events.yaml.
+
+  - event_id: in-reorg-andhra-pradesh-2014
+    event_type: reorganisation
+    title: Andhra Pradesh Reorganisation Act, 2014 (creation of Telangana)
+    legal_order: Andhra Pradesh Reorganisation Act, 2014 (Act No. 6 of 2014)
+    order_date: "2014-03-01"
+    effective_date: "2014-06-02"
+    census_reference_year: 2011
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Divided Andhra Pradesh into Andhra Pradesh and Telangana. This is the reason
+      the archive's assembly layer files all 294 seats of the 2008 order under
+      Andhra Pradesh while Telangana's villages sit inside them: the order predates
+      the Act, and seats were not redrawn by it.
+    evidence: >-
+      Act number, assent of 1 March 2014 and appointed day confirmed; the Act
+      leaves the appointed day to be fixed by notification, and India Code records
+      2 June 2014 set by notification S.O. 655(E) dated 4 March 2014.
+
+  - event_id: in-reorg-dnh-dd-merger-2020
+    event_type: merge
+    title: >-
+      Dadra and Nagar Haveli and Daman and Diu (Merger of Union Territories)
+      Act, 2019
+    legal_order: >-
+      Dadra and Nagar Haveli and Daman and Diu (Merger of Union Territories)
+      Act, 2019
+    order_date: null
+    effective_date: "2020-01-26"
+    census_reference_year: 2011
+    is_draft: false
+    source_id: india-code-reorganisation-acts
+    notes: >-
+      Merged two union territories into one. Affects anything built on the 2011
+      district layer, which still holds them separately, and is the reason the
+      state registry carries both codes.
+    evidence: >-
+      Effective date 26 January 2020 is consistent across secondary sources but
+      was NOT CONFIRMED here against the Act's commencement notification. The Act
+      number was not established and is not cited.

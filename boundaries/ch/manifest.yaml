@@ -1,0 +1,31 @@
+state_code: CH
+layers:
+  - layer_id: ch-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 13
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/ch/ch_village_soi.parquet
+    tracked: false
+    size_mb: 0.0
+    source_archive: vb_soi_ch_geojson.zip
+    source_sha256: 1584ba3c58f9bb4008811191e2e1ec82fb131c4678914cfd435d34ee7139be72
+    build_sha256: f3ab47f923d0a3c91a7353c156b81031659368217864260a379bf0d4dcf09963
+    rebuild: python -m pipelines.ingest_nwic_villages "Chandigarh" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Chandigarh: 13 polygons across 1
+      districts, 13 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 0.0
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

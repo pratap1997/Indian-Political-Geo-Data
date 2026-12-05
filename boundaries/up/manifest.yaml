@@ -59,3 +59,33 @@ layers:
     source_id: boundaries-in-up-1976
     file: null
     status: missing_geometry
+
+  - layer_id: up-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 107816
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/up/up_village_soi.parquet
+    tracked: false
+    size_mb: 96.3
+    source_archive: vb_soi_up_geojson.zip
+    source_sha256: 0ea33bfa41638515d4141449a66a249359a38af0f22f16beb532ec4ee8b8a7f3
+    build_sha256: fc90e555a744148dc5e7cce1570a2b1df931763eeb621b76bdeef48815a4f1df
+    rebuild: python -m pipelines.ingest_nwic_villages "Uttar Pradesh" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Uttar Pradesh: 107,816 polygons
+      across 75 districts, 107,816 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 96.3 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

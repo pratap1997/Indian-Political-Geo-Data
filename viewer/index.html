@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>India Constituency Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: survey sheet - map plate above a register of seats, side by side when wide. */
+  :root {
+    --paper: #f7f4ed; --ink: #1d1a16; --ink-soft: #5d574c;
+    --rule: #ddd6c7; --plate: #ece7da; --accent: #8c3a1e;
+    --gen: #7d9aa8; --sc: #c08a2e; --st: #4f8f72; --bl: #8f6aa0;
+    --display: "Newsreader", Georgia, serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #16150f; --ink: #ece7d8; --ink-soft: #9a9384;
+      --rule: #343027; --plate: #1d1b15; --accent: #d4714c;
+      --gen: #5c7d8c; --sc: #c49a45; --st: #5fa285; --bl: #a080b0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #16150f; --ink: #ece7d8; --ink-soft: #9a9384;
+    --rule: #343027; --plate: #1d1b15; --accent: #d4714c;
+    --gen: #5c7d8c; --sc: #c49a45; --st: #5fa285; --bl: #a080b0;
+    color-scheme: dark;
+  }
+  body { background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; }
+  .sheet {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 1.75rem 3rem; max-width: 1240px; margin: 0 auto;
+  }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.1rem; }
+  .eyebrow { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 4.5vw, 2.5rem); margin: .3rem 0 .3rem; text-wrap: balance; letter-spacing: -.01em; }
+  .standfirst { color: var(--ink-soft); max-width: 64ch; font-size: .95rem; margin: 0; }
+  dl.counts { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1rem 0 0; }
+  dl.counts dt { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  dl.counts dd { margin: .1rem 0 0; font-family: var(--display); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.1rem 0 .9rem; }
+  select, .seg button {
+    font: inherit; font-size: .85rem; color: inherit; background: var(--plate);
+    border: 1px solid var(--rule); border-radius: 3px; padding: .35rem .55rem;
+  }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
+  .seg button { border: 0; border-right: 1px solid var(--rule); border-radius: 0; cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+  .villtoggle {
+    font: inherit; font-size: .85rem; color: inherit; background: var(--plate);
+    border: 1px solid var(--rule); border-radius: 3px; padding: .35rem .55rem; cursor: pointer;
+  }
+  .villtoggle[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+  .villtoggle:disabled { opacity: .45; cursor: default; }
+  .village { stroke: none; cursor: default; }
+  /* Areas the source left unlabelled - the Rann of Kutch, uninhabited tracts.
+     Hatched rather than tinted, so they read as "no district here" instead of
+     as one more district. */
+  .spare { stroke: none; cursor: default; }
+
+  /* The year slider: shown only in district mode, and only when per-year files
+     are being served. Years are a decade apart and unevenly informative, so
+     the control is a stepped range with its ticks labelled, not a free scrub. */
+  .years { display: none; flex-basis: 100%; align-items: center; gap: .6rem; margin-top: .15rem; }
+  .years.on { display: flex; }
+  .years input[type="range"] { flex: 1; min-width: 150px; accent-color: var(--accent); }
+  .years .yr {
+    font-family: var(--display); font-size: 1.15rem; font-variant-numeric: tabular-nums;
+    min-width: 3.2rem;
+  }
+  .ticks {
+    flex-basis: 100%; display: flex; justify-content: space-between;
+    font-size: .64rem; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+    margin-top: -.3rem; padding: 0 .4rem;
+  }
+  .ticks button {
+    background: none; border: 0; padding: 0 .1rem; color: inherit; font: inherit;
+    font-size: .64rem; cursor: pointer;
+  }
+  .ticks button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+  .credit {
+    flex-basis: 100%; font-size: .73rem; color: var(--ink-soft); margin: .1rem 0 0;
+    border-left: 2px solid var(--accent); padding-left: .5rem;
+  }
+  .credit b { color: var(--ink); font-weight: 600; }
+  .legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .76rem; color: var(--ink-soft); margin-left: auto; align-items: center; }
+  .legend i { display: inline-block; width: .6rem; height: .6rem; border-radius: 2px; margin-right: .28rem; vertical-align: -1px; }
+
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 880px) { .cols { grid-template-columns: 1fr; } }
+  .plate { background: var(--plate); border: 1px solid var(--rule); position: relative; min-width: 0; }
+  svg { display: block; width: 100%; height: auto; }
+  /* non-scaling-stroke keeps the hairline in screen pixels. Without it the
+     width is in user units, so zooming from all-India to one state made each
+     outline about three per cent of the map wide and ate the seats away. */
+  .unit {
+    stroke: var(--plate); stroke-width: .6; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke; cursor: pointer;
+  }
+  .unit.sel { stroke: var(--ink); stroke-width: 1.6; }
+  .dim { opacity: .12; }
+  .readout {
+    position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper);
+    border-top: 1px solid var(--rule); padding: .5rem .75rem; font-size: .82rem;
+    display: flex; gap: .55rem; align-items: baseline; flex-wrap: wrap; min-height: 1.2rem;
+  }
+  .readout span { color: var(--ink-soft); }
+  .register h2 { font-family: var(--display); font-size: 1rem; font-weight: 600; margin: 0 0 .15rem; }
+  .register .hint { font-size: .77rem; color: var(--ink-soft); margin: 0 0 .7rem; }
+  .list { max-height: 560px; overflow-y: auto; border-top: 1px solid var(--rule); }
+  .row {
+    width: 100%; text-align: left; background: none; border: 0;
+    border-bottom: 1px solid var(--rule); padding: .55rem .2rem; cursor: pointer;
+    display: grid; grid-template-columns: 2.3rem 1fr auto; gap: .55rem; align-items: baseline;
+    color: inherit; font: inherit;
+  }
+  .row:hover, .row:focus-visible { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .row[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .row .no { font-variant-numeric: tabular-nums; font-size: .78rem; color: var(--ink-soft); }
+  .row .nm { font-weight: 500; min-width: 0; }
+  .row .nm small { display: block; font-weight: 400; font-size: .74rem; color: var(--ink-soft); }
+  .row .ct { font-variant-numeric: tabular-nums; font-size: .8rem; color: var(--ink-soft); text-align: right; }
+  .row .ct .sub2 { font-size: .72rem; opacity: .8; }
+  .row .none { font-style: italic; opacity: .75; }
+  footer { margin-top: 1.75rem; border-top: 1px solid var(--rule); padding-top: .9rem; font-size: .8rem; color: var(--ink-soft); max-width: 72ch; }
+  footer p { margin: .4rem 0; }
+  code { font-size: .92em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: .04rem .25rem; border-radius: 2px; }
+  .loading { padding: 3rem 1rem; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <header>
+    <p class="eyebrow">India Political Geography Commons &middot; Delimitation Order, 2008</p>
+    <h1>India Constituency Atlas</h1>
+    <p class="standfirst">Every assembly and parliamentary constituency of the 2008 delimitation,
+      with the seats each parliamentary constituency is composed of &mdash; as the order itself
+      states them &mdash; and the number of villages inside each assembly seat.</p>
+    <dl class="counts" id="counts"></dl>
+  </header>
+
+  <div class="controls">
+    <select id="state" aria-label="State or union territory"></select>
+    <div class="seg" role="group" aria-label="Which constituencies to draw">
+      <button type="button" id="mAc" aria-pressed="true">Assembly</button>
+      <button type="button" id="mPc" aria-pressed="false">Parliamentary</button>
+      <button type="button" id="mDt" aria-pressed="false">District</button>
+    </div>
+    <button type="button" id="mVill" class="villtoggle" aria-pressed="false" disabled>Villages</button>
+    <div class="legend" id="legend"></div>
+    <div class="years" id="years">
+      <span class="yr" id="yrLabel">2011</span>
+      <input type="range" id="yrRange" min="0" max="0" step="1" value="0"
+             aria-label="Census year" list="yrTicks">
+      <span id="yrCount" class="legend"></span>
+      <div class="ticks" id="yrTicks"></div>
+      <p class="credit" id="yrCredit"></p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="plate">
+      <svg id="map" role="img" aria-label="Map of Indian constituencies"></svg>
+      <div class="readout" id="readout"><span>Loading boundaries&hellip;</span></div>
+    </div>
+    <div class="register">
+      <h2 id="regTitle">Seats</h2>
+      <p class="hint" id="regHint">Select a seat to isolate it on the map.</p>
+      <div class="list" id="list"><div class="loading">Loading&hellip;</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>What is the law here.</b> The seats, their names, their reservation and which assembly
+      seats compose each parliamentary seat are read from the Delimitation of Parliamentary and
+      Assembly Constituencies Order, 2008. Reservation shown is the reconciled value, settled
+      against the order's Schedule&nbsp;II in 24 of 30 states.</p>
+    <p><b>What is an estimate.</b> Village counts come from overlaying Survey of India village
+      boundaries on the constituency layer, graded <code>D</code>. Geometry is simplified for
+      drawing and is not survey-accurate; 24 assembly seats are absent from the boundary layer
+      altogether, chiefly in Ahmedabad, Surat and Indore.</p>
+    <p id="histNote" hidden></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var RES_COLOR = { GEN: "var(--gen)", SC: "var(--sc)", ST: "var(--st)", BL: "var(--bl)", NA: "var(--gen)" };
+  var svg = document.getElementById("map"), readout = document.getElementById("readout"),
+      listEl = document.getElementById("list"), stateSel = document.getElementById("state"),
+      countsEl = document.getElementById("counts"), legendEl = document.getElementById("legend"),
+      regTitle = document.getElementById("regTitle"), regHint = document.getElementById("regHint"),
+      bAc = document.getElementById("mAc"), bPc = document.getElementById("mPc"),
+      bDt = document.getElementById("mDt");
+  var DATA = null, mode = "ac", state = "ALL", selected = null;
+  var bVill = document.getElementById("mVill");
+  var villages = null, villagesFor = null, showVillages = false, villageIndex = null;
+
+  // District years. The viewer opens on 2011, which is what it showed before
+  // the slider existed, so nothing about the default view changes. If no
+  // per-year files are served - the published atlas serves none, because six
+  // of the eight years may not be redistributed - the slider stays hidden and
+  // the 2011 districts carried in india.json are used, exactly as before.
+  var yearsEl = document.getElementById("years"), yrRange = document.getElementById("yrRange"),
+      yrLabel = document.getElementById("yrLabel"), yrTicks = document.getElementById("yrTicks"),
+      yrCredit = document.getElementById("yrCredit"), yrCount = document.getElementById("yrCount");
+  var districtIndex = null, districtYears = [], year = 2011,
+      districtCache = {}, districtLoading = null;
+
+  function yearPayload() { return districtCache[year] || null; }
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+
+  // Rings arrive as scaled integer deltas; rebuild absolute degrees once.
+  function unpack(flat) {
+    var pts = new Array(flat.length / 2), x = 0, y = 0;
+    for (var i = 0, j = 0; i < flat.length; i += 2, j++) {
+      x += flat[i]; y += flat[i + 1];
+      pts[j] = [x / 1e4, y / 1e4];
+    }
+    return pts;
+  }
+
+  // Every district of a chosen year, unlabelled areas included, because they
+  // are territory and leaving them out would punch holes in the country.
+  function districtFeatures() {
+    var p = yearPayload();
+    return p ? p.features : DATA.district;
+  }
+
+  function featuresFor(withSpare) {
+    var all = mode === "district" ? districtFeatures() : DATA[mode];
+    if (mode === "district" && !withSpare)
+      all = all.filter(function (f) { return !f.u; });
+    return state === "ALL" ? all : all.filter(function (f) { return f.s === state; });
+  }
+
+  function draw() {
+    var feats = featuresFor(true);
+    if (!feats.length) { svg.innerHTML = ""; return; }
+    var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    feats.forEach(function (f) {
+      f.pts = f.pts || f.g.map(unpack);
+      f.pts.forEach(function (r) {
+        for (var i = 0; i < r.length; i++) {
+          if (r[i][0] < minX) minX = r[i][0]; if (r[i][0] > maxX) maxX = r[i][0];
+          if (r[i][1] < minY) minY = r[i][1]; if (r[i][1] > maxY) maxY = r[i][1];
+        }
+      });
+    });
+    var k = Math.cos((minY + maxY) / 2 * Math.PI / 180);
+    var W = (maxX - minX) * k, H = maxY - minY, pad = H * 0.02;
+    svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (W + pad * 2) + " " + (H + pad * 2));
+
+    var parts = [];
+
+    // Villages first so constituency outlines sit on top of them.
+    if (showVillages && villages && villagesFor === state) {
+      villages.forEach(function (v) {
+        v.pts = v.pts || v.g.map(unpack);
+        var d = "";
+        v.pts.forEach(function (r) {
+          for (var i = 0; i < r.length; i++)
+            d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
+          d += "Z";
+        });
+        parts.push('<path class="village" d="' + d + '" fill="' + villageFill(v) +
+          '" fill-opacity="0.5"></path>');
+      });
+    }
+
+    feats.forEach(function (f) {
+      var d = "";
+      f.pts.forEach(function (r) {
+        for (var i = 0; i < r.length; i++)
+          d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
+        d += "Z";
+      });
+      // An area the source left unlabelled is not a district and must not be
+      // clickable or countable as one: drawn flat and faint, and skipped.
+      if (f.u) {
+        parts.push('<path class="spare" d="' + d + '" fill="var(--ink-soft)" ' +
+          'fill-opacity="0.16"></path>');
+        return;
+      }
+      var fill = mode === "ac" ? (RES_COLOR[f.r] || "var(--gen)")
+               : mode === "district" ? "var(--st)" : "var(--gen)";
+      // With villages beneath, the constituencies become outlines so both read.
+      var op = showVillages && villagesFor === state ? "0.10" : "0.62";
+      parts.push('<path class="unit" d="' + d + '" fill="' + fill +
+        '" fill-opacity="' + op + '" data-k="' + f.s + ":" + f.n + '"></path>');
+    });
+    svg.innerHTML = parts.join("");
+  }
+
+  function keyOf(f) { return f.s + ":" + f.n; }
+
+  // Alternating tints so neighbouring units' villages stay distinguishable.
+  var VILL_TINTS = ["var(--gen)", "var(--st)", "var(--sc)", "var(--bl)"];
+  var acToPc = {};
+  function rebuildAcToPc() {
+    acToPc = {};
+    DATA.ac.forEach(function (a) { if (a.p != null) acToPc[a.s + ":" + a.n] = a.p; });
+  }
+  function villageFill(v) {
+    if (v.a == null) return "var(--ink-soft)";
+    // In parliamentary view a village takes the colour of its PARLIAMENTARY
+    // seat, so the twenty-odd assembly seats inside one of them read as a
+    // single constituency rather than a patchwork.
+    var unit = mode === "pc" ? acToPc[state + ":" + v.a] : v.a;
+    if (mode === "district") unit = v.a;
+    if (unit == null) return "var(--ink-soft)";
+    return VILL_TINTS[unit % VILL_TINTS.length];
+  }
+
+  function updateVillageButton() {
+    // Where no village files are served at all - the published atlas, which
+    // cannot carry 62 MB - the control is removed rather than left dead.
+    bVill.hidden = !villageIndex;
+    var entry = villageIndex && state !== "ALL" ? villageIndex[state] : null;
+    bVill.disabled = !entry;
+    bVill.textContent = entry
+      ? "Villages (" + entry.villages.toLocaleString("en-IN") + ")"
+      : "Villages";
+    bVill.title = state === "ALL"
+      ? "Choose a state to load its villages"
+      : (entry ? entry.mb + " MB" : "No village layer for this state");
+    if (!entry) { showVillages = false; bVill.setAttribute("aria-pressed", "false"); }
+  }
+
+  function loadVillages() {
+    if (villagesFor === state && villages) { draw(); return; }
+    bVill.disabled = true;
+    bVill.textContent = "Loading…";
+    fetch("villages/" + state + ".json").then(function (r) { return r.json(); })
+      .then(function (d) {
+        villages = d.villages; villagesFor = state;
+        updateVillageButton(); draw();
+      }).catch(function () {
+        showVillages = false; villages = null; villagesFor = null;
+        bVill.setAttribute("aria-pressed", "false");
+        updateVillageButton();
+        readout.innerHTML = "<span>That state’s village file did not load.</span>";
+      });
+  }
+
+  bVill.addEventListener("click", function () {
+    if (bVill.disabled) return;
+    showVillages = !showVillages;
+    bVill.setAttribute("aria-pressed", String(showVillages));
+    if (showVillages) loadVillages(); else draw();
+  });
+
+  function renderList() {
+    var feats = featuresFor().slice().sort(function (a, b) {
+      if (a.s !== b.s) return a.s < b.s ? -1 : 1;
+      return mode === "district" ? (a.m < b.m ? -1 : a.m > b.m ? 1 : 0) : a.n - b.n;
+    });
+    var p = yearPayload();
+    regTitle.textContent = mode === "ac" ? "Assembly constituencies"
+      : mode === "pc" ? "Parliamentary constituencies"
+      : p ? "Districts, " + p.year : "Districts";
+    regHint.textContent = mode === "ac"
+      ? "Village counts show coverage, not size: none means urban or unmapped."
+      : mode === "pc"
+        ? "Which assembly seats compose each is the order's own; counts are coverage."
+        : p && !p.linked
+          ? "Each district under the state, province or princely agency that held it. " +
+            "Only " + (districtYears.length ? districtYears[districtYears.length - 1] : 2011) +
+            " is matched to the 2008 order's seats."
+          : "Census " + (p ? p.year : 2011) +
+            " districts. Seat counts are matched by name to the 2008 order.";
+    var html = feats.map(function (f) {
+      var sub, right;
+      if (mode === "district") {
+        if (p && !p.linked) {
+          // No seat count: only the latest year is linked to the 2008 order, and showing
+          // a 1961 district as holding 2008 seats would be a lie by layout.
+          // What a reader wants here is who it belonged to - a 1941 district
+          // sat under a province or a princely state, not a state.
+          // A historical year's districts sat under a province or princely
+          // agency worth naming. A census year's sat under the state the row
+          // already shows, so there is nothing to add but the vintage.
+          sub = p.restricted
+            ? (f.h ? esc(f.h) : "parent not recorded")
+            : "census " + p.year + " district";
+          // The modern state is already on the left of the row, so the right
+          // says nothing unless there is something to warn about: a district
+          // that mostly lies outside the state it has been filed under.
+          right = f.q != null
+            ? '<span class="none">' + Math.round(f.q * 100) + "% in " + esc(f.s) + "</span>"
+            : "";
+        } else {
+          // The seat count is a name match across two sources of different
+          // vintage, so a district with none says so rather than showing zero.
+          sub = f.a ? "assembly seats in the 2008 order" : "no seat of that name in the order";
+          right = f.a ? f.a + " seats" : '<span class="none">unlinked</span>';
+        }
+      } else if (mode === "ac") {
+        sub = f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded";
+        // Zero is a finding, not a blank: it means the seat is urban, or its
+        // geometry is one of the 24 the boundary layer is missing.
+        right = f.v ? f.v.toLocaleString("en-IN") + " villages"
+                    : '<span class="none">no villages mapped</span>';
+      } else {
+        var acs = acsOf(f);
+        var vv = acs.reduce(function (t, a) { return t + (a.v || 0); }, 0);
+        sub = acs.length
+          ? esc(acs.slice(0, 3).map(function (a) { return a.m; }).join(", ")) +
+            (acs.length > 3 ? " and " + (acs.length - 3) + " more" : "")
+          : "assembly seats not listed in the order";
+        right = acs.length + " seats" +
+          (vv ? '<br><span class="sub2">' + vv.toLocaleString("en-IN") + " villages</span>" : "");
+      }
+      return '<button class="row" type="button" data-k="' + keyOf(f) + '" aria-pressed="false">' +
+        '<span class="no">' + esc(f.s) + (mode === "district" ? "" : " " + f.n) + "</span>" +
+        '<span class="nm">' + esc(f.m) + "<small>" + sub + "</small></span>" +
+        '<span class="ct">' + right + "</span></button>";
+    }).join("");
+    listEl.innerHTML = html || '<div class="loading">No seats for this selection.</div>';
+  }
+
+  function acsOf(pcFeat) {
+    return DATA.ac.filter(function (a) { return a.s === pcFeat.s && a.p === pcFeat.n; });
+  }
+
+  function select(key) {
+    selected = (selected === key) ? null : key;
+    svg.querySelectorAll(".unit").forEach(function (el) {
+      var on = selected === null || el.dataset.k === selected;
+      el.classList.toggle("dim", !on);
+      el.classList.toggle("sel", selected !== null && on);
+    });
+    listEl.querySelectorAll(".row").forEach(function (el) {
+      el.setAttribute("aria-pressed", String(el.dataset.k === selected));
+    });
+    if (selected === null) { setReadout(null); return; }
+    var f = featuresFor().filter(function (x) { return keyOf(x) === selected; })[0];
+    setReadout(f);
+  }
+
+  function setReadout(f) {
+    if (!f) {
+      readout.innerHTML = "<span>Point at the map, or choose a seat from the list.</span>";
+      return;
+    }
+    if (mode === "ac") {
+      readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
+        (f.r && f.r !== "GEN" ? "reserved " + esc(f.r) + " &middot; " : "") +
+        (f.d ? esc(String(f.d).toLowerCase()) + " district &middot; " : "") +
+        (f.v ? f.v.toLocaleString("en-IN") + " villages"
+             : "no villages mapped — urban, or geometry missing") + "</span>";
+    } else if (mode === "district") {
+      var p = yearPayload();
+      var tail;
+      if (p && !p.linked) {
+        tail = (f.h ? esc(f.h) + " &middot; " : "") + p.year +
+          (f.q != null
+            ? " &middot; only " + Math.round(f.q * 100) + "% of it lies in present-day " + esc(f.s)
+            : "");
+      } else {
+        tail = f.a ? f.a + " assembly seats in the 2008 order, matched by name"
+                   : "no district of this name in the 2008 order";
+      }
+      readout.innerHTML = "<b>" + esc(f.s) + " " + esc(f.m) + "</b><span>" + tail + "</span>";
+    } else {
+      var acs = acsOf(f);
+      readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
+        acs.length + " assembly seats" +
+        (acs.length ? ": " + acs.slice(0, 6).map(function (a) { return esc(a.m); }).join(", ") +
+          (acs.length > 6 ? "&hellip;" : "") : "") + "</span>";
+    }
+  }
+
+  svg.addEventListener("mouseover", function (e) {
+    var t = e.target;
+    if (!t.dataset || !t.dataset.k) return;
+    var f = featuresFor().filter(function (x) { return keyOf(x) === t.dataset.k; })[0];
+    if (f) setReadout(f);
+  });
+  svg.addEventListener("click", function (e) {
+    if (e.target.dataset && e.target.dataset.k) select(e.target.dataset.k);
+  });
+  listEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".row");
+    if (b) select(b.dataset.k);
+  });
+
+  function renderYearChrome() {
+    var p = yearPayload(), entry = districtIndex ? districtIndex[String(year)] : null;
+    yrLabel.textContent = year;
+    yrCount.textContent = entry
+      ? entry.districts.toLocaleString("en-IN") + " districts" +
+        (entry.unassigned ? " + " + entry.unassigned + " unassigned" : "")
+      : "";
+    yrTicks.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.y) === year));
+    });
+    if (p && p.restricted) {
+      yrCredit.innerHTML = "<b>" + esc(p.publisher) + ".</b> " + esc(p.caveat) +
+        " Attribution is a condition of use; this year may not be redistributed.";
+      yrCredit.style.display = "";
+    } else if (p) {
+      yrCredit.innerHTML = "<b>" + esc(p.publisher) + ".</b> " + esc(p.caveat);
+      yrCredit.style.display = "";
+    } else {
+      yrCredit.style.display = "none";
+    }
+  }
+
+  function loadYear(y, then) {
+    if (districtCache[y]) { year = y; then(); return; }
+    districtLoading = y;
+    yrLabel.textContent = y;
+    yrCount.textContent = "loading…";
+    fetch("districts/" + y + ".json").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (d) {
+      districtCache[y] = d;
+      if (districtLoading !== y) return;   // the slider moved on while fetching
+      year = y; then();
+    }).catch(function () {
+      if (districtLoading !== y) return;
+      yrCount.textContent = "";
+      readout.innerHTML = "<span>The districts for " + y + " did not load. " +
+        "They are rebuilt on demand: see viewer/districts in the repository.</span>";
+    });
+  }
+
+  function setYear(y) {
+    selected = null;
+    loadYear(y, function () {
+      renderYearChrome();
+      draw(); renderList(); setReadout(null);
+    });
+  }
+
+  function buildYearControl() {
+    if (!districtYears.length) { yearsEl.classList.remove("on"); return; }
+    yrRange.min = 0; yrRange.max = districtYears.length - 1;
+    yrRange.value = districtYears.indexOf(year);
+    yrTicks.innerHTML = districtYears.map(function (y) {
+      return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + "</button>";
+    }).join("");
+    yrTicks.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      yrRange.value = districtYears.indexOf(Number(b.dataset.y));
+      setYear(Number(b.dataset.y));
+    });
+    yrRange.addEventListener("input", function () {
+      setYear(districtYears[Number(yrRange.value)]);
+    });
+  }
+
+  function setMode(m) {
+    mode = m; selected = null;
+    yearsEl.classList.toggle("on", m === "district" && districtYears.length > 0);
+    bAc.setAttribute("aria-pressed", String(m === "ac"));
+    bPc.setAttribute("aria-pressed", String(m === "pc"));
+    bDt.setAttribute("aria-pressed", String(m === "district"));
+    legendEl.innerHTML = m === "ac"
+      ? '<span><i style="background:var(--gen)"></i>General</span>' +
+        '<span><i style="background:var(--sc)"></i>SC</span>' +
+        '<span><i style="background:var(--st)"></i>ST</span>' +
+        '<span><i style="background:var(--bl)"></i>Bhutia-Lepcha</span>'
+      : "";
+    if (m === "district" && districtYears.length) { setYear(year); return; }
+    draw(); renderList(); setReadout(null);
+  }
+  bAc.addEventListener("click", function () { setMode("ac"); });
+  bPc.addEventListener("click", function () { setMode("pc"); });
+  bDt.addEventListener("click", function () { setMode("district"); });
+  stateSel.addEventListener("change", function () {
+    state = stateSel.value; selected = null;
+    if (villagesFor !== state) { showVillages = false; bVill.setAttribute("aria-pressed", "false"); }
+    updateVillageButton();
+    draw(); renderList(); setReadout(null);
+  });
+
+  fetch("india.json").then(function (r) { return r.json(); }).then(function (d) {
+    DATA = d;
+    rebuildAcToPc();
+    var opts = ['<option value="ALL">All India</option>'];
+    d.meta.states.forEach(function (s) { opts.push('<option value="' + s + '">' + s + "</option>"); });
+    stateSel.innerHTML = opts.join("");
+    countsEl.innerHTML =
+      '<div><dt>Assembly seats</dt><dd>' + d.ac.length.toLocaleString("en-IN") + "</dd></div>" +
+      '<div><dt>Parliamentary seats</dt><dd>' + d.pc.length.toLocaleString("en-IN") + "</dd></div>" +
+      '<div><dt>States &amp; UTs</dt><dd>' + d.meta.states.length + "</dd></div>" +
+      '<div><dt>Villages matched</dt><dd>' + d.meta.villages.toLocaleString("en-IN") + "</dd></div>";
+    setMode("ac");
+    fetch("villages/index.json").then(function (r) { return r.json(); })
+      .then(function (idx) { villageIndex = idx; updateVillageButton(); })
+      .catch(function () { villageIndex = null; updateVillageButton(); });
+    fetch("districts/index.json").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (idx) {
+      districtIndex = idx;
+      districtYears = Object.keys(idx).map(Number).sort(function (a, b) { return a - b; });
+      // Open on the latest year, which is what the viewer showed before the
+      // slider existed.
+      if (districtYears.length) year = districtYears[districtYears.length - 1];
+      buildYearControl();
+      var old = districtYears.filter(function (y) { return idx[String(y)].restricted; });
+      if (old.length) {
+        var note = document.getElementById("histNote");
+        note.innerHTML = "<b>Districts before 2001.</b> The " + old[0] + "&ndash;" +
+          old[old.length - 1] + " years are digitised from the Administrative Atlas of " +
+          "India by India State Stories, not official vectors. Their boundaries sit a " +
+          "median 3.7&nbsp;km from the 2001 official layer where the two overlap, which " +
+          "is a few per cent of a large district and most of a small one &mdash; read " +
+          "them for which districts existed and roughly where, never for area. " +
+          "Acknowledgement is a condition of use and they are not redistributable, " +
+          "which is why they are rebuilt on demand rather than carried here.";
+        note.hidden = false;
+      }
+      if (mode === "district") setMode("district");
+    }).catch(function () {
+      districtIndex = null; districtYears = [];
+      yearsEl.classList.remove("on");
+    });
+  }).catch(function () {
+    readout.innerHTML = "<span>The boundary file did not load.</span>";
+    listEl.innerHTML = '<div class="loading">The boundary file did not load.</div>';
+  });
+})();
+</script>
+</body>
+</html>

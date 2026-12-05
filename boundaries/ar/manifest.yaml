@@ -1,0 +1,31 @@
+state_code: AR
+layers:
+  - layer_id: ar-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 5803
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/ar/ar_village_soi.parquet
+    tracked: false
+    size_mb: 3.5
+    source_archive: vb_soi_ar_geojson.zip
+    source_sha256: 1eaa54b0b4e2ec9813d569d1ef50de98dd89ed9a38d4f25a63b03b1dd32a02db
+    build_sha256: 3c2881bccdad3d703cb14431d1a13e95ea7d504929560453d80c4fd7ca233245
+    rebuild: python -m pipelines.ingest_nwic_villages "Arunachal Pradesh" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Arunachal Pradesh: 5,803 polygons
+      across 25 districts, 5,803 carrying an LGD village code. Reprojected
+      from the source's EPSG:7755 to EPSG:4326 on ingest. Not committed to
+      git: at 3.5 MB this layer is rebuilt from the published source with the
+      command below, and the two checksums above distinguish the
+      reproducibility anchor (source_sha256, a mismatch is an error) from a
+      fingerprint of one build (build_sha256, which can differ with the GEOS
+      version and is not). valid_from is stated, not published: the portal
+      gives no vintage for any state, so it is a placeholder to be replaced
+      once the vintage is established, and the layer stays grade C until then
+      - the producer's authority is not evidence about this particular file.
+      Attribution is a licence condition: the National Water Data Portal and
+      Survey of India must be acknowledged wherever this layer is published.

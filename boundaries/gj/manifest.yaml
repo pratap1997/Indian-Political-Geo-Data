@@ -1,0 +1,31 @@
+state_code: GJ
+layers:
+  - layer_id: gj-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 18838
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/gj/gj_village_soi.parquet
+    tracked: false
+    size_mb: 32.7
+    source_archive: vb_soi_gj_geojson.zip
+    source_sha256: 4ad8d150df6c7f4671dcae1efadc0a5e94f4a2f1b1383a36398389accb896881
+    build_sha256: 9b2307bb8101b168bc522c2c11c1b0285c2e3bc32b8a23a9f1cb42ea6015b4ab
+    rebuild: python -m pipelines.ingest_nwic_villages "Gujarat" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Gujarat: 18,838 polygons across
+      33 districts, 18,838 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 32.7
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

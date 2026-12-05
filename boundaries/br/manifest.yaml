@@ -1,0 +1,31 @@
+state_code: BR
+layers:
+  - layer_id: br-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 45063
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/br/br_village_soi.parquet
+    tracked: false
+    size_mb: 30.9
+    source_archive: vb_soi_br_geojson.zip
+    source_sha256: 47f5dd09b8df42bc3266bfb66cb6e01263a43322b62b77dfc11cb669d42673d1
+    build_sha256: 6924c9d70c909255d5274431b5a6751794917eed146707b3ec56c6c519418544
+    rebuild: python -m pipelines.ingest_nwic_villages "Bihar" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Bihar: 45,063 polygons across 38
+      districts, 45,063 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 30.9
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

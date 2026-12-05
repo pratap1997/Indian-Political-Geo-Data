@@ -1,0 +1,57 @@
+{
+  "reference": "Expected Assembly Constituency counts under the Delimitation Order, 2008",
+  "version": "0.1.0",
+  "edition": "2008",
+  "effective_date": "2008-05-19",
+  "total": 4120,
+  "status": "verified",
+  "source_id": "eci-delimitation-order-2008",
+  "verification_note": "Verified on 2026-12-05 against the Delimitation Order, 2008 itself. Parsing its Table A schedules yields 4,119 assembly constituencies, matching territorial_total exactly - 4,120 in law less Sikkim's Sangha seat, which is elected by monasteries, has no territory and so has no entry in Table A. Every state's count matches the figure recorded here, Sikkim alone excepted for that reason. See docs/delimitation_order_parse_report.json.",
+  "scope_note": "Only states and UTs with a legislative assembly appear. Andaman and Nicobar Islands, Chandigarh, Dadra and Nagar Haveli, Daman and Diu and Lakshadweep have none. Telangana (TG) has no entry because it was formed in 2014; its 119 seats are inside the Andhra Pradesh total of 294 under this edition. Ladakh (LA) has none for the same reason.",
+  "states": {
+    "AP": 294,
+    "AR": 60,
+    "AS": 126,
+    "BR": 243,
+    "CT": 90,
+    "DL": 70,
+    "GA": 40,
+    "GJ": 182,
+    "HP": 68,
+    "HR": 90,
+    "JH": 81,
+    "JK": 87,
+    "KA": 224,
+    "KL": 140,
+    "MH": 288,
+    "ML": 60,
+    "MN": 60,
+    "MP": 230,
+    "MZ": 40,
+    "NL": 60,
+    "OR": 147,
+    "PB": 117,
+    "PY": 30,
+    "RJ": 200,
+    "SK": 32,
+    "TN": 234,
+    "TR": 60,
+    "UK": 70,
+    "UP": 403,
+    "WB": 294
+  },
+  "non_territorial_seats": {
+    "SK": [
+      {
+        "seat_no": 32,
+        "name": "Sangha",
+        "reason": "Elected by Sikkim's Buddhist monasteries (sangha) rather than by a geographic electorate, so it has no territory and cannot carry a boundary.",
+        "status": "needs_confirmation",
+        "confirm_against": "eci-delimitation-2008"
+      }
+    ]
+  },
+  "territorial_total": 4119,
+  "territorial_note": "territorial_total is the number of seats that can have geometry: total minus the non_territorial_seats listed above. Gates compare a boundary layer against the territorial figure, because a non-territorial seat is absent by definition rather than missing. The legal per-state counts in `states` are left at their full value.",
+  "verified_on": "2026-12-05"
+}

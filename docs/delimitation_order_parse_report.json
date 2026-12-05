@@ -1,0 +1,1035 @@
+{
+  "reference": "Per-state result of parsing the Delimitation Order, 2008",
+  "source_id": "eci-delimitation-order-2008",
+  "pdf_pages": 572,
+  "totals": {
+    "states_parsed": 30,
+    "states_complete": 29,
+    "constituencies": 4119,
+    "parliamentary_constituencies": 534,
+    "ac_assigned_to_a_pc": 3915
+  },
+  "states": [
+    {
+      "state_code": "AP",
+      "schedule": "III",
+      "schedule_name": "Andhra Pradesh",
+      "pages": [
+        8,
+        32
+      ],
+      "found": 294,
+      "expected": 294,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 294,
+      "with_extent": 294,
+      "reservation": {
+        "GEN": 242,
+        "SC": 36,
+        "ST": 16,
+        "BL": 0
+      },
+      "pc_found": 42,
+      "ac_assigned_to_a_pc": 293,
+      "ac_not_assigned": [
+        162
+      ],
+      "ac_assigned_more_than_once": [
+        62
+      ],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "AR",
+      "schedule": "IV",
+      "schedule_name": "Arunachal Pradesh",
+      "pages": [
+        33,
+        41
+      ],
+      "found": 60,
+      "expected": 60,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 60,
+      "with_extent": 60,
+      "reservation": {
+        "GEN": 1,
+        "SC": 0,
+        "ST": 59,
+        "BL": 0
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 56,
+      "ac_not_assigned": [
+        1,
+        26,
+        34,
+        47
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "AS",
+      "schedule": "V",
+      "schedule_name": "Assam",
+      "pages": [
+        42,
+        73
+      ],
+      "found": 126,
+      "expected": 126,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 126,
+      "with_extent": 126,
+      "reservation": {
+        "GEN": 102,
+        "SC": 8,
+        "ST": 16,
+        "BL": 0
+      },
+      "pc_found": 14,
+      "ac_assigned_to_a_pc": 124,
+      "ac_not_assigned": [
+        48,
+        89
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "BR",
+      "schedule": "VI",
+      "schedule_name": "Bihar",
+      "pages": [
+        74,
+        96
+      ],
+      "found": 243,
+      "expected": 243,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 243,
+      "with_extent": 242,
+      "reservation": {
+        "GEN": 204,
+        "SC": 37,
+        "ST": 2,
+        "BL": 0
+      },
+      "pc_found": 40,
+      "ac_assigned_to_a_pc": 243,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "CT",
+      "schedule": "VII",
+      "schedule_name": "Chhattisgarh",
+      "pages": [
+        97,
+        109
+      ],
+      "found": 90,
+      "expected": 90,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 90,
+      "with_extent": 90,
+      "reservation": {
+        "GEN": 60,
+        "SC": 10,
+        "ST": 20,
+        "BL": 0
+      },
+      "pc_found": 11,
+      "ac_assigned_to_a_pc": 90,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "GA",
+      "schedule": "VIII",
+      "schedule_name": "Goa",
+      "pages": [
+        110,
+        114
+      ],
+      "found": 40,
+      "expected": 40,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 40,
+      "with_extent": 40,
+      "reservation": {
+        "GEN": 39,
+        "SC": 1,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 40,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "GJ",
+      "schedule": "IX",
+      "schedule_name": "Gujarat",
+      "pages": [
+        115,
+        147
+      ],
+      "found": 182,
+      "expected": 182,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 182,
+      "with_extent": 182,
+      "reservation": {
+        "GEN": 147,
+        "SC": 13,
+        "ST": 22,
+        "BL": 0
+      },
+      "pc_found": 26,
+      "ac_assigned_to_a_pc": 182,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "HR",
+      "schedule": "X",
+      "schedule_name": "Haryana",
+      "pages": [
+        148,
+        157
+      ],
+      "found": 90,
+      "expected": 90,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 90,
+      "with_extent": 90,
+      "reservation": {
+        "GEN": 73,
+        "SC": 17,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 10,
+      "ac_assigned_to_a_pc": 90,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "HP",
+      "schedule": "XI",
+      "schedule_name": "Himachal Pradesh",
+      "pages": [
+        158,
+        164
+      ],
+      "found": 68,
+      "expected": 68,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 68,
+      "with_extent": 68,
+      "reservation": {
+        "GEN": 48,
+        "SC": 17,
+        "ST": 3,
+        "BL": 0
+      },
+      "pc_found": 4,
+      "ac_assigned_to_a_pc": 68,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "JK",
+      "schedule": "XII",
+      "schedule_name": "Jammu and Kashmir (Parliamentary Constituencies only)",
+      "pages": [
+        165,
+        165
+      ],
+      "found": 0,
+      "expected": 87,
+      "complete": false,
+      "missing_seat_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "seat_numbers_skipped": [],
+      "with_district": 0,
+      "with_extent": 0,
+      "reservation": {
+        "GEN": 0,
+        "SC": 0,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 6,
+      "ac_assigned_to_a_pc": 0,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "JH",
+      "schedule": "XIII",
+      "schedule_name": "Jharkhand",
+      "pages": [
+        166,
+        174
+      ],
+      "found": 81,
+      "expected": 81,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 81,
+      "with_extent": 81,
+      "reservation": {
+        "GEN": 48,
+        "SC": 8,
+        "ST": 25,
+        "BL": 0
+      },
+      "pc_found": 11,
+      "ac_assigned_to_a_pc": 75,
+      "ac_not_assigned": [
+        1,
+        32,
+        44,
+        54,
+        57,
+        66
+      ],
+      "ac_assigned_more_than_once": [
+        2,
+        3,
+        4
+      ],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "KA",
+      "schedule": "XIV",
+      "schedule_name": "Karnataka",
+      "pages": [
+        175,
+        208
+      ],
+      "found": 224,
+      "expected": 224,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 224,
+      "with_extent": 224,
+      "reservation": {
+        "GEN": 182,
+        "SC": 27,
+        "ST": 15,
+        "BL": 0
+      },
+      "pc_found": 28,
+      "ac_assigned_to_a_pc": 224,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "KL",
+      "schedule": "XV",
+      "schedule_name": "Kerala",
+      "pages": [
+        209,
+        225
+      ],
+      "found": 140,
+      "expected": 140,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 140,
+      "with_extent": 140,
+      "reservation": {
+        "GEN": 131,
+        "SC": 9,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 20,
+      "ac_assigned_to_a_pc": 139,
+      "ac_not_assigned": [
+        95
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "MP",
+      "schedule": "XVI",
+      "schedule_name": "Madhya Pradesh",
+      "pages": [
+        226,
+        252
+      ],
+      "found": 230,
+      "expected": 230,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 230,
+      "with_extent": 228,
+      "reservation": {
+        "GEN": 156,
+        "SC": 32,
+        "ST": 42,
+        "BL": 0
+      },
+      "pc_found": 29,
+      "ac_assigned_to_a_pc": 230,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "MH",
+      "schedule": "XVII",
+      "schedule_name": "Maharashtra",
+      "pages": [
+        253,
+        279
+      ],
+      "found": 288,
+      "expected": 288,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 288,
+      "with_extent": 288,
+      "reservation": {
+        "GEN": 238,
+        "SC": 28,
+        "ST": 22,
+        "BL": 0
+      },
+      "pc_found": 48,
+      "ac_assigned_to_a_pc": 284,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        25
+      ],
+      "ac_assigned_more_than_once": [
+        5
+      ],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "MN",
+      "schedule": "XVIII",
+      "schedule_name": "Manipur",
+      "pages": [
+        280,
+        293
+      ],
+      "found": 60,
+      "expected": 60,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 60,
+      "with_extent": 60,
+      "reservation": {
+        "GEN": 40,
+        "SC": 1,
+        "ST": 19,
+        "BL": 0
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 59,
+      "ac_not_assigned": [
+        41
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "ML",
+      "schedule": "XIX",
+      "schedule_name": "Meghalaya",
+      "pages": [
+        294,
+        301
+      ],
+      "found": 60,
+      "expected": 60,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 60,
+      "with_extent": 60,
+      "reservation": {
+        "GEN": 43,
+        "SC": 0,
+        "ST": 17,
+        "BL": 0
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 60,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "MZ",
+      "schedule": "XX",
+      "schedule_name": "Mizoram",
+      "pages": [
+        302,
+        310
+      ],
+      "found": 40,
+      "expected": 40,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 40,
+      "with_extent": 40,
+      "reservation": {
+        "GEN": 11,
+        "SC": 0,
+        "ST": 29,
+        "BL": 0
+      },
+      "pc_found": 1,
+      "ac_assigned_to_a_pc": 40,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": true
+    },
+    {
+      "state_code": "NL",
+      "schedule": "XXI",
+      "schedule_name": "Nagaland",
+      "pages": [
+        311,
+        318
+      ],
+      "found": 60,
+      "expected": 60,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 60,
+      "with_extent": 60,
+      "reservation": {
+        "GEN": 7,
+        "SC": 0,
+        "ST": 53,
+        "BL": 0
+      },
+      "pc_found": 0,
+      "ac_assigned_to_a_pc": 0,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "OR",
+      "schedule": "XXII",
+      "schedule_name": "Orissa",
+      "pages": [
+        319,
+        335
+      ],
+      "found": 147,
+      "expected": 147,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 147,
+      "with_extent": 147,
+      "reservation": {
+        "GEN": 127,
+        "SC": 12,
+        "ST": 8,
+        "BL": 0
+      },
+      "pc_found": 21,
+      "ac_assigned_to_a_pc": 145,
+      "ac_not_assigned": [
+        142,
+        147
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "PB",
+      "schedule": "XXIII",
+      "schedule_name": "Punjab",
+      "pages": [
+        336,
+        349
+      ],
+      "found": 117,
+      "expected": 117,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 117,
+      "with_extent": 117,
+      "reservation": {
+        "GEN": 83,
+        "SC": 34,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 13,
+      "ac_assigned_to_a_pc": 105,
+      "ac_not_assigned": [
+        1,
+        8,
+        11,
+        14,
+        30,
+        45,
+        54,
+        60,
+        69,
+        71,
+        76,
+        83
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "RJ",
+      "schedule": "XXIV",
+      "schedule_name": "Rajasthan",
+      "pages": [
+        350,
+        366
+      ],
+      "found": 200,
+      "expected": 200,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 200,
+      "with_extent": 200,
+      "reservation": {
+        "GEN": 141,
+        "SC": 34,
+        "ST": 25,
+        "BL": 0
+      },
+      "pc_found": 25,
+      "ac_assigned_to_a_pc": 200,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "SK",
+      "schedule": "XXV",
+      "schedule_name": "Sikkim",
+      "pages": [
+        367,
+        371
+      ],
+      "found": 31,
+      "expected": 32,
+      "complete": false,
+      "missing_seat_numbers": [
+        32
+      ],
+      "seat_numbers_skipped": [],
+      "with_district": 31,
+      "with_extent": 31,
+      "reservation": {
+        "GEN": 18,
+        "SC": 1,
+        "ST": 0,
+        "BL": 12
+      },
+      "pc_found": 1,
+      "ac_assigned_to_a_pc": 31,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": true
+    },
+    {
+      "state_code": "TN",
+      "schedule": "XXVI",
+      "schedule_name": "Tamil Nadu",
+      "pages": [
+        372,
+        449
+      ],
+      "found": 234,
+      "expected": 234,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 234,
+      "with_extent": 234,
+      "reservation": {
+        "GEN": 205,
+        "SC": 27,
+        "ST": 2,
+        "BL": 0
+      },
+      "pc_found": 39,
+      "ac_assigned_to_a_pc": 231,
+      "ac_not_assigned": [
+        1,
+        2,
+        4
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "TR",
+      "schedule": "XXVII",
+      "schedule_name": "Tripura",
+      "pages": [
+        450,
+        457
+      ],
+      "found": 60,
+      "expected": 60,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 60,
+      "with_extent": 60,
+      "reservation": {
+        "GEN": 44,
+        "SC": 5,
+        "ST": 11,
+        "BL": 0
+      },
+      "pc_found": 2,
+      "ac_assigned_to_a_pc": 51,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        4,
+        22,
+        25,
+        34,
+        56,
+        58
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "UP",
+      "schedule": "XXVIII",
+      "schedule_name": "Uttar Pradesh",
+      "pages": [
+        458,
+        505
+      ],
+      "found": 403,
+      "expected": 403,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 403,
+      "with_extent": 400,
+      "reservation": {
+        "GEN": 324,
+        "SC": 79,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 80,
+      "ac_assigned_to_a_pc": 403,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "UK",
+      "schedule": "XXIX",
+      "schedule_name": "Uttarakhand",
+      "pages": [
+        506,
+        515
+      ],
+      "found": 70,
+      "expected": 70,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 70,
+      "with_extent": 70,
+      "reservation": {
+        "GEN": 62,
+        "SC": 7,
+        "ST": 1,
+        "BL": 0
+      },
+      "pc_found": 5,
+      "ac_assigned_to_a_pc": 60,
+      "ac_not_assigned": [
+        1,
+        4,
+        18,
+        37,
+        41,
+        42,
+        51,
+        56,
+        60,
+        70
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "WB",
+      "schedule": "XXX",
+      "schedule_name": "West Bengal",
+      "pages": [
+        516,
+        542
+      ],
+      "found": 294,
+      "expected": 294,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 294,
+      "with_extent": 294,
+      "reservation": {
+        "GEN": 262,
+        "SC": 29,
+        "ST": 3,
+        "BL": 0
+      },
+      "pc_found": 42,
+      "ac_assigned_to_a_pc": 292,
+      "ac_not_assigned": [
+        133,
+        224
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "DL",
+      "schedule": "XXXI",
+      "schedule_name": "Delhi",
+      "pages": [
+        543,
+        556
+      ],
+      "found": 70,
+      "expected": 70,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 0,
+      "with_extent": 70,
+      "reservation": {
+        "GEN": 58,
+        "SC": 12,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 7,
+      "ac_assigned_to_a_pc": 70,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    },
+    {
+      "state_code": "PY",
+      "schedule": "XXXII",
+      "schedule_name": "Puducherry",
+      "pages": [
+        557,
+        560
+      ],
+      "found": 30,
+      "expected": 30,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 30,
+      "with_extent": 29,
+      "reservation": {
+        "GEN": 25,
+        "SC": 5,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 1,
+      "ac_assigned_to_a_pc": 30,
+      "ac_not_assigned": [],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": true
+    },
+    {
+      "state_code": "JK",
+      "schedule": "Annexure",
+      "schedule_name": "Jammu and Kashmir (Assembly Constituencies only)",
+      "pages": [
+        561,
+        571
+      ],
+      "found": 87,
+      "expected": 87,
+      "complete": true,
+      "missing_seat_numbers": null,
+      "seat_numbers_skipped": [],
+      "with_district": 87,
+      "with_extent": 87,
+      "reservation": {
+        "GEN": 80,
+        "SC": 7,
+        "ST": 0,
+        "BL": 0
+      },
+      "pc_found": 0,
+      "ac_assigned_to_a_pc": 0,
+      "ac_not_assigned": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "ac_assigned_more_than_once": [],
+      "unrecognised_ac_references": [],
+      "single_member_whole_state": false
+    }
+  ]
+}

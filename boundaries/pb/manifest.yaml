@@ -1,0 +1,31 @@
+state_code: PB
+layers:
+  - layer_id: pb-village-soi
+    unit_type: village
+    edition: "soi"
+    valid_from: "2011-03-01"
+    valid_to: null
+    expected_count: 12860
+    source_id: nwic-soi-village-boundaries
+    file: boundaries/pb/pb_village_soi.parquet
+    tracked: false
+    size_mb: 10.6
+    source_archive: vb_soi_pb_geojson.zip
+    source_sha256: 69697398b72048400106141e1637a9e2ac8656f7fc5dd132895206495b0fc89c
+    build_sha256: 38844e3c20540181974150393806a1eac01b0a4afc8bf5c5dc3db7cf41477680
+    rebuild: python -m pipelines.ingest_nwic_villages "Punjab" --fetch
+    status: verified
+    notes: >-
+      Survey of India village boundaries for Punjab: 12,860 polygons across 22
+      districts, 12,860 carrying an LGD village code. Reprojected from the
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 10.6
+      MB this layer is rebuilt from the published source with the command
+      below, and the two checksums above distinguish the reproducibility
+      anchor (source_sha256, a mismatch is an error) from a fingerprint of one
+      build (build_sha256, which can differ with the GEOS version and is not).
+      valid_from is stated, not published: the portal gives no vintage for any
+      state, so it is a placeholder to be replaced once the vintage is
+      established, and the layer stays grade C until then - the producer's
+      authority is not evidence about this particular file. Attribution is a
+      licence condition: the National Water Data Portal and Survey of India
+      must be acknowledged wherever this layer is published.

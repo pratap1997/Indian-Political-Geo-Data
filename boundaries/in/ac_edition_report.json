@@ -1,0 +1,262 @@
+{
+  "layer_id": "in-ac-2008",
+  "legal_total": 4120,
+  "expected_total": 4119,
+  "present_total": 4095,
+  "expected_status": "unverified",
+  "non_territorial_seats": {
+    "SK": [
+      {
+        "seat_no": 32,
+        "name": "Sangha",
+        "reason": "Elected by Sikkim's Buddhist monasteries (sangha) rather than by a geographic electorate, so it has no territory and cannot carry a boundary.",
+        "status": "needs_confirmation",
+        "confirm_against": "eci-delimitation-2008"
+      }
+    ]
+  },
+  "multipart_seats_dissolved": 45,
+  "unassigned_features": 34,
+  "per_state": [
+    {
+      "state_code": "AP",
+      "legal": 294,
+      "non_territorial": 0,
+      "expected": 294,
+      "present": 294,
+      "delta": 0
+    },
+    {
+      "state_code": "AR",
+      "legal": 60,
+      "non_territorial": 0,
+      "expected": 60,
+      "present": 60,
+      "delta": 0
+    },
+    {
+      "state_code": "AS",
+      "legal": 126,
+      "non_territorial": 0,
+      "expected": 126,
+      "present": 126,
+      "delta": 0
+    },
+    {
+      "state_code": "BR",
+      "legal": 243,
+      "non_territorial": 0,
+      "expected": 243,
+      "present": 243,
+      "delta": 0
+    },
+    {
+      "state_code": "CT",
+      "legal": 90,
+      "non_territorial": 0,
+      "expected": 90,
+      "present": 90,
+      "delta": 0
+    },
+    {
+      "state_code": "DL",
+      "legal": 70,
+      "non_territorial": 0,
+      "expected": 70,
+      "present": 70,
+      "delta": 0
+    },
+    {
+      "state_code": "GA",
+      "legal": 40,
+      "non_territorial": 0,
+      "expected": 40,
+      "present": 40,
+      "delta": 0
+    },
+    {
+      "state_code": "GJ",
+      "legal": 182,
+      "non_territorial": 0,
+      "expected": 182,
+      "present": 162,
+      "delta": -20
+    },
+    {
+      "state_code": "HP",
+      "legal": 68,
+      "non_territorial": 0,
+      "expected": 68,
+      "present": 68,
+      "delta": 0
+    },
+    {
+      "state_code": "HR",
+      "legal": 90,
+      "non_territorial": 0,
+      "expected": 90,
+      "present": 90,
+      "delta": 0
+    },
+    {
+      "state_code": "JH",
+      "legal": 81,
+      "non_territorial": 0,
+      "expected": 81,
+      "present": 81,
+      "delta": 0
+    },
+    {
+      "state_code": "JK",
+      "legal": 87,
+      "non_territorial": 0,
+      "expected": 87,
+      "present": 87,
+      "delta": 0
+    },
+    {
+      "state_code": "KA",
+      "legal": 224,
+      "non_territorial": 0,
+      "expected": 224,
+      "present": 224,
+      "delta": 0
+    },
+    {
+      "state_code": "KL",
+      "legal": 140,
+      "non_territorial": 0,
+      "expected": 140,
+      "present": 140,
+      "delta": 0
+    },
+    {
+      "state_code": "MH",
+      "legal": 288,
+      "non_territorial": 0,
+      "expected": 288,
+      "present": 288,
+      "delta": 0
+    },
+    {
+      "state_code": "ML",
+      "legal": 60,
+      "non_territorial": 0,
+      "expected": 60,
+      "present": 60,
+      "delta": 0
+    },
+    {
+      "state_code": "MN",
+      "legal": 60,
+      "non_territorial": 0,
+      "expected": 60,
+      "present": 60,
+      "delta": 0
+    },
+    {
+      "state_code": "MP",
+      "legal": 230,
+      "non_territorial": 0,
+      "expected": 230,
+      "present": 226,
+      "delta": -4
+    },
+    {
+      "state_code": "MZ",
+      "legal": 40,
+      "non_territorial": 0,
+      "expected": 40,
+      "present": 40,
+      "delta": 0
+    },
+    {
+      "state_code": "NL",
+      "legal": 60,
+      "non_territorial": 0,
+      "expected": 60,
+      "present": 60,
+      "delta": 0
+    },
+    {
+      "state_code": "OR",
+      "legal": 147,
+      "non_territorial": 0,
+      "expected": 147,
+      "present": 147,
+      "delta": 0
+    },
+    {
+      "state_code": "PB",
+      "legal": 117,
+      "non_territorial": 0,
+      "expected": 117,
+      "present": 117,
+      "delta": 0
+    },
+    {
+      "state_code": "PY",
+      "legal": 30,
+      "non_territorial": 0,
+      "expected": 30,
+      "present": 30,
+      "delta": 0
+    },
+    {
+      "state_code": "RJ",
+      "legal": 200,
+      "non_territorial": 0,
+      "expected": 200,
+      "present": 200,
+      "delta": 0
+    },
+    {
+      "state_code": "SK",
+      "legal": 32,
+      "non_territorial": 1,
+      "expected": 31,
+      "present": 31,
+      "delta": 0
+    },
+    {
+      "state_code": "TN",
+      "legal": 234,
+      "non_territorial": 0,
+      "expected": 234,
+      "present": 234,
+      "delta": 0
+    },
+    {
+      "state_code": "TR",
+      "legal": 60,
+      "non_territorial": 0,
+      "expected": 60,
+      "present": 60,
+      "delta": 0
+    },
+    {
+      "state_code": "UK",
+      "legal": 70,
+      "non_territorial": 0,
+      "expected": 70,
+      "present": 70,
+      "delta": 0
+    },
+    {
+      "state_code": "UP",
+      "legal": 403,
+      "non_territorial": 0,
+      "expected": 403,
+      "present": 403,
+      "delta": 0
+    },
+    {
+      "state_code": "WB",
+      "legal": 294,
+      "non_territorial": 0,
+      "expected": 294,
+      "present": 294,
+      "delta": 0
+    }
+  ]
+}
