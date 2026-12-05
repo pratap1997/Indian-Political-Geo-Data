@@ -197,7 +197,27 @@ class TestUntrackedLayerContract(unittest.TestCase):
         self.assertIn("boundaries/*/*_village_soi.parquet", ignore)
 
     def test_rebuild_command_names_the_right_pipeline(self) -> None:
+        """Every untracked layer's rebuild command must name a real pipeline.
+
+        Villages were once the only layers rebuilt on demand, so this checked
+        for ingest_nwic_villages by name. The historical district snapshots are
+        now untracked too - for licence rather than size - so the check is on
+        the property that matters: the command names a module that exists, and
+        a village layer names the village pipeline.
+        """
+        import re
+
         for _, layer in self.manifests():
             if layer.get("tracked", True):
                 continue
-            self.assertIn("pipelines.ingest_nwic_villages", layer["rebuild"])
+            lid = layer["layer_id"]
+            command = layer["rebuild"]
+            match = re.search(r"-m\s+(pipelines\.[a-z0-9_]+)", command)
+            self.assertIsNotNone(match, f"{lid}: rebuild names no pipeline module")
+            module = match.group(1)
+            self.assertTrue(
+                (ROOT / f"{module.replace('.', '/')}.py").exists(),
+                f"{lid}: rebuild names {module}, which does not exist",
+            )
+            if layer.get("unit_type") == "village":
+                self.assertEqual(module, "pipelines.ingest_nwic_villages", lid)

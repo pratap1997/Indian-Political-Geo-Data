@@ -27,3 +27,14 @@ boundaries/*/*_crosswalk_village_pc_2008.parquet
 #   python -m pipelines.build_viewer_data
 viewer/india.json
 viewer/villages/
+
+# The historical district snapshots (1941-1991), and the change_event and
+# lineage tables derived from the same source, are NOT committed for licence
+# reasons rather than size: India State Stories grants no redistribution right,
+# and the mirror's CC0 claim is not the producer's to make. They are rebuilt
+# from the publisher instead:
+#   python -m pipelines.ingest_historical_districts --fetch --cross-check
+# Their manifests hold the source checksums. See
+# schema/v0/historical_district_quality.json for what they are fit for.
+boundaries/in/in_district_19[1-9]*.parquet
+lineage/

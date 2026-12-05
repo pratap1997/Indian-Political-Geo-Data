@@ -123,3 +123,295 @@ layers:
       545-feature files. Kept in their own layer so the seat layer holds only
       constituencies and the count stays 543, while the territory is still
       represented rather than silently dropped.
+
+  - layer_id: in-district-1941
+    unit_type: district
+    edition: "1941"
+    valid_from: "1941-03-01"
+    valid_to: "1951-03-01"
+    expected_count: 431
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1941.parquet
+    tracked: false
+    source_archive: India-State-Districts-1941.parquet
+    source_sha256: 576ff0cd37e2b4cb63899867e1dd04e3fbe029e5254235956a39708d4f095495
+    build_sha256: ed20ed423fd5c0dc3c924d1eeddcec1432f835469b8629247d5db852c7d6cc44
+    rebuild: python -m pipelines.ingest_historical_districts --years 1941 --fetch
+    status: verified
+    notes: >-
+      District boundaries as at the 1941 census, from the Administrative Atlas of
+      India by way of India State Stories. The historical parent unit - British provinces, princely agencies and princely states -
+      is kept verbatim in official_codes.state_name_en; state_code is the modern
+      state the district overlaps most, so the layer can be queried by present-day
+      state, and official_codes.modern_state_share says how much of the district
+      that state covers. Bidar comes out at 0.39 because the Hyderabad State
+      district really is split between three modern states. This snapshot predates Partition, but its geometry does not: outlines are confined to the present-day Indian union while keeping the 1941 name, so Sylhet appears as substantially its Karimganj end and Gurdaspur without Shakargarh.
+
+      NOT COMMITTED, for licence rather than size: the upstream producer grants no
+      redistribution right, so the layer is rebuilt from the publisher with the
+      command above. source_sha256 anchors reproducibility and a mismatch is an
+      error; build_sha256 fingerprints one build and can differ with the GEOS
+      version. Grade C, method georeferenced_map: boundaries sit a median 3.7 km
+      from an official vector's, measured against in-district-2001 on the one year
+      both cover. Fit for which districts existed and their shape at a coarse
+      scale; not for area or point-in-polygon. See
+      schema/v0/historical_district_quality.json. Attribution to India State
+      Stories is a condition of use.
+
+  - layer_id: in-district-1951
+    unit_type: district
+    edition: "1951"
+    valid_from: "1951-03-01"
+    valid_to: "1961-03-01"
+    expected_count: 333
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1951.parquet
+    tracked: false
+    source_archive: India-State-Districts-1951.parquet
+    source_sha256: 912f1d8eace882700de7e4c12759b8ee2fed57f4989cb01d10f2269cfab889a9
+    build_sha256: a252cc4e601abf16e8b98e4238331fd4a1a79200c59ff75b31ccc7bab80d2ed0
+    rebuild: python -m pipelines.ingest_historical_districts --years 1951 --fetch
+    status: verified
+    notes: >-
+      District boundaries as at the 1951 census, from the Administrative Atlas of
+      India by way of India State Stories. The historical parent unit - Part A, B and C states and centrally administered territories -
+      is kept verbatim in official_codes.state_name_en; state_code is the modern
+      state the district overlaps most, so the layer can be queried by present-day
+      state, and official_codes.modern_state_share says how much of the district
+      that state covers. Bidar comes out at 0.39 because the Hyderabad State
+      district really is split between three modern states.
+
+      NOT COMMITTED, for licence rather than size: the upstream producer grants no
+      redistribution right, so the layer is rebuilt from the publisher with the
+      command above. source_sha256 anchors reproducibility and a mismatch is an
+      error; build_sha256 fingerprints one build and can differ with the GEOS
+      version. Grade C, method georeferenced_map: boundaries sit a median 3.7 km
+      from an official vector's, measured against in-district-2001 on the one year
+      both cover. Fit for which districts existed and their shape at a coarse
+      scale; not for area or point-in-polygon. See
+      schema/v0/historical_district_quality.json. Attribution to India State
+      Stories is a condition of use.
+
+  - layer_id: in-district-1951-unassigned
+    unit_type: unassigned_area
+    edition: "1951"
+    valid_from: "1951-03-01"
+    valid_to: "1961-03-01"
+    expected_count: 15
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1951_unassigned.parquet
+    tracked: false
+    source_archive: India-State-Districts-1951.parquet
+    source_sha256: 912f1d8eace882700de7e4c12759b8ee2fed57f4989cb01d10f2269cfab889a9
+    build_sha256: 16db1c8a98bf29a0f4571fa24983b1b311222f91e6f763260e18cddb51c8601f
+    rebuild: python -m pipelines.ingest_historical_districts --years 1951 --fetch
+    status: verified
+    notes: >-
+      The 15 polygons in the 1951 snapshot that carry no district name: the
+      Rann of Kutch, uninhabited tracts and unlabelled slivers. Separated from
+      in-district-1951 so that a district layer's row count is a count of
+      districts, and kept rather than dropped so that no territory disappears
+      between censuses. Same source, licence and accuracy caveats as
+      in-district-1951.
+
+  - layer_id: in-district-1961
+    unit_type: district
+    edition: "1961"
+    valid_from: "1961-03-01"
+    valid_to: "1971-03-01"
+    expected_count: 363
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1961.parquet
+    tracked: false
+    source_archive: India-State-Districts-1961.parquet
+    source_sha256: 4ad5d50a3cae0ef53254b28f30c42499cb40348ac67e11fcfd425e1ac3fe220c
+    build_sha256: c84e2fcd3074dfcc16a5a149cca53c48ce1e7923c88cc1e7510f02dbcee93948
+    rebuild: python -m pipelines.ingest_historical_districts --years 1961 --fetch
+    status: verified
+    notes: >-
+      District boundaries as at the 1961 census, from the Administrative Atlas of
+      India by way of India State Stories. The historical parent unit - states as constituted at that census -
+      is kept verbatim in official_codes.state_name_en; state_code is the modern
+      state the district overlaps most, so the layer can be queried by present-day
+      state, and official_codes.modern_state_share says how much of the district
+      that state covers. Bidar comes out at 0.39 because the Hyderabad State
+      district really is split between three modern states.
+
+      NOT COMMITTED, for licence rather than size: the upstream producer grants no
+      redistribution right, so the layer is rebuilt from the publisher with the
+      command above. source_sha256 anchors reproducibility and a mismatch is an
+      error; build_sha256 fingerprints one build and can differ with the GEOS
+      version. Grade C, method georeferenced_map: boundaries sit a median 3.7 km
+      from an official vector's, measured against in-district-2001 on the one year
+      both cover. Fit for which districts existed and their shape at a coarse
+      scale; not for area or point-in-polygon. See
+      schema/v0/historical_district_quality.json. Attribution to India State
+      Stories is a condition of use.
+
+  - layer_id: in-district-1961-unassigned
+    unit_type: unassigned_area
+    edition: "1961"
+    valid_from: "1961-03-01"
+    valid_to: "1971-03-01"
+    expected_count: 19
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1961_unassigned.parquet
+    tracked: false
+    source_archive: India-State-Districts-1961.parquet
+    source_sha256: 4ad5d50a3cae0ef53254b28f30c42499cb40348ac67e11fcfd425e1ac3fe220c
+    build_sha256: 0e3ec9e6350398a7945f372c192034898bab5c004dce043abd262a16a575bb6b
+    rebuild: python -m pipelines.ingest_historical_districts --years 1961 --fetch
+    status: verified
+    notes: >-
+      The 19 polygons in the 1961 snapshot that carry no district name: the
+      Rann of Kutch, uninhabited tracts and unlabelled slivers. Separated from
+      in-district-1961 so that a district layer's row count is a count of
+      districts, and kept rather than dropped so that no territory disappears
+      between censuses. Same source, licence and accuracy caveats as
+      in-district-1961.
+
+  - layer_id: in-district-1971
+    unit_type: district
+    edition: "1971"
+    valid_from: "1971-03-01"
+    valid_to: "1981-03-01"
+    expected_count: 357
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1971.parquet
+    tracked: false
+    source_archive: India-State-Districts-1971.parquet
+    source_sha256: b962499f3cceeac958d5e7d7004841a359828c3d374ba76e2b3c268726748328
+    build_sha256: af2b6706e6de035b04520a35a3c058cacec1e018756315c94c1095bdf91c8d00
+    rebuild: python -m pipelines.ingest_historical_districts --years 1971 --fetch
+    status: verified
+    notes: >-
+      District boundaries as at the 1971 census, from the Administrative Atlas of
+      India by way of India State Stories. The historical parent unit - states as constituted at that census -
+      is kept verbatim in official_codes.state_name_en; state_code is the modern
+      state the district overlaps most, so the layer can be queried by present-day
+      state, and official_codes.modern_state_share says how much of the district
+      that state covers. Bidar comes out at 0.39 because the Hyderabad State
+      district really is split between three modern states.
+
+      NOT COMMITTED, for licence rather than size: the upstream producer grants no
+      redistribution right, so the layer is rebuilt from the publisher with the
+      command above. source_sha256 anchors reproducibility and a mismatch is an
+      error; build_sha256 fingerprints one build and can differ with the GEOS
+      version. Grade C, method georeferenced_map: boundaries sit a median 3.7 km
+      from an official vector's, measured against in-district-2001 on the one year
+      both cover. Fit for which districts existed and their shape at a coarse
+      scale; not for area or point-in-polygon. See
+      schema/v0/historical_district_quality.json. Attribution to India State
+      Stories is a condition of use.
+
+  - layer_id: in-district-1981
+    unit_type: district
+    edition: "1981"
+    valid_from: "1981-03-01"
+    valid_to: "1991-03-01"
+    expected_count: 412
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1981.parquet
+    tracked: false
+    source_archive: India-State-Districts-1981.parquet
+    source_sha256: 273b7bc5ebf4af2f8469087a254117b11da904e4a76a475c3b41d68c52ae9b7b
+    build_sha256: 96cf5c91a3bf59ecb1f0ab1a76d40cc03f190d584336de2fd6695d41f7d41d6e
+    rebuild: python -m pipelines.ingest_historical_districts --years 1981 --fetch
+    status: verified
+    notes: >-
+      District boundaries as at the 1981 census, from the Administrative Atlas of
+      India by way of India State Stories. The historical parent unit - states as constituted at that census -
+      is kept verbatim in official_codes.state_name_en; state_code is the modern
+      state the district overlaps most, so the layer can be queried by present-day
+      state, and official_codes.modern_state_share says how much of the district
+      that state covers. Bidar comes out at 0.39 because the Hyderabad State
+      district really is split between three modern states.
+
+      NOT COMMITTED, for licence rather than size: the upstream producer grants no
+      redistribution right, so the layer is rebuilt from the publisher with the
+      command above. source_sha256 anchors reproducibility and a mismatch is an
+      error; build_sha256 fingerprints one build and can differ with the GEOS
+      version. Grade C, method georeferenced_map: boundaries sit a median 3.7 km
+      from an official vector's, measured against in-district-2001 on the one year
+      both cover. Fit for which districts existed and their shape at a coarse
+      scale; not for area or point-in-polygon. See
+      schema/v0/historical_district_quality.json. Attribution to India State
+      Stories is a condition of use.
+
+  - layer_id: in-district-1981-unassigned
+    unit_type: unassigned_area
+    edition: "1981"
+    valid_from: "1981-03-01"
+    valid_to: "1991-03-01"
+    expected_count: 1
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1981_unassigned.parquet
+    tracked: false
+    source_archive: India-State-Districts-1981.parquet
+    source_sha256: 273b7bc5ebf4af2f8469087a254117b11da904e4a76a475c3b41d68c52ae9b7b
+    build_sha256: a4b9ff2a2f3b7061ce97da497dce241044578284430b90051874801429295899
+    rebuild: python -m pipelines.ingest_historical_districts --years 1981 --fetch
+    status: verified
+    notes: >-
+      The 1 polygons in the 1981 snapshot that carry no district name: the
+      Rann of Kutch, uninhabited tracts and unlabelled slivers. Separated from
+      in-district-1981 so that a district layer's row count is a count of
+      districts, and kept rather than dropped so that no territory disappears
+      between censuses. Same source, licence and accuracy caveats as
+      in-district-1981.
+
+  - layer_id: in-district-1991
+    unit_type: district
+    edition: "1991"
+    valid_from: "1991-03-01"
+    valid_to: "2001-03-01"
+    expected_count: 466
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1991.parquet
+    tracked: false
+    source_archive: India-State-Districts-1991.parquet
+    source_sha256: 4d2ca6cf526a69d7b90791e0ce73ff9d62e32ead9d4298d3496bcc2ff9c82988
+    build_sha256: 6932b79afe6c0db215dbfd966044daf22f908c571c4f73059a9fc9f5abdb5ee8
+    rebuild: python -m pipelines.ingest_historical_districts --years 1991 --fetch
+    status: verified
+    notes: >-
+      District boundaries as at the 1991 census, from the Administrative Atlas of
+      India by way of India State Stories. The historical parent unit - states as constituted at that census -
+      is kept verbatim in official_codes.state_name_en; state_code is the modern
+      state the district overlaps most, so the layer can be queried by present-day
+      state, and official_codes.modern_state_share says how much of the district
+      that state covers. Bidar comes out at 0.39 because the Hyderabad State
+      district really is split between three modern states.
+
+      NOT COMMITTED, for licence rather than size: the upstream producer grants no
+      redistribution right, so the layer is rebuilt from the publisher with the
+      command above. source_sha256 anchors reproducibility and a mismatch is an
+      error; build_sha256 fingerprints one build and can differ with the GEOS
+      version. Grade C, method georeferenced_map: boundaries sit a median 3.7 km
+      from an official vector's, measured against in-district-2001 on the one year
+      both cover. Fit for which districts existed and their shape at a coarse
+      scale; not for area or point-in-polygon. See
+      schema/v0/historical_district_quality.json. Attribution to India State
+      Stories is a condition of use.
+
+  - layer_id: in-district-1991-unassigned
+    unit_type: unassigned_area
+    edition: "1991"
+    valid_from: "1991-03-01"
+    valid_to: "2001-03-01"
+    expected_count: 12
+    source_id: ramseraph-historical-districts
+    file: boundaries/in/in_district_1991_unassigned.parquet
+    tracked: false
+    source_archive: India-State-Districts-1991.parquet
+    source_sha256: 4d2ca6cf526a69d7b90791e0ce73ff9d62e32ead9d4298d3496bcc2ff9c82988
+    build_sha256: be6d40f0965f3ab7de31c0feeb2dba097545f21fa1d1246c9cc3612dbad753da
+    rebuild: python -m pipelines.ingest_historical_districts --years 1991 --fetch
+    status: verified
+    notes: >-
+      The 12 polygons in the 1991 snapshot that carry no district name: the
+      Rann of Kutch, uninhabited tracts and unlabelled slivers. Separated from
+      in-district-1991 so that a district layer's row count is a count of
+      districts, and kept rather than dropped so that no territory disappears
+      between censuses. Same source, licence and accuracy caveats as
+      in-district-1991.

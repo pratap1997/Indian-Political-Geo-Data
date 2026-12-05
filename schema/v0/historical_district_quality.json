@@ -1,0 +1,246 @@
+{
+  "status": "verified",
+  "source_id": "ramseraph-historical-districts",
+  "upstream_producer": "India State Stories (indiastatestory.in)",
+  "upstream_basis": "Administrative Atlas of India, Census of India publications",
+  "retrieved_at": "2026-12-05",
+  "purpose": "What the 1941-1991 district snapshots can and cannot be used for, measured rather than asserted. The producer's own disclaimer says only that the maps 'are for representative purposes and may not achieve high spatial accuracy'. This file puts numbers to that, by comparing the one year this source and the archive's official vector both cover.",
+  "method": "The source's 2001 snapshot was matched to in-district-2001 (DataMeet, official vector, grade B) on modern state code plus folded district name, and the pairs compared three ways: intersection over union; mean boundary displacement, being the symmetric difference divided by mean perimeter, which does not vary with the size of the unit; and centroid separation. Reproduce with `python -m pipelines.ingest_historical_districts --cross-check`.",
+  "cross_check_2001": {
+    "displaced_records": [
+      {
+        "centroid_offset_km": 1760.1,
+        "source_name": "South West",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1754.0,
+        "source_name": "South",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 122.1,
+        "source_name": "Lakshadweep",
+        "state_code": "LD"
+      },
+      {
+        "centroid_offset_km": 51.6,
+        "source_name": "South Goa",
+        "state_code": "GA"
+      },
+      {
+        "centroid_offset_km": 1653.5,
+        "source_name": "East",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1610.3,
+        "source_name": "North East",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1621.7,
+        "source_name": "North",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1663.5,
+        "source_name": "Central",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1686.3,
+        "source_name": "New Delhi",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1696.9,
+        "source_name": "West",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 1622.5,
+        "source_name": "North West",
+        "state_code": "DL"
+      },
+      {
+        "centroid_offset_km": 76.3,
+        "source_name": "Imphal West",
+        "state_code": "MN"
+      }
+    ],
+    "displacement_km_large_districts": 3.38,
+    "displacement_km_small_districts": 3.623,
+    "iou_below_0_8": 449,
+    "iou_p10": 0.402,
+    "match_rate": 0.9746,
+    "matched_by_name": 576,
+    "median_boundary_displacement_km": 3.678,
+    "median_iou": 0.711,
+    "our_rows": 594,
+    "suspected_label_swaps": [
+      {
+        "better_match": "southgoa",
+        "iou_with_better_match": 0.6141,
+        "iou_with_same_name": 0.0675,
+        "source_name": "North Goa",
+        "state_code": "GA"
+      },
+      {
+        "better_match": "northgoa",
+        "iou_with_better_match": 0.4896,
+        "iou_with_same_name": 0.0029,
+        "source_name": "South Goa",
+        "state_code": "GA"
+      },
+      {
+        "better_match": "bishnupur",
+        "iou_with_better_match": 0.3035,
+        "iou_with_same_name": 0.0103,
+        "source_name": "Thoubal",
+        "state_code": "MN"
+      }
+    ],
+    "their_rows": 591,
+    "unmatched_sample": [
+      "AP/Yanam",
+      "AS/Dimapur",
+      "DN/Dadra and Nagar  Haveli",
+      "GJ/Daman",
+      "GJ/Diu",
+      "HP/Lahul and Spiti",
+      "JH/Hazaribag",
+      "KL/Mahe",
+      "MN/Senapati",
+      "PB/Chandigarh",
+      "TN/Pondicherry",
+      "TN/Tiruvanamalai",
+      "TN/Toothukudi",
+      "UP/Maharajganj",
+      "UP/Sant Ravidas Nagar"
+    ]
+  },
+  "findings": [
+    {
+      "finding": "positional_accuracy",
+      "detail": "Boundaries sit a median 3.678 km from the official vector's. The figure barely moves with district size - 3.38 km for districts over 0.5 square degrees, 3.623 km for those under 0.1 - so the error is a roughly constant width in the line work, consistent with digitising from a small-scale atlas, and not a georeferencing offset that could be corrected by shifting the layer.",
+      "consequence": "Median IoU is 0.711 and 449 of 576 matched districts fall below 0.80. A fixed 3.7 km error is a few per cent of a large district and most of a small one, so these layers are usable for the shape and adjacency of big units and should not be used for area, for small districts, or for any point-in-polygon test near a boundary."
+    },
+    {
+      "finding": "displaced_records",
+      "detail": "12 records in the 2001 snapshot lie more than 50 km from their namesake. All nine of Delhi's districts are drawn about 1,700 km south-west of Delhi, in the Arabian Sea.",
+      "scope": "Confined to the 2001 snapshot, which this archive does not publish as a layer. Delhi is a single, correctly placed district in all six snapshots that are published, 1941 through 1991. The defect is recorded because it bears on how much the source should be trusted, not because it affects a layer here.",
+      "records": [
+        {
+          "centroid_offset_km": 1760.1,
+          "source_name": "South West",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1754.0,
+          "source_name": "South",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 122.1,
+          "source_name": "Lakshadweep",
+          "state_code": "LD"
+        },
+        {
+          "centroid_offset_km": 51.6,
+          "source_name": "South Goa",
+          "state_code": "GA"
+        },
+        {
+          "centroid_offset_km": 1653.5,
+          "source_name": "East",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1610.3,
+          "source_name": "North East",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1621.7,
+          "source_name": "North",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1663.5,
+          "source_name": "Central",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1686.3,
+          "source_name": "New Delhi",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1696.9,
+          "source_name": "West",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 1622.5,
+          "source_name": "North West",
+          "state_code": "DL"
+        },
+        {
+          "centroid_offset_km": 76.3,
+          "source_name": "Imphal West",
+          "state_code": "MN"
+        }
+      ]
+    },
+    {
+      "finding": "label_swaps",
+      "detail": "North Goa and South Goa are transposed: each overlaps the other's official outline far better than its own name's (0.61 and 0.49, against 0.07 and 0.003). Thoubal and Bishnupur in Manipur show the same pattern more weakly.",
+      "consequence": "Names in this source cannot be assumed correct where two neighbouring districts share a stem or a directional qualifier. Any join on name should be checked against geometry.",
+      "records": [
+        {
+          "better_match": "southgoa",
+          "iou_with_better_match": 0.6141,
+          "iou_with_same_name": 0.0675,
+          "source_name": "North Goa",
+          "state_code": "GA"
+        },
+        {
+          "better_match": "northgoa",
+          "iou_with_better_match": 0.4896,
+          "iou_with_same_name": 0.0029,
+          "source_name": "South Goa",
+          "state_code": "GA"
+        },
+        {
+          "better_match": "bishnupur",
+          "iou_with_better_match": 0.3035,
+          "iou_with_same_name": 0.0103,
+          "source_name": "Thoubal",
+          "state_code": "MN"
+        }
+      ]
+    },
+    {
+      "finding": "clipped_extent",
+      "detail": "Geometry is confined to the present-day territory of the Indian union while keeping the historical name. In 1941 this is severe: a quarter of the Sylhet polygon falls inside modern Assam and the rest outside any modern Indian state, because what is drawn is substantially the Karimganj end of a district that ran west into what is now Bangladesh. Gurdaspur is missing Shakargarh.",
+      "consequence": "The names are 1941's; the outlines are only the parts India kept. No area or population figure taken from these shapes is a figure for the district."
+    },
+    {
+      "finding": "unnamed_polygons",
+      "detail": "Four snapshots carry polygons with no district name - 15 in 1951, 19 in 1961, 1 in 1981, 12 in 1991 - covering the Rann of Kutch, uninhabited tracts and unlabelled slivers.",
+      "consequence": "Published as companion unassigned_area layers so that a district layer's row count is a count of districts, and so that no territory is silently dropped."
+    }
+  ],
+  "fit_for": [
+    "Showing which districts existed at a given census from 1941 onward, and their names",
+    "Tracing a district's ancestry decade by decade, via the lineage table",
+    "Approximate shape and adjacency of large districts"
+  ],
+  "not_fit_for": [
+    "Area, perimeter or density calculations",
+    "Point-in-polygon assignment, especially near boundaries",
+    "Small districts and island groups, where the fixed line error exceeds the unit",
+    "Anything requiring the pre-Partition extent of a district"
+  ]
+}

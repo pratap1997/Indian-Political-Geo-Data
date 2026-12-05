@@ -397,24 +397,51 @@ sources:
     publisher: ramSeraph (indian_admin_boundaries, historical release)
     title: Historical state and district boundaries 1941-2001 and district time series
     url: https://github.com/ramSeraph/indian_admin_boundaries/releases/tag/historical
-    retrieved_at: null
+    retrieved_at: "2026-12-05"
     checksum_sha256: null
-    licence: CC0-1.0
-    licence_category: public_domain
-    redistributable: true
+    licence: >-
+      No redistribution right granted upstream. Use requires acknowledgement and
+      credit to India State Stories; the mirror's CC0-1.0 claim is not the
+      producer's grant.
+    licence_category: restricted_or_unclear
+    redistributable: false
     layers: [state, district]
     edition: "1941-2024"
     expected_grade: C
-    status: pending_licence_review
+    status: verified
     notes: >-
-      Audited 2026-12-03. India-State-Districts-{1941,1951,1961,1971,1981,1991,2001}
-      .geojsonl.7z snapshots, upstream India State Story (indiastatestory.in), plus
-      District_Timeseries_1951-2024.csv, District_splits_and_carveouts_1951_to_2024.csv,
-      New_districts_created_1951_to_2024.csv and District_name_changes_1951_to_2021.csv
-      (file name says 2021, description says 2024 - resolve before ingest). Directly
-      addresses the pre-2008 district history gap and the lineage/change_event tables.
-      Grade C until the upstream method is documented; it is secondary geometry, not an
-      official vector. Verify the India State Story terms separately from the CC0 claim.
+      Audited 2026-12-03, ingested 2026-12-05 as in-district-{1941,1951,1961,1971,
+      1981,1991} plus unassigned_area companions, and the change_event and lineage
+      tables under lineage/. The release publishes .parquet beside the .geojsonl.7z,
+      so no archive handling is needed. The 2021/2024 discrepancy flagged in the
+      earlier audit resolves in favour of the file name: District_name_changes is
+      1951-2021 and the release description is wrong.
+
+      LICENCE, settled and not as the earlier audit assumed. The mirror states
+      CC0-1.0. The upstream producer does not: indiastatestory.in grants no
+      redistribution right, requires that "any use of the data, materials, or
+      resources from this website should be properly acknowledged and credited",
+      and asks users to "respect copyright and intellectual property rights". A
+      mirror cannot widen a licence it was not given, so this is recorded as
+      restricted_or_unclear and not redistributable. Everything built from it is
+      therefore rebuild-on-demand and no byte of it is committed - the same
+      mechanism the village layers use for size, used here for licence. Lifting
+      this needs written confirmation from India State Stories, not a third
+      party's assertion.
+
+      QUALITY, measured not assumed. The geometry is digitised from the
+      Administrative Atlas of India (Census of India), and the producer warns it
+      "may not achieve high spatial accuracy". Checked against in-district-2001 on
+      the single year both cover: 97.5% of districts match by name, but boundaries
+      sit a median 3.7 km from the official vector's, near-identically for large
+      and small districts, so the error is a fixed width in the line work. Median
+      IoU 0.711. North and South Goa are transposed. Nine of the 2001 snapshot's
+      Delhi districts are drawn in the Arabian Sea - that year is not published
+      here, and Delhi is correct in all six years that are. Full findings and the
+      numbers behind them: schema/v0/historical_district_quality.json.
+
+      Use for which districts existed when, their names and their ancestry; not
+      for area, not for point-in-polygon, not for small districts or islands.
 
   - source_id: shijithpk-2024-maps-supplement
     publisher: Shijith Kunhitty
