@@ -4,7 +4,7 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 28 assembly and 13 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells such as a digit inside a name, so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 75 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
   "coverage": "PARTIAL, AND DELIBERATELY SO. 2806 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
   "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
@@ -1741,7 +1741,7 @@
         "reservation": "GEN",
         "district": "VISAKHAPATNAM DISTRICT",
         "extent": "Alamanda, Jami and Dharamavaram firkas in Srungavarapukota taluk ; and Budathanapalli and Korlam firkas and Vizianagaram West firka (excluding Kanapaka and Kondakarakam villages) in Vizianagaram taluk. [PA*.T I t -",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 27,
@@ -4348,7 +4348,7 @@
         "reservation": "GEN",
         "district": "KHAMMAM DISTRICT",
         "extent": "Yellandu taluk (excluding Gundal and Shujatnagar circles).",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 276,
@@ -5219,7 +5219,7 @@
         "reservation": "SC",
         "district": "DARRANG DISTRICT",
         "extent": "Mayong, Pakaria and Manaha mouzas in Marigaon thana; and Bokani and Bhuragaon mouzas and the villages in Laharighat mouza specified in item (14) of the Appendix, in Laharighat thana.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 84,
@@ -6167,7 +6167,7 @@
         "reservation": "GEN",
         "district": "MUZAFFART-UR DISTRICT",
         "extent": "G. Ps. Borhan Narharpur, Dhandua Kadirpur, Bakhri, Bakerpur, Garahi, Jafurpatti Harpur, Bhathahi, Khijirpur Jasparha,. Khopi Bishunpur, Kajri Bhath, Bijhrauli, Loma, Rasulpur Purkhattim, Kalapahar Silauthar, Pirapur, Jandha Arnia, Chand Sarai Bishunpatti, Marai, Murtajapur Mahpura, Bucbauli Sakrauli Mahisaur. Harpur* Belwa, Laxminarayanpur, Singharabuzurg, Chhitrauli, Chakdadan Nilkanthpur, Gaddopur Chakmajahid, Hasanpur Bhadwas, Lachmipur Bahsi and Chhatwara and the village Soharathi 576 in Mahua police station in Hajipur sub-division. ej.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 51,
@@ -6574,7 +6574,7 @@
         "reservation": "GEN",
         "district": "DARBHANGA DISTRICT",
         "extent": "Dalsinghsarai police station and G.Ps. Mahisari, Nazirpur, Chandchaur East and Pachpaika in Samastipur police station in Samastipur sub-division.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 100,
@@ -6585,7 +6585,7 @@
         "reservation": "GEN",
         "district": "DARBHANGA DISTRICT",
         "extent": "Samastipur police station(excluding Samastipur municipality and G.Ps. Punas, Madhopur Bazidpur, Rupnarainpur Bela, Singhia Ratanpur, Rahmatpur, Pokhriara Silaut, Shambhupatti, Ramkrishnapur, Adharpur, Dudhpura, Dhurlakh, Bikrampur Bande, J itwarpur, Karbadha* Laghuma Raghukanth, Bishunpur Hakimabad, Mordiwa, Chataun^ Mahisari, Nazirpur, Chandchaur East, Pachpaika, Darhia Asadhar, AngaV Muriaro, Chaita, Harpur Rewari and Lohagir and the village Bhusari 216) in Samastipur sub-division.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 101,
@@ -8842,7 +8842,7 @@
         "reservation": "GEN",
         "district": "MORENA DISTRICT",
         "extent": "Bijeypur tahsil PCs 1 to 4 in Manpur RIC in Sheopur tahsil; and Sabalgarh-1 RIC (excluding Sabalgarh town), in J Sabalgarh tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 3,
@@ -10030,7 +10030,7 @@
         "reservation": "ST",
         "district": "BASTAR DISTRICT",
         "extent": "Jagdalpur RIC and Reshloor RIC (excluding PCs 63 to 65, 67, 68, 79 and 80), in. Jagdalpur tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 132,
@@ -11869,7 +11869,7 @@
         "reservation": "GEN",
         "district": null,
         "extent": "(55) Sevagram, (81) Teynampet, (88) Alwarpet, (93) Thiagarayanagar, (94) Satyamurthi Nagar, (95) Rajaji Nagar and (98) Periapet divisions of Madras city corporation. )882 [PART I I -",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 12,
@@ -11891,7 +11891,7 @@
         "reservation": "GEN",
         "district": "CHINGLEPUT DISTRICT",
         "extent": "Uthukottai union in Tiruvallur taluk : and Gummidipundi union in Ponneri taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 14,
@@ -11935,7 +11935,7 @@
         "reservation": "GEN",
         "district": "CHINGLEPUT DISTRICT",
         "extent": "Tambaram municipality, and the panchayats in St. Thomas Mount union specified in item (2) of the Appendix, and I.AJ^ Tambaram (Special and Military charge) at St. Thomas Mount m Saidapet taluk ; Kattankulathur union [excluding the panchayats specified ir» item (3) of the Appendix}, and Tirupporur union in Chingleput talvk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 18,
@@ -11979,7 +11979,7 @@
         "reservation": "GEN",
         "district": "CHINGLEPUT DISTRICT",
         "extent": "Uttiramerur union, the panchayats in Wallajabad union specified in item (4) of the Appendix', and the panchayats in Kancheepuram union specified in item (5I of the Appendix, in Kancheepuram taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 22,
@@ -12078,7 +12078,7 @@
         "reservation": "GEN",
         "district": "NORTH ARCOT DISTRICT",
         "extent": "Ranipet and Walajapet municipalities, Walajapet union, the panchayats in Sholinghur union specified in item (9) of the Appendix, and the panchayats in Arcot union specified in item (11) of the Appendix, in Walajapet taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 31,
@@ -12144,7 +12144,7 @@
         "reservation": "GEN",
         "district": "NORTH ARCOT DISTRICT",
         "extent": "Vaniyambadi municipality, Alangayam union, and the panchayats in Tiruppattur union specified in item (15s) of the Appendix, in Tiruppattur taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 38,
@@ -12353,7 +12353,7 @@
         "reservation": "GEN",
         "district": "SOUTH ARCOT DISTRICT",
         "extent": "Nellikuppam union and the panchayats in Cuddalore union specified in item (33) of the Appendix, in Cuddalore taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 57,
@@ -12397,7 +12397,7 @@
         "reservation": "GEN",
         "district": "SOUTH ARCOT DISTRICT",
         "extent": "Melbuvanagiri and Parangipettai unions in Chidambaram taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 61,
@@ -12419,7 +12419,7 @@
         "reservation": "GEN",
         "district": "SOUTH ARCOT DISTRICT",
         "extent": "Chidambaram municipality, Annamalai University Campus Township, Keerapalayam union, and the panchayats in Kattumannarkoil union specified in item (36) of the Appendix, and the panchayats in Komaratchi union specified in item (37) of the Appendix, in Chidambaram taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 63,
@@ -12474,7 +12474,7 @@
         "reservation": "GEN",
         "district": "SOUTH ARCOT DISTRICT",
         "extent": "Kallakurichi union [excluding the panchayats specified in item (40) of the Appendix], and Chinna Salem union in U k r i h i t l U k specified in ( K a U a k U r i C h i t a l U k-SALEM DISTRICT SALEM",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 68,
@@ -12738,7 +12738,7 @@
         "reservation": "GEN",
         "district": "COIMBATORE DISTRICT",
         "extent": "Singanallur municipality; and Sarkar Samakulam union in Coimbatore taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 104,
@@ -12782,7 +12782,7 @@
         "reservation": "GEN",
         "district": "COIMBATORE DISTRICT",
         "extent": "Kinathukadavu union and Pollachi union [excluding the panchayats specified in item (57) of the Appendix], in Pollachi taluk. w",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 108,
@@ -12870,7 +12870,7 @@
         "reservation": "GEN",
         "district": "COIMBATORE DISTRICT",
         "extent": "Tiruppur municipality, and Tiruppur union in Palladam taluk. SerjgbSuo. and name",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 117,
@@ -12881,7 +12881,7 @@
         "reservation": "GEN",
         "district": "COIMBATORE DISTRICT",
         "extent": "Modakkurichi union and Kodumudi union [excluding the panchayats specified in item (62) of the Appendix], in Erode taluks 118 PERUNDURAI*—Perundurai and Chennimalai unions in Erode taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 119,
@@ -13189,7 +13189,7 @@
         "reservation": "GEN",
         "district": "TIRUCHIRAPALLI DISTRICT",
         "extent": "Aravakurichi and K. Paramathi unions in Karur taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 148,
@@ -13266,7 +13266,7 @@
         "reservation": "GEN",
         "district": "TIRUCHIRAPALLI DISTRICT",
         "extent": "Andimadam and Sendurai unions, and the panchayats in Jayankondam union specified in item (76) of the Appendix, in Udayarpalayam taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 155,
@@ -13420,7 +13420,7 @@
         "reservation": "GEN",
         "district": "THANJAVUR DISTRICT",
         "extent": "Tniruvaiyaru and Budalur unions in Thanjavur taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 170,
@@ -13486,7 +13486,7 @@
         "reservation": "GEN",
         "district": "THANJAVUR DISTRICT",
         "extent": "The panchayats in Sirkali union specified in item (8 7) of the Appendix, and Coleroon union in Sirkali taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 176,
@@ -13585,7 +13585,7 @@
         "reservation": "GEN",
         "district": "THANJAVUR DISTRICT",
         "extent": "Thiruthuraipundi and Muthupettai unions in Thiruthuraipundi taluk. 185 KOTTU^(SC).—Kottur union and Mannargudi union [excluding the panchayats snacified in item (90) of the Appendix, in Maanargudi taluk,",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 185,
@@ -13651,7 +13651,7 @@
         "reservation": "GEN",
         "district": "RAMANATHAPURAM DISTRICT",
         "extent": "Tiruppattur and Singampunari unions in Tiruppattur taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 193,
@@ -13673,7 +13673,7 @@
         "reservation": "GEN",
         "district": "RAMANATHAPURAM DISTRICT",
         "extent": "Ilayankudi union in Paramagudi taluk; and the panchayats in Tiruvadanai union specified in item (95) of the Appendix and Rajisin^amangalam union in Tiruvadanai taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 196,
@@ -13684,7 +13684,7 @@
         "reservation": "GEN",
         "district": "RAMANATHAPURAM DISTRICT",
         "extent": "Ra:nanathapuram muaicipality, Ramanathapuram ani Mmiapam unions, and the panchayats in Tiruppullani union spscifbl in item (96) of the Appendix, in Ramanathap tram taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 197,
@@ -13706,7 +13706,7 @@
         "reservation": "GEN",
         "district": "RAMANATHAPURAM DISTRICT",
         "extent": "Mudukulathur and Kamudhi unions in Mudukulathur taluk. [PART 11^",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 199,
@@ -13761,7 +13761,7 @@
         "reservation": "GEN",
         "district": "RAMANATHAPURAM DISTRICT",
         "extent": "Virudhunagar municipality, Viriidhunagar union, and Mettamalai, Chinnakamanpatty and Veerapandiapuram panchayats in Sattur union, in Sattui taluk. '••-",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 205,
@@ -13783,7 +13783,7 @@
         "reservation": "GEN",
         "district": "RAMANATHAPURAM DISTRICT",
         "extent": "Sivakasi municipality, and Sivakasi union and the panchayats in Vembakkottai union specified in item (99) of the Appendix, in Sattur taluk; and the panchayats in Srivilliputhur union specified in item (100) of the Appendix, in Srivilliputhur taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 207,
@@ -13827,7 +13827,7 @@
         "reservation": "SC",
         "district": "TIRUNELVELI DISTRICT",
         "extent": "Ottapidaram union, and Kayathar union [ex^ eluding the panchayats specified in item (102) of the Appendix],:in Koilpatti taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 212,
@@ -13915,7 +13915,7 @@
         "reservation": "GEN",
         "district": "TIRUNELVELI DISTRICT",
         "extent": "Tirunelvsli and Palayamkottai municipalities, and Thachanallore panchayat in Palayamkottai union, in Tinmelveli taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 221,
@@ -14036,7 +14036,7 @@
         "reservation": "GEN",
         "district": "KANYAKUMARI DISTRICT",
         "extent": "Tiruvattar union in Kalkulam taluk; and Arumanaand Pacode panchayats in Melpuram union in Vilavancode taluk. *£_",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 233,
@@ -14058,7 +14058,7 @@
         "reservation": "GEN",
         "district": "KANYAKUMARI DISTRICT",
         "extent": "Ezhudesam and Painkulam panchayats in Munchira union and Killiyoor uiioa in Vilv/iacaia taluk. _/'-\"",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 235,
@@ -14841,7 +14841,7 @@
         "reservation": "ST",
         "district": "DHULIA DISTRICT",
         "extent": "Dahival and Pimpalner e.d. in Sakri taluka; and Nawapur taluka.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 75,
@@ -16711,7 +16711,7 @@
         "reservation": "GEN",
         "district": "SANGLI DISTRICT",
         "extent": "Shirol taluka.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 259,
@@ -18473,7 +18473,7 @@
         "reservation": "SC",
         "district": "NORTH KANARA DISTRICT",
         "extent": "Siddapur taluk; and Banavasi and Sirsi circles in Sirsi taluk 161.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 161,
@@ -18803,7 +18803,7 @@
         "reservation": "GEN",
         "district": "BELGAUM DISTRICT",
         "extent": "Belgaum taluk (excluding Belgaum municipality and Bagewadi and Kakati circles). S. IN. and THE name [PART I I -",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 191,
@@ -20235,7 +20235,7 @@
         "reservation": "GEN",
         "district": "DHENKANAL DISTRICT",
         "extent": "Motanga police station and Dhenkanal town and Sadasibapur, Gadasila, Indipur, Ghatipiri, Bhapur, Chandrasekhar Prasad and Kankadahad grama panchayats in Dhenkanal police station in Dhenkanal'sub-division; and Rasol police station inHindol sub-division",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 137,
@@ -20325,7 +20325,7 @@
         "reservation": "SC",
         "district": "FEROZEPUR DISTRICT",
         "extent": "P. cs. Roranwali, Bh^stiwala, Mithri Budger, Mani Khera, Fulu Khera, Channu, Sikhwala, Fatta Khera, \"Mehna, Lambi, Kilian wali and Bring Khera in Malout k.c. in Muktsar tahsil ; and p.cs Wazidpur, Khuban, Seeto Gano, Dhaba Kokarian, Sardar Pura, Raj janwali, Kalaran, Wahab Wall and Kala Tibba in Abohar k.c. in Fazilka tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 5,
@@ -20479,7 +20479,7 @@
         "reservation": "GEN",
         "district": "AMRITSAR DISTRICT",
         "extent": "Tarn Taran k.c, p. cs. Jeo Bala, Wali Pur, Baki Pur, Panjwar, Musa, Malu Wala and Gaggo Baa in Kairon k.c. in Tarn Taran tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 21,
@@ -27501,7 +27501,7 @@
         "reservation": "GEN",
         "district": "SAHARANPUR DISTRICT",
         "extent": "Daoband municipality and Daoband block, Nanauta TA and Nanauta block in Dsoband tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 418,
@@ -27635,7 +27635,7 @@
         "reservation": "GEN",
         "district": "COOCH BEHAR DISTRICT",
         "extent": "Sitai p.s. and Gossanimari, Matalhat, Bhetaguri, Putimari, Petla, Bara-Shoulmari, Okrabari and Gitaldaha a.p. in Dinhata p.s. in. Dinhata sub-division. v",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 5,
@@ -32043,7 +32043,7 @@
         "reservation": "GEN",
         "district": "ROHTAK DISTRICT",
         "extent": "Jhajjar k.c. and Machchrauli k.c. \"(excluding p.cs. Bhakli, Shant Nagar alias Lula Jat, Kosli, Gugod, Guryani, Rattan Thai, Tumbaher and Jaitpur), p.cs. Talao, Dawla, Surhati, Kasni, Subana and Dhakla in Subana k.c. in Jhajjar tahsil. ,",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 45,

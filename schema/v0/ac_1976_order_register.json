@@ -4,7 +4,7 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1976",
-  "note": "The extent text is captured verbatim and is NOT a village list: the units vary by state and include taluks, tahsils, circles, hoblis, Revenue Inspector Circles, Patwari Circles and municipal wards. It is recorded so the units can be resolved later, not because they have been. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 14 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 50 assembly and 8 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
+  "note": "The extent text is captured verbatim and is NOT a village list: the units vary by state and include taluks, tahsils, circles, hoblis, Revenue Inspector Circles, Patwari Circles and municipal wards. It is recorded so the units can be resolved later, not because they have been. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 14 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 65 assembly and 13 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
   "verification": "Schedules I and II of the order carry the seat totals that would be the natural cross-check, but the OCR has collapsed their columns into unusable rubble ('IC' for 10, 'I I .' for 11, counts interleaved with the SC and ST columns). They are deliberately NOT parsed, and nothing here is validated against them. The check applied instead is the document's own arithmetic: serial numbers must run 1..N within a state and part. Every seat not accounted for is listed by number in docs/dpaco_1976_parse_report.json rather than summarised away.",
   "reservation_caveat": "Reservation here is only what is marked against an individual seat, as '(SC)' or '(ST)' after its name. The order states some states' reservation once for the state rather than per seat, so this column is not a reservation register for those states. Schedule II carries the state-wide allocation and is not parsed, for the reason given under verification.",
   "geometry": "None. This is the legal text of the 1976 order: seat names, reservations and extents. No boundary geometry exists in this archive for the 1976 edition, and the extents have not been resolved to units.",
@@ -561,7 +561,7 @@
         "reservation": "GEN",
         "district": null,
         "extent": "Elamanchili taluk (excluding Sriramapuram, Godicherla and Nakkapalli firkas and 80-Chinnauppalam 81-Pedauppalam, 82-Lingarajupalem, 91-Penugollu and 92-Vommavaram villages in Penugollu firka).",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 35,
@@ -1221,7 +1221,7 @@
         "reservation": "GEN",
         "district": "GUNTUR DISTRICT",
         "extent": "3i->ida ma:ii;lp.ility and Bapatla and Yazali firkas in Bap ad a taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 99,
@@ -1771,7 +1771,7 @@
         "reservation": "SC",
         "district": "CUDDAPAH DISTRICT",
         "extent": "Kodur, Pulla'mpet and Chitvel firkas in Rajampet taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 151,
@@ -2706,7 +2706,7 @@
         "reservation": "GEN",
         "district": "NIZAMABAD DISTRICT",
         "extent": "Nizamabad taluk (excluding Nizamabad and Navipet circles).",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 239,
@@ -4050,7 +4050,7 @@
         "reservation": "ST",
         "district": "DARRANG DISTRICT",
         "extent": "Udalguri thana [excluding Barsilajhar and Orang (Part) mouzasj and Hari Singa and Ambagaon (Part) mouzas in Panery thana in Mangaldoi sub-division.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 70,
@@ -12475,7 +12475,7 @@
         "reservation": "GEN",
         "district": "KOLAR DISTRICT",
         "extent": "Gowribidarur taluk (excluding Nagaragere and Dadinaikanapalya hoblis) in Chikballapur sub-division.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 65,
@@ -20731,7 +20731,7 @@
         "reservation": "GEN",
         "district": "YEOTMAL DISTRICT",
         "extent": "Umarkhed municipality and Umarkhed, Mahagaon and Dhanki RICs in Pusad tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 168,
@@ -21061,7 +21061,7 @@
         "reservation": "GEN",
         "district": "BHIR DISTRICT",
         "extent": "Ashti tahsil; and Patoda RIC in Patoda tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 200,
@@ -21886,7 +21886,7 @@
         "reservation": "SC",
         "district": "SANGLI DISTRICT",
         "extent": "Jath tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 277,
@@ -26527,7 +26527,7 @@
         "reservation": "GEN",
         "district": "FARIDKOT DISTRICT",
         "extent": "Muktsar K.C. (excluding P.Cs. 15—Ropana, 16— Bhagsar, 17—Lakhewali, 18—Gander and 19—Bhang Jari) in Muktsar tahsil. TO6. Giddar Baba.—Giddar Baha K.C. in Muktsar tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 106,
@@ -26958,7 +26958,7 @@
         "reservation": "GEN",
         "district": "JHUNJHUNU DISTRICT",
         "extent": "P.Cs. 31—Basawa, 32—Khirod, 33—Chirana and 34—Todpura in Udaipur RIC, Mukandgarh Municipal Board, Nawalgarh Municipal Boaid and Nawalgarh RIC in Udaipur- wati tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 28,
@@ -28995,7 +28995,7 @@
         "reservation": "GEN",
         "district": "CHENGALPATTU DISTRICT",
         "extent": "Ambathur Township and Villivakkam Panchayat Union and Naravarikuppam panchayat in Madhavaram Panchayat Union in Saidapet taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 20,
@@ -30172,7 +30172,7 @@
         "reservation": "GEN",
         "district": "MADURAI DISTRICT",
         "extent": "Nilakottai and Batlagundu Panchayat Unions in Nilakottai taluk.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 140,
@@ -32255,7 +32255,7 @@
         "reservation": "GEN",
         "district": "MORADABAD DISTRICT",
         "extent": "^Bilari municipality, Kunderki T.A. and Bilari par- g«ma (excluding L.Cs. 37—Ramnagar Gangpur, 38—Berni, 39—Seondara, 40—Kurh Fateh Garh, 41-Karsara, 43—Akrauli, 45—Barauli Rustampur, 46—Jargaon, 47—Ibrahimpur, 48— Sarthal, 49—Pachak, 50—Bania Khera, 51— Gumthal, 52—Narauli, 53—Khera Khas, 54—Janetha, 55— Maula Garh, 56—Saijni, 57—Ata, 58—Pura, 59—Budh Nagar Khandwa, 60—Kaithal, 61—Chandausi, 62—Asalatpur Jaraia, 63—Pathra, 64—Rajthal, 65—Sarai Jwalapuri, 66—Mundia Khera, 67—Kanthri, 68—Balkaranpur, 69—Dyorakhas, 70— Reeth, 71—Alehdadpur Karar, 72—Jahangeerpur and 73— Chhawara) in Bilari tahsil. 32.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 47,
@@ -34422,7 +34422,7 @@
         "reservation": "SC",
         "district": "VARANASI DISTRICT",
         "extent": "Chakia tahsil; and L. Cs. 4—Tribhuwanpur, 17— Bishunpura, 18—Ailahi, 19—Parasi Khurd, 20—Dharauli and 2i—Narhan Kalan in Majhawar pargana in Chandauli tahsil.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 244,

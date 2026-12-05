@@ -589,7 +589,10 @@ def write_outputs(built: dict[str, Any]) -> None:
                 "this volume's copy of that order gives 67 rows carrying "
                 "name-column text and no way to cut them into 24 "
                 "constituencies. The two registers disagree about nothing: "
-                "one has the order and the other does not."),
+                "one has the order and the other does not. The Gazette route "
+                "now publishes a second table that is not in this volume's "
+                "reach at all, West Bengal's parliamentary order, 26 "
+                "constituencies holding 34 seats."),
         }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

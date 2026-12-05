@@ -169,9 +169,23 @@ def tidy_name(name: str) -> str:
 def ocr_suspect(name: str) -> bool:
     """Whether a seat name carries the fingerprints of OCR damage.
 
-    Digits inside a name, a lone letter, or the substitutions this scan makes
-    most often. This flags a name as not-to-be-trusted; it does not correct it,
-    because guessing at a legal name is worse than marking it.
+    Digits inside a name, a lone letter, a glyph no name is set in, a name
+    that begins in lower case, or a capital standing inside a word. This
+    flags a name as not-to-be-trusted; it does not correct it, because
+    guessing at a legal name is worse than marking it.
+
+    The last two were added when West Bengal's parliamentary table became
+    the first published table whose names are badly damaged. A name printed
+    in this register begins with a capital, so one that begins in lower case
+    has lost its first letter - the Gazette's "Ghatal" arrives as "hatal".
+    And a capital directly after a lower-case letter inside a word is a
+    letter the scan misread for one - "Howrah" arrives as "HowTah".
+
+    The flag remains a floor and not the damage rate. It cannot see a letter
+    swapped for another of the same case, so "Bankura" read as "Bankuia",
+    "Berhampore" as "Berhumpors" and "Barrackpore" as "Bfuraekpore" go
+    through it unflagged. Only a name list this archive does not have could
+    catch those, and inventing one would be correcting the law from memory.
     """
     if not name:
         return True
@@ -180,6 +194,10 @@ def ocr_suspect(name: str) -> bool:
     if len(name) < 3:
         return True
     if re.search(r"[^A-Za-z .'\-()&/,]", name):
+        return True
+    if name[:1].islower():
+        return True
+    if re.search(r"[a-z][A-Z]", name):
         return True
     return False
 

@@ -7,10 +7,10 @@
     "pc_seats": 523,
     "ac_states": 24,
     "pc_states": 23,
-    "ac_names_ocr_suspect": 50,
-    "pc_names_ocr_suspect": 8,
-    "ac_name_suspect_rate": 0.0136,
-    "pc_name_suspect_rate": 0.0153,
+    "ac_names_ocr_suspect": 65,
+    "pc_names_ocr_suspect": 13,
+    "ac_name_suspect_rate": 0.0176,
+    "pc_name_suspect_rate": 0.0249,
     "ac_missing_serials": {
       "AP": [
         56,

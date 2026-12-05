@@ -1795,8 +1795,9 @@ sources:
       schema/v0/ac_1951_gazette_register.json and
       schema/v0/pc_1951_gazette_register.json, with per-table measurements in
       docs/dpaco_1951_gazette_parse_report.json. The checksum above is
-      Ajmer's issue, the one table that publishes; every issue's checksum is
-      in the pipeline's ISSUES table and is checked on each run.
+      Ajmer's issue, one of the two tables that publish; every issue's
+      checksum is in the pipeline's ISSUES table and is checked on each
+      run.
 
       WHY THIS SOURCE EXISTS. The Election Commission's compilation of these
       orders (source eci-dpaco-1951) was surveyed and refused: its scan loses
@@ -1866,36 +1867,58 @@ sources:
       orders, No. 140 of 19 September, S.R.O. 1410 to 1416, which are a
       different house and not part of this edition.
 
-      WHAT IS PUBLISHED: one table of twenty-nine. Ajmer's assembly order -
-      24 constituencies holding 30 seats, 18 single-member and 6 two-member,
-      6 of the 30 reserved for the Scheduled Castes - against the 30 Ajmer is
-      independently known to have had. The compilation's copy of that same
-      order also totalled 30 seats but gave 67 rows carrying name-column
-      text with no way to cut them into 24 constituencies. This copy
-      separates.
+      WHAT IS PUBLISHED: two tables of twenty-nine.
 
-      WHAT IS WITHHELD AND WHY, because twenty-eight refusals are the main
+      Ajmer's assembly order - 24 constituencies holding 30 seats, 18
+      single-member and 6 two-member, 6 of the 30 reserved for the Scheduled
+      Castes - against the 30 Ajmer is independently known to have had. The
+      compilation's copy of that same order also totalled 30 seats but gave
+      67 rows carrying name-column text with no way to cut them into 24
+      constituencies. This copy separates.
+
+      And West Bengal's parliamentary order - 26 constituencies holding 34
+      seats, 19 single-member, 6 two-member and 1 three-member - against the
+      34 West Bengal is known to have had. All three of its pages measure and
+      confirm. Two things about it need saying plainly. Its NAMES are the
+      worst of any table published here: read the extent, not the name. And
+      the THREE-MEMBER constituency is unusual - North Bengal, covering the
+      districts of Darjeeling, Jalpaiguri and Cooch-Behar, 3 seats with 1
+      reserved for the Scheduled Castes. It is printed that way, in
+      well-formed type, and it is the only three-member constituency in any
+      table PUBLISHED here - three withheld assembly tables also read one,
+      Bihar's and Hyderabad's one each and Uttar Pradesh's two, which is
+      weak corroboration that the size existed and no check on this row. The
+      seats register that verifies the 34 carries no constituency breakdown
+      for any state, so nothing here checks the cut of 34 seats into 26
+      constituencies. The seat total is verified. The constituency count is
+      read and unverified.
+
+      WHAT IS WITHHELD AND WHY, because twenty-seven refusals are the main
       result and each is stated per table in the parse report.
 
       Most tables are short of their own seats, and for two reasons that
       compound. Pages are refused: the gate asks that EVERY page of a table
       be read on a grid its own content confirms, and 123 of 260 are not.
       And within the pages that ARE read, individual seat figures are missing
-      from the scan - 285 entries of the 1,580 read have no figure. Uttar
-      Pradesh's assembly table reads 276 of its 430 seats, Bombay's 197 of
-      315, Bihar's 162 of 330, Assam's 56 of 108. A partial table is not a
+      from the scan - 308 entries of the 1,579 read have no figure. Uttar
+      Pradesh's assembly table reads 274 of its 430 seats, Bombay's 193 of
+      315, Bihar's 163 of 330, Assam's 56 of 108. A partial table is not a
       register. This is better than the compilation, which gave three fifths
       of the seats and no way to bound an entry at all, and it is not good
       enough to publish.
 
-      WEST BENGAL'S PARLIAMENTARY TABLE IS THE CLOSEST MISS IN THE ARCHIVE
-      and is worth recording as such: every one of its three pages measures
-      and confirms, and it reads 33 seats against the 34 West Bengal is
-      known to have had. The missing one is Nabadwip, whose seat figure did
-      not survive the filming; its entry is read, named and extended, and has
-      no count. Nothing in this archive can supply that figure, so the table
-      stays out. It also found a bug worth more than itself - see the
-      wrapped-name rule below.
+      WEST BENGAL'S PARLIAMENTARY TABLE WAS THE CLOSEST MISS IN THE ARCHIVE
+      and is now the second table published, and the way it was closed is
+      the point. It read 33 seats against 34 with every page confirmed, and
+      Nabadwip had no count. The conclusion drawn from that - recorded here
+      and wrong - was that the figure "did not survive the filming" and that
+      nothing in this archive could supply it. The cell is not empty. It
+      holds "1 |": the figure, and the printed rule dividing the seats
+      column from the next, which the scan dropped into the cell as a
+      character. The figure reader refused the cell because it could not read
+      "1 |" as a number, and the entry went out figureless. See the measure
+      paragraph below. The table also found a bug worth more than itself -
+      see the wrapped-name rule.
 
       Five issues lost the word TABLE from every page - Madras, Patiala and
       East Punjab States Union, Rajasthan, Saurashtra and Travancore-Cochin.
@@ -1957,6 +1980,61 @@ sources:
       nothing could show it had placed them correctly. Boundaries inferred
       from other pages are not a measurement of this one.
 
+      A GLYPH IN A COUNT COLUMN MUST MEASURE LIKE A FIGURE, and this is the
+      correction that closed West Bengal. The count columns of these tables
+      collect things that are not counts. The rule printed between two
+      columns comes through as a stroke one and three quarter points wide
+      and the full height of the line, which reads as the character "1" and
+      sits two tenths of a point inside the measured boundary. A horizontal
+      border comes through as a "1" seven and four fifths points wide and
+      two and three quarters tall. A leader dot arrives as a bullet. West
+      Bengal has a blob fifteen points by thirty-seven that reads as "1".
+      None of this is caught by reading the characters, because the
+      characters are right - it is the MEASURE that is wrong, and the
+      document supplies the measure: the median width and height of the
+      figures already standing alone in that table's own count columns, four
+      and a half points by twelve for West Bengal, five by thirteen and a
+      third for the Part C family.
+
+      Admitting to a count column only glyphs that measure like one of that
+      table's own numerals does two things. It recovers figures that were
+      printed and refused, because a cell reading "1 |" is a figure plus a
+      rule and the figure reader would not take it - that is Nabadwip, and
+      the table now reads 34 of 34. And it refuses 62 glyphs that had been
+      read as figures and were not: 44 of them were the characters l, i, I
+      and X, which the figure reader charitably normalises to 1, measuring a
+      quarter the width or two and a half times the height of a numeral.
+      Visible lost figures therefore rose from 285 to 308 while a table
+      became publishable - the right direction on both counts, since a
+      refused figure is visible and a wrong one is not. A glyph sitting close
+      to the threshold is refused rather than taken.
+
+      The filter is kept away from the gate on purpose. Each page is read
+      TWICE: once exactly as it comes, for the content witness that decides
+      whether this grid is the right grid, and once with the measure applied,
+      for the figures. Showing the witness the filtered reading would have
+      been a quiet loosening - a count column that is really extent text
+      would arrive empty rather than full of words, and an empty column
+      abstains where a wrong one vetoes, so misaligned grids caught today
+      would have passed. The evidence that the gate did not move is the page
+      count: 123 of 260 refused before the measure was introduced and 123 of
+      260 after.
+
+      WHAT WAS TRIED FIRST AND NOT USED: recognising the digits off the page
+      image. 1,312 seat numerals were cropped from the scans and labelled
+      from the text layer where it had read them, and a nearest-neighbour
+      classifier over them was cross-validated by holding out one document
+      at a time. It was right 97.8% of the time. That is not good enough to
+      put a seat count in a register - 2% of 1,579 entries is thirty wrong
+      figures - and a confidence margin did not separate the errors out, so
+      the method is not here. Arithmetic was also measured as a source of
+      figures: a table short by S seats across m figureless entries
+      constrains those entries to sum to S, which PINS the figure where m is
+      1. Across all 29 tables that condition held for exactly one, West
+      Bengal, and the measure had already supplied it from the page. The
+      obstacle in the other 27 is not lost digits but the 123 refused pages,
+      which carry away whole entries rather than single figures.
+
       A LOST SEAT FIGURE IS VISIBLE AND NOT FOLDED AWAY, which is the other
       thing this pass changed. A name too long for its column continues on
       the next row, and such a continuation must be folded back into the
@@ -1988,6 +2066,21 @@ sources:
       stand as the scan gives them, because every correction would be a guess
       about a proper name and a plausible wrong name is worse than an
       obviously damaged one.
+
+      The constituency_name_ocr_suspect flag is a FLOOR AND NOT THE DAMAGE
+      RATE. It sees a digit, a glyph no name is set in, a name beginning in
+      lower case because its first letter is gone, and a capital standing
+      inside a word where a letter was misread. The last two were added when
+      West Bengal's parliamentary table became the first published table
+      whose names are badly damaged, and that table shows both what the flag
+      catches and what it cannot: Ghatal is flagged because it arrives as
+      "hatal" and Howrah because it arrives as "HowTah", but Bankura read as
+      "Bankuia", Berhampore as "Berhumpors" and Barrackpore as "Bfuraekpore"
+      pass through unflagged, because a letter swapped for another of the
+      same case leaves no trace a rule can see. Five of its twenty-six names
+      carry the flag and more than five are damaged. Only a name list this
+      archive does not have could close that gap, and inventing one would be
+      correcting the law from memory.
 
       SEATS ARE NOT CONSTITUENCIES. Two-member constituencies were lawful
       until the Two-Member Constituencies (Abolition) Act, 1961. Each row is

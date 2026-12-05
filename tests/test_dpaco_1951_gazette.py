@@ -457,9 +457,14 @@ class TestTheRefusalsAreTheMainResult(unittest.TestCase):
                 self.assertEqual(found["table_pages_refused"], [],
                                  found["state_name"])
 
-    def test_the_count_of_published_tables_is_one(self):
-        self.assertEqual(self.built["tables_published"], 1)
-        self.assertEqual(self.built["published"], ["Ajmer (ac)"])
+    def test_the_count_of_published_tables_is_two(self):
+        self.assertEqual(self.built["tables_published"], 2)
+        self.assertEqual(self.built["published"],
+                         ["Ajmer (ac)", "West Bengal (pc)"])
+
+    def test_twenty_seven_of_twenty_nine_tables_are_still_withheld(self):
+        self.assertEqual(self.built["tables_read"], 29)
+        self.assertEqual(len(self.built["withheld"]), 27)
 
 
 class TestTheGateCannotBeQuietlyLoosened(unittest.TestCase):
@@ -528,10 +533,20 @@ class TestTheRegistersSayWhatTheyDoAndDoNotKnow(unittest.TestCase):
         cls.ac = json.loads(AC.read_text(encoding="utf-8"))
         cls.pc = json.loads(PC.read_text(encoding="utf-8"))
 
-    def test_the_parliamentary_register_is_empty_and_says_so(self):
-        self.assertEqual(self.pc["rows"], [])
-        self.assertEqual(self.pc["states_published"], [])
-        self.assertTrue(self.pc["states_read"])
+    def test_the_parliamentary_register_holds_west_bengal_and_nothing_else(self):
+        self.assertEqual(self.pc["states_published"], ["West Bengal"])
+        self.assertEqual({row["state_name"] for row in self.pc["rows"]},
+                         {"West Bengal"})
+        self.assertEqual(len(self.pc["rows"]), 26)
+        self.assertEqual(sum(row["seats"] for row in self.pc["rows"]), 34)
+        self.assertGreater(len(self.pc["states_read"]),
+                           len(self.pc["states_published"]))
+
+    def test_the_parliamentary_register_warns_that_its_names_are_damaged(self):
+        text = self.pc["names_are_not_corrected"]
+        self.assertIn("floor and not the damage rate", text)
+        for example in ("hatal", "HowTah", "Bankuia", "Bfuraekpore"):
+            self.assertIn(example, text)
 
     def test_both_registers_say_the_amendments_are_not_applied(self):
         for register in (self.ac, self.pc):
@@ -554,7 +569,8 @@ class TestTheRegistersSayWhatTheyDoAndDoNotKnow(unittest.TestCase):
     def test_names_are_not_corrected(self):
         text = self.ac["names_are_not_corrected"].lower()
         self.assertIn("ajmer-m", text)
-        self.assertIn("heuristic", text)
+        self.assertIn("floor and not the damage rate", text)
+        self.assertIn("nothing inside a name is altered", text)
 
     def test_position_is_not_a_serial(self):
         self.assertIn("no serial numbers",
@@ -638,6 +654,111 @@ class TestTheColumnRulesPrintedOnThePage(unittest.TestCase):
         self.assertIsNone(G.ruled_grid(_Page(), 4, None, {}, 100.0))
 
 
+def _box(text, x0, x1, y0, y1):
+    return (float(x0), float(y0), float(x1), float(y1), text)
+
+
+class TestAGlyphInACountColumnMustMeasureLikeAFigure(unittest.TestCase):
+    """The count columns of these tables collect things that are not counts.
+
+    The rule printed between two columns comes through as a tall thin
+    stroke that reads as "1". A horizontal border comes through as a "1"
+    twice as wide as it is tall. A leader dot arrives as a bullet. Beside a
+    real figure each makes a cell the figure reader refuses outright, so a
+    constituency loses a count that was printed; alone in a cell, each is
+    taken for a seat the constituency never had. Neither is caught by
+    reading the characters, because the characters are right - it is the
+    measure that is wrong.
+    """
+
+    MEASURE = (4.45, 12.0)   # West Bengal's numeral: four and a half by twelve
+
+    def test_a_numeral_is_admitted(self):
+        self.assertEqual(G._numeral(_box("1", 353.8, 358.2, 444.8, 456.8),
+                                    self.MEASURE), "1")
+
+    def test_a_numeral_keeps_its_leader_dot_out_of_the_figure(self):
+        """Ajmer-V's count is the single token "1." - figure and dot in one
+        box, seven and two thirds points wide against a numeral's five."""
+        self.assertEqual(G._numeral(_box("1.", 100.0, 107.7, 320.0, 333.3),
+                                    (4.95, 13.34)), "1")
+
+    def test_the_printed_column_rule_is_not_a_figure(self):
+        """Nabadwip's cell holds "1 |": the figure, then the rule. The rule
+        is one and three quarter points wide and the full height of the
+        line, and it is not a one."""
+        self.assertIsNone(G._numeral(
+            _box("|", 362.6, 364.4, 444.8, 456.8), self.MEASURE))
+
+    def test_a_horizontal_border_is_not_a_figure(self):
+        """West Bengal page 6 sets a border that reads "1", seven and four
+        fifths points wide and two and three quarters tall."""
+        self.assertIsNone(G._numeral(
+            _box("1", 362.5, 370.3, 143.4, 146.2), self.MEASURE))
+
+    def test_a_blob_is_not_a_figure(self):
+        """Fifteen points by thirty-seven, and it reads as "1"."""
+        self.assertIsNone(G._numeral(
+            _box("1", 384.7, 399.8, 597.6, 635.0), self.MEASURE))
+
+    def test_a_speck_is_not_a_figure(self):
+        self.assertIsNone(G._numeral(
+            _box("l", 100.0, 102.5, 100.0, 112.5), self.MEASURE))
+
+    def test_a_cell_of_nothing_but_marks_yields_nothing(self):
+        for mark in ("|", ".", "...", "•", "-", "*", "^"):
+            self.assertIsNone(
+                G._numeral(_box(mark, 100.0, 104.4, 100.0, 112.0),
+                           self.MEASURE), mark)
+
+    def test_the_measure_is_learnt_from_every_table(self):
+        for found in tables():
+            measure = found["seat_figure_measures"]
+            self.assertIsNotNone(measure, found["state_name"])
+            self.assertGreater(measure["width"], 1.0)
+            self.assertGreater(measure["height"], 5.0)
+            self.assertLess(measure["width"], measure["height"])
+
+    def test_nothing_is_learnt_from_too_few_figures(self):
+        """Below the floor the count columns are read exactly as they come,
+        because a measure taken from two glyphs is not a measure."""
+        self.assertGreaterEqual(G.MIN_NUMERALS, 3)
+
+    def test_the_report_records_what_was_tried_and_not_used(self):
+        """A method measured and rejected is a result, and it is written down.
+
+        Otherwise the next person reads the digits off the image again and
+        finds the same 97.8% the hard way.
+        """
+        note = json.loads(REPORT.read_text(encoding="utf-8"))[
+            "a_refused_figure_is_not_a_lost_one"]
+        self.assertIn("1 |", note["what_happened"])
+        self.assertIn("123 of 260", note["what_it_cost_and_gained"])
+        tried = note["what_was_tried_and_not_used"]
+        self.assertIn("97.8%", tried)
+        self.assertIn("nearest-neighbour", tried)
+        self.assertIn("pins the figure", tried)
+
+    def test_the_witness_is_never_shown_the_filtered_page(self):
+        """The filter must not be able to change which pages are believed.
+
+        The witness asks whether this grid is the right grid, and it has to
+        see the page as it comes. Shown the filtered reading, a count column
+        that is really extent text would arrive empty rather than full of
+        words, and an empty column abstains where a wrong one vetoes - so
+        filtering first would let through misaligned grids that are caught
+        today. The count of refused pages is the evidence: it stood at 123
+        before the measure was introduced and stands at 123 after.
+        """
+        refused = sum(len(found["table_pages_refused"]) for found in tables())
+        measured = sum(len(found["table_pages_measured"])
+                       for found in tables())
+        self.assertEqual(refused, 123)
+        self.assertEqual(measured, 137)
+        self.assertEqual(refused + measured,
+                         sum(len(found["table_pages"]) for found in tables()))
+
+
 class TestALostSeatFigureIsVisibleNotFolded(unittest.TestCase):
     """What a row with a name but no seat count means.
 
@@ -696,14 +817,37 @@ class TestALostSeatFigureIsVisibleNotFolded(unittest.TestCase):
         self.assertFalse(verdict["checks"][
             "every entry has a name, an extent and a seat count"])
 
-    def test_west_bengals_parliamentary_table_is_short_by_one_and_says_so(self):
+    def test_west_bengals_parliamentary_table_now_accounts_for_all_34_seats(self):
+        """The figure was never lost. It was printed, and refused.
+
+        This table read 33 seats against the 34 it is known to have had,
+        with every page confirmed, and Nabadwip had no count. The cell was
+        not empty: it holds "1 |", the figure and the printed rule between
+        the seats column and the next, and the figure reader would not take
+        a cell with a rule in it. Measuring the glyphs against this table's
+        own numerals throws the rule out - one and three quarter points
+        wide against a numeral's four and a half, and sitting two tenths of
+        a point inside the measured boundary - and the figure stands.
+        """
         found = table("West Bengal", "pc")
         self.assertEqual(found["table_pages_refused"], [])
-        self.assertEqual(found["verdict"]["seats"], 33)
+        self.assertEqual(found["verdict"]["seats"], 34)
         self.assertEqual(found["verdict"]["seats_expected"], 34)
-        self.assertGreaterEqual(found["verdict"][
-            "entries_whose_seat_figure_the_scan_lost"], 1)
-        self.assertFalse(found["verdict"]["published"])
+        self.assertEqual(found["verdict"]["constituencies"], 26)
+        self.assertEqual(found["verdict"][
+            "entries_whose_seat_figure_the_scan_lost"], 0)
+        self.assertTrue(found["verdict"]["published"],
+                        found["verdict"]["checks"])
+        nabadwip = [entry for entry in found["entries"]
+                    if entry["name"] == "Navadwip"]
+        self.assertEqual(len(nabadwip), 1)
+        self.assertEqual(nabadwip[0]["seats"], 1)
+
+    def test_a_figure_is_still_shown_as_lost_where_it_really_is_lost(self):
+        """The recovery must not have quietly emptied the refusals."""
+        lost = sum(found["verdict"][
+            "entries_whose_seat_figure_the_scan_lost"] for found in tables())
+        self.assertGreater(lost, 100)
 
 
 if __name__ == "__main__":

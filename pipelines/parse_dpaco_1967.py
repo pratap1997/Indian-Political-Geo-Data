@@ -860,8 +860,11 @@ def write_outputs(built: dict[str, Any], summary: dict[str, Any], pdf: Path) -> 
         f"{summary['ac_names_ocr_suspect']} assembly and "
         f"{summary['pc_names_ocr_suspect']} parliamentary names are flagged "
         "name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag "
-        "catches only mechanical tells such as a digit inside a name, so a "
-        "misreading that is still a plausible word passes it. An unflagged "
+        "catches only mechanical tells - a digit inside a name, a glyph no "
+        "name is set in, a name beginning in lower case because its first "
+        "letter is gone, a capital standing inside a word where a letter was "
+        "misread - so a misreading that is still a plausible word passes it. "
+        "An unflagged "
         "name is not a verified one. Nothing is auto-corrected; name_raw keeps "
         "the original for a reader to judge."
     )

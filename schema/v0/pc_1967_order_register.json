@@ -4,7 +4,7 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table A of each State's order. Unlike the 1961 order and like the 2008 one, this edition states a parliamentary constituency's extent as a list of the assembly constituencies it comprises, so assembly_constituencies is populated for most seats and is the basis of the cross-check described under verification. Two reference forms appear, '(1) Ichapuram' and '1-Dhanaha', sometimes both in one order, and both are read. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 28 assembly and 13 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells such as a digit inside a name, so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table A of each State's order. Unlike the 1961 order and like the 2008 one, this edition states a parliamentary constituency's extent as a list of the assembly constituencies it comprises, so assembly_constituencies is populated for most seats and is the basis of the cross-check described under verification. Two reference forms appear, '(1) Ichapuram' and '1-Dhanaha', sometimes both in one order, and both are read. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 75 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
   "coverage": "PARTIAL, AND DELIBERATELY SO. 2806 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
   "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
@@ -1479,7 +1479,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(89) Bandar, (90) Nidumolu, (91^ Avanigadda, (92) Kuchinapudi, (93) Repalle, (94) Vemur, (95) Duggirala.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 15,
@@ -2548,7 +2548,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "108-Tribeniganj, 110-Kumarkhand, 114-Sonbarsa, 115-Madhipura, 116-Murliganj and 117-Alamnagar.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 20,
@@ -3309,7 +3309,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "C56) Sanand, (57) Viramgam, (65) Kankaria, (66) Rakhial, (67) Naroda, (69) Dehgam and (70) Gandhinagar.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 11,
@@ -4084,7 +4084,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "bad, (65) Jaisinghnagar, (66) Sohagpnr, (67) Pushprajgarh, (68) Kotma and (69) Jaitpur. (56) Mauganj, (57) Churahat, (58) Sidhi,",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 9,
@@ -4727,7 +4727,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(17) Thirupporur, (18) Chingleput, (19) Madurantakam, (20; Acharapakkam5 (21) Uttiramerur and (22) Kancheepuram.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 5,
@@ -4819,7 +4819,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(49) Tiruvannamalai, Melmalayanur, (5i)jGingee, (52) Tindivanam> (53) Vanur and (54) Kandamangalam",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 10,
@@ -4874,7 +4874,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(65)Ulundurpet, (68) Rishrvandiyam, (69) Sankarapuram, (7o)Kallakurichi, (95) Attur and (96) Talavasal.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 13,
@@ -4955,7 +4955,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(97) Gudalur,, (98) Ootacamund, (99) Coonoor, (100) Metrapalayam, (101) Avnashi and (102) Thondamuthur.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 17,
@@ -4981,7 +4981,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(103) Singanallur, (104) Perur, (105) Coimbatore West (106) Coimbatore East, (115) Palladam and (116) Tiruppur. 19 POr.L^GHl.—'107) Kinathukadvau, (108) Pollachi,(ii3) Kaagayam, (114 Poagalur, (117) Modakurichi and (118) Perundurai. DHARAPURA.M (SC).—(109) Valparai, (no) Uiuiulpst, ( i n Dharapuratn, (112) VellakDil, (125) Oidanchatram and (126) Palani. g8o [PART II— JSerial No. and name Extent in terms of assembly constituencies -*\"-",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 21,
@@ -5017,7 +5017,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(127) Periakulam, (128) Bodinayakanoor, (129) Cumbum, C130J Theni, (131) Andipatti and (132) Sedapatti.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 23,
@@ -5093,7 +5093,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(149) Thottiyam, (150) Musiri, (158) Srirangam* (159) Tiruchirappalli-I, (160) Tiruchirappalli-II and (161) Thiruvarambur.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 27,
@@ -5220,7 +5220,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(192; Tiruppattur, (194) Tiruvadanai, (195; Ilayangudi, (199) Paramakudi, (200) Sivaganga and (201) Manamadurai.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 34,
@@ -5312,7 +5312,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(218) Cheranmahadevi, (224) Tiruchendur, (225): Sattankulam, (226) Nanguneri, (227) Radhapuram and (228) Kanya-, kumari.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 39,
@@ -9290,7 +9290,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(208) Garbheta West, (209) Salbani, (215) Keshiari.. (216) Nayagram, (217) Gopiballavpur, (218) Jhargram and (219) Binpur.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 32,

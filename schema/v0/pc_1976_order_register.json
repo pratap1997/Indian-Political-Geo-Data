@@ -4,7 +4,7 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1976",
-  "note": "Part A of each schedule states a parliamentary constituency's extent as an explicit list of assembly constituencies, which is the one place in the order where a constituency is defined in terms this archive already holds. assembly_constituencies holds the numbers that could be read; a token that looks like a reference but whose number the OCR destroyed is kept in assembly_constituencies_unreadable rather than dropped. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 14 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 50 assembly and 8 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
+  "note": "Part A of each schedule states a parliamentary constituency's extent as an explicit list of assembly constituencies, which is the one place in the order where a constituency is defined in terms this archive already holds. assembly_constituencies holds the numbers that could be read; a token that looks like a reference but whose number the OCR destroyed is kept in assembly_constituencies_unreadable rather than dropped. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 14 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 65 assembly and 13 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
   "verification": "Schedules I and II of the order carry the seat totals that would be the natural cross-check, but the OCR has collapsed their columns into unusable rubble ('IC' for 10, 'I I .' for 11, counts interleaved with the SC and ST columns). They are deliberately NOT parsed, and nothing here is validated against them. The check applied instead is the document's own arithmetic: serial numbers must run 1..N within a state and part. Every seat not accounted for is listed by number in docs/dpaco_1976_parse_report.json rather than summarised away.",
   "ac_to_pc_coverage": "3388 of 3565 assembly seats are assigned to a parliamentary one, 95.0%. This is the one real cross-check the document affords and the strongest evidence here that the parse is sound: Part A and Part B are separate passages of OCR'd text that were never compared when the scan was made, and a state's assembly seats must partition its parliamentary ones. Only 8 seats in the whole country are claimed by two parliamentary constituencies. 196 references point at a number that is not a seat of the state; 55 of those are Delhi's, whose assembly seats are in Annexure III and are not parsed, and the rest are numbers the OCR damaged. Per-state figures are in docs/dpaco_1976_parse_report.json.",
   "reference_integrity": "3592 assembly-constituency references were read; 24 tokens looked like a reference but could not be resolved to a number and are listed per seat.",
@@ -1465,7 +1465,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "45—Hajipur, 46—Raghopur, 47—Mahnar, 48— Jandaha, 49—Patepur (SC) and 50—Mahua (SC).",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 9,
@@ -2121,7 +2121,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "251—Imamganj (SC), 254—Barachatti (SC), 255—Fatehpur (SC), 264—Chatra, 316—Latehar (SC) and 318—Panki. 45.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 45,
@@ -7509,7 +7509,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "72—Chinnasalem, 92—Attur, 93—Talava- sal (SC), 94—Rasipuram, 95—Sendamangalam (ST) and 96—Namakkal (SC).",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 16,
@@ -8480,7 +8480,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "108—Tiloi, 113—Salon (SC), 121—Amethi, 122—Gauriganj and 123—Jagdishpur (SC).",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 26,
@@ -10297,7 +10297,7 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "249—Gangajalghati (SC), 250—Barjora, 256— Sonamukhi (SC), 264—Durgapur-I, 265—Durgapur-II, 266—Kanksa (SC) and 269—Galsi.",
-        "name_ocr_suspect": false
+        "name_ocr_suspect": true
       },
       {
         "pc_no": 38,

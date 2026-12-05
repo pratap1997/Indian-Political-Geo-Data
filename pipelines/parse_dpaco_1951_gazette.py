@@ -46,20 +46,26 @@ Reading the text layer of all 316 issues locates every one of these orders:
   and 1691 to 1696, which altered the tables before the election was held.
   Those two issues are held and are not applied; see AMENDMENTS.
 
-WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and ONE
-is published: Ajmer's assembly order, 24 constituencies holding 30 seats
-against the 30 Ajmer is independently known to have had. Every other table is
-withheld, and the reasons divide into three kinds, all of them stated per
-table in docs/dpaco_1951_gazette_parse_report.json.
+WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and TWO
+are published. Ajmer's assembly order, 24 constituencies holding 30 seats
+against the 30 Ajmer is independently known to have had. And West Bengal's
+parliamentary order, 26 constituencies holding 34 seats against its known 34,
+whose names are the worst of any table published here and whose cut into 26
+constituencies has no referee - the seats register carries no constituency
+breakdown for any state. Every other table is withheld, and the reasons
+divide into three kinds, all of them stated per table in
+docs/dpaco_1951_gazette_parse_report.json.
 
   Most are short of their own seats, for two reasons that compound. Pages are
   refused: the gate asks that EVERY page of a table be read on a grid its own
   content confirms, and 123 of 260 are not. And within the pages that are
-  read, individual seat figures are missing from the scan - 285 entries of
-  1,580. Uttar Pradesh's assembly table reads 276 of its 430 seats, Bombay's
-  197 of 315, Assam's 56 of 108. West Bengal's parliamentary table is the
-  closest miss in the archive: every page confirmed, 33 seats against 34, one
-  constituency whose figure is gone.
+  read, individual seat figures are missing from the scan - 308 entries of
+  1,579. Uttar Pradesh's assembly table reads 274 of its 430 seats, Bombay's
+  193 of 315, Assam's 56 of 108. The obstacle in these tables is the refused
+  pages, which carry away whole entries, and not the missing figures: across
+  all 29 tables the seat total pinned a missing figure by arithmetic alone in
+  exactly one case, West Bengal's, and the page itself had already supplied
+  it. See numeral_type.
 
   Five issues - Madras, Patiala and East Punjab States Union, Rajasthan,
   Saurashtra and Travancore-Cochin - lost the word TABLE from every page, and
@@ -134,15 +140,22 @@ constituency whose figure the scan lost, and folding that makes two
 constituencies one. West Bengal's parliamentary table found this: it read 33
 seats against the 34 it is known to have had with every page confirmed, and
 the fold had produced one entry named "Xalna - Katwa . . . Navadwip" -
-Kalna-Katwa and Nabadwip, joined because Nabadwip's "1" did not survive.
-Whether a row continues the name above it is therefore decided on evidence in
+Kalna-Katwa and Nabadwip, joined because the figure reader had refused
+Nabadwip's count. Whether a row continues the name above it is therefore
+decided on evidence in
 the names: a hyphen at the break, a bracket left open, or a lower-case start.
 Asking instead whether the row had an extent of its own does not work, because
 a long name and a long extent wrap onto the SAME row; that version made 25 of
 Ajmer's 24. Kept apart, such an entry has no seat count and the gate refuses
-the table, which is the right answer - the figure is gone and nothing here can
-supply it. 285 of the 1,580 entries read are in that condition, and the count
+the table. 308 of the 1,579 entries read are in that condition, and the count
 is reported per table rather than buried.
+
+Being refused is not the same as being gone, and West Bengal proved that too.
+Its missing figure WAS printed; the cell holds "1 |", the figure and the
+printed column rule, and the figure reader would not read a cell with a rule
+in it. See numeral_type. Where a figure is truly absent from the film the
+entry still stands with no count, which is the point: a refused figure is
+visible and a wrong one is not.
 
 TWO ARTEFACTS OF THIS PRINTING. Names are sometimes letter-spaced, so Kekri
 arrives as the five words "K e k r i" and has to be rejoined; and a
@@ -163,6 +176,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 from typing import Any
@@ -1297,8 +1311,8 @@ def grid(page: Any, columns: int,
 ROW_TOLERANCE = 5.0
 
 
-def read_rows(page: Any, boundaries: list[float],
-              start_y: float) -> list[C.Cells]:
+def read_rows(page: Any, boundaries: list[float], start_y: float,
+              measure: tuple[float, float] | None = None) -> list[C.Cells]:
     """A page's rows, split into cells, grouped by how close together they are.
 
     This does what delimitation_common.read_cells does but groups the words
@@ -1322,19 +1336,108 @@ def read_rows(page: Any, boundaries: list[float],
                 anchor = word[1]
             current.append(word)
             continue
-        out.append(_as_cells(current, boundaries))
+        out.append(_as_cells(current, boundaries, measure))
         current = [word]
         anchor = word[1]
     if current:
-        out.append(_as_cells(current, boundaries))
+        out.append(_as_cells(current, boundaries, measure))
     return [row for row in out if any(cell.strip() for cell in row.cells)]
 
 
-def _as_cells(words: list[Any], boundaries: list[float]) -> C.Cells:
+# A glyph admitted to a count column has to measure like one of this table's
+# own seat figures. These are the fractions of the table's numeral width and
+# height a glyph may be and still be taken for a numeral.
+NUMERAL_WIDTH = (0.60, 1.45)
+NUMERAL_HEIGHT = (0.75, 1.30)
+
+# With fewer figures than this there is nothing to learn the measure from,
+# and the count columns are read exactly as they come.
+MIN_NUMERALS = 5
+
+# Marks this printing sets against a figure, which are not part of it: the
+# leader dots that run from a name across to its count, and the specks and
+# rule fragments the film leaves behind.
+EDGE_MARKS = ".,;:'\"^*<>_|-—•·‘’()[]{}"
+
+
+def numeral_type(doc: Any, grids: dict[int, Any],
+                 columns: int) -> tuple[float, float] | None:
+    """How wide and how tall a seat figure is, in this table's own type.
+
+    Measured from the figures the reader already takes without argument: a
+    lone numeral standing by itself in a count column. The measure is wanted
+    because the scan puts things in these columns that are not figures at
+    all, and they are not rare. The printed rule dividing two count columns
+    comes through as a stroke a point and three quarters wide and the full
+    height of the line, which reads as "1"; a horizontal border comes
+    through as a "1" nearly eight points wide and under three tall; a leader
+    dot arrives as a bullet. Beside a real figure each of these makes a cell
+    like "1 |" that the figure reader then refuses outright, so the
+    constituency loses a count it was printed with. A glyph that does not
+    measure like a numeral in this type is not one.
+
+    The median of each dimension is taken rather than the range, because the
+    stray marks are in the sample as well - West Bengal has a blob fifteen
+    points by thirty-seven that reads as "1" - and the median does not care.
+    """
+    widths: list[float] = []
+    heights: list[float] = []
+    for number, found in grids.items():
+        if found is None:
+            continue
+        boundaries, start_y = found[0], found[1]
+        for word in doc[number].get_text("words"):
+            if word[1] <= start_y:
+                continue
+            index = sum(1 for boundary in boundaries if word[0] >= boundary)
+            if not 2 <= index < columns:
+                continue
+            if word[4].strip() in ("1", "2", "3"):
+                widths.append(word[2] - word[0])
+                heights.append(word[3] - word[1])
+    if len(widths) < MIN_NUMERALS:
+        return None
+    return statistics.median(widths), statistics.median(heights)
+
+
+def _numeral(word: Any, measure: tuple[float, float]) -> str | None:
+    """The figure this word carries, or nothing, if it is not one.
+
+    Width is allowed for every character the token holds, not every
+    character left after the marks are taken off, because the box measures
+    what was set and the marks were set too. Ajmer-V's count arrives as the
+    single token "1." - the figure with its leader dot inside the same box,
+    seven and two thirds points wide against a numeral's five - and
+    measuring that against the width of one numeral threw away a figure
+    that was plainly printed.
+    """
+    raw = word[4].strip()
+    text = raw.strip(EDGE_MARKS)
+    if not text:
+        return None
+    width, height = word[2] - word[0], word[3] - word[1]
+    span = max(1, len(raw))
+    if not (NUMERAL_WIDTH[0] * measure[0] <= width
+            <= NUMERAL_WIDTH[1] * measure[0] * span):
+        return None
+    if not NUMERAL_HEIGHT[0] * measure[1] <= height <= (
+            NUMERAL_HEIGHT[1] * measure[1]):
+        return None
+    return text
+
+
+def _as_cells(words: list[Any], boundaries: list[float],
+              measure: tuple[float, float] | None = None) -> C.Cells:
     cells = [""] * (len(boundaries) + 1)
     for word in sorted(words, key=lambda w: w[0]):
         index = sum(1 for boundary in boundaries if word[0] >= boundary)
-        cells[index] = (cells[index] + " " + word[4]).strip()
+        text = word[4]
+        if measure is not None and index >= 2:
+            kept = _numeral(word, measure)
+            if kept is None:
+                continue
+            text = kept
+        cells[index] = (cells[index] + " " + text).strip()
     return C.Cells(min(word[1] for word in words), tuple(cells))
 
 
@@ -1498,12 +1601,13 @@ def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
                 # read 33 seats against the 34 it is known to have had with
                 # every page confirmed. Folding gave one entry named
                 # "Xalna - Katwa . . . Navadwip": Kalna-Katwa and Nabadwip,
-                # two constituencies made one because Nabadwip's "1" did not
-                # survive. Kept apart, the entry has no seat count and the
-                # gate refuses the table - which is the right answer, since
-                # the figure is gone and nothing here can supply it. The
-                # point of the change is that a lost figure now shows up as a
-                # refusal instead of as a plausible wrong register.
+                # two constituencies made one because Nabadwip had no count.
+                # Kept apart, the entry stood with no seat count and the gate
+                # refused the table, which made the damage visible instead of
+                # publishing a plausible wrong register - and visible, it
+                # turned out to be reparable: the count was printed, and the
+                # figure reader had refused the cell because the printed
+                # column rule was sitting in it. See numeral_type.
                 entry["name_cell"] = block["name_cell"]
                 entry["extent_cell"] = block["extent_cell"]
                 entry["seats_figure_missing"] = True
@@ -1619,15 +1723,27 @@ def read_table(doc: Any, section: dict[str, Any],
     measured: list[int] = []
     refused: list[int] = []
     witnesses: dict[str, Any] = {}
+    grids = {number: grid(doc[number], columns, geometry) for number in pages}
+    measure = numeral_type(doc, grids, columns)
     for number in pages:
-        found = grid(doc[number], columns, geometry)
+        found = grids[number]
         if found is None:
             refused.append(number)
             witnesses[str(number)] = {"confirmed": False,
                                       "why": "no grid measured"}
             continue
-        here = read_rows(doc[number], found[0], found[1])
-        seen = witness(here, columns)
+        # The page is read twice, and the two readings answer different
+        # questions. The witness is asked whether this grid is the right
+        # grid, and it has to be asked of the page exactly as it comes: if
+        # it were shown the filtered reading, a count column that is really
+        # extent text would arrive empty rather than full of words, and an
+        # empty column abstains where a wrong one vetoes. Filtering the
+        # page before the witness sees it would therefore let through
+        # misaligned grids that are caught today. The second reading, with
+        # the numeral measure applied, is the one the figures are taken
+        # from.
+        seen = witness(read_rows(doc[number], found[0], found[1]), columns)
+        here = read_rows(doc[number], found[0], found[1], measure)
         seen["grid_from"] = found[2]
         seen["boundaries"] = [round(x, 1) for x in found[0]]
         witnesses[str(number)] = seen
@@ -1675,6 +1791,15 @@ def read_table(doc: Any, section: dict[str, Any],
                "read.")),
         "table_found_by": section["found_by"],
         "count_column_pitch": None if pitch is None else round(pitch, 1),
+        "seat_figure_measures": (
+            None if measure is None
+            else {"width": round(measure[0], 2),
+                  "height": round(measure[1], 2),
+                  "learnt_from": "the figures standing alone in this table's "
+                                 "own count columns",
+                  "used_for": "refusing a glyph in a count column that does "
+                              "not measure like a figure in this type - a "
+                              "printed rule, a leader dot, a speck"}),
         "table_pages": pages,
         "table_pages_measured": measured,
         "table_pages_refused": refused,
@@ -1734,6 +1859,52 @@ def build() -> dict[str, Any]:
         "withheld": sorted(f"{t['state_name']} ({t['house_key']})"
                            for t in tables if not t["verdict"]["published"]),
         "amendments_not_applied": AMENDMENTS,
+        "a_refused_figure_is_not_a_lost_one": {
+            "what_happened": (
+                "West Bengal's parliamentary table read 33 seats against the "
+                "34 it is known to have had, with every page confirmed, and "
+                "one constituency - Nabadwip - had no count. That was "
+                "recorded here as a figure the filming had lost. It was not. "
+                "The cell holds \"1 |\": the figure, and the printed rule "
+                "dividing the seats column from the next, which the scan put "
+                "into the cell as a character. The figure reader refused the "
+                "whole cell because it could not read it as a number."),
+            "what_is_done_about_it": (
+                "A glyph is admitted to a count column only if it measures "
+                "like one of that table's own seat figures, the measure "
+                "being the median width and height of the figures already "
+                "standing alone in those columns. See numeral_type. Each "
+                "page is read twice - once as it comes, for the content "
+                "witness that decides whether the grid is right, and once "
+                "with the measure applied, for the figures - so the measure "
+                "cannot change which pages are believed."),
+            "what_it_cost_and_gained": (
+                "62 glyphs that had been read as figures are now refused, 44 "
+                "of them the characters l, i, I and X which the figure "
+                "reader normalises to 1 and which measure a quarter the "
+                "width or two and a half times the height of a numeral. "
+                "Entries showing a lost figure rose from 285 to 308 and one "
+                "table became publishable, which is the right direction on "
+                "both counts: a refused figure is visible and a wrong one is "
+                "not. Refused pages stood at 123 of 260 before the measure "
+                "and 123 of 260 after."),
+            "what_was_tried_and_not_used": (
+                "Recognising the digits off the page image. 1,312 seat "
+                "numerals were cropped from these scans and labelled from "
+                "the text layer where it had read them, and a "
+                "nearest-neighbour classifier over them was cross-validated "
+                "by holding out one document at a time. It was right 97.8% "
+                "of the time, which is not good enough to put a seat count "
+                "in a register - 2% of 1,579 entries is thirty wrong "
+                "figures - and a confidence margin did not separate the "
+                "errors out. Arithmetic was measured too: a table short by S "
+                "seats across m figureless entries constrains them to sum to "
+                "S, which pins the figure where m is 1. Across all 29 tables "
+                "that held for exactly one, West Bengal, and the page had "
+                "already supplied it. The obstacle in the other 27 is the "
+                "123 refused pages, which carry away whole entries rather "
+                "than single figures."),
+        },
         "issues": issues,
     }
 
@@ -1848,10 +2019,21 @@ def _register(built: dict[str, Any], house: str) -> dict[str, Any]:
             "joined and leader dots and dirt are stripped from the ends of a "
             "cell, both mechanical; nothing inside a name is altered. Where "
             "a name carries the fingerprints of OCR damage it is flagged by "
-            "constituency_name_ocr_suspect rather than guessed at, and that "
-            "flag is a heuristic: it catches a stray glyph but not a letter "
-            "swapped for another, so this edition still prints Ajmer-m for "
-            "Ajmer-III and Nnyanagar for Nayanagar."),
+            "constituency_name_ocr_suspect rather than guessed at. That flag "
+            "is a floor and not the damage rate. It sees a digit or a glyph "
+            "no name is set in, a name that begins in lower case because its "
+            "first letter is gone, and a capital standing inside a word "
+            "where a letter was misread. It cannot see a letter swapped for "
+            "another of the same case, and the West Bengal parliamentary "
+            "table published here shows what that costs: Ghatal is flagged, "
+            "because it arrives as hatal, and Howrah is flagged, because it "
+            "arrives as HowTah, but Bankura read as Bankuia, Berhampore as "
+            "Berhumpors and Barrackpore as Bfuraekpore are not flagged at "
+            "all. Five of its twenty-six names carry the flag and more than "
+            "five are damaged. Assembly side, Ajmer-III still prints as "
+            "Ajmer-m and Nayanagar as Nnyanagar, both unflagged. Read the "
+            "extent, which is long enough to survive the film, before "
+            "trusting a name in this register."),
         "position_is_not_a_serial": (
             "These orders carry no serial numbers. position_in_order is where "
             "the entry falls in the order as printed, which is useful for "
