@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipelines"))
 
+import delimitation_common as C  # noqa: E402
 import parse_dpaco_1951_gazette as G  # noqa: E402
 
 AC = ROOT / "schema" / "v0" / "ac_1951_gazette_register.json"
@@ -339,10 +340,12 @@ class TestAjmerChecksOut(unittest.TestCase):
         cls.table = table("Ajmer", "ac")
         cls.verdict = cls.table["verdict"]
         cls.register = json.loads(AC.read_text(encoding="utf-8"))
+        cls.rows = [row for row in cls.register["rows"]
+                    if row["state_name"] == "Ajmer"]
 
-    def test_it_is_the_one_table_that_publishes(self):
-        self.assertEqual(self.register["states_published"], ["Ajmer"])
-        self.assertEqual(len(self.register["rows"]), 24)
+    def test_it_is_one_of_the_tables_that_publishes(self):
+        self.assertIn("Ajmer", self.register["states_published"])
+        self.assertEqual(len(self.rows), 24)
 
     def test_every_check_passed(self):
         failed = [c for c, passed in self.verdict["checks"].items()
@@ -376,18 +379,17 @@ class TestAjmerChecksOut(unittest.TestCase):
                          + 3 * self.verdict["triple_member"], 30)
 
     def test_masuda_and_nayanagar_are_two_constituencies(self):
-        names = [row["constituency_name"] for row in self.register["rows"]]
+        names = [row["constituency_name"] for row in self.rows]
         self.assertEqual(sum(1 for n in names if "asuda" in n), 1)
         self.assertTrue(any("yanagar" in n for n in names))
 
     def test_the_divisions_are_whole_and_not_their_last_line(self):
-        divisions = {row["district_or_division"]
-                     for row in self.register["rows"]}
+        divisions = {row["district_or_division"] for row in self.rows}
         self.assertNotIn("DIVISION", divisions)
         self.assertEqual(len(divisions), 5)
 
     def test_the_wrapped_name_kept_its_hyphen(self):
-        names = [row["constituency_name"] for row in self.register["rows"]]
+        names = [row["constituency_name"] for row in self.rows]
         self.assertIn("Ajmer-VI (Dhai-Din-Ka-Jhopra)", names)
 
     def test_the_column_count_comes_from_the_order_not_from_a_guess(self):
@@ -403,11 +405,11 @@ class TestAjmerChecksOut(unittest.TestCase):
         self.assertEqual(self.table["table_pages_refused"], [])
 
     def test_there_is_no_scheduled_tribe_column_to_read(self):
-        for row in self.register["rows"]:
+        for row in self.rows:
             self.assertIsNone(row["seats_reserved_st"])
 
     def test_every_row_cites_the_order_and_the_gazette(self):
-        for row in self.register["rows"]:
+        for row in self.rows:
             self.assertIn("Ajmer", row["legal_order"])
             self.assertIn("No. 182", row["gazette"])
             self.assertIn("S.R.O. 1787", row["gazette"])
@@ -457,14 +459,33 @@ class TestTheRefusalsAreTheMainResult(unittest.TestCase):
                 self.assertEqual(found["table_pages_refused"], [],
                                  found["state_name"])
 
-    def test_the_count_of_published_tables_is_two(self):
-        self.assertEqual(self.built["tables_published"], 2)
+    def test_the_count_of_published_tables_is_four(self):
+        self.assertEqual(self.built["tables_published"], 4)
         self.assertEqual(self.built["published"],
-                         ["Ajmer (ac)", "West Bengal (pc)"])
+                         ["Ajmer (ac)", "Coorg (ac)", "Vindhya Pradesh (ac)",
+                          "West Bengal (pc)"])
 
-    def test_twenty_seven_of_twenty_nine_tables_are_still_withheld(self):
+    def test_twenty_five_of_twenty_nine_tables_are_still_withheld(self):
         self.assertEqual(self.built["tables_read"], 29)
-        self.assertEqual(len(self.built["withheld"]), 27)
+        self.assertEqual(len(self.built["withheld"]), 25)
+
+    def test_no_table_anywhere_reads_more_seats_than_its_referee_allows(self):
+        """The one measurement that must never move.
+
+        Every improvement to the reading is an improvement in how MUCH of
+        the page is read, and the failure mode of reading more is reading
+        rubbish: a heading counted as a constituency, an imprint line, a
+        page of a different order. Those show up as seats the state never
+        had. A table short of its referee is withheld and visible; a table
+        OVER it would mean the referee had been satisfied by invention.
+        """
+        for found in tables():
+            expected = found["verdict"]["seats_expected"]
+            if expected is None:
+                continue
+            self.assertLessEqual(
+                found["verdict"]["seats"], expected,
+                f"{found['state_name']} ({found['house_key']})")
 
 
 class TestTheGateCannotBeQuietlyLoosened(unittest.TestCase):
@@ -739,24 +760,253 @@ class TestAGlyphInACountColumnMustMeasureLikeAFigure(unittest.TestCase):
         self.assertIn("nearest-neighbour", tried)
         self.assertIn("pins the figure", tried)
 
-    def test_the_witness_is_never_shown_the_filtered_page(self):
-        """The filter must not be able to change which pages are believed.
+    def test_filtering_a_count_column_turns_a_veto_into_an_abstention(self):
+        """Why the witness is never shown the filtered page.
 
-        The witness asks whether this grid is the right grid, and it has to
-        see the page as it comes. Shown the filtered reading, a count column
-        that is really extent text would arrive empty rather than full of
-        words, and an empty column abstains where a wrong one vetoes - so
-        filtering first would let through misaligned grids that are caught
-        today. The count of refused pages is the evidence: it stood at 123
-        before the measure was introduced and stands at 123 after.
+        The witness asks whether this grid is the right grid. A count column
+        that has really landed on extent text is the failure it exists to
+        catch, and it catches it because that column comes back full of
+        words, which are not figures. Filter the page first and those words
+        are gone - the column arrives EMPTY, and an empty column abstains
+        rather than vetoing. The verdict flips from refused to confirmed on
+        a grid that is wrong. So read_table reads each page twice: raw for
+        the witness, filtered for the figures.
         """
+        def rows(third):
+            return [C.Cells(float(100 + 12 * i),
+                            (f"Name {i}", "a long extent of several places",
+                             third, "1", ""))
+                    for i in range(6)]
+
+        landed_on_prose = G.witness(rows("Police Station of Somewhere"), 5)
+        self.assertFalse(landed_on_prose["confirmed"])
+        self.assertEqual(landed_on_prose["count_column_numeric_shares"][0],
+                         0.0)
+
+        filtered = G.witness(rows(""), 5)
+        self.assertIsNone(filtered["count_column_numeric_shares"][0],
+                          "an emptied column must abstain, which is the hole")
+        self.assertTrue(filtered["confirmed"],
+                        "and abstaining is what lets the wrong grid through")
+
+    def test_the_pages_read_and_refused_are_counted(self):
+        """These move whenever the measurement improves, and that is the
+        point of pinning them: an improvement should be deliberate and a
+        regression should fail here rather than pass quietly."""
         refused = sum(len(found["table_pages_refused"]) for found in tables())
         measured = sum(len(found["table_pages_measured"])
                        for found in tables())
-        self.assertEqual(refused, 123)
-        self.assertEqual(measured, 137)
+        self.assertEqual(refused, 59)
+        self.assertEqual(measured, 193)
         self.assertEqual(refused + measured,
                          sum(len(found["table_pages"]) for found in tables()))
+        self.assertEqual(sum(len(found["blank_pages_not_part_of_the_table"])
+                             for found in tables()), 7)
+
+
+class _TextPage:
+    """A page that answers the two questions these readers ask of one."""
+
+    def __init__(self, words=(), text=None, height=660.0):
+        self._words = [tuple(word) for word in words]
+        self._text = text if text is not None else " ".join(
+            word[4] for word in self._words)
+
+        class rect:
+            width = 440.0
+        rect.height = height
+        self.rect = rect
+
+    def get_text(self, kind=None):
+        return self._words if kind == "words" else self._text
+
+
+class TestWhereTheTableStartsAndStops(unittest.TestCase):
+    """A page is not all table, and both ends have to be found.
+
+    Above the data stand the stacked column headings; below it, on the last
+    page, stands the order's sign-off. Both are set ACROSS the count columns,
+    so both are read as constituencies if they are not found, and the
+    headings also corrupt the grid measurement because they are measured as
+    though they were the table's own type.
+    """
+
+    def test_a_heading_word_is_recognised_through_the_scanning(self):
+        for damaged, meant in (("Scheduled", "scheduled"),
+                               ("Castos", "castes"),
+                               ("Conatituency", "constituency"),
+                               ("reserveil", "reserved")):
+            self.assertEqual(G.heading_word(damaged), meant, damaged)
+
+    def test_a_constituency_name_is_not_a_heading_word(self):
+        for name in ("Nabadwip", "Ghatal", "Barrackpore", "Sehore", "Agar"):
+            self.assertIsNone(G.heading_word(name), name)
+
+    def test_a_short_token_is_never_a_heading_word(self):
+        """Four letters is too little to be a damaged copy of anything."""
+        for token in ("1", "No.", "Tota", "Ext"):
+            self.assertIsNone(G.heading_word(token), token)
+
+    def test_the_data_starts_below_the_lowest_heading_word(self):
+        page = _TextPage([(80.0, 40.0, 130.0, 50.0, "Serial"),
+                          (350.0, 60.0, 390.0, 72.0, "Scheduled"),
+                          (350.0, 74.0, 390.0, 86.0, "Castes"),
+                          (80.0, 120.0, 130.0, 130.0, "Nabadwip")])
+        self.assertEqual(G.heading_bottom(page), 86.0)
+
+    def test_a_heading_word_far_down_the_page_is_not_a_heading(self):
+        """Otherwise a constituency or an extent that happens to read like a
+        heading word would cut its own table in half."""
+        page = _TextPage([(80.0, 500.0, 130.0, 512.0, "Scheduled")])
+        self.assertEqual(G.heading_bottom(page), 0.0)
+
+    def test_the_file_reference_closes_the_order(self):
+        row = C.Cells(600.0, ("", "[No. F. 85(26)/51-C]", "", "", ""))
+        self.assertTrue(G.closes_the_order(row))
+
+    def test_a_signature_closes_the_order(self):
+        for word in ("President", "President.", "Secretary", "SECRETARY"):
+            row = C.Cells(600.0, ("", "", word, "", ""))
+            self.assertTrue(G.closes_the_order(row), word)
+
+    def test_a_constituency_within_two_letters_of_a_signature_does_not(self):
+        """Why the signature has to stand alone in its row.
+
+        Manawar, Manajur and Panagar are all within two letters of
+        "manager", which was in this list, and truncating on them cut eight
+        tables short. A sign-off is a single word in an otherwise empty
+        row; a constituency has an extent beside it.
+        """
+        row = C.Cells(300.0, ("Manawar", "Manawar Tahsil", "1", "", ""))
+        self.assertFalse(G.closes_the_order(row))
+        row = C.Cells(300.0, ("Panagar", "Panagar and Patan Tahsils", "1",
+                              "", ""))
+        self.assertFalse(G.closes_the_order(row))
+
+    def test_a_word_with_a_figure_beside_it_is_not_a_signature(self):
+        row = C.Cells(300.0, ("", "", "Presiden1", "", ""))
+        self.assertFalse(G.closes_the_order(row))
+
+    def test_the_end_of_the_table_is_read_off_the_page_as_it_comes(self):
+        """The regression this cost, written down so it cannot come back.
+
+        A signature is set across the count columns - Vindhya Pradesh prints
+        "President." in the seats column - and the figure filter throws it
+        away as a glyph that cannot be a numeral. The row is then empty, the
+        empty row is dropped, and the sign-off the table ends at is invisible
+        in the filtered reading. The printer's imprint below it was read as
+        two more constituencies and a table that reconciled at 60 seats of 60
+        stopped publishing. So the cut is measured once, on the raw page, and
+        applied to both readings.
+        """
+        page = _TextPage([(80.0, 100.0, 130.0, 110.0, "Nabadwip"),
+                          (180.0, 100.0, 300.0, 110.0, "Police Station"),
+                          (360.0, 100.0, 366.0, 110.0, "1"),
+                          (360.0, 300.0, 420.0, 312.0, "President"),
+                          (80.0, 400.0, 200.0, 410.0, "PRINTED IN INDIA BY"),
+                          (80.0, 420.0, 200.0, 430.0, "THE MANAGER")])
+        boundaries = [170.0, 350.0, 375.0, 400.0]
+        self.assertEqual(G.table_bottom(page, boundaries, 50.0), 300.0)
+
+        measure = (4.0, 10.7)
+        rows = G.read_rows(page, boundaries, 50.0, measure,
+                           G.table_bottom(page, boundaries, 50.0))
+        self.assertEqual([row.cells[0] for row in rows], ["Nabadwip"])
+
+    def test_a_page_the_order_does_not_close_on_is_read_whole(self):
+        page = _TextPage([(80.0, 100.0, 130.0, 110.0, "Nabadwip"),
+                          (180.0, 100.0, 300.0, 110.0, "Police Station"),
+                          (80.0, 200.0, 130.0, 210.0, "Ghatal"),
+                          (180.0, 200.0, 300.0, 210.0, "Police Station")])
+        boundaries = [170.0, 350.0, 375.0, 400.0]
+        self.assertIsNone(G.table_bottom(page, boundaries, 50.0))
+        self.assertEqual(len(G.read_rows(page, boundaries, 50.0)), 2)
+
+
+class TestAPageThatIsNotThisTables(unittest.TestCase):
+    """Two ways the page range over-runs the table, and why each is safe.
+
+    The range runs from the table's heading to the next thing recognised in
+    the issue, so when the next thing is not recognised the range takes in
+    pages that are not the table's. Both tests apply only to pages at the
+    END of a range and only while there is more than one page left, because
+    a page dropped from the MIDDLE would be data lost in silence.
+    """
+
+    def test_a_leaf_with_no_text_and_no_ink_is_blank(self):
+        self.assertFalse(G.blank(_TextPage(text="Nabadwip")))
+
+    def test_an_unread_page_is_not_a_blank_one(self):
+        """The distinction the ink test exists to make.
+
+        A page with no text layer might be an empty verso or might be a page
+        the OCR failed on, and the second must go on blocking its table,
+        because constituencies ARE being lost. Seven table pages have no
+        text and no ink at all; the least inky page that has text measures
+        0.0167 against a threshold of 0.002, so the two do not meet.
+        """
+        self.assertIn("unread", G.blank.__doc__)
+        self.assertLess(G.INK_WHEN_BLANK, 0.0167)
+
+    def test_the_blanks_dropped_are_all_at_the_end_of_their_range(self):
+        for found in tables():
+            dropped = found["blank_pages_not_part_of_the_table"]
+            if not dropped:
+                continue
+            last = max(found["table_pages"])
+            self.assertEqual(sorted(dropped),
+                             sorted(range(last + 1, last + 1 + len(dropped))),
+                             found["state_name"])
+
+    def test_another_order_needs_both_of_its_marks(self):
+        """Either mark alone is too easily met by a table page."""
+        opening = ("MINISTRY OF LAW\nNOTIFICATION\nNew Delhi, the 15th "
+                   "November, 1951.\nS.R.O. 1752 - The following Order made "
+                   "by the President is published for general information")
+        self.assertTrue(G.opens_another_order(_TextPage(text=opening)))
+        self.assertFalse(G.opens_another_order(
+            _TextPage(text="S.R.O. 1752 - and nothing else")))
+        self.assertFalse(G.opens_another_order(
+            _TextPage(text="NOTIFICATION and nothing else")))
+        self.assertFalse(G.opens_another_order(
+            _TextPage(text="Nabadwip  Police Station of Nabadwip  1")))
+
+
+class TestTooSparseIsNotTheSameAsWrong(unittest.TestCase):
+    """A column with one cell in it has not shown that the grid is wrong.
+
+    The Scheduled Tribe column of most of these tables is nearly empty - a
+    handful of reserved seats in a whole state - so on many pages it holds
+    one cell or none. Judged like the others it vetoed pages whose other
+    columns were plainly right.
+    """
+
+    @staticmethod
+    def _rows(count, st):
+        return [C.Cells(float(100 + 12 * i),
+                        (f"Name {i}", "a long extent of several places",
+                         count, "", st if i == 0 else ""))
+                for i in range(6)]
+
+    def test_a_column_too_sparse_to_judge_abstains(self):
+        seen = G.witness(self._rows("1", "X"), 5)
+        self.assertEqual(seen["count_column_cells"][2], 1)
+        self.assertIsNone(seen["count_column_numeric_shares"][2])
+        self.assertTrue(seen["confirmed"])
+
+    def test_a_page_whose_every_column_is_sparse_is_judged_on_them(self):
+        """Abstention cannot become a way of passing on no evidence.
+
+        Separating these two was not optional: refusing any page with a
+        sparse column cost four tables, and passing any page whose columns
+        were ALL sparse would pass a page on nothing at all.
+        """
+        rows = [C.Cells(float(100 + 12 * i),
+                        (f"Name {i}", "a long extent of several places",
+                         "Police Station" if i == 0 else "", "", "")
+                        ) for i in range(6)]
+        self.assertFalse(G.witness(rows, 5)["confirmed"])
+        self.assertGreaterEqual(G.MIN_CELLS_TO_JUDGE, 2)
 
 
 class TestALostSeatFigureIsVisibleNotFolded(unittest.TestCase):

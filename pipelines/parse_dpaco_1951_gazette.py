@@ -46,10 +46,10 @@ Reading the text layer of all 316 issues locates every one of these orders:
   and 1691 to 1696, which altered the tables before the election was held.
   Those two issues are held and are not applied; see AMENDMENTS.
 
-WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and TWO
-are published. Ajmer's assembly order, 24 constituencies holding 30 seats
-against the 30 Ajmer is independently known to have had. And West Bengal's
-parliamentary order, 26 constituencies holding 34 seats against its known 34,
+WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and FOUR
+are published, each accounting for its referee's seats exactly: Ajmer's
+assembly order (24 constituencies, 30 seats), Coorg's (18 and 24), Vindhya
+Pradesh's (48 and 60), and West Bengal's parliamentary order (26 and 34),
 whose names are the worst of any table published here and whose cut into 26
 constituencies has no referee - the seats register carries no constituency
 breakdown for any state. Every other table is withheld, and the reasons
@@ -58,10 +58,12 @@ docs/dpaco_1951_gazette_parse_report.json.
 
   Most are short of their own seats, for two reasons that compound. Pages are
   refused: the gate asks that EVERY page of a table be read on a grid its own
-  content confirms, and 123 of 260 are not. And within the pages that are
-  read, individual seat figures are missing from the scan - 308 entries of
-  1,579. Uttar Pradesh's assembly table reads 274 of its 430 seats, Bombay's
-  193 of 315, Assam's 56 of 108. The obstacle in these tables is the refused
+  content confirms, and 59 of 252 are not. And within the pages that are
+  read, individual seat figures are missing from the scan - 459 entries of
+  2,256. Uttar Pradesh's assembly table reads 337 of its 430 seats, Bihar's
+  230 of 330, Bombay's 269 of 315. Not one table anywhere, published or
+  withheld, reads MORE seats than its referee allows: this reading loses
+  seats, it does not invent them. The obstacle in these tables is the refused
   pages, which carry away whole entries, and not the missing figures: across
   all 29 tables the seat total pinned a missing figure by arithmetic alone in
   exactly one case, West Bengal's, and the page itself had already supplied
@@ -95,8 +97,8 @@ grid its own content confirms.
 
 HOW A PAGE IS MEASURED, which is where the work went. Each boundary is taken
 from the witness that can see it, because no one of the three sees them all.
-Of 260 table pages, 137 are measured: 74 by the white bands, 40 by the printed
-column numbers, 23 by the printed rules.
+Of 252 table pages, 193 are measured: 111 by the white bands, 52 by the
+printed column numbers, 30 by the printed rules.
 
   THE WHITE BANDS, the full-height gaps between words, give the truest
   boundaries and are tried first, including for the wide and unequal name and
@@ -131,6 +133,51 @@ page that printed no numbers at all, registered on the left edge of its text.
 It recovered pages, the content witness accepted them, and nothing could show
 it had placed them correctly. Boundaries inferred from other pages are not a
 measurement of this one.
+
+WHERE THE TABLE BEGINS AND ENDS, which is what took the refusals from 123 of
+260 pages to 59 of 252. A refused page is not a lost figure but a lost page,
+and a table with one page refused is withheld entire, so this was the whole of
+what stood between four published tables and the rest. None of it is
+recognition: it is all a matter of not reading, as table, things that are not
+the table.
+
+  THE HEADINGS ABOVE IT are set stacked over the count columns - "Total
+  number of seats", "Scheduled Castes reserved" - so left in they are read as
+  data, their words make a count column look non-numeric, and the grid itself
+  is measured against type that is not the table's. Three witnesses say where
+  the data starts and the LOWEST wins, because each can be too high and none
+  can be too low: the rule under the running head, the headings read off the
+  page's own words, and the printed column-number row. See start_of_data.
+
+  THE SIGN-OFF BELOW IT is set across the count columns too: the file
+  reference, the President's name over "President", the Secretary's over
+  "Secretary", then the printer's imprint. Seven pages were refused for
+  signing off. The cut is measured on the page AS IT COMES and applied to the
+  filtered reading as well, because the filter throws the signature away as a
+  glyph that cannot be a numeral and the sign-off then becomes invisible. See
+  closes_the_order and table_bottom.
+
+  PAGES THAT ARE NOT THIS TABLE'S. The range runs to the next thing
+  recognised in the issue, so an unrecognised next thing over-runs it. A
+  TRAILING leaf with no text and no ink is a blank verso and no longer blocks
+  its table; a blank INSIDE a range still does, because that would be a
+  dropped leaf and data lost in silence. A trailing page on which a different
+  order begins - Coorg's range took in the first page of the Kutch Council of
+  States order - belongs to that order. See blank and opens_another_order.
+
+  AND WHAT THE WITNESS IS SHOWN. The witness answers whether the grid is
+  right, which is a question about WORDS in a count column, not about dirt;
+  so it sees the page raw, and the figures are read from the filtered page. A
+  count column too sparse to judge abstains rather than refusing, unless
+  every column is that sparse, in which case the page is judged on them
+  anyway: being too sparse to judge is not the same as being wrong, but it
+  cannot become a way of passing on no evidence either. See witness.
+
+  Of the 59 that remain, 35 yielded no grid at all from any of the three
+  witnesses, which is the grid finder's limit and a separate problem. The
+  other 24 were read on a grid their content then vetoed, which is the gate
+  working: on 10 of them the boundaries had shifted far enough left that
+  place names were landing in a count column.
 
 A LOST SEAT FIGURE IS VISIBLE AND NOT FOLDED AWAY. A name too long for its
 column continues on the next row, and such a continuation must be folded back
@@ -767,19 +814,31 @@ MIN_COLUMN_NUMBERS = 2
 MIN_BAND = 3.0
 # The fewest cells a count column needs before its content is judged. One -
 # that is, every column with anything in it is judged, and none abstains.
-# Three was tried, the thought being that a single speck of dirt in an empty
-# reservation column should not veto a page whose other columns are plainly
-# right. It admitted pages, and what those pages did was not uniform:
-# Assam's assembly table went from 42 seats to 53 and Bombay's from 174 to
-# 185, while Delhi fell from 22 constituencies to 6. Delhi is the
-# informative one. Reading MORE pages made it read FEWER constituencies,
-# which means the admitted pages were gridded wrongly and their rows, having
-# no seat count where one was expected, were folded into the entries above
-# them as wrapped names. So the lesson is not about the threshold. It is that
-# the content witness is not strong enough to police a grid it did not
-# measure, and the strict form is kept because a page refused costs coverage
-# while a page wrongly admitted costs correctness.
-MIN_CELLS_TO_JUDGE = 1
+# A count column with fewer cells than this on the page cannot witness
+# anything, so it abstains: a single speck of dirt in an otherwise empty
+# Scheduled Tribe column would otherwise be a share of nought and would veto
+# a page whose other columns are plainly right. That happens, and it is the
+# commonest single reason a measured page is refused.
+#
+# The number was 1 for a while, and the reason is worth keeping. Three was
+# tried once before and gave up more than it gained - Delhi fell from 22
+# constituencies to 6 - because a page refused for having no judgeable
+# column at all is refused on the same threshold, and Delhi's pages are
+# small. Worse, the pages three DID admit were gridded wrongly, and their
+# rows, having no seat count where one was expected, were folded into the
+# entries above them as wrapped names; so reading more pages made Delhi read
+# fewer constituencies.
+#
+# Both halves of that have since changed. A row with a new name and no count
+# is no longer folded away but kept as a constituency whose figure is
+# missing, so a wrongly gridded page now shows up as damage rather than
+# shrinking the table. And a word in a count column now vetoes a page
+# outright, which catches a wrong grid directly instead of hoping a share
+# will. So the threshold is three again, with the part that cost Delhi
+# separated out: being too sparse to judge is not the same as being wrong,
+# and a page every one of whose count columns is that sparse is judged on
+# them anyway rather than refused for it.
+MIN_CELLS_TO_JUDGE = 3
 
 
 # How far down the page the stacked column headings and the column-number row
@@ -875,6 +934,69 @@ def number_row(page: Any, columns: int = 5) -> list[Any] | None:
     return chosen
 
 
+# The words these tables set in their column headings, which are the words
+# that must not be mistaken for a constituency's name, extent or seat count.
+# Only words long enough to be recognised through the damage are listed: the
+# scan turns "Scheduled" into "Sclwdulwi", "Sohedobd", "Sebedutea" and
+# "BchatoW", and a four-letter word cannot be told from a village at that
+# rate of damage.
+HEADING_WORDS = ("scheduled", "castes", "tribes", "reserved", "constituency",
+                 "constituencies", "extent", "number", "total", "seats",
+                 "serial")
+
+# How far a heading word may be from the word it is meant to be, as a share
+# of that word's length. A quarter lets "Sclwdulwi" reach "scheduled" and
+# does not let an ordinary place name reach any of them.
+HEADING_SLACK = 0.25
+
+
+def heading_word(token: str) -> str | None:
+    """The column heading this token is a damaged copy of, or nothing."""
+    word = "".join(ch for ch in token if ch.isalpha()).lower()
+    if len(word) < 5:
+        return None
+    for known in HEADING_WORDS:
+        if abs(len(word) - len(known)) > 2:
+            continue
+        if distance(word, known) <= max(1, int(len(known) * HEADING_SLACK)):
+            return known
+    return None
+
+
+def heading_bottom(page: Any) -> float:
+    """The y below the stacked column headings, read off this page's words.
+
+    This is needed because the other two ways of finding the top of the data
+    both fail on a good number of pages. delimitation_common's header_bottom
+    finds the rule under the running head, which sits ABOVE the column
+    headings, so it leaves them in. And the printed column-number row, which
+    does sit below them, is simply not there on many pages - of the pages
+    refused before this was added, every one carrying heading words in a
+    count column had no number row at all.
+
+    Left in, those headings are read as data. "Total number of seats" and
+    "Scheduled Castes reserved" are set stacked over their columns, so their
+    words land in the count columns, and the content witness then sees a
+    count column holding words and refuses the page - correctly, on what it
+    was shown. Worse, the heading words are in the white-band and column-rule
+    measurements too, so the grid itself is measured against type that is not
+    the table's.
+
+    The headings are found rather than assumed: a word in the top of the page
+    that is a damaged copy of one of this printing's own heading words. The
+    region is bounded so that a constituency called something like "Extent"
+    far down the page cannot cut the table in half.
+    """
+    limit = float(page.rect.height) * HEADING_REGION
+    bottom = 0.0
+    for word in page.get_text("words"):
+        if word[1] >= limit:
+            continue
+        if heading_word(word[4]) is not None:
+            bottom = max(bottom, word[3])
+    return bottom
+
+
 def start_of_data(page: Any) -> float:
     """The y below which this page's constituencies start.
 
@@ -885,6 +1007,10 @@ def start_of_data(page: Any) -> float:
     the column's left edge eleven points to the left, closes the white band
     between the extent and the figures to under two points, and the boundary
     is then not found at all.
+
+    Three witnesses to the same line, and the lowest wins, because each of
+    them can be too high and none can be too low: the rule under the running
+    head, the headings themselves, and the column-number row.
     """
     limit = float(page.rect.height) * HEADING_REGION
     start_y = C._header_bottom(page)
@@ -895,6 +1021,7 @@ def start_of_data(page: Any) -> float:
         # of the table to read. A header cannot be most of the page, so a
         # figure past the heading region is not a header and is discarded.
         start_y = 0.0
+    start_y = max(start_y, heading_bottom(page))
     row = number_row(page)
     if row is not None:
         start_y = max(start_y, max(word[3] for word in row))
@@ -1311,8 +1438,78 @@ def grid(page: Any, columns: int,
 ROW_TOLERANCE = 5.0
 
 
+# How an order signs off, which is how a table ends. After the last
+# constituency comes the order's own file reference in square brackets, then
+# the President's name over the word "President", the Secretary's over
+# "Secretary", and at the foot the printer's imprint. None of it is table,
+# and all of it is set across the count columns, where it reads as words in
+# a column that should hold figures.
+SIGNATURE_WORDS = ("president", "secretary", "commissioner", "chairman")
+
+# More slack than the headings get, because these words are damaged worse:
+# "President" arrives as "Preaiiant" and "Secretary" as "Stcretmry", three
+# and two letters out of nine.
+#
+# Slack that wide is only safe because of the standing-alone rule below. The
+# first version of this also looked for the printer's imprint - "printed",
+# "published", "manager" - anywhere in a row, and cut eight tables short:
+# "Manawar", "Manajur" and "Panagar" are each two letters from "manager",
+# and Mana- is a common opening for a place name here. A word that wide a
+# net catches has to be standing by itself to count.
+SIGNATURE_SLACK = 0.35
+
+# The order's closing file reference - "[No. F. 85(26)/51-C]" - with the F
+# read as P as often as not, and the whole thing the first thing below the
+# last constituency on all three pages where this was found.
+# The file reference an order is issued under, as the Gazette sets it
+# at the foot of the order: "[No. F. 85(26)/51-C]", and on the Coorg
+# page "[No. P, 85 (20) 5I-UJ".
+FILE_REFERENCE = re.compile(r"\[\s*N[o0O]\s*[.,]?\s*[FPE]", re.I)
+
+
+def closes_the_order(row: Any) -> bool:
+    """Is this row the document saying the table is over?
+
+    Wanted because these rows are set across the count columns. Coorg's
+    assembly table ends at y=369 on its last page and then prints
+    "[No. P, 85 (20) 5I-UJ" at 397, "HAJE^DKA PEAHAD," at 473 over
+    "Preaiiant," at 487, and "K. V. K. BUJMDABAM," at 552 over "Stcretmry."
+    at 566 - the President and the Secretary of the Election Commission,
+    signing the order. The content witness, looking at the count columns,
+    saw words where figures belong and refused a page whose table had in
+    fact been read cleanly. Seven pages were refused for signing off.
+
+    Both marks have to be STANDING ALONE, and that is what keeps this from
+    cutting tables in half. A signature is set on a line of its own, so the
+    row holds that one word and nothing else; a constituency row always has
+    a name or an extent beside whatever else is on it. The order's file
+    reference likewise sits on a line with no name against it.
+    """
+    filled = [cell.strip() for cell in row.cells if cell.strip()]
+    if not filled:
+        return False
+    if not row.cells[0].strip() and FILE_REFERENCE.search(" ".join(filled)):
+        return True
+    if len(filled) != 1:
+        return False
+    if len(filled[0].split()) != 1:
+        return False
+    word = "".join(ch for ch in filled[0] if ch.isalpha()).lower()
+    if len(word) < 7:
+        return False
+    if any(ch.isdigit() for ch in filled[0]):
+        return False
+    for known in SIGNATURE_WORDS:
+        if abs(len(word) - len(known)) > 2:
+            continue
+        if distance(word, known) <= max(1, int(len(known) * SIGNATURE_SLACK)):
+            return True
+    return False
+
+
 def read_rows(page: Any, boundaries: list[float], start_y: float,
-              measure: tuple[float, float] | None = None) -> list[C.Cells]:
+              measure: tuple[float, float] | None = None,
+              stop: float | None = None) -> list[C.Cells]:
     """A page's rows, split into cells, grouped by how close together they are.
 
     This does what delimitation_common.read_cells does but groups the words
@@ -1324,6 +1521,16 @@ def read_rows(page: Any, boundaries: list[float], start_y: float,
     tail of Masuda's. Two constituencies became one, Ajmer read 29 seats
     instead of 30, and the referee caught it.
     """
+    out = _grouped(page, boundaries, start_y, measure)
+    if stop is None:
+        stop = table_bottom(page, boundaries, start_y)
+    if stop is None:
+        return out
+    return [row for row in out if row.y < stop]
+
+
+def _grouped(page: Any, boundaries: list[float], start_y: float,
+             measure: tuple[float, float] | None) -> list[C.Cells]:
     words = [w for w in page.get_text("words") if w[1] > start_y]
     if not words:
         return []
@@ -1344,6 +1551,27 @@ def read_rows(page: Any, boundaries: list[float], start_y: float,
     return [row for row in out if any(cell.strip() for cell in row.cells)]
 
 
+def table_bottom(page: Any, boundaries: list[float],
+                 start_y: float) -> float | None:
+    """The y at which this page's table stops, if the order closes on it.
+
+    Always measured on the page as it comes, never on the numeral-filtered
+    reading, and the reason is a bug this had. A signature is set across the
+    count columns - Vindhya Pradesh prints "President." in the seats column
+    - so the filtered reading throws the word away as a speck, the row is
+    then empty, and the signature the table ends at is invisible. The
+    printer's imprint below it ("PRINTED IN INDIA BY" over "THE MANAGER
+    GOVT. OF INDIA") was read as two more constituencies, and a table that
+    had reconciled at 60 seats of 60 stopped publishing. Where a page stops
+    being a table is a fact about the page, not about which reading of it
+    you happen to be taking.
+    """
+    for row in _grouped(page, boundaries, start_y, None):
+        if closes_the_order(row):
+            return row.y
+    return None
+
+
 # A glyph admitted to a count column has to measure like one of this table's
 # own seat figures. These are the fractions of the table's numeral width and
 # height a glyph may be and still be taken for a numeral.
@@ -1358,6 +1586,11 @@ MIN_NUMERALS = 5
 # leader dots that run from a name across to its count, and the specks and
 # rule fragments the film leaves behind.
 EDGE_MARKS = ".,;:'\"^*<>_|-—•·‘’()[]{}"
+
+# What is left of a token, after the marks, if it is to be a figure at all.
+# The same characters the figure reader is willing to read as digits, which
+# is what this is filtering for.
+FIGURE_CHARACTERS = re.compile(r"[0-9IilOXx]{1,2}")
 
 
 def numeral_type(doc: Any, grids: dict[int, Any],
@@ -1415,6 +1648,15 @@ def _numeral(word: Any, measure: tuple[float, float]) -> str | None:
     text = raw.strip(EDGE_MARKS)
     if not text:
         return None
+    if not FIGURE_CHARACTERS.fullmatch(text):
+        # Measuring like a numeral is not enough to be one. Mysore prints a
+        # glyph in the seats column of Kolar Gold Field that is four and a
+        # half points by twelve and six - the measure of a figure in that
+        # table exactly - and reads as "S". Admitting it put a letter in a
+        # count column, where it cannot become a figure but can and did
+        # make the column look non-numeric to the content witness, which
+        # then refused a page for a speck it had itself let through.
+        return None
     width, height = word[2] - word[0], word[3] - word[1]
     span = max(1, len(raw))
     if not (NUMERAL_WIDTH[0] * measure[0] <= width
@@ -1441,7 +1683,37 @@ def _as_cells(words: list[Any], boundaries: list[float],
     return C.Cells(min(word[1] for word in words), tuple(cells))
 
 
-def witness(rows: list[Any], columns: int) -> dict[str, Any]:
+def count_column_words(rows: list[Any], columns: int) -> list[str]:
+    """Words sitting in a count column, which is what a wrong grid looks like.
+
+    A seat count column holds a figure, a nil marker, or nothing. It never
+    holds a word. So a word found in one is the signature of the failure
+    this witness exists to catch: a grid placed one column out, reading
+    extent prose where the figures should be. The pages this catches are
+    city constituencies described by streets - "along the north side of
+    Road upto the junction with Street" - whose extent is wide enough to
+    cross a boundary that has been put in the wrong place.
+
+    Heading words are not counted. "Total number of seats" and "Scheduled
+    Castes reserved" are set stacked OVER these columns, so their words are
+    in them by design rather than by error, and start_of_data cuts them off
+    before this is reached; this is a second line of defence for a page
+    where it did not.
+    """
+    found: list[str] = []
+    for row in rows:
+        for index in range(2, columns):
+            for token in re.split(r"[\s.,;:()\[\]]+", row.cells[index]):
+                if sum(ch.isalpha() for ch in token) < 4:
+                    continue
+                if heading_word(token) is not None:
+                    continue
+                found.append(token)
+    return found
+
+
+def witness(rows: list[Any], columns: int,
+            figures: list[Any] | None = None) -> dict[str, Any]:
     """Does each measured column hold what that column of the table holds?
 
     Column 0 names a constituency, so it is mostly letters; column 1 states
@@ -1452,6 +1724,26 @@ def witness(rows: list[Any], columns: int) -> dict[str, Any]:
     column out reads the Scheduled Caste figure as the Scheduled Tribe one and
     produces an answer that is wrong about reservation and perfectly
     well-formed.
+
+    The count columns are judged on TWO readings of the page, and which
+    reading answers which question is the whole of it.
+
+    The veto is read off the page as it comes: a word in a count column
+    refuses the page, full stop. That has to be the raw reading, because a
+    word is exactly what the numeral measure throws away - filter first and
+    a column that has landed on extent prose arrives EMPTY, an empty column
+    abstains rather than vetoing, and the wrong grid is confirmed.
+
+    The positive evidence is read off the filtered page, when one is given:
+    of what measures like a figure in this table's own type, nearly all must
+    parse as one. Judging that on the raw reading punished pages for dirt -
+    a speck, a rule fragment, a leader dot - which says nothing about
+    whether the grid is right, and refused 31 pages whose count columns hold
+    no word at all. Because the word veto above runs on the raw reading and
+    cannot be dodged, dropping dirt here gives nothing away.
+
+    Both cell counts are reported, raw and judged, so that a column judged on
+    three surviving cells out of twenty is visible rather than silent.
     """
     if not rows:
         return {"confirmed": False, "why": "no rows"}
@@ -1462,32 +1754,46 @@ def witness(rows: list[Any], columns: int) -> dict[str, Any]:
     extents = [row.cells[1] for row in rows if row.cells[1].strip()]
     mean = (sum(len(cell) for cell in extents) / len(extents)
             if extents else None)
+    intruders = count_column_words(rows, columns)
+    judging = rows if figures is None else figures
+    full: list[float | None] = []
     shares: list[float | None] = []
     counts: list[int] = []
+    judged_cells: list[int] = []
     for index in range(2, columns):
-        cells = [row.cells[index].strip() for row in rows
+        counts.append(sum(1 for row in rows if row.cells[index].strip()))
+        cells = [row.cells[index].strip() for row in judging
                  if row.cells[index].strip()]
-        counts.append(len(cells))
-        # A column with one or two cells on this page cannot witness
-        # anything: a single speck of dirt in it would be a share of nought
-        # and would veto a page whose other columns are plainly right. Three
-        # is the fewest that can show a pattern rather than an accident, and
-        # the cell counts are reported so that an abstention is visible
-        # rather than silent.
+        judged_cells.append(len(cells))
+        figures = sum(1 for cell in cells if digits(cell) is not None)
+        full.append(None if not cells else figures / len(cells))
+        # A column with too few cells on this page cannot witness anything,
+        # and the count is reported so that an abstention is visible rather
+        # than silent.
         shares.append(None if len(cells) < MIN_CELLS_TO_JUDGE else
-                      sum(1 for cell in cells if digits(cell) is not None)
-                      / len(cells))
+                      figures / len(cells))
     judged = [share for share in shares if share is not None]
+    if not judged:
+        # Every count column on this page is too sparse to judge. Refusing
+        # the page for that would be refusing it for having little in its
+        # reservation columns, which is a fact about the constituencies and
+        # not about the grid, so the sparse columns are asked after all.
+        shares = full
+        judged = [share for share in shares if share is not None]
     return {
         "confirmed": bool(names) and lettered / len(names) >= 0.8
         and mean is not None and mean >= 9.0
+        and not intruders
         and bool(judged) and all(share >= 0.7 for share in judged),
         "name_cells_mostly_letters": (round(lettered / len(names), 3)
                                       if names else None),
         "extent_mean_characters": None if mean is None else round(mean, 1),
+        "words_in_a_count_column": len(intruders),
+        "words_in_a_count_column_seen": sorted(set(intruders))[:8],
         "count_column_numeric_shares": [None if s is None else round(s, 3)
                                         for s in shares],
         "count_column_cells": counts,
+        "count_column_cells_judged": judged_cells,
     }
 
 
@@ -1547,7 +1853,14 @@ def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
         extent = row.cells[1].strip()
         figures = [digits(cell) for cell in row.cells[2:columns]]
         has_figure = any(value is not None and value > 0 for value in figures)
-        if name and not extent and not has_figure and not name.islower():
+        # A heading's extent cell is empty, or holds a dash where the
+        # printing has ruled the cell off. Bhopal sets "SEHORE DISTRICT"
+        # over its constituencies with a dash beside it, and asking for an
+        # empty cell made that heading a constituency of its own - one with
+        # a name, no extent and no seats, which is three of the gate's
+        # checks failed for a row that is not a constituency at all.
+        bare = not extent or bool(EMPTY.match(extent))
+        if name and bare and not has_figure and not name.islower():
             letters = [ch for ch in name if ch.isalpha()]
             if letters and not any(ch.islower() for ch in letters):
                 # A heading may be set over two or three lines - "BEAWAR
@@ -1710,12 +2023,87 @@ def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
     }
 
 
+# A page with less of its surface inked than this has nothing printed on it.
+# The threshold barely matters: of the 260 table pages here, seven carry no
+# text layer and measure 0.00000, and the least inky page that does carry one
+# measures 0.0167. There is nothing in between to get wrong.
+INK_WHEN_BLANK = 0.002
+BLANK_DPI = 72
+
+
+# How the Gazette opens an order: the ministry, the word NOTIFICATION, the
+# date, and the S.R.O. number under which the order is made.
+NOTIFICATION = re.compile(r"NOTIFICATION|MINISTRY\s+OF\s+LAW", re.I)
+
+
+def opens_another_order(page: Any) -> bool:
+    """Does a new order begin on this page?
+
+    A table runs to the next thing in the issue, and when that next thing is
+    not recognised the range over-runs into it. Coorg's assembly table is
+    given pages 8 to 11; the order signs off on page 10, and page 11 reads
+    "MINISTRY OF LAW / NOTIFICATION / New Delhi, the 15th November, 1951. /
+    S.R.O. 1752 - The following Order made by the President is published for
+    general information" and goes on to the Delimitation of Council of
+    States Constituencies (Kutch) Order. That page is a different order's
+    and Coorg's table was being refused for not being able to measure it.
+
+    Both marks are required, the S.R.O. number and the notification heading,
+    because either alone is too easily met. Across all 260 table pages
+    exactly one page carries both, and it is this one.
+    """
+    text = page.get_text()
+    return bool(SRO_LINE.search(text)) and bool(NOTIFICATION.search(text))
+
+
+def blank(page: Any) -> bool:
+    """Is there nothing on this page at all?
+
+    Both tests are needed and they answer different doubts. No text layer
+    alone would also be true of a page the OCR simply failed on, where the
+    constituencies are on the film and unread - and such a page must go on
+    blocking its table, because data IS being lost. No ink says the leaf
+    itself is empty.
+    """
+    if page.get_text().strip():
+        return False
+    try:
+        import numpy
+    except ImportError:  # pragma: no cover - numpy is a hard dependency here
+        return False
+    pixmap = page.get_pixmap(dpi=BLANK_DPI, colorspace=pymupdf.csGRAY)
+    pixels = numpy.frombuffer(pixmap.samples, dtype=numpy.uint8)
+    return float((pixels < 128).mean()) < INK_WHEN_BLANK
+
+
 def read_table(doc: Any, section: dict[str, Any],
                issue: dict[str, Any]) -> dict[str, Any]:
     """One table of one order: measured, read, and judged."""
     order = section["order"]
     columns = column_count(doc, section)
     pages = list(range(section["first_page"], section["last_page"] + 1))
+    # A table runs to the next thing in the issue, so its last page is
+    # sometimes the blank verso of the leaf the order ends on. Such a page
+    # cannot be measured, and the gate asks that every page of a table be
+    # measured, so a table otherwise read and verified was being withheld
+    # for a page with nothing on it. Vindhya Pradesh's assembly table is
+    # the case: 48 constituencies, each with a name, an extent and a count,
+    # 60 seats against the 60 it is known to have had, and one failing
+    # check - page 39, which holds no text and no ink.
+    #
+    # Only trailing blanks are trimmed. A blank leaf INSIDE a table's range
+    # is a different thing entirely - the scan has dropped a page and the
+    # constituencies on it are gone - so it stays, and it goes on refusing
+    # the table. None of the seven blank pages here is of that kind.
+    blanks: list[int] = []
+    others: list[int] = []
+    while len(pages) > 1:
+        if blank(doc[pages[-1]]):
+            blanks.append(pages.pop())
+        elif opens_another_order(doc[pages[-1]]):
+            others.append(pages.pop())
+        else:
+            break
     identity = identify(doc, issue, order, section)
     pitch = pitch_of(doc, pages, columns)
     geometry = learn_geometry(doc, pages, columns, pitch)
@@ -1742,8 +2130,10 @@ def read_table(doc: Any, section: dict[str, Any],
         # misaligned grids that are caught today. The second reading, with
         # the numeral measure applied, is the one the figures are taken
         # from.
-        seen = witness(read_rows(doc[number], found[0], found[1]), columns)
-        here = read_rows(doc[number], found[0], found[1], measure)
+        stop = table_bottom(doc[number], found[0], found[1])
+        here = read_rows(doc[number], found[0], found[1], measure, stop)
+        seen = witness(read_rows(doc[number], found[0], found[1], None, stop),
+                       columns, figures=here)
         seen["grid_from"] = found[2]
         seen["boundaries"] = [round(x, 1) for x in found[0]]
         witnesses[str(number)] = seen
@@ -1801,6 +2191,8 @@ def read_table(doc: Any, section: dict[str, Any],
                               "not measure like a figure in this type - a "
                               "printed rule, a leader dot, a speck"}),
         "table_pages": pages,
+        "blank_pages_not_part_of_the_table": sorted(blanks),
+        "pages_where_another_order_begins": sorted(others),
         "table_pages_measured": measured,
         "table_pages_refused": refused,
         "page_witnesses": witnesses,
@@ -1903,7 +2295,55 @@ def build() -> dict[str, Any]:
                 "that held for exactly one, West Bengal, and the page had "
                 "already supplied it. The obstacle in the other 27 is the "
                 "123 refused pages, which carry away whole entries rather "
-                "than single figures."),
+                "than single figures. See the next note."),
+        },
+        "a_page_refused_is_a_whole_table_lost": {
+            "what_happened": (
+                "123 of the 260 table pages could not be read on a grid "
+                "their own content confirmed, and a table with one page "
+                "refused is withheld entire. That, and not the figures, was "
+                "what stood between this and the remaining tables: a "
+                "refused page carries away every constituency on it."),
+            "what_is_done_about_it": (
+                "Six things, each measured on its own. The top of the data "
+                "is read off the page's own heading words rather than only "
+                "from the rule under the running head or the printed "
+                "column-number row, both of which are missing on many "
+                "pages (see heading_bottom and start_of_data). The content "
+                "witness was split in two, so that the question \"is this "
+                "the right grid?\" is asked of the page as it comes and "
+                "the figures are read from the filtered page (see witness). "
+                "A count column too sparse to judge now abstains instead of "
+                "refusing, unless every column is that sparse, in which "
+                "case the page is judged on them anyway. The order's own "
+                "sign-off ends the table, so the file reference, the "
+                "signatures and the printer's imprint are not read as "
+                "constituencies (see closes_the_order and table_bottom). A "
+                "trailing leaf with no text AND no ink is a blank verso and "
+                "no longer blocks its table, while a blank inside a range "
+                "still does, because that would be a dropped leaf (see "
+                "blank). And a trailing page on which a different order "
+                "begins belongs to that order, not to this table (see "
+                "opens_another_order)."),
+            "what_it_cost_and_gained": (
+                "Refused pages fell from 123 of 260 to 59, pages read rose "
+                "from 137 to 193, and entries read from 1,579 to 2,256. "
+                "Published tables went from 1 to 4: Ajmer, Coorg and Vindhya "
+                "Pradesh for the assembly, West Bengal for the House of the "
+                "People. Every one of the four accounts for its referee's "
+                "seats exactly, and at no step of this work did any table, "
+                "published or withheld, read MORE seats than its referee "
+                "allows - the reading loses seats, it does not invent "
+                "them."),
+            "what_is_still_refused": (
+                "Of the 59 that remain, 35 yielded no grid at all: neither "
+                "the white bands between words, nor the printed column "
+                "numbers, nor the rules printed on the page gave boundaries "
+                "that could be checked. That is the grid finder's limit and "
+                "a separate problem. The other 24 were read on a grid their "
+                "content then vetoed, which is the gate working: on 10 of "
+                "them the boundaries had shifted far enough left that place "
+                "names were landing in a count column."),
         },
         "issues": issues,
     }
