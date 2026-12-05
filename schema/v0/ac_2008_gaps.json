@@ -434,7 +434,13 @@
     "ward_layers_checked": [
       "urbanmorph/geodata bharatlas wards_ahmedabad (48 wards, OpenCity)",
       "urbanmorph/geodata bharatlas wards_surat (30 wards, datta07)",
-      "urbanmorph/geodata bharatlas wards_indore (85 wards, OpenCity)"
-    ]
+      "urbanmorph/geodata bharatlas wards_indore (85 wards, OpenCity)",
+      "datameet/Municipal_Spatial_Data Ahmedabad/Wards.geojson (48 wards, CC BY 4.0)",
+      "yashveeeeeeer/india-geodata urban/wards (28 cities, CC0-1.0, upstream of bharatlas)",
+      "datameet/Pune_wards (Pune only - not a city in question)",
+      "HindustanTimesLabs/shapefiles city/delhi/ward (Delhi only - not a city in question)"
+    ],
+    "second_opinion": "Checked again on 2026-12-05 against a second, independently published Ahmedabad ward layer - DataMeet's Municipal_Spatial_Data, CC BY 4.0 - and the verdict is the same. It carries the same modern 48-ward scheme, and of the twelve absent Ahmedabad seats only one has its own name among its wards, which is chance: the order's Naranpura is wards 11-14 while this layer numbers Naranpura 9, and the order's Asarwa is wards 17-20 while this layer numbers Asarwa 15. Two publishers agreeing on a numbering that disagrees with the order is good evidence the order used a different scheme, not that one layer is wrong. The upstream of both states its own temporal coverage as 'Source reference dates unverified' and names Swachh Bharat Mission, a 2014-onward programme, among its sources.",
+    "still_missing": "No ward layer found for Surat or Indore at all beyond the modern ones already rejected; DataMeet's municipal collection covers Ahmedabad and Vadodara in Gujarat but neither Surat nor Indore."
   }
 }

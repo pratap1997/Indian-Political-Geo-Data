@@ -104,6 +104,37 @@ sources:
       mandals, because the village layer carries lgd_subdistrict_code; it is
       not possible where the extent is sub-tehsil.
 
+  - source_id: datameet-municipal-wards
+    publisher: DataMeet India community
+    title: Municipal Spatial Data - municipal ward boundaries
+    url: https://github.com/datameet/Municipal_Spatial_Data
+    retrieved_at: "2026-12-05"
+    checksum_sha256: 6df8e70d38c0a961912fd9cc6a86e438522f172b836ff9f9da56068ad44fdac1
+    licence: CC BY 4.0 (stated in the repository Readme; no LICENSE file)
+    licence_category: open_permissive
+    redistributable: true
+    layers:
+      - ward
+    edition: "current"
+    expected_grade: C
+    status: indexed_only
+    notes: >-
+      Audited 2026-12-05 while attempting to rebuild the 24 assembly seats
+      absent from in-ac-2008. Municipal ward geometry scraped from corporation
+      websites, covering 25 cities; the repository has no LICENSE file but its
+      Readme states all datasets are CC BY 4.0 unless stated otherwise, with a
+      required attribution string, so it is open_permissive on the publisher's
+      own terms. Ahmedabad/Wards.geojson holds 48 wards named '48 RAMOL
+      HATHIJAN' style, sha256 6df8e70d38c0a961. NOT USABLE for the 2008
+      reconstruction: it is the current 48-ward scheme, and of the twelve
+      absent Ahmedabad seats only one has its own name among the wards the
+      order assigns it. It agrees with the bharatlas/OpenCity layer, which is
+      what makes the conclusion safe - two publishers agree on a numbering
+      that differs from the order's. Covers Ahmedabad and Vadodara in Gujarat
+      but neither Surat nor Indore. Worth keeping in view as the first
+      municipal ward geometry in this register, for any later work that needs
+      wards as they are now rather than as they were in 2008.
+
   - source_id: nwic-soi-village-boundaries
     publisher: National Water Informatics Centre, Ministry of Jal Shakti (data producer Survey of India)
     title: "Village Boundary - National Water Data Portal"
