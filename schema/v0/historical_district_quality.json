@@ -230,6 +230,12 @@
       "finding": "unnamed_polygons",
       "detail": "Four snapshots carry polygons with no district name - 15 in 1951, 19 in 1961, 1 in 1981, 12 in 1991 - covering the Rann of Kutch, uninhabited tracts and unlabelled slivers.",
       "consequence": "Published as companion unassigned_area layers so that a district layer's row count is a count of districts, and so that no territory is silently dropped."
+    },
+    {
+      "finding": "state_column_is_modern",
+      "detail": "The district evolution tables normalise their State/UT column to the present-day state, not the state in force at the time of the event. They list 'Uttarakhand' for events in 1960 and 'Jharkhand' for events in 1972, years when neither existed, and 'Andhra Pradesh-Telangana' as a single compound value for 1953.",
+      "consequence": "Change events cannot be attributed to a reorganisation statute by matching state and year. The 2014 events, for instance, are in Arunachal Pradesh, Maharashtra and West Bengal and have nothing to do with the Andhra Pradesh Reorganisation Act of that year. The 758 district events therefore keep legal_order 'unrecorded' and are deliberately not linked to the Acts in events/in/events.yaml. Attribution would need the state as at the event date, which this source does not carry.",
+      "scope": "Affects attribution only. The transitions themselves are unaffected: lineage is built from the time series, whose own per-census state columns are correct for each census."
     }
   ],
   "fit_for": [
@@ -241,6 +247,7 @@
     "Area, perimeter or density calculations",
     "Point-in-polygon assignment, especially near boundaries",
     "Small districts and island groups, where the fixed line error exceeds the unit",
-    "Anything requiring the pre-Partition extent of a district"
+    "Anything requiring the pre-Partition extent of a district",
+    "Attributing a district change to the statute that caused it: the state column is modern, so state-and-year matching is unsafe"
   ]
 }

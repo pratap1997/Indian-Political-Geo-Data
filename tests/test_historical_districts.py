@@ -385,6 +385,7 @@ class TestQualityRecord(unittest.TestCase):
                 "label_swaps",
                 "clipped_extent",
                 "unnamed_polygons",
+                "state_column_is_modern",
             },
         )
 

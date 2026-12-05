@@ -800,3 +800,30 @@ sources:
       use: establish the licence, check out.csv for any elector-level field, and
       verify a sample of coordinates against eci-psleci-portal or another
       authority.
+
+  - source_id: india-code-reorganisation-acts
+    publisher: Parliament of India (via India Code, Legislative Department)
+    title: Central Acts reorganising states and union territories, 1953-2020
+    url: https://www.indiacode.nic.in/
+    retrieved_at: "2026-12-05"
+    checksum_sha256: null
+    licence: Government Act (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers: [state, district]
+    edition: "1953-2020"
+    expected_grade: A
+    status: verified
+    notes: >-
+      The Acts of Parliament that created, merged or redrew states and union
+      territories, recorded as change_event rows in events/in/events.yaml. These
+      are the answer to the blueprint's "under which law" for state-level change;
+      they are not the answer for district-level change, which is made by state
+      governments under their own land-revenue statutes and is not centrally
+      published. Each event carries an evidence field saying how its dates were
+      confirmed, because secondary sources disagree on several: the appointed day
+      is routinely confused with the date of assent, and India Code's enforcement
+      date is sometimes the one and sometimes the other. Where this project could
+      not confirm a date against the Act's own text or its commencement
+      notification, the event says so rather than presenting it as settled. No Act
+      text is mirrored here, only citations.
