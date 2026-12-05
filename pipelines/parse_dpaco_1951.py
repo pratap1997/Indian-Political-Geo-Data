@@ -572,12 +572,24 @@ def write_outputs(built: dict[str, Any]) -> None:
                 f"does publish is the volume's structure: the twenty-five "
                 f"state orders and the page ranges of their tables."),
             "what_would_unblock_this": (
-                "A better scan, or the Gazette of India issues these orders "
-                "were first published in. Not a referee: this archive now "
-                "holds one and it is what established that the scan is the "
-                "problem. Both copies in the ECI archive are equally "
-                "affected, so another copy of the same compilation will not "
-                "help."),
+                "The Gazette of India Extraordinary issues these orders were "
+                "first published in, which this survey locates: it reads the "
+                "S.R.O. number of each order, and an issue is addressed by "
+                "its date and confirmed by that number. Not a referee: this "
+                "archive now holds one and it is what established that the "
+                "scan is the problem. Both copies in the ECI archive are "
+                "equally affected, so another copy of the same compilation "
+                "will not help."),
+            "the_gazette_route_is_proven": (
+                "Ajmer, the one state whose table here yields its own seat "
+                "total, has been read from its Gazette issue (No. 182 of "
+                "18 November 1951, S.R.O. 1787) and is published in "
+                "schema/v0/ac_1951_gazette_register.json: 24 constituencies "
+                "holding 30 seats. This register still withholds it, because "
+                "this volume's copy of that order gives 67 rows carrying "
+                "name-column text and no way to cut them into 24 "
+                "constituencies. The two registers disagree about nothing: "
+                "one has the order and the other does not."),
         }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 

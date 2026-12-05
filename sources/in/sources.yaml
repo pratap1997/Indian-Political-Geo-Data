@@ -1573,6 +1573,19 @@ sources:
       directly). What is already published and does not need redoing is the
       structure: the twenty-five orders, the houses each covers and the page
       ranges of their tables.
+
+      THE GAZETTE ROUTE WORKS, tried the same day on the state this volume
+      came closest on. Ajmer's order was fetched as first published - Gazette
+      of India Extraordinary No. 182 of 18 November 1951, S.R.O. 1787 - and
+      read completely: 24 constituencies, 30 seats, 18 single-member and 6
+      two-member, 6 reserved for the Scheduled Castes. It is published as
+      schema/v0/ac_1951_gazette_register.json under source
+      in-gazette-extraordinary-1951-delimitation, and it is the first 1951
+      constituency register this project holds. So this compilation is
+      superseded as a parsing target rather than as a document: its structural
+      survey is what locates each state's issue, by the S.R.O. number it
+      prints. See that source's notes for how an issue is addressed, which is
+      not by the number archive.org files it under.
   - source_id: aourednik-historical-basemaps
     publisher: André Ourednik
     title: Historical basemaps - world country and cultural-region boundaries
@@ -1753,3 +1766,137 @@ sources:
       them nought assembly seats would be a different and false claim.
 
       NO GEOMETRY. This is a statistical report and carries no boundaries.
+
+  - source_id: in-gazette-extraordinary-1951-delimitation
+    publisher: Government of India, Ministry of Law
+    title: >-
+      Gazette of India Extraordinary - Delimitation of Assembly and
+      Parliamentary Constituencies Orders, 1951 (as first published)
+    url: https://archive.org/details/in.gazette.e.1951.231
+    retrieved_at: 2026-12-05
+    checksum_sha256: d9ff05706e93217ffe590cd13fffcd0e022b813249638a7c06daaaa8991f3e29
+    licence: Government of India Gazette (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers: ['ac']
+    edition: '1951'
+    expected_grade: B
+    status: verified
+    notes: >-
+      The 1951 delimitation orders as they were FIRST PUBLISHED, issue by
+      issue, rather than as later compiled. Parsed by
+      pipelines/parse_dpaco_1951_gazette.py into
+      schema/v0/ac_1951_gazette_register.json, with measurements in
+      docs/dpaco_1951_gazette_parse_report.json.
+
+      WHY THIS SOURCE EXISTS. The Election Commission's own compilation of
+      this order (source eci-dpaco-1951) was surveyed and refused: its scan
+      loses column 3, the total number of seats, on roughly two rows in five,
+      and in an order with no serial numbers that column is the only thing
+      marking where one constituency ends and the next begins. The compilation
+      does print the S.R.O. numbers legibly throughout, and that is what makes
+      this route possible - each state's order can be addressed directly in
+      the Gazette issue it was published in, where the printing is one order
+      on a few pages instead of twenty-five orders on six hundred.
+
+      HOW AN ISSUE IS ADDRESSED, because the obvious way is wrong.
+      archive.org's 1951 Extraordinary Gazette items are numbered
+      in.gazette.e.1951.N, and N IS NOT THE GAZETTE'S OWN ISSUE NUMBER.
+      Ajmer's order is in Gazette No. 182, and in.gazette.e.1951.182 is a
+      different issue dated 7 December. The real number is the fourth field of
+      the item's internal filename - E-2436-1951-0182-112430.pdf is No. 182 -
+      and the item holding it is in.gazette.e.1951.231. So an issue is located
+      by the item's DATE, then confirmed two ways: the number printed in the
+      masthead and the S.R.O. number printed above the order. The pipeline
+      checks both against what it set out to fetch and refuses the read if
+      either disagrees, because a wrong issue would otherwise parse perfectly
+      well and be the wrong order.
+
+      AJMER, the state done first and the reason to do the rest. Gazette of
+      India Extraordinary No. 182 of 18 November 1951, S.R.O. 1787, the
+      Delimitation of Assembly Constituencies (Ajmer) Order, 1951, made under
+      section 4(2) of the Government of Part C States Act, 1951 - an assembly
+      order alone, Ajmer being a Part C state. Four pages: two of table, one
+      of appendix village lists, and it reads 24 constituencies holding 30
+      seats, 18 single-member and 6 two-member, 6 of the 30 reserved for the
+      Scheduled Castes and none for the Scheduled Tribes. The compilation's
+      copy of the same order also totalled 30 seats but gave 67 rows carrying
+      name-column text, with no way to cut them into 24 constituencies. This
+      copy separates.
+
+      HOW A STATE IS VERIFIED. Seven checks, and the one that does the work
+      comes from outside the document: the seats must equal the seats the
+      state is INDEPENDENTLY known to have had, from the Election Commission's
+      statistical report by way of
+      schema/v0/first_general_election_seats_1951.json, to which nothing in
+      this read contributed. The others are that the document identifies
+      itself as the issue fetched (S.R.O. and masthead number), that every
+      entry has a name and an extent and a seat count, that single + 2 x
+      double + 3 x triple accounts for the seats, that no constituency holds
+      more than three seats or reserves more than it holds, and that every
+      table page was read on a grid its own content confirms. A state failing
+      any of them is not published.
+
+      WHAT A CONFIRMED GRID MEANS. Column boundaries are measured as white
+      bands between word BOXES, not between word starts, and this distinction
+      was the difference between a right and a wrong answer. On Ajmer's first
+      page the widest gap between word starts is the 28 points inside
+      "Ajmer-I (South West)", which beats the 12 points between the name and
+      extent columns; ranked that way the boundary landed at x=83, in the
+      middle of the first word of every name. A grid is then accepted only if
+      the page's own content agrees with it - name cells mostly letters,
+      extent cells long enough to be prose - and the printed column-number row
+      is excluded from the measurement, since on page 2 the printed "3" sits
+      eleven points left of its own figures and closes the band to under two.
+
+      ROWS ARE GROUPED BY TOLERANCE AND NOT BY BUCKET, for a reason worth
+      recording. Nayanagar's seat figure is printed one point above its name,
+      and a fixed row grid put them either side of an edge: the figure
+      attached to Masuda's block, the nameless remainder folded back into
+      Masuda as a wrapped name, and two constituencies became one. The table
+      then read 29 seats against 30 and the referee caught it. The arithmetic
+      check is doing real work and not decorating a parse.
+
+      NAMES ARE NOT CORRECTED. The OCR's letter substitutions are left as the
+      scan gives them - "Ajmer-m" for Ajmer-III, "Nnyanagar", "Oity" for City,
+      "AJMBR", "BKAWAR" - because every correction would be a guess about a
+      proper name, and a plausible wrong name is worse than an obviously
+      damaged one. An ocr_suspect flag marks cells carrying a stray glyph; it
+      does not and cannot catch a letter swapped for another letter. Where a
+      cell is broken across two rows the halves are rejoined on a rule the
+      printing itself supplies: a line-break hyphen is dropped before a
+      lower-case continuation ("Munici-" + "pality") and kept before a capital
+      ("Dhai-Din-Ka-" + "Jhopra)"), which is how the order's own hyphenated
+      names survive.
+
+      A NULL RESERVATION IS NOT A NOUGHT. A nought means the table printed its
+      nil marker; a null means the cell came back blank and nothing is
+      claimed. Ajmer has no Scheduled Tribe column at all - the order reserves
+      for the Castes only - so every seats_reserved_st is null rather than
+      nought, which is the difference between "none were reserved" and "this
+      order does not say". The Scheduled Caste total of 6 agrees with the
+      statistical report's Table 10, but that whole Part C column is withheld
+      in the referee (its figures add to 29 against a printed 34), so it
+      CORROBORATES AND DOES NOT VERIFY.
+
+      SEATS ARE NOT CONSTITUENCIES. Two-member constituencies were lawful
+      until the Two-Member Constituencies (Abolition) Act, 1961, and Ajmer's
+      30 seats sit in 24 constituencies. Each row here is a constituency and
+      carries its own seat count.
+
+      POSITION IS NOT A SERIAL. The order prints no serial numbers, so each
+      row's position is its position in the table as read and nothing more. It
+      must not be published or cited as a constituency number.
+
+      NO GEOMETRY. The extents are prose - wards, municipalities,
+      sub-divisions, and numbered items in the order's own appendix. The
+      appendix village lists are not read; identifying them is why the
+      appendix page is excluded from the table pages rather than parsed.
+
+      THE OTHER TWENTY-FOUR STATES are not done. Each needs its issue located
+      by date and confirmed by its S.R.O. number, which eci-dpaco-1951 prints
+      - Vindhya Pradesh 1755, Delhi 1790, and so on through the volume. The
+      October 1951 corrigenda that amend these orders are also not applied
+      here; for Ajmer none was found, but that is not the same as none
+      existing.
+

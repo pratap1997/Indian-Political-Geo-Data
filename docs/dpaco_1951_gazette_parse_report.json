@@ -1,0 +1,313 @@
+{
+  "source_id": "in-gazette-extraordinary-1951-delimitation",
+  "edition": "1951",
+  "states_read": [
+    "AJMER"
+  ],
+  "states_published": [
+    "AJMER"
+  ],
+  "orders": {
+    "AJMER": {
+      "state_name": "Ajmer",
+      "state_code": null,
+      "house": "Legislative Assembly",
+      "order_title": "Delimitation of Assembly Constituencies (Ajmer) Order, 1951",
+      "made_under": "section 4(2) of the Government of Part C States Act, 1951",
+      "gazette": "Gazette of India Extraordinary No. 182, Part II Section 3, 1951-11-18, S.R.O. 1787",
+      "archive_item": "in.gazette.e.1951.231",
+      "archive_file": "E-2436-1951-0182-112430.pdf",
+      "checksum_sha256": "d9ff05706e93217ffe590cd13fffcd0e022b813249638a7c06daaaa8991f3e29",
+      "checksum_agrees": true,
+      "columns": 4,
+      "columns_decided_by": "the order's own recital: it reserves seats for the Scheduled Castes only and says nothing of the Tribes, so the table has four columns and there is no Scheduled Tribe column to read.",
+      "pages": 4,
+      "table_pages": [
+        1,
+        2
+      ],
+      "table_pages_measured": [
+        1,
+        2
+      ],
+      "table_pages_refused": [],
+      "page_witnesses": {
+        "1": {
+          "confirmed": true,
+          "name_cells_mostly_letters": 1.0,
+          "extent_mean_characters": 27.1,
+          "count_column_numeric_shares": [
+            1.0,
+            0.889
+          ],
+          "boundaries": [
+            177.7,
+            374.1,
+            397.4
+          ]
+        },
+        "2": {
+          "confirmed": true,
+          "name_cells_mostly_letters": 1.0,
+          "extent_mean_characters": 31.9,
+          "count_column_numeric_shares": [
+            1.0,
+            1.0
+          ],
+          "boundaries": [
+            180.4,
+            380.4,
+            400.9
+          ]
+        }
+      },
+      "identity": {
+        "sro_printed": "1787",
+        "sro_expected": "1787",
+        "sro_agrees": true,
+        "gazette_number_printed": 182,
+        "gazette_number_expected": 182,
+        "gazette_number_agrees": true
+      },
+      "verdict": {
+        "published": true,
+        "checks": {
+          "the document identifies itself as the issue it was fetched as": true,
+          "every entry has a name, an extent and a seat count": true,
+          "the constituencies account for the seats": true,
+          "the seats are the seats this state is known to have had": true,
+          "no constituency holds more than three seats": true,
+          "no constituency reserves more seats than it holds": true,
+          "every table page was read on a grid its own content confirms": true
+        },
+        "constituencies": 24,
+        "seats": 30,
+        "seats_expected": 30,
+        "single_member": 18,
+        "double_member": 6,
+        "triple_member": 0,
+        "seats_reserved_sc": 6,
+        "seats_reserved_st": 0,
+        "entries_missing_something": []
+      },
+      "entries": [
+        {
+          "district": "AJMER CITY",
+          "name": "Ajmer-I (South West)",
+          "name_ocr_suspect": false,
+          "extent": "Ward NOB. 8, 13, 14, 22 to 26 and 32 of Ajmer Municipality.",
+          "seats": 2,
+          "seats_reserved_sc": 1,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER CITY",
+          "name": "Ajmer-II (East)",
+          "name_ocr_suspect": false,
+          "extent": "Ward Noe. 16, 20 and 26 to 31 of Ajmer Municipality and Military area of Ajmer.",
+          "seats": 2,
+          "seats_reserved_sc": 1,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER CITY",
+          "name": "Ajmer-m (Kala Bagh)",
+          "name_ocr_suspect": false,
+          "extent": "Ward NOB. 2 and 17 to 19 of Ajmer Munioipality.",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER CITY",
+          "name": "AJmer-IV (Town Hall)",
+          "name_ocr_suspect": false,
+          "extent": "Ward Nos. 10 to 12 and 10 of Ajmer Municipality,",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER CITY",
+          "name": "Ajmer-V (Naya Bazar)",
+          "name_ocr_suspect": false,
+          "extent": "Ward Nos. 1, 6, 7 and 9 of Ajmer Municipality.",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER CITY",
+          "name": "Ajmer-VI (Dhai-Din-Ka-Jhopra)",
+          "name_ocr_suspect": false,
+          "extent": "Ward Nos. 3 to 5 and 21 of Ajmer Munioipality.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER SUB-DIVISION",
+          "name": "Srinagar",
+          "name_ocr_suspect": false,
+          "extent": "Srinagar Girdawar Cirole • .",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER SUB-DIVISION",
+          "name": "Derathu",
+          "name_ocr_suspect": false,
+          "extent": "Derathu Girdawar Oirole c",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER SUB-DIVISION",
+          "name": "Jethana",
+          "name_ocr_suspect": false,
+          "extent": "Jethana Girdawar Cirole , „ ,",
+          "seats": 2,
+          "seats_reserved_sc": 1,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER SUB-DIVISION",
+          "name": "Pushkar South",
+          "name_ocr_suspect": false,
+          "extent": "Pushkar Girdawar Oirole excluding such of the villages as are specified in item (1) of the Appendix*",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER SUB-DIVISION",
+          "name": "Pushkar North",
+          "name_ocr_suspect": false,
+          "extent": "Such of the villages of Pushkar and Gagwana Girdawar Circles as are specified in items (1) and (2) respectively, of the Appendix.",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMER SUB-DIVISION",
+          "name": "Gagwana",
+          "name_ocr_suspect": false,
+          "extent": "Gagwana Girdawar Cirole ©xoluding auoh of the villages as are apeoified in item (2) of the Appendix.",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "AJMBR AND KEKRI SUB-DIVISIONS",
+          "name": "Nasirabad",
+          "name_ocr_suspect": false,
+          "extent": "Naairabad Town and Ramsar Girdawar Circle of Ajmer Sub-Division and Goela Police Station of Bhinai Girdawar Circle of Kekri Sub-Division.",
+          "seats": 2,
+          "seats_reserved_sc": 1,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "KEKRI SUB-DIVISION",
+          "name": "Bhinai",
+          "name_ocr_suspect": false,
+          "extent": "Suoh of the villages of Bhinai Girdawar Circle as are specified in item (3) of the Appendix.",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "KEKRI SUB-DIVISION",
+          "name": "Deoliakalan",
+          "name_ocr_suspect": false,
+          "extent": "Suoh of the villages of Bhinai Girdawar Oirole as are speoified in item (4) of the Appendix.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "KEKRI SUB-DIVISION",
+          "name": "Sawar",
+          "name_ocr_suspect": false,
+          "extent": "Sawar Polioe Station of Kekri Girdawar Circle.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "KEKRI SUB-DIVISION",
+          "name": "Kekri",
+          "name_ocr_suspect": false,
+          "extent": "Kokri Girdawar Oirale excluding Sawar Polioe Station.",
+          "seats": 2,
+          "seats_reserved_sc": 1,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Beawar Oity North",
+          "name_ocr_suspect": false,
+          "extent": "Ward Nos, 1 and 5 to 7 of Beawar Municipality.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Beawar Oity South",
+          "name_ocr_suspect": false,
+          "extent": "Ward Noa. 2 to 4 and,8 of Beawar Municipality.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Shamgarh",
+          "name_ocr_suspect": false,
+          "extent": "Shamgarh Girdawar Oirole . .",
+          "seats": 1,
+          "seats_reserved_sc": 0,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Masuda",
+          "name_ocr_suspect": false,
+          "extent": "Istmrari Girdawar Oirole excluding suoh of the villages as are speoified in item (5) of the Appendixi",
+          "seats": 2,
+          "seats_reserved_sc": 1,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Nnyanagar",
+          "name_ocr_suspect": false,
+          "extent": "Nayanagar j Girdawar Cirole [exoluding suoh of the villages as are speoined in item (6) of the Appendix] and suoh of the villages of Istmrari Girdawar Oirole aa are speoified in item (5) of the Appendix.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Jawaja",
+          "name_ocr_suspect": false,
+          "extent": "Jawaja Girdawar Circle [exoluding suoh of the villages as are specified in item (7) of the Appendix] and such of the villages of Nayanagar Girdawar Cirole as are specified in item (6) of the Appendix.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        },
+        {
+          "district": "BKAWAR SUB DIVISION",
+          "name": "Todgarh",
+          "name_ocr_suspect": false,
+          "extent": "Todgarh Girdawar Cirole and suoh of the villages of Jawaja Girdawar Oirole as are specified in item (7) of the Appeudix.",
+          "seats": 1,
+          "seats_reserved_sc": null,
+          "seats_reserved_st": null
+        }
+      ]
+    }
+  }
+}
