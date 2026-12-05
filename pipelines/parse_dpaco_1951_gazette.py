@@ -52,12 +52,14 @@ against the 30 Ajmer is independently known to have had. Every other table is
 withheld, and the reasons divide into three kinds, all of them stated per
 table in docs/dpaco_1951_gazette_parse_report.json.
 
-  Most are short of their own seats, because pages are refused. The gate asks
-  that EVERY page of a table be read on a grid its own content confirms, and
-  on these scans about half are not. Uttar Pradesh's assembly table reads 276
-  of its 430 seats, Bombay's 174 of 315, Assam's 42 of 108. A partial table
-  is not a register: without the seat column there is nothing to say which
-  rows are missing.
+  Most are short of their own seats, for two reasons that compound. Pages are
+  refused: the gate asks that EVERY page of a table be read on a grid its own
+  content confirms, and 123 of 260 are not. And within the pages that are
+  read, individual seat figures are missing from the scan - 285 entries of
+  1,580. Uttar Pradesh's assembly table reads 276 of its 430 seats, Bombay's
+  197 of 315, Assam's 56 of 108. West Bengal's parliamentary table is the
+  closest miss in the archive: every page confirmed, 33 seats against 34, one
+  constituency whose figure is gone.
 
   Five issues - Madras, Patiala and East Punjab States Union, Rajasthan,
   Saurashtra and Travancore-Cochin - lost the word TABLE from every page, and
@@ -86,20 +88,61 @@ nor reserve more than it holds; and every table page must have been read on a
 grid its own content confirms.
 
 HOW A PAGE IS MEASURED, which is where the work went. Each boundary is taken
-from the witness that can see it, because neither sees them all. The full
-height white bands between words give the true boundaries, including for the
-wide and unequal name and extent columns, but a band exists only where no row
-bridges the gap - so a dense page closes it, and a reservation column that is
-empty on the page leaves nothing to measure. The column numbers the table
-prints beneath its headings survive on most pages and speak for empty columns
-too, but they are CENTRES: midway between Ajmer's "1" at x=121 and its "2" at
-x=277 is x=199, inside the extent text. So the geometry of each table is
-learnt from its own pages where the bands place every boundary, and carried to
-the rest by the printed numbers. A third method - carrying the learnt
-boundaries to a page that printed no numbers at all, registered on the left
-edge of its text - was tried and taken out, because the content witness cannot
-tell a wrongly placed grid from a right one, and a page read wrongly is worse
-than a page refused.
+from the witness that can see it, because no one of the three sees them all.
+Of 260 table pages, 137 are measured: 74 by the white bands, 40 by the printed
+column numbers, 23 by the printed rules.
+
+  THE WHITE BANDS, the full-height gaps between words, give the truest
+  boundaries and are tried first, including for the wide and unequal name and
+  extent columns. But a band exists only where NO row bridges the gap, so a
+  dense page closes it and a reservation column that is empty on the page
+  leaves nothing to measure at all.
+
+  THE COLUMN NUMBERS the table prints beneath its headings survive on most
+  pages and speak for empty columns too, but they are CENTRES, not
+  boundaries: midway between Ajmer's "1" at x=121 and its "2" at x=277 is
+  x=199, inside the extent text. So each table's geometry - where each
+  boundary falls between its two numbers - is learnt from its own pages where
+  the bands place every boundary, and carried to the rest by the numbers.
+
+  THE PRINTED RULES, read off the page image. These are ruled tables: a
+  vertical line stands between every pair of columns, and it is printed
+  whether or not either column has anything in it, which is precisely what
+  the other two fail at. The pages hold no vector drawings - one 1-bit bitmap
+  each at about 300 dpi - so a rule is found as a thin column of ink with
+  white on both sides, the comparison with its neighbours being what
+  separates it from the inside of a block of text. Finding the right NUMBER
+  of dark columns is easy and is not enough: on a page of dense extent prose
+  a text block stands out as sharply as a rule, and taking the strongest few
+  put a boundary at x=304 on an Uttar Pradesh page whose real rules are at
+  355 and 386. So the candidates must hang together as a grid - the count
+  rules standing at the table's own pitch, each rule falling between the two
+  column numbers it is supposed to divide - and a page gridded this way is
+  still put to the content witness, which refuses some of them.
+
+A fourth method was tried and taken out: carrying the learnt boundaries to a
+page that printed no numbers at all, registered on the left edge of its text.
+It recovered pages, the content witness accepted them, and nothing could show
+it had placed them correctly. Boundaries inferred from other pages are not a
+measurement of this one.
+
+A LOST SEAT FIGURE IS VISIBLE AND NOT FOLDED AWAY. A name too long for its
+column continues on the next row, and such a continuation must be folded back
+into the entry above or "Ajmer-VI (Dhai-Din-Ka-" and "Jhopra)" become two
+constituencies. But a row carrying a whole new name and no seat count is a
+constituency whose figure the scan lost, and folding that makes two
+constituencies one. West Bengal's parliamentary table found this: it read 33
+seats against the 34 it is known to have had with every page confirmed, and
+the fold had produced one entry named "Xalna - Katwa . . . Navadwip" -
+Kalna-Katwa and Nabadwip, joined because Nabadwip's "1" did not survive.
+Whether a row continues the name above it is therefore decided on evidence in
+the names: a hyphen at the break, a bracket left open, or a lower-case start.
+Asking instead whether the row had an extent of its own does not work, because
+a long name and a long extent wrap onto the SAME row; that version made 25 of
+Ajmer's 24. Kept apart, such an entry has no seat count and the gate refuses
+the table, which is the right answer - the figure is gone and nothing here can
+supply it. 285 of the 1,580 entries read are in that condition, and the count
+is reported per table rather than buried.
 
 TWO ARTEFACTS OF THIS PRINTING. Names are sometimes letter-spaced, so Kekri
 arrives as the five words "K e k r i" and has to be rejoined; and a
@@ -1038,6 +1081,139 @@ class Geometry:
         return out
 
 
+# Reading the printed column RULES off the page image. These are ruled
+# tables: a vertical line is printed between every pair of columns, and it is
+# there whether or not either column has anything in it on that page, which
+# is precisely what the white bands and the printed column numbers each fail
+# at. The pages carry no vector drawings - each is a single 1-bit bitmap at
+# about 300 dpi - so the rules have to be found in the image.
+RULE_DPI = 150
+# A rule is a thin dark column with white either side of it. Comparing a
+# column against its neighbours a few points away is what separates it from
+# the inside of a block of text, which is just as dark but whose neighbours
+# are dark too.
+RULE_NEAR, RULE_FAR = 3, 9
+# How much ink a rule must carry down the band, as a share of its height, and
+# how far it must stand out from the white beside it. The printed rules are
+# broken and the scans are slightly skewed, so a rule rarely survives as more
+# than a third of an unbroken line; what it does keep is its total.
+RULE_MIN_INK = 0.18
+RULE_MIN_CONTRAST = 0.06
+# How far a rule may sit from where the pitch says it should and still be it.
+RULE_PITCH_SLACK = 5.0
+
+
+def ink_profile(page: Any, start_y: float) -> tuple[Any, float] | None:
+    """How much ink stands in each column of the table's own band."""
+    try:
+        import numpy
+    except ImportError:  # pragma: no cover - numpy is a hard dependency here
+        return None
+    top = start_y if start_y else float(page.rect.height) * HEADING_REGION
+    bottom = float(page.rect.height) * C.FOOT_MARGIN
+    scale = RULE_DPI / 72.0
+    pixmap = page.get_pixmap(dpi=RULE_DPI, colorspace=pymupdf.csGRAY)
+    rows = numpy.frombuffer(pixmap.samples, dtype=numpy.uint8)
+    rows = rows.reshape(pixmap.height, pixmap.width)
+    first = max(0, int(top * scale))
+    last = min(pixmap.height, int(bottom * scale))
+    if last - first < 40:
+        return None
+    band = rows[first:last, :] < 128
+    return band.sum(axis=0) / (last - first), scale
+
+
+def rule_candidates(page: Any, start_y: float) -> list[tuple[float, float]]:
+    """Every column that looks like a printed rule, as (x in points, ink)."""
+    import numpy
+
+    found = ink_profile(page, start_y)
+    if found is None:
+        return []
+    ink, scale = found
+    width = len(ink)
+    padded = numpy.pad(ink, RULE_FAR, mode="edge")
+    out: list[tuple[float, float]] = []
+    for x in range(width):
+        here = float(padded[x + RULE_FAR])
+        if here < RULE_MIN_INK:
+            continue
+        left = padded[x:x + RULE_FAR - RULE_NEAR]
+        right = padded[x + RULE_FAR + RULE_NEAR + 1:x + 2 * RULE_FAR + 1]
+        beside = max(float(left.max(initial=0.0)), float(right.max(initial=0.0)))
+        if here - beside < RULE_MIN_CONTRAST:
+            continue
+        out.append((x / scale, here))
+    merged: list[tuple[float, float]] = []
+    for x, strength in out:
+        if merged and x - merged[-1][0] < 2.0:
+            if strength > merged[-1][1]:
+                merged[-1] = (x, strength)
+            continue
+        merged.append((x, strength))
+    return merged
+
+
+def ruled_grid(page: Any, columns: int, pitch: float | None,
+               anchors: dict[int, float], start_y: float) -> list[float] | None:
+    """Boundaries from the printed rules, where the rules account for them all.
+
+    Finding the right NUMBER of strong columns is easy and is not enough: on
+    pages of dense extent prose a block of text can stand out as sharply as a
+    rule, and taking the strongest few then puts a boundary at x=304 on a page
+    whose real rules are at 355 and 386. So the candidates are required to
+    hang together as a grid rather than merely to be dark.
+
+    The count columns are regularly spaced, so once one rule is found among
+    them the rest must stand at the table's own pitch, and a candidate that
+    does not is rejected rather than accepted for want of a better. Where this
+    page also printed its column numbers, each rule must fall between the two
+    numbers it is supposed to divide - the same test the white bands are put
+    to in `banded_grid`, and for the same reason.
+    """
+    if pitch is None:
+        return None
+    candidates = rule_candidates(page, start_y)
+    if len(candidates) < columns - 1:
+        return None
+    xs = [x for x, _ in candidates]
+    wanted = columns - 2
+    best: list[float] | None = None
+    best_ink = -1.0
+    strength = dict(candidates)
+    for start in xs:
+        run = [start]
+        for step in range(1, wanted):
+            target = start + step * pitch
+            near = [x for x in xs if abs(x - target) <= RULE_PITCH_SLACK]
+            if not near:
+                break
+            run.append(min(near, key=lambda x: abs(x - target)))
+        if len(run) != wanted:
+            continue
+        left = [x for x in xs if x < run[0] - pitch]
+        if not left:
+            continue
+        name_rule = max(left, key=lambda x: strength[x])
+        grid_now = [name_rule] + run
+        if len(grid_now) != columns - 1:
+            continue
+        if any(a >= b for a, b in zip(grid_now, grid_now[1:])):
+            continue
+        bad = False
+        for index, boundary in enumerate(grid_now):
+            if index in anchors and boundary <= anchors[index]:
+                bad = True
+            if index + 1 in anchors and boundary >= anchors[index + 1]:
+                bad = True
+        if bad:
+            continue
+        total = sum(strength[x] for x in grid_now)
+        if total > best_ink:
+            best, best_ink = grid_now, total
+    return best
+
+
 def banded_grid(page: Any, columns: int, bands: list[tuple[float, float]],
                 anchors: dict[int, float]) -> list[float] | None:
     """Boundaries from the widest white bands, where there are enough.
@@ -1109,6 +1285,9 @@ def grid(page: Any, columns: int,
         return (placed, start_y,
                 "the printed column numbers, placed by the geometry this "
                 "table's measurable pages show")
+    ruled = ruled_grid(page, columns, geometry.pitch, anchors, start_y)
+    if ruled is not None:
+        return ruled, start_y, "the column rules printed on the page itself"
     return None
 
 
@@ -1209,6 +1388,33 @@ def witness(rows: list[Any], columns: int) -> dict[str, Any]:
     }
 
 
+# What the name cell of a wrapped name looks like. A name too long for its
+# column is continued on the next row, and the continuation leaves evidence:
+# the first half ends at a hyphen, or opens a bracket it has not closed, or
+# the second half begins in lower case. Absent all three, a capitalised name
+# on a row of its own is a name, not the tail of one.
+def continues(first: str, second: str) -> bool:
+    """Is the second name cell the tail of the first rather than a new name?
+
+    The first version of this asked whether the row had an extent of its own,
+    on the reasoning that an extent belongs to the row its name began on.
+    That is wrong, and Ajmer proved it: a long name and a long extent wrap
+    onto the SAME row, so "Jhopra)" - the tail of "Ajmer-VI
+    (Dhai-Din-Ka-" - arrives with extent text beside it and was split off as
+    a constituency of its own, making 25 of Ajmer's 24. The evidence has to
+    come from the names.
+    """
+    first, second = first.strip(), second.strip()
+    if not first or not second:
+        return True
+    if first.endswith("-"):
+        return True
+    if first.count("(") > first.count(")"):
+        return True
+    letters = [ch for ch in second if ch.isalpha()]
+    return bool(letters) and letters[0].islower()
+
+
 def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
     """The rows cut into constituencies.
 
@@ -1283,10 +1489,29 @@ def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
                  "seats_reserved_sc": gathered[1] if len(gathered) > 1 else None,
                  "seats_reserved_st": gathered[2] if len(gathered) > 2 else None}
         if entry["seats"] in (None, 0) and out:
+            previous = out[-1]
+            if not continues(previous["name_cell"], block["name_cell"]):
+                # Not a wrapped name: a constituency of its own whose seat
+                # figure the scan lost.
+                #
+                # This was found on West Bengal's parliamentary table, which
+                # read 33 seats against the 34 it is known to have had with
+                # every page confirmed. Folding gave one entry named
+                # "Xalna - Katwa . . . Navadwip": Kalna-Katwa and Nabadwip,
+                # two constituencies made one because Nabadwip's "1" did not
+                # survive. Kept apart, the entry has no seat count and the
+                # gate refuses the table - which is the right answer, since
+                # the figure is gone and nothing here can supply it. The
+                # point of the change is that a lost figure now shows up as a
+                # refusal instead of as a plausible wrong register.
+                entry["name_cell"] = block["name_cell"]
+                entry["extent_cell"] = block["extent_cell"]
+                entry["seats_figure_missing"] = True
+                out.append(entry)
+                continue
             # A wrapped name. Fold it into the entry above, joining on the
             # raw cells rather than the cleaned names, so a line-break hyphen
             # is still there to be joined on.
-            previous = out[-1]
             previous["name_cell"] = stitch(previous["name_cell"],
                                            block["name_cell"])
             previous["extent_cell"] = stitch(previous["extent_cell"],
@@ -1374,6 +1599,8 @@ def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
                                        else known.get("seats_reserved_sc")),
         "constituencies_single_expected": (
             None if known is None else known.get("constituencies_single")),
+        "entries_whose_seat_figure_the_scan_lost": sum(
+            1 for entry in entries if entry.get("seats_figure_missing")),
         "entries_missing_something": [
             entry["name"] for entry in entries if entry not in complete],
     }

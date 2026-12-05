@@ -1877,15 +1877,25 @@ sources:
       WHAT IS WITHHELD AND WHY, because twenty-eight refusals are the main
       result and each is stated per table in the parse report.
 
-      Most tables are short of their own seats, because pages are refused.
-      The gate asks that EVERY page of a table be read on a grid its own
-      content confirms, and on these scans about half are not: Uttar
-      Pradesh's assembly table reads 276 of its 430 seats, Bombay's 174 of
-      315, Assam's 42 of 108, Bihar's 162 of 330. A partial table is not a
-      register, and without the seat column there is nothing to say which
-      rows are the missing ones. This is better than the compilation, which
-      gave three fifths of the seats and no way to bound an entry at all, and
-      it is not yet good enough to publish.
+      Most tables are short of their own seats, and for two reasons that
+      compound. Pages are refused: the gate asks that EVERY page of a table
+      be read on a grid its own content confirms, and 123 of 260 are not.
+      And within the pages that ARE read, individual seat figures are missing
+      from the scan - 285 entries of the 1,580 read have no figure. Uttar
+      Pradesh's assembly table reads 276 of its 430 seats, Bombay's 197 of
+      315, Bihar's 162 of 330, Assam's 56 of 108. A partial table is not a
+      register. This is better than the compilation, which gave three fifths
+      of the seats and no way to bound an entry at all, and it is not good
+      enough to publish.
+
+      WEST BENGAL'S PARLIAMENTARY TABLE IS THE CLOSEST MISS IN THE ARCHIVE
+      and is worth recording as such: every one of its three pages measures
+      and confirms, and it reads 33 seats against the 34 West Bengal is
+      known to have had. The missing one is Nabadwip, whose seat figure did
+      not survive the filming; its entry is read, named and extended, and has
+      no count. Nothing in this archive can supply that figure, so the table
+      stays out. It also found a bug worth more than itself - see the
+      wrapped-name rule below.
 
       Five issues lost the word TABLE from every page - Madras, Patiala and
       East Punjab States Union, Rajasthan, Saurashtra and Travancore-Cochin.
@@ -1903,21 +1913,66 @@ sources:
       Bengal's parliamentary table reads 33 seats against its known 34 and is
       withheld for the one it is short, which is the gate working as intended.
 
-      HOW A PAGE IS MEASURED. Each boundary is taken from the witness that can
-      see it, because neither witness sees them all. The full-height white
-      bands between words give the true boundaries, including for the wide
-      and unequal name and extent columns, but a band exists only where no
-      row bridges the gap, so a dense page closes it and a reservation column
-      that is empty on the page leaves nothing to measure. The column numbers
-      the table prints under its headings survive on most pages and speak for
-      empty columns too, but they are CENTRES, not boundaries: midway between
-      Ajmer's "1" at x=121 and its "2" at x=277 is x=199, inside the extent
-      text. So each table's geometry is learnt from its own pages where the
-      bands place every boundary and carried to the rest by the printed
-      numbers. A third method, carrying those boundaries to a page that
-      printed no numbers at all and registering them on the left edge of its
-      text, was tried and removed: it recovered pages, the content witness
-      accepted them, and it could not be shown to place them correctly.
+      HOW A PAGE IS MEASURED. Each boundary comes from the witness that can
+      see it, because no one of the three sees them all. Of 260 table pages,
+      137 are measured: 74 by the white bands, 40 by the printed column
+      numbers, 23 by the printed rules.
+
+      The white bands - the full-height gaps between words - give the truest
+      boundaries and are tried first, including for the wide and unequal name
+      and extent columns. But a band exists only where NO row bridges the
+      gap, so a dense page closes it and a reservation column that is empty
+      on the page leaves nothing to measure.
+
+      The column numbers the table prints under its headings survive on most
+      pages and speak for empty columns too, but they are CENTRES, not
+      boundaries: midway between Ajmer's "1" at x=121 and its "2" at x=277 is
+      x=199, inside the extent text. So each table's geometry - where each
+      boundary falls between its two numbers - is learnt from its own pages
+      where the bands place every boundary, and carried to the rest by the
+      numbers.
+
+      THE PRINTED RULES are the third witness and were added last. These are
+      ruled tables: a vertical line stands between every pair of columns, and
+      it is printed whether or not either column has anything in it on that
+      page, which is exactly what the other two fail at. The pages hold no
+      vector drawings - one 1-bit bitmap each at about 300 dpi - so a rule is
+      found in the image, as a thin column of ink with white on both sides,
+      the comparison with its neighbours being what separates a rule from the
+      inside of a block of text. Finding the right NUMBER of dark columns is
+      easy and is not enough: on a page of dense extent prose a text block
+      stands out as sharply as a rule, and taking the strongest few put a
+      boundary at x=304 on an Uttar Pradesh page whose real rules are at 355
+      and 386. So the candidates must hang together as a grid - the count
+      rules standing at the table's own measured pitch, each rule falling
+      between the two column numbers it is supposed to divide - and a page
+      gridded this way is still put to the content witness, which refuses
+      some of them. The rules took Madhya Pradesh's assembly table from
+      nothing to 123 seats and added 23 pages overall, and nothing read worse
+      for them.
+
+      A fourth method was tried and removed: carrying the learnt boundaries
+      to a page that printed no numbers at all, registered on the left edge
+      of its text. It recovered pages, the content witness accepted them, and
+      nothing could show it had placed them correctly. Boundaries inferred
+      from other pages are not a measurement of this one.
+
+      A LOST SEAT FIGURE IS VISIBLE AND NOT FOLDED AWAY, which is the other
+      thing this pass changed. A name too long for its column continues on
+      the next row, and such a continuation must be folded back into the
+      entry above it or "Ajmer-VI (Dhai-Din-Ka-" and "Jhopra)" become two
+      constituencies. But a row carrying a whole new name and no seat count
+      is a constituency whose figure the scan lost, and folding THAT makes
+      two constituencies one. West Bengal's parliamentary table found it, as
+      above. Whether a row continues the name above it is now decided on
+      evidence in the names - a hyphen at the break, a bracket left open, or
+      a lower-case start - and not on whether the row has an extent of its
+      own, which does not work because a long name and a long extent wrap
+      onto the SAME row; that version made 25 of Ajmer's 24. The consequence
+      is that constituency counts in the parse report now EXCEED seat totals
+      for most tables, by exactly the number of figures the scan lost. That
+      is the honest shape of the damage and it was previously hidden inside
+      plausible-looking merged entries.
 
       A NULL RESERVATION IS NOT A NOUGHT. A nought means the table printed its
       nil marker, a pair of dots; a null means the cell came back blank and

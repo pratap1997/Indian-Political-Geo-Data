@@ -571,5 +571,140 @@ class TestTheRegistersSayWhatTheyDoAndDoNotKnow(unittest.TestCase):
         self.assertEqual(numbers, {146, 169})
 
 
+class TestTheColumnRulesPrintedOnThePage(unittest.TestCase):
+    """The third witness: the rules the table itself is ruled with.
+
+    These are ruled tables - a vertical line between every pair of columns -
+    and the line is printed whether or not either column has anything in it
+    on that page, which is exactly what the other two witnesses fail at. The
+    pages carry no vector drawings, one 1-bit bitmap each, so the rules have
+    to be found in the image.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = tables()
+
+    def test_some_pages_are_read_on_the_rules_and_only_on_the_rules(self):
+        used = [w for t in self.tables for w in t["page_witnesses"].values()
+                if w.get("grid_from", "").startswith("the column rules")]
+        self.assertGreaterEqual(len(used), 15)
+
+    def test_the_rules_are_only_tried_after_the_other_two_fail(self):
+        """Order matters: the rules are a fallback, not a replacement.
+
+        The white bands give the truest boundaries where they can be
+        measured, so a page that yields them is read on them. The rules
+        recover pages that yielded nothing at all.
+        """
+        self.assertLess(
+            G.grid.__doc__.index("white bands"),
+            G.grid.__doc__.index("rules")
+            if "rules" in G.grid.__doc__ else len(G.grid.__doc__))
+
+    def test_a_page_is_still_judged_on_its_content(self):
+        """A grid from the rules buys a page a hearing, not a pass.
+
+        Some pages gridded this way are still refused, which is the content
+        witness doing its job on a witness that did not measure the content.
+        """
+        confirmed = refused = 0
+        for found in self.tables:
+            for seen in found["page_witnesses"].values():
+                if not seen.get("grid_from", "").startswith("the column rules"):
+                    continue
+                if seen["confirmed"]:
+                    confirmed += 1
+                    self.assertGreaterEqual(
+                        seen["name_cells_mostly_letters"], 0.8)
+                    self.assertGreaterEqual(seen["extent_mean_characters"],
+                                            9.0)
+                else:
+                    refused += 1
+        self.assertGreater(confirmed, 0)
+        self.assertGreater(refused, 0)
+
+    def test_the_rules_must_stand_at_the_tables_own_pitch(self):
+        """Being dark is not enough.
+
+        On a page of dense extent prose a block of text stands out as
+        sharply as a rule, and taking the strongest few columns put a
+        boundary at x=304 on an Uttar Pradesh page whose real rules are at
+        355 and 386. So the count-column rules are required to stand at the
+        spacing the table's own column numbers show, and a candidate that
+        does not is rejected rather than accepted for want of a better.
+        """
+        self.assertIn("pitch", G.ruled_grid.__doc__)
+        self.assertIsNone(G.ruled_grid(_Page(), 4, None, {}, 100.0))
+
+
+class TestALostSeatFigureIsVisibleNotFolded(unittest.TestCase):
+    """What a row with a name but no seat count means.
+
+    A name too long for its column is continued on the next row, and such a
+    continuation has to be folded back into the entry above it or Ajmer-VI
+    (Dhai-Din-Ka-Jhopra) becomes two constituencies. But a row carrying a
+    whole new name and no seat count is a constituency whose figure the scan
+    lost, and folding THAT makes two constituencies one.
+    """
+
+    def test_a_hyphen_at_the_break_means_the_name_continues(self):
+        self.assertTrue(G.continues("Ajmer Munici-", "pality"))
+        self.assertTrue(G.continues("BEAWAR SUB-", "DIVISION"))
+
+    def test_an_unclosed_bracket_means_the_name_continues(self):
+        """Ajmer-VI (Dhai-Din-Ka- / Jhopra) - and the tail arrives with
+        extent text beside it, because a long name and a long extent wrap
+        onto the same row. That is why asking whether the row has an extent
+        of its own does not work, and it made 25 of Ajmer's 24."""
+        self.assertTrue(G.continues("Ajmer-VI (Dhai-Din-Ka-", "Jhopra)"))
+
+    def test_a_lower_case_start_means_the_name_continues(self):
+        self.assertTrue(G.continues("Chikmagalur", "cum Mudigere"))
+
+    def test_a_whole_new_capitalised_name_does_not_continue(self):
+        """West Bengal's parliamentary table, the one that found this.
+
+        It read 33 seats against the 34 it is known to have had with every
+        page confirmed, and the fold had made one entry named
+        "Xalna - Katwa . . . Navadwip": Kalna-Katwa and Nabadwip, two
+        constituencies in one because Nabadwip's "1" did not survive.
+        """
+        self.assertFalse(G.continues("Xalna - Katwa", "Navadwip"))
+        self.assertFalse(G.continues("Kekri", "Sarwar"))
+
+    def test_the_lost_figures_are_counted_and_not_hidden(self):
+        total = sum(t["verdict"].get(
+            "entries_whose_seat_figure_the_scan_lost", 0) for t in tables())
+        self.assertGreater(total, 100)
+
+    def test_an_entry_with_no_seat_count_cannot_be_published(self):
+        """Which is the right answer: the figure is gone and nothing here
+        can supply it. The change makes a lost figure show up as a refusal
+        instead of as a plausible wrong register."""
+        entries = [{"name": "Kalna-Katwa", "extent": "the sub-divisions",
+                    "seats": 1, "seats_reserved_sc": None,
+                    "seats_reserved_st": None},
+                   {"name": "Nabadwip", "extent": "the other sub-division",
+                    "seats": None, "seats_reserved_sc": None,
+                    "seats_reserved_st": None}]
+        verdict = G.judge(entries, {"seats": 2},
+                          {"title_names_expected_state": True,
+                           "sro_agrees": True,
+                           "gazette_number_agrees": True}, [1], [])
+        self.assertFalse(verdict["published"])
+        self.assertFalse(verdict["checks"][
+            "every entry has a name, an extent and a seat count"])
+
+    def test_west_bengals_parliamentary_table_is_short_by_one_and_says_so(self):
+        found = table("West Bengal", "pc")
+        self.assertEqual(found["table_pages_refused"], [])
+        self.assertEqual(found["verdict"]["seats"], 33)
+        self.assertEqual(found["verdict"]["seats_expected"], 34)
+        self.assertGreaterEqual(found["verdict"][
+            "entries_whose_seat_figure_the_scan_lost"], 1)
+        self.assertFalse(found["verdict"]["published"])
+
+
 if __name__ == "__main__":
     unittest.main()

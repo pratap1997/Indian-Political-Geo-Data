@@ -51,6 +51,7 @@
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
+      "entries_whose_seat_figure_the_scan_lost": 0,
       "entries_missing_something": []
     },
     "Bihar": {
@@ -58,24 +59,27 @@
       "checks": {
         "the order in this issue is the order it was fetched as": true,
         "a printed identifier of the issue agrees as well": true,
-        "every entry has a name, an extent and a seat count": true,
+        "every entry has a name, an extent and a seat count": false,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
-        "no constituency holds more than three seats": true,
-        "no constituency reserves more seats than it holds": true,
+        "no constituency holds more than three seats": false,
+        "no constituency reserves more seats than it holds": false,
         "every table page was read on a grid its own content confirms": false
       },
-      "constituencies": 15,
-      "seats": 17,
+      "constituencies": 25,
+      "seats": 27,
       "seats_expected": 55,
-      "single_member": 13,
-      "double_member": 2,
+      "single_member": 21,
+      "double_member": 3,
       "triple_member": 0,
-      "seats_reserved_sc": 2,
+      "seats_reserved_sc": 4,
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
-      "entries_missing_something": []
+      "entries_whose_seat_figure_the_scan_lost": 1,
+      "entries_missing_something": [
+        "Bhagalpur «um Purnaa"
+      ]
     },
     "Orissa": {
       "published": false,
@@ -99,6 +103,7 @@
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
+      "entries_whose_seat_figure_the_scan_lost": 0,
       "entries_missing_something": []
     },
     "West Bengal": {
@@ -106,14 +111,14 @@
       "checks": {
         "the order in this issue is the order it was fetched as": true,
         "a printed identifier of the issue agrees as well": true,
-        "every entry has a name, an extent and a seat count": true,
+        "every entry has a name, an extent and a seat count": false,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
-        "no constituency holds more than three seats": true,
+        "no constituency holds more than three seats": false,
         "no constituency reserves more seats than it holds": true,
         "every table page was read on a grid its own content confirms": true
       },
-      "constituencies": 25,
+      "constituencies": 26,
       "seats": 33,
       "seats_expected": 34,
       "single_member": 18,
@@ -123,31 +128,37 @@
       "seats_reserved_st": 3,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
-      "entries_missing_something": []
+      "entries_whose_seat_figure_the_scan_lost": 1,
+      "entries_missing_something": [
+        "Navadwip"
+      ]
     },
     "Hyderabad": {
       "published": false,
       "checks": {
         "the order in this issue is the order it was fetched as": true,
         "a printed identifier of the issue agrees as well": true,
-        "every entry has a name, an extent and a seat count": true,
+        "every entry has a name, an extent and a seat count": false,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
-        "no constituency holds more than three seats": true,
+        "no constituency holds more than three seats": false,
         "no constituency reserves more seats than it holds": true,
-        "every table page was read on a grid its own content confirms": false
+        "every table page was read on a grid its own content confirms": true
       },
-      "constituencies": 6,
-      "seats": 7,
+      "constituencies": 20,
+      "seats": 23,
       "seats_expected": null,
-      "single_member": 5,
-      "double_member": 1,
+      "single_member": 15,
+      "double_member": 4,
       "triple_member": 0,
-      "seats_reserved_sc": 1,
+      "seats_reserved_sc": 4,
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
-      "entries_missing_something": []
+      "entries_whose_seat_figure_the_scan_lost": 1,
+      "entries_missing_something": [
+        "Paibbani"
+      ]
     },
     "Madhya Bharat": {
       "published": false,
@@ -171,6 +182,7 @@
       "seats_reserved_st": 1,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
+      "entries_whose_seat_figure_the_scan_lost": 0,
       "entries_missing_something": []
     },
     "Bombay": {
@@ -181,45 +193,51 @@
         "every entry has a name, an extent and a seat count": false,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
-        "no constituency holds more than three seats": true,
+        "no constituency holds more than three seats": false,
         "no constituency reserves more seats than it holds": true,
         "every table page was read on a grid its own content confirms": false
       },
-      "constituencies": 0,
-      "seats": 0,
+      "constituencies": 13,
+      "seats": 15,
       "seats_expected": 45,
-      "single_member": 0,
-      "double_member": 0,
+      "single_member": 9,
+      "double_member": 3,
       "triple_member": 0,
       "seats_reserved_sc": 0,
-      "seats_reserved_st": 0,
+      "seats_reserved_st": 3,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
-      "entries_missing_something": []
+      "entries_whose_seat_figure_the_scan_lost": 1,
+      "entries_missing_something": [
+        "Bombay City—Central—contd"
+      ]
     },
     "Madhya Pradesh": {
       "published": false,
       "checks": {
         "the order in this issue is the order it was fetched as": true,
         "a printed identifier of the issue agrees as well": true,
-        "every entry has a name, an extent and a seat count": true,
+        "every entry has a name, an extent and a seat count": false,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
-        "no constituency holds more than three seats": true,
+        "no constituency holds more than three seats": false,
         "no constituency reserves more seats than it holds": true,
         "every table page was read on a grid its own content confirms": false
       },
-      "constituencies": 7,
-      "seats": 10,
+      "constituencies": 17,
+      "seats": 21,
       "seats_expected": 29,
-      "single_member": 4,
-      "double_member": 3,
+      "single_member": 11,
+      "double_member": 5,
       "triple_member": 0,
-      "seats_reserved_sc": 2,
+      "seats_reserved_sc": 4,
       "seats_reserved_st": 1,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
-      "entries_missing_something": []
+      "entries_whose_seat_figure_the_scan_lost": 1,
+      "entries_missing_something": [
+        "Madbyt Pradesh A"
+      ]
     },
     "Mysore": {
       "published": false,
@@ -231,20 +249,34 @@
         "the seats are the seats this state is known to have had": false,
         "no constituency holds more than three seats": false,
         "no constituency reserves more seats than it holds": false,
-        "every table page was read on a grid its own content confirms": false
+        "every table page was read on a grid its own content confirms": true
       },
-      "constituencies": 52,
-      "seats": 62,
+      "constituencies": 71,
+      "seats": 70,
       "seats_expected": null,
-      "single_member": 40,
-      "double_member": 11,
+      "single_member": 44,
+      "double_member": 13,
       "triple_member": 0,
-      "seats_reserved_sc": 10,
+      "seats_reserved_sc": 13,
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
+      "entries_whose_seat_figure_the_scan_lost": 13,
       "entries_missing_something": [
-        "SoUr"
+        "SoUr",
+        "ChiekmagalarDittrioi",
+        "Shimoga and Chikmagahir",
+        "DlitrieU",
+        "Shimoga District",
+        "Borab",
+        "HmtanDUtriit",
+        "Mandya Dittrict",
+        "Mysore Dtttriet",
+        "Chltaldmg District",
+        "Hartbar",
+        "Hoaadurga",
+        "PRINTED IN INDIA BY THE",
+        "AND PUBLISHED BY THI"
       ]
     },
     "Punjab": {
@@ -252,14 +284,14 @@
       "checks": {
         "the order in this issue is the order it was fetched as": true,
         "a printed identifier of the issue agrees as well": true,
-        "every entry has a name, an extent and a seat count": true,
+        "every entry has a name, an extent and a seat count": false,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
-        "no constituency holds more than three seats": true,
+        "no constituency holds more than three seats": false,
         "no constituency reserves more seats than it holds": true,
         "every table page was read on a grid its own content confirms": false
       },
-      "constituencies": 6,
+      "constituencies": 7,
       "seats": 7,
       "seats_expected": 18,
       "single_member": 5,
@@ -269,7 +301,10 @@
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
-      "entries_missing_something": []
+      "entries_whose_seat_figure_the_scan_lost": 1,
+      "entries_missing_something": [
+        "Qwdanpur"
+      ]
     },
     "Uttar Pradesh": {
       "published": false,
@@ -283,7 +318,7 @@
         "no constituency reserves more seats than it holds": false,
         "every table page was read on a grid its own content confirms": false
       },
-      "constituencies": 11,
+      "constituencies": 16,
       "seats": 17,
       "seats_expected": 86,
       "single_member": 3,
@@ -293,9 +328,16 @@
       "seats_reserved_st": 0,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
+      "entries_whose_seat_figure_the_scan_lost": 5,
       "entries_missing_something": [
         "1 ^—• 1 1 *•• *—-, • * V- 1—r",
-        "trict"
+        "Jhantil Dlatrlot—cum- Jalaun Dl",
+        "trict",
+        "Bftnda DlBtrlct—cum—Fatehpur",
+        "district",
+        "Unnao Dlstrlot—ottm—Bae Barell",
+        "Dlstrlot (South East)",
+        "Bardol Dietriot (North-Weat)"
       ]
     },
     "Part C States": {
@@ -303,23 +345,24 @@
       "checks": {
         "the order in this issue is the order it was fetched as": true,
         "a printed identifier of the issue agrees as well": true,
-        "every entry has a name, an extent and a seat count": false,
+        "every entry has a name, an extent and a seat count": true,
         "the constituencies account for the seats": true,
         "the seats are the seats this state is known to have had": false,
         "no constituency holds more than three seats": true,
         "no constituency reserves more seats than it holds": true,
         "every table page was read on a grid its own content confirms": false
       },
-      "constituencies": 0,
-      "seats": 0,
+      "constituencies": 4,
+      "seats": 5,
       "seats_expected": null,
-      "single_member": 0,
-      "double_member": 0,
+      "single_member": 3,
+      "double_member": 1,
       "triple_member": 0,
-      "seats_reserved_sc": 0,
-      "seats_reserved_st": 0,
+      "seats_reserved_sc": 1,
+      "seats_reserved_st": 1,
       "seats_reserved_sc_expected": null,
       "constituencies_single_expected": null,
+      "entries_whose_seat_figure_the_scan_lost": 0,
       "entries_missing_something": [],
       "why_no_referee": "This order delimits the parliamentary constituencies of all nine Part C states in one table, and the seats register holds no per-state figure for them: the House of the People column was verified for the nine Part A states only. There is therefore nothing outside this document to check the read against, and a table that only checks itself is not published here."
     }
