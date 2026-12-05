@@ -4,13 +4,13 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table A of each State's order. Unlike the 1961 order and like the 2008 one, this edition states a parliamentary constituency's extent as a list of the assembly constituencies it comprises, so assembly_constituencies is populated for most seats and is the basis of the cross-check described under verification. Two reference forms appear, '(1) Ichapuram' and '1-Dhanaha', sometimes both in one order, and both are read. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 22 assembly and 11 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells such as a digit inside a name, so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table A of each State's order. Unlike the 1961 order and like the 2008 one, this edition states a parliamentary constituency's extent as a list of the assembly constituencies it comprises, so assembly_constituencies is populated for most seats and is the basis of the cross-check described under verification. Two reference forms appear, '(1) Ichapuram' and '1-Dhanaha', sometimes both in one order, and both are read. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 28 assembly and 13 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells such as a digit inside a name, so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
-  "coverage": "PARTIAL, AND DELIBERATELY SO. 2539 assembly seats in 15 states and 383 parliamentary seats in 13 states are published here. 9 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
-  "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 17 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 12 of the 17 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 5 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
+  "coverage": "PARTIAL, AND DELIBERATELY SO. 2806 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
+  "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
   "geometry": "None. This is the legal text of the Delimitation Commission's orders of 1963 to 1967. No boundary geometry exists in this archive for this edition, and the extents have not been resolved to units.",
-  "states": 13,
-  "parliamentary_constituencies": 383,
+  "states": 15,
+  "parliamentary_constituencies": 435,
   "completeness": {
     "AP": {
       "seats_published": 40,
@@ -48,6 +48,21 @@
         5,
         6,
         18
+      ],
+      "complete": false
+    },
+    "KL": {
+      "seats_published": 17,
+      "highest_serial_in_order": 17,
+      "serials_not_recovered": [],
+      "complete": true
+    },
+    "MP": {
+      "seats_published": 35,
+      "highest_serial_in_order": 37,
+      "serials_not_recovered": [
+        21,
+        22
       ],
       "complete": false
     },
@@ -345,78 +360,16 @@
       "beyond_the_highest_serial": [],
       "agreement": 0.9079
     },
-    "MP": {
-      "assembly_seats_read": 207,
-      "highest_assembly_serial": 245,
-      "cited_exactly_once": 89,
-      "claimed_by_two_or_more": [
-        75
-      ],
+    "KL": {
+      "assembly_seats_read": 129,
+      "highest_assembly_serial": 148,
+      "cited_exactly_once": 110,
+      "claimed_by_two_or_more": [],
       "claimed_by_none": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
         11,
-        12,
-        13,
-        26,
-        27,
-        28,
-        29,
-        35,
-        36,
-        37,
-        41,
-        85,
-        88,
-        89,
-        90,
-        91,
-        94,
-        95,
-        96,
-        97,
-        98,
-        99,
-        100,
-        101,
-        102,
-        103,
-        104,
-        105,
-        106,
-        107,
-        108,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115,
-        116,
-        117,
-        118,
-        119,
-        120,
-        121,
-        122,
-        123,
-        124,
-        125,
-        126,
-        127,
-        128,
-        129,
-        130,
-        131,
-        132,
-        133,
+        24,
+        44,
+        51,
         134,
         135,
         136,
@@ -431,52 +384,56 @@
         145,
         146,
         147,
-        148,
-        149,
-        150,
-        151,
-        152,
-        153,
-        154,
-        155,
-        156,
-        157,
-        158,
-        159,
-        160,
-        161,
-        163,
-        165,
-        174,
-        177,
-        180,
-        181,
-        191,
-        193,
-        194,
-        198,
-        207,
-        209,
-        212,
-        216,
-        217,
-        225,
-        229,
-        230,
-        233,
-        237,
-        238,
-        239,
-        243,
-        244,
-        245
+        148
       ],
       "confirms_a_seat_table_b_lost": [
-        33,
-        52,
-        53,
-        54,
-        55,
+        15,
+        16,
+        22,
+        39,
+        46,
+        74,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        107,
+        111,
+        120,
+        121
+      ],
+      "beyond_the_highest_serial": [],
+      "agreement": 0.8527
+    },
+    "MP": {
+      "assembly_seats_read": 266,
+      "highest_assembly_serial": 297,
+      "cited_exactly_once": 250,
+      "claimed_by_two_or_more": [
+        75
+      ],
+      "claimed_by_none": [
+        17,
+        20,
+        28,
+        41,
+        104,
+        106,
+        115,
+        237,
+        250,
+        251,
+        253,
+        256,
+        275,
+        277,
+        297
+      ],
+      "confirms_a_seat_table_b_lost": [
+        1,
+        25,
         56,
         57,
         58,
@@ -484,31 +441,27 @@
         60,
         61,
         62,
-        63,
-        64,
-        65,
-        66,
-        67,
-        68,
         80,
-        81
-      ],
-      "beyond_the_highest_serial": [
-        246,
-        247,
-        249,
+        81,
+        108,
+        119,
+        120,
+        121,
+        122,
+        130,
+        131,
+        167,
+        168,
+        169,
+        170,
+        193,
+        230,
+        243,
         252,
-        254,
-        255,
-        257,
-        258,
-        259,
-        274,
-        278,
-        279,
-        280
+        261
       ],
-      "agreement": 0.4348
+      "beyond_the_highest_serial": [],
+      "agreement": 0.9436
     },
     "TN": {
       "assembly_seats_read": 210,
@@ -1004,7 +957,10 @@
         20,
         50
       ],
-      "appendix_page": 39
+      "appendix_page": 39,
+      "read_as": "prose",
+      "median_column_gap_points": 9.6,
+      "column_boundary": 145.4
     },
     "AS": {
       "state_name_in_order": "Assam",
@@ -1014,7 +970,10 @@
         54,
         80
       ],
-      "appendix_page": 66
+      "appendix_page": 66,
+      "read_as": "prose",
+      "median_column_gap_points": 16.5,
+      "column_boundary": 205.3
     },
     "BR": {
       "state_name_in_order": "Bihar",
@@ -1024,7 +983,10 @@
         81,
         115
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 7.5,
+      "column_boundary": 97.4
     },
     "GJ": {
       "state_name_in_order": "Gujarat",
@@ -1034,7 +996,10 @@
         126,
         158
       ],
-      "appendix_page": 140
+      "appendix_page": 140,
+      "read_as": "prose",
+      "median_column_gap_points": 15.8,
+      "column_boundary": 148.3
     },
     "KL": {
       "state_name_in_order": "Kerala",
@@ -1044,7 +1009,10 @@
         163,
         182
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "two_column_table",
+      "median_column_gap_points": 30.1,
+      "column_boundary": 170.2
     },
     "MP": {
       "state_name_in_order": "Madhya Pradesh",
@@ -1054,7 +1022,10 @@
         183,
         209
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "two_column_table",
+      "median_column_gap_points": 30.8,
+      "column_boundary": 152.1
     },
     "TN": {
       "state_name_in_order": "Madras",
@@ -1065,6 +1036,9 @@
         257
       ],
       "appendix_page": 232,
+      "read_as": "prose",
+      "median_column_gap_points": 16.2,
+      "column_boundary": 121.2,
       "state_code_note": "the order names this state Madras, renamed since."
     },
     "MH": {
@@ -1075,7 +1049,10 @@
         268,
         298
       ],
-      "appendix_page": 288
+      "appendix_page": 288,
+      "read_as": "prose",
+      "median_column_gap_points": 7.4,
+      "column_boundary": 125.8
     },
     "KA": {
       "state_name_in_order": "Mysore",
@@ -1086,6 +1063,9 @@
         330
       ],
       "appendix_page": 317,
+      "read_as": "prose",
+      "median_column_gap_points": 12.0,
+      "column_boundary": 117.5,
       "state_code_note": "the order names this state Mysore, renamed since."
     },
     "OR": {
@@ -1096,7 +1076,10 @@
         333,
         349
       ],
-      "appendix_page": 347
+      "appendix_page": 347,
+      "read_as": "prose",
+      "median_column_gap_points": 8.4,
+      "column_boundary": 123.8
     },
     "PB": {
       "state_name_in_order": "Punjab",
@@ -1106,7 +1089,10 @@
         355,
         364
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 7.1,
+      "column_boundary": 101.0
     },
     "RJ": {
       "state_name_in_order": "Rajasthan",
@@ -1116,7 +1102,10 @@
         368,
         382
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.1,
+      "column_boundary": 108.9
     },
     "UP": {
       "state_name_in_order": "Uttar Pradesh",
@@ -1126,7 +1115,10 @@
         384,
         420
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.7,
+      "column_boundary": 102.3
     },
     "WB": {
       "state_name_in_order": "West Bengal",
@@ -1136,7 +1128,10 @@
         425,
         447
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.1,
+      "column_boundary": 111.9
     },
     "DL": {
       "state_name_in_order": "Delhi",
@@ -1146,7 +1141,10 @@
         457,
         461
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 9.1,
+      "column_boundary": 100.5
     },
     "GDD": {
       "state_name_in_order": "Goa, Daman and Diu",
@@ -1157,6 +1155,9 @@
         466
       ],
       "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 17.0,
+      "column_boundary": 135.5,
       "state_code_note": "Goa, Daman and Diu was one Union Territory under this order and has no single modern state code; it is carried as a documented composite."
     },
     "HP": {
@@ -1167,7 +1168,10 @@
         467,
         473
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 6.2,
+      "column_boundary": 162.5
     },
     "MN": {
       "state_name_in_order": "Manipur",
@@ -1177,7 +1181,10 @@
         476,
         485
       ],
-      "appendix_page": 481
+      "appendix_page": 481,
+      "read_as": "prose",
+      "median_column_gap_points": 11.2,
+      "column_boundary": 126.5
     },
     "TR": {
       "state_name_in_order": "Tripura",
@@ -1187,7 +1194,10 @@
         493,
         507
       ],
-      "appendix_page": 497
+      "appendix_page": 497,
+      "read_as": "two_column_table",
+      "median_column_gap_points": 20.4,
+      "column_boundary": 235.6
     },
     "HR": {
       "state_name_in_order": "Haryana",
@@ -1197,7 +1207,10 @@
         544,
         551
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.8,
+      "column_boundary": 95.9
     }
   },
   "register": {
@@ -3553,6 +3566,1091 @@
         ],
         "assembly_constituencies_unreadable": [],
         "extent": "(161) Gandevi, (162) Chikhli, (164) Dhararnpur, (165) Mot* Pondha, (166) Bulsar, (167) Pardi and (168) Umbergaon. tee ««)] TABLE B",
+        "name_ocr_suspect": false
+      }
+    ],
+    "KL": [
+      {
+        "pc_no": 1,
+        "pc_no_as_printed": 1,
+        "serial_ocr_repaired": false,
+        "name_en": "Kasargod",
+        "name_raw": "Kasargod",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(1) Manjeshwar, (2) Kasargod, (3) Hosdrug (4) Nileswar, (7) Madayi, (8) Payyannur, (9) Taliparamba.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 2,
+        "pc_no_as_printed": 2,
+        "serial_ocr_repaired": false,
+        "name_en": "Tellicherry*",
+        "name_raw": "Tellicherry*",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          5,
+          6,
+          10,
+          12,
+          13,
+          14
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(5) Edakkad, (6) Cannanore, (10) Irikkur, (11'I Kuthuparamba, (12) Tellicherr^ (13) Peringalam, (14) North Wynad.",
+        "name_ocr_suspect": true
+      },
+      {
+        "pc_no": 3,
+        "pc_no_as_printed": 3,
+        "serial_ocr_repaired": false,
+        "name_en": "Badagara",
+        "name_raw": "Badagara",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          22,
+          23
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(15) Badagara, (16) Nadapuram, (17) Meppayur, (18) Quilandy, (19) Perambra, (22) Kalpetta, (23) South Wynad",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 4,
+        "pc_no_as_printed": 4,
+        "serial_ocr_repaired": false,
+        "name_en": "Kozhikode",
+        "name_raw": "Kozhikode",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          20,
+          21,
+          25,
+          26,
+          27,
+          31
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(20) Balusseri, (21) Kunnamangalanif*1' Calicut-1, (25) Calicut-II, (26) Beypore, (24) (27) Tirurangadi, (31) Kondotty.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 5,
+        "pc_no_as_printed": 5,
+        "serial_ocr_repaired": false,
+        "name_en": "Manjeri",
+        "name_raw": "Manjeri",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          40
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(28) Tanur, (29) Tirur, (30) Kuttippu- ram, (32) Malappuram, (33) Manjeri, (34) Nilambur, (40) Mankada.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 6,
+        "pc_no_as_printed": 6,
+        "serial_ocr_repaired": false,
+        "name_en": "Ponnani",
+        "name_raw": "Ponnani (SC)",
+        "reservation": "SC",
+        "assembly_constituencies": [
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          49
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(35) Ponnani.. (36) Trithala, (37) Pattambi3 (38) Ottapalam, (39) Sreekrishnapuram, (41) Perintalmanna, (49) Chelakara.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 7,
+        "pc_no_as_printed": 7,
+        "serial_ocr_repaired": false,
+        "name_en": "Palghat",
+        "name_raw": "Palghat",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          42,
+          43,
+          45,
+          46,
+          47,
+          48
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(42) Mannarghat, (43) Palghat> Malampuzha, (45) Chittur) (44) (46) Kollengode, (47) Alathur> (48) Kuzhalmannam.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 8,
+        "pc_no_as_printed": 8,
+        "serial_ocr_repaired": false,
+        "name_en": "Trichur",
+        "name_raw": "Trichur",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          50,
+          52,
+          53,
+          54,
+          59,
+          60
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(50) Wadakkan cherry, (5i) Kunnamkulam, (52) Manalur, (53) Trichur, (54) Ollur, (59) Guruvayur, (60) Nattika.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 9,
+        "pc_no_as_printed": 9,
+        "serial_ocr_repaired": false,
+        "name_en": "Mukundapuram",
+        "name_raw": "Mukundapuram",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          55,
+          56,
+          57,
+          58,
+          61,
+          62,
+          63
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(55) Irinjalakuda, (56) Kodakara, (57) Chalakudy, (58) Mala, (61) Cranganore, (62) Ankamali, (63) Vadakkekara.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 10,
+        "pc_no_as_printed": 10,
+        "serial_ocr_repaired": false,
+        "name_en": "Ernakulam",
+        "name_raw": "Ernakulam",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(64) Parur, (65) Narakal, (66) Mattancherry, (67) Palluruthy, (68) Thrippunithura, (69) E k ^ (70) Alwaye.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 11,
+        "pc_no_as_printed": 11,
+        "serial_ocr_repaired": false,
+        "name_en": "Muvattupuzha",
+        "name_raw": "Muvattupuzha",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(71) Perumbavoor, (72) Kunnathunad, (73) Kothamangalam, (74) Muvattupuzha, (75) Thodupuzha, (76) Karimannoor, (77) Devicolam. (78) Udumbanchola, (79) Peermade,",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 12,
+        "pc_no_as_printed": 12,
+        "serial_ocr_repaired": false,
+        "name_en": "Peermade",
+        "name_raw": "Peermade",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          80,
+          81,
+          87,
+          88,
+          105
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(80) Kanjirapally, (81) Vazhoor, (87) Poonjar, (88) Palai, (105) Ranni.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 13,
+        "pc_no_as_printed": 33,
+        "serial_ocr_repaired": true,
+        "name_en": "Kottayam",
+        "name_raw": "Kottayam",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          82,
+          83,
+          84,
+          85,
+          86,
+          89,
+          90
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(82) Changanacherry, (83) Puthupally* (84) Kottayam, (85) Ettumanoor, (86) Akalakunnam, (89) Kaduthuruthy, (90) Vaikom.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 14,
+        "pc_no_as_printed": 14,
+        "serial_ocr_repaired": false,
+        "name_en": "Ambalapuzha",
+        "name_raw": "Ambalapuzha",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          106,
+          107,
+          111,
+          112,
+          113
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(91) Aroor, (92) Sherthala, (93) Marari- kulam, (94) Alleppey, (95) Ambalapuzha, (96) Kuttanad, (97) Haripad. (98) Kayamkulam, (99) Thiruvalla, (100) Kallooppara, (101) Aranmula, (102) Chengannur, (103) Mavelikara, (104) Pandalam. (106) Pathanamthitta, (107) Konni, (ic8) Pathanapuram, (1C9) Punaloor, (111) Kottarakara, (112) Kunnathur, (113) Adoor.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 15,
+        "pc_no_as_printed": 17,
+        "serial_ocr_repaired": true,
+        "name_en": "Quilon",
+        "name_raw": "Quilon",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(no) Chadayamangalam, (114) Krishnapuram, (115) Karunagapally, (116) Quilon, (117) Kundara, (118) Eravipuram, (119) Chathannoor.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 16,
+        "pc_no_as_printed": 18,
+        "serial_ocr_repaired": true,
+        "name_en": "Chirayinkil",
+        "name_raw": "Chirayinkil",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(120) Varkala, (121) Attingal, (122) Kilimanoor, (123) Vamanapuram, (124) Aryanad, (125) Nedumangad, (126) Kazhakuttom.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 17,
+        "pc_no_as_printed": 19,
+        "serial_ocr_repaired": true,
+        "name_en": "Trivandrum",
+        "name_raw": "Trivandrum",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(127) Trivandtum-I, (128) Trivandrum-II, (129) Nemom, (130) Kovalam, (131) Vilappil, (132) Neyyattinkara, (133) Parassala. .P TABLE B",
+        "name_ocr_suspect": false
+      }
+    ],
+    "MP": [
+      {
+        "pc_no": 1,
+        "pc_no_as_printed": 1,
+        "serial_ocr_repaired": false,
+        "name_en": "Morena",
+        "name_raw": "Morena (SC)",
+        "reservation": "SC",
+        "assembly_constituencies": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          23
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(1) Sheopur, (2) Bijeypur. (3) Sabalgarh, (4) Joura. (5) Morena, (6) Dimni, (7) Ambah and (23) Pohri.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 2,
+        "pc_no_as_printed": 2,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhind",
+        "name_raw": "Bhind",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          21
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(8) Gohad, (9) Mehgaon, (10) Attair, (11) Bhind, (12) Ron, (13) Lahar, ( ^ Seondha and (21) Datia.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 3,
+        "pc_no_as_printed": 3,
+        "serial_ocr_repaired": false,
+        "name_en": "Gwalior",
+        "name_raw": "Gwalior",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          14,
+          15,
+          16,
+          18,
+          19,
+          22,
+          24
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(14) Gwalior, (15) Lasbkar, (16) Morar, (17; Gird, (18) Dabra, (19) Bhander, (22) Karera and (24) Shivpuri.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 4,
+        "pc_no_as_printed": 4,
+        "serial_ocr_repaired": false,
+        "name_en": "Guna",
+        "name_raw": "Guna",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          233
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(25) Pichhore, (26) Kolaras, (27) Guna, ( 2 ^ Chachaut-a, (29) Raghogarb, (30) Ashok- nagar, (31) Mungaoli and (233) Biaora.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 5,
+        "pc_no_as_printed": 5,
+        "serial_ocr_repaired": false,
+        "name_en": "Tikamgarh",
+        "name_raw": "Tikamgarh (SC)",
+        "reservation": "SC",
+        "assembly_constituencies": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          40
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(32) Niwari, (33) Jatara, (34) Kharagpur, (35) Tikamgarh, (36) Malehra. (37) Bijawar, (39) Maharajpur and (40) Laundi.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 6,
+        "pc_no_as_printed": 6,
+        "serial_ocr_repaired": false,
+        "name_en": "Satna",
+        "name_raw": "Satna",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          38,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(38) Chhatarpur, ^41) Panna, (42) Aman- ganj, (43) Pawai, (44) Maihar, (45) Nagod, (46) Satna and (47) Chitrakoot. (48) Rampur Baghelan, (49) Amarpatan,",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 7,
+        "pc_no_as_printed": 7,
+        "serial_ocr_repaired": false,
+        "name_en": "Rewa",
+        "name_raw": "Rewa",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          62,
+          63,
+          64
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(50) Rewa, (51) Sirmaur, (52) Teonthar, (53) Mangawan, (54) Gurh and (55) Deo- talab. (62) Beohari, (63) Un\\aria, (64) Naoroza-",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 8,
+        "pc_no_as_printed": 8,
+        "serial_ocr_repaired": false,
+        "name_en": "s Shahdol",
+        "name_raw": "s Shahdol (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          56,
+          57,
+          58,
+          65,
+          66,
+          67,
+          68,
+          69
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "bad, (65) Jaisinghnagar, (66) Sohagpnr, (67) Pushprajgarh, (68) Kotma and (69) Jaitpur. (56) Mauganj, (57) Churahat, (58) Sidhi,",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 9,
+        "pc_no_as_printed": 9,
+        "serial_ocr_repaired": false,
+        "name_en": "Sidhi'",
+        "name_raw": "; Sidhi'",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          59,
+          60,
+          61,
+          70,
+          71,
+          72,
+          73,
+          74
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(59) Deosar, (60) Singrauli, (61) Gopad- banas (70) Manendiagarh and (71) Bai- kunthpur. (72) Premnagar, (73) Surajpur, (74) Pal,",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 10,
+        "pc_no_as_printed": 10,
+        "serial_ocr_repaired": false,
+        "name_en": "Surguja",
+        "name_raw": "Surguja (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          75,
+          76,
+          77,
+          78,
+          79
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(75) Samri, (76) Lundra, (77) Ambikapur, (78) Lakhanpur and (79) Sitapur.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 11,
+        "pc_no_as_printed": 11,
+        "serial_ocr_repaired": false,
+        "name_en": "Raigarh",
+        "name_raw": "Raigarh (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          89,
+          99,
+          100
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(80) Bagichha, (81) Jashpur, (82) Tapkara, (83) Pathalgaon, (84) Dharamjaigaidj, (85) Gharghoda, (86) Raigarh and (87) Puss our. (89) Rampur, (99) Bilha, (100) Masturi, (101)",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 12,
+        "pc_no_as_printed": 12,
+        "serial_ocr_repaired": false,
+        "name_en": "Janjgir",
+        "name_raw": "Janjgir (SC)",
+        "reservation": "SC",
+        "assembly_constituencies": [
+          90,
+          91,
+          94,
+          102,
+          105
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "Pamgarh, (102) Akaltara, (.104) Champa.. (105) Sakti and (io6)*Malkharoda. (90) Katghora, (91) Tanakhar, (94) Lormi,",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 13,
+        "pc_no_as_printed": 13,
+        "serial_ocr_repaired": false,
+        "name_en": "Bilaspur",
+        "name_raw": "Bilaspur",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          88,
+          95,
+          96,
+          97,
+          98,
+          103,
+          107
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(95) Mungeli, (96) Jarhagaon, (97) Takhatpur, (98) Bilaspur and (103) Baloda, (88) Sarangarh, (107) Chandrapur, (115)",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 14,
+        "pc_no_as_printed": 14,
+        "serial_ocr_repaired": false,
+        "name_en": "Mahasamund",
+        "name_raw": "Mahasamund",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          116,
+          117,
+          118,
+          119,
+          120
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "Rasdol, (116) Bhatgaon, (117) Sarai- pali, (118) Basna, (119) Pithora and (120) Mahasamund.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 15,
+        "pc_no_as_printed": 15,
+        "serial_ocr_repaired": false,
+        "name_en": "Raipur",
+        "name_raw": "Raipur",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          108,
+          112,
+          113,
+          114,
+          125
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(108) Abhanpur,r(io9) Raipur, (no) Arang, ( i n ) Dharsiwan, (112) Baloda Bazar, (113) Bhatapara, (114) Palari and (125) Kurud.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 16,
+        "pc_no_as_printed": 16,
+        "serial_ocr_repaired": false,
+        "name_en": "Ranker",
+        "name_raw": "Ranker (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          121,
+          122,
+          123,
+          124,
+          126,
+          127,
+          128,
+          146
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(121) Rajim, (122) Bindranawagarh, (123) Sihawa, (124) Dhamtari, (126) Bhanu- pratappur, (127) Ranker, (128) Reskal and (146) Chowki.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 17,
+        "pc_no_as_printed": 17,
+        "serial_ocr_repaired": false,
+        "name_en": "Bastar",
+        "name_raw": "Bastar (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(129) Kondagaon, (130) Bakaband, (131) Jagdalpur, (132) Chitrakote. (133) Ronta, (134) Dantewara, (135) Bijapur and (136) Narayanpur.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 18,
+        "pc_no_as_printed": 18,
+        "serial_ocr_repaired": false,
+        "name_en": "Durg",
+        "name_raw": "Durg,",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          153
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(137) Maro, (138) Bernetara. (139) Dham- dha, (140) Bhilai, (141) Durg, (142) Bhathagaon, (143) Gunderdehi and (153) Rawardha.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 19,
+        "pc_no_as_printed": 19,
+        "serial_ocr_repaired": false,
+        "name_en": "Rajnandgaon",
+        "name_raw": "Rajnandgaon",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          144,
+          145,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(144) Balod, (145) Dondi-Lohara, (147) Rhujji, (148) Rajnandgaon, (149) Don- gargaon, (150) Dongargarh, (151) Khaira- garh and (152) Birendranagar.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 20,
+        "pc_no_as_printed": 20,
+        "serial_ocr_repaired": false,
+        "name_en": "Balaghat",
+        "name_raw": "Balaghat",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          92,
+          93,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          175,
+          195
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(154) Baihar, (155) Lanji, (156) Kirnapur, (157) Waraseoni, (158) Rhairalanjee, (159) Ratangi, (160) Balaghat and (161) Paras wada. (92) Marwahi, (93) Kota, (162) Mandla, (163) Bichhiya, (164) Gliughri, (165) Bajag, (166) Dindori and (167) Niwas. (168) Bargi, (169) Panagar, (170) Jabalpur Cantt., (171) Jabalpur West, (172) Jabalpur East, (173) Patan, (175) Sihora and (195) Lakhnadon.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 23,
+        "pc_no_as_printed": 23,
+        "serial_ocr_repaired": false,
+        "name_en": "Damoh",
+        "name_raw": "Damoh",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          174,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(174) Katangi, (176) Bahoriband, (177) Murwara, (178) Badwara, (179) Vijairagho- garh, (180) Nohata, (181) Damoh and (182) Hatta.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 24,
+        "pc_no_as_printed": 24,
+        "serial_ocr_repaired": false,
+        "name_en": "Sagar",
+        "name_raw": "Sagar (SC)",
+        "reservation": "SC",
+        "assembly_constituencies": [
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(183) Patharia, (184) Banda, (185) Bina, (186) Khurai, (187) Sagar, (188) Surkhi, (189) Rehli and (190) Deori.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 25,
+        "pc_no_as_printed": 25,
+        "serial_ocr_repaired": false,
+        "name_en": "Chhindwara",
+        "name_raw": "Chhindwara",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          203,
+          204
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(196) Chhapara, (197) Keolari, (198) Barghat, (199) Seoni, (200) Chhindwara, (201) Parasia, (203) Amarwara and (204) Chaurai.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 26,
+        "pc_no_as_printed": 26,
+        "serial_ocr_repaired": false,
+        "name_en": "Betul <",
+        "name_raw": "Betul <;",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          202,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(202) Damua, (205) Sauser, (206) Pandhurna, (207) Multai, (208) Masod, (209) Bhainsdehi, (210) Betul and (211) GWra- dongri. W",
+        "name_ocr_suspect": true
+      },
+      {
+        "pc_no": 27,
+        "pc_no_as_printed": 27,
+        "serial_ocr_repaired": false,
+        "name_en": "Hoshangabad",
+        "name_raw": "Hoshangabad",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          191,
+          192,
+          193,
+          194,
+          212,
+          213,
+          214,
+          215
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(191) Gadarwara, (192) Bohani, (193) Narsimhapur, (194) Gotegaon, (212) Piparia, (213) Denwa, (214) Hoshngabad and (215) Itarsi. >",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 28,
+        "pc_no_as_printed": 28,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhopal",
+        "name_raw": "Bhopal",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          234
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(222) Budhni, (223) Ashta, (224) Sehore, (225) Bhopal, (226) Govindpura, (227) Bairagarh, (228) Berasia and (234) Narsin- garh.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 29,
+        "pc_no_as_printed": 29,
+        "serial_ocr_repaired": false,
+        "name_en": "Vidisha",
+        "name_raw": "Vidisha",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          218,
+          219,
+          220,
+          221,
+          229,
+          230,
+          231,
+          232
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(218) Sanchi, (219) Udaipura, (220) Bareli, (221) Bhojpur, (229) Kurwai, (230) Vidisha, (231) Basoda and (232) Sironj.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 30,
+        "pc_no_as_printed": 30,
+        "serial_ocr_repaired": false,
+        "name_en": "Shahjapur",
+        "name_raw": "Shahjapur",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          235,
+          236,
+          238,
+          239,
+          240,
+          241,
+          242
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(235) Sarangpur, (236) Rajgarh, (237) £Khilchipui\\, (238) Shujalpur, (239) I Guiana, (240) Shajapur, (241) Susner and (242) Agar.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 31,
+        "pc_no_as_printed": 31,
+        "serial_ocr_repaired": false,
+        "name_en": "Ujjain",
+        "name_raw": "Ujjain (SC)",
+        "reservation": "SC",
+        "assembly_constituencies": [
+          243,
+          244,
+          245,
+          246,
+          247,
+          257,
+          258,
+          259
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(243) Tarana, (244) Mahidur, (245) Ujjain North, (246) Ujjain South, (247) Khacharod, (257) Sonkatch, (258) Bagli and (259) Khategaon.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 32,
+        "pc_no_as_printed": 32,
+        "serial_ocr_repaired": false,
+        "name_en": "Indore",
+        "name_raw": "Indore",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          249,
+          252,
+          254,
+          255
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(249) Depalpur, (25o)1Mhow,(25i) Indore (252) Indore II, (252) Indore I (254) Indore IV, (255) Sawer and (2f Dewas.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 33,
+        "pc_no_as_printed": 33,
+        "serial_ocr_repaired": false,
+        "name_en": "Dhar",
+        "name_raw": "Dhar (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          75,
+          248,
+          274,
+          276,
+          278,
+          279,
+          280
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(248) Barnagar, (274) Barwani, ^(75) Manawar, (276) Dharampuri, ^277) Dhar, (278) Badnawar, (279) Sardarpur and (280) Kukshi.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 34,
+        "pc_no_as_printed": 34,
+        "serial_ocr_repaired": false,
+        "name_en": "Khandwa",
+        "name_raw": "Khandwa",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          216,
+          217,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(216) Timarni, (217) Harda, (260) Harsud, (261) Nimarkhedi, (262) Pandhana, (263) Khandwa, (264) Shahpur and (265) Burhanpur.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 35,
+        "pc_no_as_printed": 35,
+        "serial_ocr_repaired": false,
+        "name_en": "Khargone",
+        "name_raw": "Khargone",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(266) Bhikangaon, (267) Barwaha, (268) Maheshwar, (269) Khargone, (270) Dhulkot, (271) Sendhwa, (272) Rajpur and (273) Anjad.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 36,
+        "pc_no_as_printed": 36,
+        "serial_ocr_repaired": false,
+        "name_en": "Jhabua",
+        "name_raw": "Jhabua (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(281) Alirajpur, (282) Jobat, (283) Jhabua, •••'•••'-*< (284) Thandla, (285) Petlawad, (286) Sailana, (287) Ratlam and (288) Jaora.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 37,
+        "pc_no_as_printed": 37,
+        "serial_ocr_repaired": false,
+        "name_en": "Mandsaur",
+        "name_raw": "Mandsaur",
+        "reservation": "GEN",
+        "assembly_constituencies": [
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(289) Alot, (290) Manasa, (291) Garoth, (292) Suwasara, (293) Sitamau, (294) Mandsaur, (295) Neemuch and (296) Jawad. TABLE B",
         "name_ocr_suspect": false
       }
     ],

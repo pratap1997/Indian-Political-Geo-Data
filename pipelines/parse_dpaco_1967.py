@@ -65,9 +65,12 @@ from typing import Any, NamedTuple
 
 from pipelines.delimitation_common import (
     COLUMN_HEAD,
+    DISTRICT_LINE,
     EM,
     PAGE_NUMBER,
+    column_layout,
     fold,
+    read_rows,
     ocr_suspect,
     parse_ac,
     parse_pc,
@@ -350,6 +353,7 @@ def sections(pages: list[str], order: Order) -> dict[str, Any]:
     constituencies.
     """
     out: dict[str, Any] = {"pc": [], "ac": []}
+    on_pages: dict[str, list[int]] = {"pc": [], "ac": []}
     seen: set[str] = set()
     appendix_page: int | None = None
     current: str | None = None
@@ -389,9 +393,132 @@ def sections(pages: list[str], order: Order) -> dict[str, Any]:
             if PAGE_NUMBER.match(bare):
                 continue
             out[current].append(raw.rstrip())
+            if not on_pages[current] or on_pages[current][-1] != p:
+                on_pages[current].append(p)
     out["appendix_page"] = appendix_page
+    out["pages"] = on_pages
     out["tables_present"] = sorted(seen)
     return out
+
+
+# A seat's serial at the head of the name column of a table. The 1967 orders
+# that use a table print it "26." and sometimes "34-", so both are taken.
+COLUMN_ENTRY = re.compile(r"^[.,;:'\s]*(\d{1,3})\s*[.\-)]?\s*(?=[^\d])")
+
+# The median per-page gap, in points, at which an order is read as a two-column
+# table rather than as prose. Measured over each order's own pages, the three
+# table-set orders come out at 20.4 (Tripura), 30.1 (Kerala) and 30.8 (Madhya
+# Pradesh), and the widest prose order at 17.0 (Goa, Daman and Diu). So the
+# threshold separates them, but by 3.4 points and not by a mile: Goa is the
+# order to watch if this is ever changed, and it is withheld on other grounds
+# in any case.
+#
+# What matters is that this is a measurement of how the order is TYPESET, not a
+# score for a reading. Which reader to use is not decided by which one returns
+# more seats - that test picks the column reader for Manipur's parliamentary
+# table, where it finds eleven seats in a territory that had two.
+COLUMN_LAYOUT_GAP = 20.0
+
+
+def read_columns(doc: Any, order: Order) -> dict[str, Any]:
+    """Read a table-set order by where its words sit, not line by line.
+
+    Madhya Pradesh, Kerala and Goa, Daman and Diu set their 1967 tables in two
+    columns while every other order in the volume runs its entries on as prose.
+    Read as prose their pages give a column of names followed by a column of
+    extents with nothing joining them.
+
+    This does its own heading detection rather than taking the line reader's,
+    and that is the whole reason Kerala's assembly table is here at all. On
+    page 166 the two columns interleave in the text stream - "ASSEMBLY", then
+    "OF INDIA EXTRAORDINARY", then "TABLE B", then "CONSTITUENCIES" - so no
+    line and no pair of adjacent lines is the heading, and the line reader
+    found none. Rebuilt into rows, "ASSEMBLY | CONSTITUENCIES" is one row and
+    the heading is plain. Kerala's assembly part went from nothing at all to
+    its full count on that one change.
+    """
+    page_indices = list(range(order.first_page - 1, order.last_page))
+    pages = [doc[i] for i in page_indices]
+    is_table, split, median_gap = column_layout(
+        pages, COLUMN_LAYOUT_GAP, drop_leaders=True)
+    out: dict[str, Any] = {"pc": [], "ac": [], "tables_present": [],
+                           "median_gap": round(median_gap, 1),
+                           "column_boundary": None if split is None else round(split, 1),
+                           "is_table": is_table, "appendix_page": None}
+    if not is_table or split is None:
+        return out
+
+    entries: dict[str, list[dict[str, Any]]] = {"pc": [], "ac": []}
+    current: str | None = None
+    district: str | None = None
+    for i in page_indices:
+        if out["appendix_page"] is not None:
+            break
+        rows, _ = read_rows(doc[i], drop_leaders=True, fixed_split=split)
+        for row in rows:
+            joined = f"{row.left} {row.right}".strip()
+            if not joined:
+                continue
+            if APPENDIX_LINE.match(joined):
+                out["appendix_page"] = i + 1
+                break
+            head = section_heads([joined])
+            if head:
+                current = head[0]
+                if current and current not in out["tables_present"]:
+                    out["tables_present"].append(current)
+                district = None
+                continue
+            if current is None:
+                continue
+            if RUNNING_HEAD.search(joined) or TABLE_HEADING.match(joined)                     or COLUMN_HEAD_1967.match(joined) or COLUMN_HEAD.match(joined):
+                continue
+            if fold(joined) == fold(order.state_name):
+                continue
+            if DISTRICT_LINE.match(joined):
+                # "CANNANORE" in one column and "DISTRICT" in the other, which
+                # is why the test is on the two joined and not on each. Per
+                # column it reads as a seat named Cannanore and shifts every
+                # serial in the state by one.
+                district = re.sub(r"\s+", " ", joined).strip(" .")
+                continue
+            if row.left:
+                m = COLUMN_ENTRY.match(row.left)
+                if m:
+                    entries[current].append({
+                        "serial": int(m.group(1)),
+                        "district": district,
+                        "name": row.left[m.end():].strip(),
+                        "extent_lines": [row.right] if row.right else [],
+                    })
+                    continue
+                if PAGE_NUMBER.match(row.left) and not row.right:
+                    continue
+            if row.right and entries[current]:
+                entries[current][-1]["extent_lines"].append(row.right)
+
+    # The prose machinery reads "Name<em dash>extent", so the two cells are
+    # rejoined into that shape. Doing it this way means reservation, name
+    # tidying, the OCR-suspect test and the assembly references are read by
+    # exactly the same code for a table order as for a prose one.
+    for kind, found in entries.items():
+        for entry in found:
+            if not re.search(r"[A-Za-z]{3}", entry["name"]):
+                continue
+            extent = " ".join(entry["extent_lines"]).strip()
+            out[kind].append({
+                "serial": entry["serial"],
+                "district": entry["district"],
+                "text": f"{entry['name']}{EM}{extent}",
+            })
+    return out
+
+
+def finish_entries(entries: list[dict[str, Any]], kind: str) -> list[dict[str, Any]]:
+    """Number and read entries the column reader has already split out."""
+    numbered = repair_serials(entries)
+    return (parse_pc(numbered, paren_refs=True) if kind == "pc"
+            else parse_ac(numbered))
 
 
 def finish(lines: list[str], kind: str) -> list[dict[str, Any]]:
@@ -508,8 +635,11 @@ def gate(rows: list[dict[str, Any]], check: dict[str, Any], kind: str,
 
 
 def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:
+    import pymupdf
+
     pages = read_pages(pdf)
     orders, problems = find_orders(pages)
+    doc = pymupdf.open(pdf)
 
     ac: dict[str, list[dict[str, Any]]] = {}
     pc: dict[str, list[dict[str, Any]]] = {}
@@ -546,9 +676,16 @@ def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:
         if only and key not in only:
             continue
 
-        found = sections(pages, order)
-        pc_rows = finish(found["pc"], "pc")
-        ac_rows = finish(found["ac"], "ac")
+        # Two readers, and the typesetting decides which: see COLUMN_LAYOUT_GAP.
+        columns = read_columns(doc, order)
+        if columns["is_table"]:
+            found = columns
+            pc_rows = finish_entries(columns["pc"], "pc")
+            ac_rows = finish_entries(columns["ac"], "ac")
+        else:
+            found = sections(pages, order)
+            pc_rows = finish(found["pc"], "pc")
+            ac_rows = finish(found["ac"], "ac")
         # The cross-check compares two tables, so it says nothing at all unless
         # both of them were read. Reporting 0% agreement where one side is
         # simply absent would look like a contradiction between the tables
@@ -562,6 +699,9 @@ def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:
             "order_number_as_printed": order.number,
             "pages": [order.first_page, order.last_page],
             "appendix_page": found["appendix_page"],
+            "read_as": "two_column_table" if columns["is_table"] else "prose",
+            "median_column_gap_points": columns["median_gap"],
+            "column_boundary": columns["column_boundary"],
         })
         if note:
             entry["state_code_note"] = note

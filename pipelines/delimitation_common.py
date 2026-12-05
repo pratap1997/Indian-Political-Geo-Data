@@ -18,8 +18,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
+import statistics
 from collections import Counter
-from typing import Any
+from typing import Any, Iterable, NamedTuple
 
 EM = "—"
 
@@ -453,3 +454,139 @@ def parse_ac(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "name_ocr_suspect": ocr_suspect(tidy_name(name)),
         })
     return out
+
+
+#
+# Reading the two-column editions
+#
+# The 1961 order sets its constituencies as a table rather than as prose, and so
+# do two of the 1967 orders: Madhya Pradesh's and Kerala's, inside a volume that
+# is otherwise prose throughout. Reading a table line by line returns a column
+# of names followed by a column of extents with nothing tying them together, so
+# the rows have to be rebuilt from where the words sit on the page. This was
+# written for the 1961 order and moved here when the 1967 volume turned out to
+# need it for two of its states.
+
+# Rows are bucketed by y to this precision, in points. The body text of these
+# orders sets about six points to the line.
+ROW_HEIGHT = 6.0
+# How far ABOVE a seat name an extent line may start and still belong to it.
+# The two columns are not typeset on a shared baseline, so an extent's first
+# line commonly sits a point or two high; without this, every multi-line extent
+# loses its opening clause.
+TOLERANCE = 7.0
+# A column boundary outside this band is rejected as spurious: a page of nothing
+# but extent text has no real gap, and the widest gap on it means nothing.
+SPLIT_RANGE = (90.0, 300.0)
+
+# A leader dot, and nothing else. Madhya Pradesh's 1967 order fills the space
+# between a seat's name and its extent with rows of them -
+# "26. Kolaras . . . . Kolaras tahsil:" - and they are typographic filler, not
+# content. They matter because they defeat the whole method: the column boundary
+# is found from the widest gap between the x positions at which words begin, and
+# leader dots are words that begin all the way across the gap. With them in,
+# Madhya Pradesh's boundary lands at x=105 and cuts its seat names in half.
+LEADER_ONLY = re.compile(r"^[.,;:·•�'‘’\-]{1,3}$")
+
+
+class Row(NamedTuple):
+    y: float
+    left: str
+    right: str
+
+
+def widest_gap(page: Any, drop_leaders: bool = False,
+               split_range: tuple[float, float] = SPLIT_RANGE
+               ) -> tuple[float, float | None]:
+    """The widest gap between the x positions at which this page's words BEGIN.
+
+    Begin, not end: an extent line can run right up to the right margin, but no
+    extent begins in the name column. Returns the gap's width and its middle,
+    which is the column boundary if the page has columns at all.
+
+    A boundary outside split_range is rejected as spurious, and the width is
+    what says whether the page is a table: on a page of running prose the
+    widest gap between word starts is a few points, because entries begin all
+    across the measure, while on a two-column page it is tens of points wide.
+    """
+    starts = sorted({round(w[0], 1) for w in page.get_text("words")
+                     if not (drop_leaders and LEADER_ONLY.match(w[4].strip()))})
+    best = (0.0, None)
+    for i in range(len(starts) - 1):
+        candidate = (starts[i] + starts[i + 1]) / 2
+        width = starts[i + 1] - starts[i]
+        if split_range[0] <= candidate <= split_range[1] and width > best[0]:
+            best = (width, candidate)
+    return best
+
+
+def column_layout(pages: list[Any], minimum_gap: float,
+                  drop_leaders: bool = False,
+                  split_range: tuple[float, float] = SPLIT_RANGE
+                  ) -> tuple[bool, float | None, float]:
+    """Is this run of pages set as a two-column table, and where is the column?
+
+    Returns (is a table, the boundary, the median gap that decided it).
+
+    Both answers are the MEDIAN of the per-page figures, and that matters twice
+    over. Pooling the pages instead - taking every word on all of them at once -
+    was the first thing tried here and it is useless: forty pages between them
+    occupy every x position, so the gap that is a hundred points wide on any one
+    page closes to two. And taking a single page's boundary jitters, which is
+    how Madhya Pradesh's reserved seats lost their "(SC)" into the extent
+    column on the pages where the boundary landed low. The median of the pages
+    has neither fault.
+    """
+    gaps = [widest_gap(page, drop_leaders, split_range) for page in pages]
+    widths = [w for w, _c in gaps]
+    splits = [c for _w, c in gaps if c is not None]
+    if not widths or not splits:
+        return False, None, 0.0
+    median_gap = statistics.median(widths)
+    return median_gap >= minimum_gap, statistics.median(splits), median_gap
+
+
+def column_split(pages: list[Any], drop_leaders: bool = False,
+                 split_range: tuple[float, float] = SPLIT_RANGE) -> float | None:
+    """The column boundary for a run of pages: the median of their own."""
+    _is_table, split, _gap = column_layout(pages, 0.0, drop_leaders, split_range)
+    return split
+
+
+def read_rows(page: Any, previous_split: float | None = None,
+              drop_leaders: bool = False,
+              split_range: tuple[float, float] = SPLIT_RANGE,
+              row_height: float = ROW_HEIGHT,
+              fixed_split: float | None = None) -> tuple[list[Row], float | None]:
+    """Rebuild a page's table rows from word coordinates.
+
+    By default the boundary is found from this page, falling back to the one
+    carried in from the page before where this page has no usable gap. That is
+    what the 1961 parser does and what it was tested on.
+
+    fixed_split overrides all of that with one boundary for the whole run, which
+    is what the 1967 parser passes: see column_split for why.
+    """
+    words = page.get_text("words")
+    if drop_leaders:
+        words = [w for w in words if not LEADER_ONLY.match(w[4].strip())]
+    if not words:
+        return [], previous_split
+    split = fixed_split
+    if split is None:
+        split = column_split([page], drop_leaders, split_range) or previous_split
+    if split is None:
+        return [], None
+
+    buckets: dict[int, list[tuple[float, float, str]]] = {}
+    for x0, y0, _x1, _y1, word, *_ in words:
+        buckets.setdefault(int(y0 / row_height), []).append((x0, y0, word))
+    rows: list[Row] = []
+    for key in sorted(buckets):
+        items = sorted(buckets[key])
+        left = " ".join(w for x, _y, w in items if x < split).strip()
+        right = " ".join(w for x, _y, w in items if x >= split).strip()
+        if not left and not right:
+            continue
+        rows.append(Row(min(y for _x, y, _w in items), left, right))
+    return rows, split

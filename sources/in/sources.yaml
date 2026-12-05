@@ -249,21 +249,52 @@ sources:
       What remains is handled by refusing to publish it. Each state part must
       pass bars on its own coherence (no more entries than serial numbers, under
       a quarter of serials inferred from position, at least 90% of seats keeping
-      an extent) and a part that fails is named, measured and left out. 1,831
-      assembly seats in 8 states and 265 parliamentary seats in 7 states are
-      published; 9 state parts are withheld and listed in
+      an extent) and a part that fails is named, measured and left out. 2,053
+      assembly seats in 9 states and 306 parliamentary seats in 8 states are
+      published; 8 state parts are withheld and listed in
       docs/dpaco_1961_parse_report.json. Pooling them would have reported about
       4,500 assembly seats against a real figure near 3,100. A STATE ABSENT
       FROM THIS REGISTER IS NOT A STATE WITH NO SEATS: it is one this parse
       could not read well enough to publish.
 
+      WHAT DOES NOT HELP THE REMAINING EIGHT, measured rather than assumed.
+      The 1967 work produced two improvements to the shared table reader -
+      dropping leader dots, and taking a run's column boundary as the median of
+      its pages instead of per page - and both were tried here. Neither moves a
+      single withheld part: Madhya Pradesh stays at 61% of serials inferred,
+      Kerala at 55%, Orissa at 88%, Rajasthan at 100%. Worse, the median
+      boundary costs Andhra Pradesh 24 phantom serials above its true 300 and
+      takes 36 seats off Maharashtra, so it is NOT used here. The eight parts
+      still withheld fail for reasons a better column reader cannot reach: the
+      serial digits themselves are destroyed, or the village lists are
+      interleaved with the constituencies rather than appended.
+
+      MADRAS WAS RECOVERED BY FIXING THREE PATTERNS, NOT BY LOOSENING A BAR,
+      and it is worth recording what they were. Its Part B heading on page 263
+      reads "Fart ... B- -Assembly Covshtu", and the heading pattern allowed
+      only one character between the B and the word, so forty pages stayed
+      labelled Part A and the state's entire assembly part read as nothing at
+      all; the looser separator admits page 263 and no other page in the order.
+      Madras also prints its serials with no full stop - "9 Mylapore" where
+      every other state prints "9. Mylapore" - so a dotless form is tried on
+      the NAME COLUMN ONLY, where a number followed by a name is the whole cell
+      and there is nothing else it could be, and only after the dotted form has
+      failed. And its appendix running head sets "Appendix 21" in one cell,
+      which a pattern allowing nothing after the word missed, so six pages of
+      village lists were read as constituencies: 845 entries for a state with
+      206 seats. With the three fixed, Madras reads 41 parliamentary seats,
+      which is exactly what it had, and 200 assembly seats with the highest
+      serial at 206, which is also exactly what it had. Six other states gained
+      seats from the same changes and none lost any.
+
       NOR IS A STATE PRESENT A COMPLETE ONE. The bars test whether the rows
       that were read are coherent, not whether any are missing, and none of the
-      eight published assembly parts is whole. The highest serial is right where
-      it can be checked - Andhra Pradesh 300, Assam 105, Uttar Pradesh 430, each
-      matching that state's assembly size under this order - but only 265 of
-      Andhra Pradesh's 300 numbers were recovered, 85 of Assam's 105 and 404 of
-      Uttar Pradesh's 430. So each register carries a per-state 'completeness'
+      nine published assembly parts is whole. The highest serial is right where
+      it can be checked - Andhra Pradesh 300, Assam 105, Madras 206, Uttar
+      Pradesh 430, each matching that state's assembly size under this order -
+      but only 274 of Andhra Pradesh's 300 numbers were recovered, 87 of Assam's
+      105, 200 of Madras's 206 and 405 of Uttar Pradesh's 430. So each register
+      carries a per-state 'completeness'
       entry giving the seats published, the highest serial the order prints and
       the serial numbers not recovered, and marks a state complete only when
       none are missing. At present none is.
@@ -370,13 +401,44 @@ sources:
       (318), Gujarat (168), Haryana (81), Mysore (216), Orissa (140), Rajasthan
       (184), Tripura (30), Uttar Pradesh (425) and West Bengal (280).
 
-      PARSED ONLY IN PART. 2,539 assembly seats in 15 states and 383
-      parliamentary seats in 13 states are published; 9 state parts are
-      withheld and measured in docs/dpaco_1967_parse_report.json. MADHYA
-      PRADESH AND KERALA SET THEIR TABLES IN TWO COLUMNS where the rest of the
-      volume sets them as prose, so this parser reads them wrongly and they are
-      withheld rather than published mangled; reading them needs the coordinate
-      approach pipelines/parse_dpaco_1961.py takes. Three orders that DO
+      THREE OF THESE ORDERS ARE SET AS TWO-COLUMN TABLES inside a volume that
+      is prose throughout - Madhya Pradesh's, Kerala's and Tripura's - and they
+      are read by the coordinate reader now shared in
+      pipelines/delimitation_common.py, the one written for the 1961 order.
+      Which reader an order gets is decided by MEASURING HOW IT IS TYPESET, not
+      by which reader returns more seats. The measure is the median per-page
+      width of the widest gap between the x positions at which words begin: the
+      three table orders come out at 20.4, 30.1 and 30.8 points and the widest
+      prose order at 17.0, so the threshold of 20 separates them by 3.4 points
+      and not by a mile. Goa, Daman and Diu at 17.0 is the order to watch if
+      this is ever changed. The score-based alternative was tried and rejected:
+      it picks the column reader for Manipur's parliamentary table, where that
+      reader finds eleven seats in a territory that had two.
+
+      Two things had to change for the shared reader to work here. Madhya
+      Pradesh fills the space between a seat's name and its extent with leader
+      dots - "26. Kolaras . . . . Kolaras tahsil:" - and those defeat the whole
+      method, because the column boundary is found from the widest gap between
+      word starts and a leader dot is a word that begins all the way across the
+      gap; with them in, the boundary lands at x=105 and cuts the seat names in
+      half. And the boundary is now the MEDIAN of a run's per-page boundaries.
+      Pooling the pages instead was tried first and is useless - forty pages
+      between them occupy every x position, so a gap a hundred points wide on
+      any one page closes to two - while a single page's boundary jitters, which
+      is how Madhya Pradesh's reserved seats lost their "(SC)" into the extent
+      column.
+
+      The coordinate reader also does its own heading detection, and that is
+      the only reason Kerala's assembly table is here. On page 166 the two
+      columns interleave in the text stream - "ASSEMBLY", then "OF INDIA
+      EXTRAORDINARY", then "TABLE B", then "CONSTITUENCIES" - so no line and no
+      pair of adjacent lines is the heading. Rebuilt into rows,
+      "ASSEMBLY | CONSTITUENCIES" is one row and the heading is plain.
+
+      PARSED ONLY IN PART. 2,806 assembly seats in 16 states and 435
+      parliamentary seats in 15 states are published; 7 state parts are
+      withheld and measured in docs/dpaco_1967_parse_report.json. Three orders
+      that DO
       delimit constituencies were not read at all because no table heading in
       them was recognised: Pondicherry (pages 486-491) and Jammu and Kashmir
       (509-519 and 524-543, the latter sharing its run with the Delhi

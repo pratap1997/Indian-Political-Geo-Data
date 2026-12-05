@@ -4,14 +4,14 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 22 assembly and 11 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells such as a digit inside a name, so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 28 assembly and 13 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells such as a digit inside a name, so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
-  "coverage": "PARTIAL, AND DELIBERATELY SO. 2539 assembly seats in 15 states and 383 parliamentary seats in 13 states are published here. 9 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
-  "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 17 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 12 of the 17 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 5 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
+  "coverage": "PARTIAL, AND DELIBERATELY SO. 2806 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
+  "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
   "reservation_caveat": "Reservation is what the order marks against an individual seat, as '(SC)' or '(ST)' after its name, exactly as clause (3) of each order provides.",
   "geometry": "None. This is the legal text of the Delimitation Commission's orders of 1963 to 1967. No boundary geometry exists in this archive for this edition, and the extents have not been resolved to units.",
-  "states": 15,
-  "constituencies": 2539,
+  "states": 16,
+  "constituencies": 2806,
   "completeness": {
     "AP": {
       "seats_published": 274,
@@ -92,6 +92,44 @@
         260,
         282,
         305
+      ],
+      "complete": false
+    },
+    "MP": {
+      "seats_published": 266,
+      "highest_serial_in_order": 297,
+      "serials_not_recovered": [
+        1,
+        25,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        80,
+        81,
+        101,
+        108,
+        109,
+        110,
+        111,
+        119,
+        120,
+        121,
+        122,
+        130,
+        131,
+        167,
+        168,
+        169,
+        170,
+        193,
+        230,
+        243,
+        252,
+        261
       ],
       "complete": false
     },
@@ -331,11 +369,10 @@
       "complete": true
     },
     "TR": {
-      "seats_published": 28,
+      "seats_published": 29,
       "highest_serial_in_order": 30,
       "serials_not_recovered": [
-        15,
-        16
+        2
       ],
       "complete": false
     },
@@ -576,78 +613,16 @@
       "beyond_the_highest_serial": [],
       "agreement": 0.9079
     },
-    "MP": {
-      "assembly_seats_read": 207,
-      "highest_assembly_serial": 245,
-      "cited_exactly_once": 89,
-      "claimed_by_two_or_more": [
-        75
-      ],
+    "KL": {
+      "assembly_seats_read": 129,
+      "highest_assembly_serial": 148,
+      "cited_exactly_once": 110,
+      "claimed_by_two_or_more": [],
       "claimed_by_none": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
         11,
-        12,
-        13,
-        26,
-        27,
-        28,
-        29,
-        35,
-        36,
-        37,
-        41,
-        85,
-        88,
-        89,
-        90,
-        91,
-        94,
-        95,
-        96,
-        97,
-        98,
-        99,
-        100,
-        101,
-        102,
-        103,
-        104,
-        105,
-        106,
-        107,
-        108,
-        109,
-        110,
-        111,
-        112,
-        113,
-        114,
-        115,
-        116,
-        117,
-        118,
-        119,
-        120,
-        121,
-        122,
-        123,
-        124,
-        125,
-        126,
-        127,
-        128,
-        129,
-        130,
-        131,
-        132,
-        133,
+        24,
+        44,
+        51,
         134,
         135,
         136,
@@ -662,52 +637,56 @@
         145,
         146,
         147,
-        148,
-        149,
-        150,
-        151,
-        152,
-        153,
-        154,
-        155,
-        156,
-        157,
-        158,
-        159,
-        160,
-        161,
-        163,
-        165,
-        174,
-        177,
-        180,
-        181,
-        191,
-        193,
-        194,
-        198,
-        207,
-        209,
-        212,
-        216,
-        217,
-        225,
-        229,
-        230,
-        233,
-        237,
-        238,
-        239,
-        243,
-        244,
-        245
+        148
       ],
       "confirms_a_seat_table_b_lost": [
-        33,
-        52,
-        53,
-        54,
-        55,
+        15,
+        16,
+        22,
+        39,
+        46,
+        74,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        107,
+        111,
+        120,
+        121
+      ],
+      "beyond_the_highest_serial": [],
+      "agreement": 0.8527
+    },
+    "MP": {
+      "assembly_seats_read": 266,
+      "highest_assembly_serial": 297,
+      "cited_exactly_once": 250,
+      "claimed_by_two_or_more": [
+        75
+      ],
+      "claimed_by_none": [
+        17,
+        20,
+        28,
+        41,
+        104,
+        106,
+        115,
+        237,
+        250,
+        251,
+        253,
+        256,
+        275,
+        277,
+        297
+      ],
+      "confirms_a_seat_table_b_lost": [
+        1,
+        25,
         56,
         57,
         58,
@@ -715,31 +694,27 @@
         60,
         61,
         62,
-        63,
-        64,
-        65,
-        66,
-        67,
-        68,
         80,
-        81
-      ],
-      "beyond_the_highest_serial": [
-        246,
-        247,
-        249,
+        81,
+        108,
+        119,
+        120,
+        121,
+        122,
+        130,
+        131,
+        167,
+        168,
+        169,
+        170,
+        193,
+        230,
+        243,
         252,
-        254,
-        255,
-        257,
-        258,
-        259,
-        274,
-        278,
-        279,
-        280
+        261
       ],
-      "agreement": 0.4348
+      "beyond_the_highest_serial": [],
+      "agreement": 0.9436
     },
     "TN": {
       "assembly_seats_read": 210,
@@ -1235,7 +1210,10 @@
         20,
         50
       ],
-      "appendix_page": 39
+      "appendix_page": 39,
+      "read_as": "prose",
+      "median_column_gap_points": 9.6,
+      "column_boundary": 145.4
     },
     "AS": {
       "state_name_in_order": "Assam",
@@ -1245,7 +1223,10 @@
         54,
         80
       ],
-      "appendix_page": 66
+      "appendix_page": 66,
+      "read_as": "prose",
+      "median_column_gap_points": 16.5,
+      "column_boundary": 205.3
     },
     "BR": {
       "state_name_in_order": "Bihar",
@@ -1255,7 +1236,10 @@
         81,
         115
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 7.5,
+      "column_boundary": 97.4
     },
     "GJ": {
       "state_name_in_order": "Gujarat",
@@ -1265,7 +1249,10 @@
         126,
         158
       ],
-      "appendix_page": 140
+      "appendix_page": 140,
+      "read_as": "prose",
+      "median_column_gap_points": 15.8,
+      "column_boundary": 148.3
     },
     "KL": {
       "state_name_in_order": "Kerala",
@@ -1275,7 +1262,10 @@
         163,
         182
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "two_column_table",
+      "median_column_gap_points": 30.1,
+      "column_boundary": 170.2
     },
     "MP": {
       "state_name_in_order": "Madhya Pradesh",
@@ -1285,7 +1275,10 @@
         183,
         209
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "two_column_table",
+      "median_column_gap_points": 30.8,
+      "column_boundary": 152.1
     },
     "TN": {
       "state_name_in_order": "Madras",
@@ -1296,6 +1289,9 @@
         257
       ],
       "appendix_page": 232,
+      "read_as": "prose",
+      "median_column_gap_points": 16.2,
+      "column_boundary": 121.2,
       "state_code_note": "the order names this state Madras, renamed since."
     },
     "MH": {
@@ -1306,7 +1302,10 @@
         268,
         298
       ],
-      "appendix_page": 288
+      "appendix_page": 288,
+      "read_as": "prose",
+      "median_column_gap_points": 7.4,
+      "column_boundary": 125.8
     },
     "KA": {
       "state_name_in_order": "Mysore",
@@ -1317,6 +1316,9 @@
         330
       ],
       "appendix_page": 317,
+      "read_as": "prose",
+      "median_column_gap_points": 12.0,
+      "column_boundary": 117.5,
       "state_code_note": "the order names this state Mysore, renamed since."
     },
     "OR": {
@@ -1327,7 +1329,10 @@
         333,
         349
       ],
-      "appendix_page": 347
+      "appendix_page": 347,
+      "read_as": "prose",
+      "median_column_gap_points": 8.4,
+      "column_boundary": 123.8
     },
     "PB": {
       "state_name_in_order": "Punjab",
@@ -1337,7 +1342,10 @@
         355,
         364
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 7.1,
+      "column_boundary": 101.0
     },
     "RJ": {
       "state_name_in_order": "Rajasthan",
@@ -1347,7 +1355,10 @@
         368,
         382
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.1,
+      "column_boundary": 108.9
     },
     "UP": {
       "state_name_in_order": "Uttar Pradesh",
@@ -1357,7 +1368,10 @@
         384,
         420
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.7,
+      "column_boundary": 102.3
     },
     "WB": {
       "state_name_in_order": "West Bengal",
@@ -1367,7 +1381,10 @@
         425,
         447
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.1,
+      "column_boundary": 111.9
     },
     "DL": {
       "state_name_in_order": "Delhi",
@@ -1377,7 +1394,10 @@
         457,
         461
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 9.1,
+      "column_boundary": 100.5
     },
     "GDD": {
       "state_name_in_order": "Goa, Daman and Diu",
@@ -1388,6 +1408,9 @@
         466
       ],
       "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 17.0,
+      "column_boundary": 135.5,
       "state_code_note": "Goa, Daman and Diu was one Union Territory under this order and has no single modern state code; it is carried as a documented composite."
     },
     "HP": {
@@ -1398,7 +1421,10 @@
         467,
         473
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 6.2,
+      "column_boundary": 162.5
     },
     "MN": {
       "state_name_in_order": "Manipur",
@@ -1408,7 +1434,10 @@
         476,
         485
       ],
-      "appendix_page": 481
+      "appendix_page": 481,
+      "read_as": "prose",
+      "median_column_gap_points": 11.2,
+      "column_boundary": 126.5
     },
     "TR": {
       "state_name_in_order": "Tripura",
@@ -1418,7 +1447,10 @@
         493,
         507
       ],
-      "appendix_page": 497
+      "appendix_page": 497,
+      "read_as": "two_column_table",
+      "median_column_gap_points": 20.4,
+      "column_boundary": 235.6
     },
     "HR": {
       "state_name_in_order": "Haryana",
@@ -1428,7 +1460,10 @@
         544,
         551
       ],
-      "appendix_page": null
+      "appendix_page": null,
+      "read_as": "prose",
+      "median_column_gap_points": 8.8,
+      "column_boundary": 95.9
     }
   },
   "register": {
@@ -8795,6 +8830,2934 @@
         "district": "PALAMAU DISTRICT",
         "extent": "Hussainabad police station in Sachr sub-division; aui Majhiaon police station in Garhwa sub-division. Note.—Any reference in this Table to a district, sub-division, police station, gram panchayat, ward or other territorial division shall be taken to mean the area comprised within that district, sub-division, police station, gram-panchayat, ward or other territorial division on the ist day of June, 1966. J. L. KAPUR, Chairman C. P. SINHA | > Members K. V. K. SUNDARAM J Dated the 2nd June, 1966 [No. 282/BR/66(3)] P.S. SUBRAMANIAN, Secy.",
         "name_ocr_suspect": false
+      }
+    ],
+    "MP": [
+      {
+        "seat_no": 2,
+        "seat_no_as_printed": 2,
+        "serial_ocr_repaired": false,
+        "name_en": "i Bijeypur",
+        "name_raw": "i Bijeypur",
+        "reservation": "GEN",
+        "district": "MORENA DISTRICT",
+        "extent": "Bijeypur tahsil PCs 1 to 4 in Manpur RIC in Sheopur tahsil; and Sabalgarh-1 RIC (excluding Sabalgarh town), in J Sabalgarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 3,
+        "seat_no_as_printed": 3,
+        "serial_ocr_repaired": false,
+        "name_en": "Sabalgarh",
+        "name_raw": "Sabalgarh",
+        "reservation": "GEN",
+        "district": "MORENA DISTRICT",
+        "extent": "Sabalgaih tahsil (excluding Sabalga^-i RIC, but including Sabalgarh town) ^fij Pahargarh RIC and PCs 25, 29, 30, 31, 33, 34, 35 and 43 in Joura RIC in Joura tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 4,
+        "seat_no_as_printed": 4,
+        "serial_ocr_repaired": false,
+        "name_en": "Joura",
+        "name_raw": "Joura",
+        "reservation": "GEN",
+        "district": "MORENA DISTRICT",
+        "extent": "Joura tahsil (excluding Pahargarh RIC g)hd PCs 25, 29, 30, 3i> 33> 34> 35 and 43 in Joura RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 5,
+        "seat_no_as_printed": 5,
+        "serial_ocr_repaired": false,
+        "name_en": "Morena",
+        "name_raw": "Morena",
+        "reservation": "GEN",
+        "district": "MORENA DISTRICT",
+        "extent": "Morena RIC (excluding PCs 6 to 10), PCs 26 to 30 in Jigani RIC and Nurabad RIC in Morena tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 6,
+        "seat_no_as_printed": 6,
+        "serial_ocr_repaired": false,
+        "name_en": "Dimni",
+        "name_raw": "Dimni (SC)",
+        "reservation": "SC",
+        "district": "MORENA DISTRICT",
+        "extent": "Dimni RIC, PCs6 to 10 in Morena RIC and Jigani RIC (excluding PCs 26 to 30) in Morena tahsil; and PCs 1 to 6 in Ambah RIC in Ambah tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 7,
+        "seat_no_as_printed": 7,
+        "serial_ocr_repaired": false,
+        "name_en": "Ambah",
+        "name_raw": "Ambah (SC)",
+        "reservation": "SC",
+        "district": "MORENA DISTRICT",
+        "extent": "Ambah tahsil (excluding Dimni RIC and PCs 1 to 6 in Ambah RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 8,
+        "seat_no_as_printed": 8,
+        "serial_ocr_repaired": false,
+        "name_en": "Gohad",
+        "name_raw": "Gohad (SC)",
+        "reservation": "SC",
+        "district": "BHIND DISTRICT >",
+        "extent": "Gohad tahsil. <",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 9,
+        "seat_no_as_printed": 9,
+        "serial_ocr_repaired": false,
+        "name_en": "Mehgaon",
+        "name_raw": "Mehgaon",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Mehgaon tahsil (excluding Amayan RIC but including PCs 67, and 68). Attair, Pipri and Phoof RICs in BhinjK",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 10,
+        "seat_no_as_printed": 10,
+        "serial_ocr_repaired": false,
+        "name_en": "Attaii",
+        "name_raw": "Attaii",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "tahsil. S /",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 11,
+        "seat_no_as_printed": 11,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhind",
+        "name_raw": "Bhind",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Bhind and Umri RICs in Bhind tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 12,
+        "seat_no_as_printed": 12,
+        "serial_ocr_repaired": false,
+        "name_en": "Ron",
+        "name_raw": "Ron",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Ron PJC and PCs 29 to 36 and 38ao 41 in Mfiona RIC in Lahar tahsil ^Tand Amayan RIC (excluding PCs and 6f 68) in Mehgasn tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 13,
+        "seat_no_as_printed": 13,
+        "serial_ocr_repaired": false,
+        "name_en": "Lahar",
+        "name_raw": "Lahar",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Lahar tahsil (excluding R o n R I C and PCs 29 to 36 and 38 to 41 in Mihona RIC). G W A L I O R D I S T R I C T",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 14,
+        "seat_no_as_printed": 14,
+        "serial_ocr_repaired": false,
+        "name_en": "Gwalior",
+        "name_raw": "Gwalior",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Halka Nos. 1 to 5 and 25 to 29 in Gwalior town; and PCs 34 to 37 in Lashkar RIC and Dairy Farm non-Municipal urban area in Gwalior tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 15,
+        "seat_no_as_printed": 15,
+        "serial_ocr_repaired": false,
+        "name_en": "Lashkar",
+        "name_raw": "Lashkar",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Halka Nos. 6 to 18 in Gwalior town, and PCs 25 to 27 in Lashkar RIC, and Kota non-Municipal urban area, in Gwalior tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 16,
+        "seat_no_as_printed": 16,
+        "serial_ocr_repaired": false,
+        "name_en": "Morar",
+        "name_raw": "Morar",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Halka Nos. 19 r to 24, 30 to 34 in Gwalior town, Morar Cantonment, and PCs 42 and 43 in Lashkar RIC, and PCs 47, 50, 52, 53 and 57 in Morar RIC, in Gwalior tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 17,
+        "seat_no_as_printed": 17,
+        "serial_ocr_repaired": false,
+        "name_en": "Gird",
+        "name_raw": "Gird",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Gwalior tahsil (excluding Gwalior town; Morar Cantonment, and PCs 25 to 27, 34 to 37, 42 and 43 in Lashkar RIC, and PCs 47, 50, 52, 53 and 57 in Morar RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 18,
+        "seat_no_as_printed": 18,
+        "serial_ocr_repaired": false,
+        "name_en": "Dabra",
+        "name_raw": "Dabra",
+        "reservation": "GEN",
+        "district": "BHIND DISTRICT >",
+        "extent": "Dabra tahsil (excluding Pichhore RIC and PCs 73 to 76, 82, 83, 86 and 87 in Dabra RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 19,
+        "seat_no_as_printed": 19,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhander",
+        "name_raw": "Bhander (SC)",
+        "reservation": "SC",
+        "district": "BHIND DISTRICT >",
+        "extent": "Bhander tahsil and Pichhore RIC and PCs 73 to 76, 82, 83, 86 and 87 in Dabra RIC in Dabra tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 20,
+        "seat_no_as_printed": 20,
+        "serial_ocr_repaired": false,
+        "name_en": "Seondha",
+        "name_raw": "Seondha",
+        "reservation": "GEN",
+        "district": "DATIA DISTRICT",
+        "extent": "Seondha tahsil; and Imaliya RIC in Datia tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 21,
+        "seat_no_as_printed": 21,
+        "serial_ocr_repaired": false,
+        "name_en": "Datia",
+        "name_raw": "Datia",
+        "reservation": "GEN",
+        "district": "DATIA DISTRICT",
+        "extent": "Datia tahsil (excluding Imaliya RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 22,
+        "seat_no_as_printed": 22,
+        "serial_ocr_repaired": false,
+        "name_en": "Karera",
+        "name_raw": "Karera",
+        "reservation": "GEN",
+        "district": "SHIVPURI DISTRICT",
+        "extent": "Karera tahsil (excluding PCs 22 to 26 and 30 in Karera RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 23,
+        "seat_no_as_printed": 23,
+        "serial_ocr_repaired": false,
+        "name_en": "Pohri",
+        "name_raw": "Pohri (SC)",
+        "reservation": "SC",
+        "district": "SHIVPURI DISTRICT",
+        "extent": "Pohrit ahsil; and PCs 4, 11, 12. 16 to 34, 37' 46 and 49 to 51 in Shivpuri tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 24,
+        "seat_no_as_printed": 24,
+        "serial_ocr_repaired": false,
+        "name_en": "Shivpuri",
+        "name_raw": "Shivpuri",
+        "reservation": "GEN",
+        "district": "SHIVPURI DISTRICT",
+        "extent": "Shivpuri tahsil (excluding PCs 4, 11, 12, 16 to 34, 37, 46 and 49 to 51) Manpura RIC in Pichhore tahsil; and PCs 22 to 26 and 30 in Karera RIC in Karera tahsil. Pichhore tahsil (excluding Manpura RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 26,
+        "seat_no_as_printed": 26,
+        "serial_ocr_repaired": false,
+        "name_en": "Kolaras",
+        "name_raw": "Kolaras",
+        "reservation": "GEN",
+        "district": "SHIVPURI DISTRICT",
+        "extent": "Kolaras tahsil:",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 27,
+        "seat_no_as_printed": 27,
+        "serial_ocr_repaired": false,
+        "name_en": "Guna",
+        "name_raw": "Guna",
+        "reservation": "GEN",
+        "district": "GUNA DISTRICT",
+        "extent": "Guna tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 28,
+        "seat_no_as_printed": 28,
+        "serial_ocr_repaired": false,
+        "name_en": "Chachaura",
+        "name_raw": "Chachaura",
+        "reservation": "GEN",
+        "district": "GUNA DISTRICT",
+        "extent": "Chachaura tahsil; and Madhusudangarh RIC in Raghogarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 29,
+        "seat_no_as_printed": 29,
+        "serial_ocr_repaired": false,
+        "name_en": "Raghogarh",
+        "name_raw": "Raghogarh (SC)",
+        "reservation": "SC",
+        "district": "GUNA DISTRICT",
+        "extent": "Raghogarh tahsil (excluding Madhusudan- garh RIC); and Tumen RIC in Ashok- nagar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 30,
+        "seat_no_as_printed": 30,
+        "serial_ocr_repaired": false,
+        "name_en": "Ashoknagar",
+        "name_raw": "Ashoknagar",
+        "reservation": "GEN",
+        "district": "GUNA DISTRICT",
+        "extent": "Ashoknagar tahsil (excluding Tumen RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 31,
+        "seat_no_as_printed": 31,
+        "serial_ocr_repaired": false,
+        "name_en": "Mungaoli",
+        "name_raw": "Mungaoli",
+        "reservation": "GEN",
+        "district": "GUNA DISTRICT",
+        "extent": "Mungaoli tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 32,
+        "seat_no_as_printed": 32,
+        "serial_ocr_repaired": false,
+        "name_en": "Niwari",
+        "name_raw": "Niwari",
+        "reservation": "GEN",
+        "district": "TIKAMGARH DISTRICT",
+        "extent": "Niwari tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 33,
+        "seat_no_as_printed": 33,
+        "serial_ocr_repaired": false,
+        "name_en": "Jatara",
+        "name_raw": "Jatara",
+        "reservation": "GEN",
+        "district": "TIKAMGARH DISTRICT",
+        "extent": "Lidhaura, Mohangarh and Digaura RICs and PCs 58, 71 to 74 and 76 in Jatara RIC, in Jatara tahsil. ^",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 34,
+        "seat_no_as_printed": 34,
+        "serial_ocr_repaired": false,
+        "name_en": "Kharagpur",
+        "name_raw": "Kharagpur (SC)",
+        "reservation": "SC",
+        "district": "TIKAMGARH DISTRICT",
+        "extent": "Kharagpur and Kudila RICs in Tikamgarh tahsil; and Palera RIC and Jatara RIC (excluding PCs 58, 71 to 74 and 76), in Jatara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 35,
+        "seat_no_as_printed": 35,
+        "serial_ocr_repaired": false,
+        "name_en": "Tikamgarh",
+        "name_raw": "Tikamgarh",
+        "reservation": "GEN",
+        "district": "TIKAMGARH DISTRICT",
+        "extent": "Tikamgarh tahsil (excluding Kharagpur and Kudila RICs).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 36,
+        "seat_no_as_printed": 36,
+        "serial_ocr_repaired": false,
+        "name_en": "Malehra",
+        "name_raw": "Malehra",
+        "reservation": "GEN",
+        "district": "CHHATARPUR DISTRICT",
+        "extent": "Bijawar tahsil (excluding Bijawar RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 37,
+        "seat_no_as_printed": 37,
+        "serial_ocr_repaired": false,
+        "name_en": "Bijawar",
+        "name_raw": "Bijawar",
+        "reservation": "GEN",
+        "district": "CHHATARPUR DISTRICT",
+        "extent": "Bijawar RIC in Bijawar tahsil; and Isana- gar and Nowgong RICs in Chhatarpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 38,
+        "seat_no_as_printed": 38,
+        "serial_ocr_repaired": false,
+        "name_en": "Chhatarpur",
+        "name_raw": "Chhatarpur",
+        "reservation": "GEN",
+        "district": "CHHATARPUR DISTRICT",
+        "extent": "Chhatarpur, Basari and Chandranagar RICs in Chhatarpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 39,
+        "seat_no_as_printed": 39,
+        "serial_ocr_repaired": false,
+        "name_en": "Maharajpur",
+        "name_raw": "Maharajpur (SC)",
+        "reservation": "SC",
+        "district": "CHHATARPUR DISTRICT",
+        "extent": "Maharajpur, Rajnagar and Lugasi RICs in Chhatarpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 40,
+        "seat_no_as_printed": 40,
+        "serial_ocr_repaired": false,
+        "name_en": "Laundi",
+        "name_raw": "Laundi",
+        "reservation": "GEN",
+        "district": "CHHATARPUR DISTRICT",
+        "extent": "Laundi tahsil. *",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 41,
+        "seat_no_as_printed": 41,
+        "serial_ocr_repaired": false,
+        "name_en": "Panna",
+        "name_raw": "Panna",
+        "reservation": "GEN",
+        "district": "PANNA DISTRICT",
+        "extent": "Panna RIC and PCs 65, 66 and 68 to 73 in Devendranagar RIC in Panna tahsil^pand* Ajaigarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 42,
+        "seat_no_as_printed": 42,
+        "serial_ocr_repaired": false,
+        "name_en": "Amanganj",
+        "name_raw": "Amanganj (SC)",
+        "reservation": "SC",
+        "district": "PANNA DISTRICT",
+        "extent": "Panna tahsil (excluding Panna RIC and PCs- 65, 66 and 68 to 73 in Devendranagar. RIC); and Kalda RIC in Pawai tahsil..",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 43,
+        "seat_no_as_printed": 43,
+        "serial_ocr_repaired": false,
+        "name_en": "Pawai",
+        "name_raw": "Pawai",
+        "reservation": "GEN",
+        "district": "PANNA DISTRICT",
+        "extent": "Pawai tahsil (excluding Kalda RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 44,
+        "seat_no_as_printed": 44,
+        "serial_ocr_repaired": false,
+        "name_en": "Maihar",
+        "name_raw": "Maihar",
+        "reservation": "GEN",
+        "district": "SATNA DISTRICT",
+        "extent": "Maihar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 45,
+        "seat_no_as_printed": 45,
+        "serial_ocr_repaired": false,
+        "name_en": "Nagod",
+        "name_raw": "Nagod (SC)",
+        "reservation": "SC",
+        "district": "SATNA DISTRICT",
+        "extent": "Nagod tahsil (excluding Atra and Unchhera1 RICs); and Raigaon RIC in Raghuraj- nagar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 46,
+        "seat_no_as_printed": 46,
+        "serial_ocr_repaired": false,
+        "name_en": "Satna",
+        "name_raw": "Satna",
+        "reservation": "GEN",
+        "district": "SATNA DISTRICT",
+        "extent": "Satna RIC in Raghurajnagar tahsil; and Atra. and Unchhera RICs in Nagod tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 47,
+        "seat_no_as_printed": 47,
+        "serial_ocr_repaired": false,
+        "name_en": "Chitrakoot",
+        "name_raw": "Chitrakoot",
+        "reservation": "GEN",
+        "district": "SATNA DISTRICT",
+        "extent": "Baraundha, Majhagawan, Kothi and Bir- singhpur RICs in Raghurajnagar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 48,
+        "seat_no_as_printed": 48,
+        "serial_ocr_repaired": false,
+        "name_en": "Rampur Baghelan",
+        "name_raw": "Rampur Baghelan",
+        "reservation": "GEN",
+        "district": "SATNA DISTRICT",
+        "extent": "Jaitwara, Kotar, Sajjanpur and Churahata- RICs in Raghurajnagar tahsil; and Mauh- ari Katra RIC in Amarpatan tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 49,
+        "seat_no_as_printed": 49,
+        "serial_ocr_repaired": false,
+        "name_en": "Amarpatan",
+        "name_raw": "Amarpatan",
+        "reservation": "GEN",
+        "district": "SATNA DISTRICT",
+        "extent": "Amarpatan tahsil (excluding Mauhari Katra RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 50,
+        "seat_no_as_printed": 50,
+        "serial_ocr_repaired": false,
+        "name_en": "Rewa",
+        "name_raw": "Rewa",
+        "reservation": "GEN",
+        "district": "REWA DISTRICT",
+        "extent": "Bankuniya RIC (excluding PCs 6 and 7), Govindgarh RIC (excluding PCs 27 to 31) and Rewa RIC (excluding PCs 33 and 42 to 45), in Huzur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 51,
+        "seat_no_as_printed": 51,
+        "serial_ocr_repaired": false,
+        "name_en": "Sirmaur",
+        "name_raw": "Sirmaur",
+        "reservation": "GEN",
+        "district": "REWA DISTRICT",
+        "extent": "Semaria and Shahpur RICs, PCs 35 and 40 to 44 in Sirmaur RIC in Sirmaur tahsil; and PCs 1 to 15 in Dabhaura RIC and PCs 21 to 25 in Jawa RIC in Teonthar tahsil,",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 52,
+        "seat_no_as_printed": 52,
+        "serial_ocr_repaired": false,
+        "name_en": "Teonthar",
+        "name_raw": "Teonthar",
+        "reservation": "GEN",
+        "district": "REWA DISTRICT",
+        "extent": "Teonthar tahsil (excluding PCs 1 to 15 in Dabhaura RIC and PCs 21 to 25 in Jawa RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 53,
+        "seat_no_as_printed": 53,
+        "serial_ocr_repaired": false,
+        "name_en": "Mangawan",
+        "name_raw": "Mangawan",
+        "reservation": "GEN",
+        "district": "REWA DISTRICT",
+        "extent": "Garh, Mangawan and Baikunthpur RICs,. and Sirmaur RIC (excluding PCs 35 and 40 to 44) in Sirmaur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 54,
+        "seat_no_as_printed": 54,
+        "serial_ocr_repaired": false,
+        "name_en": "Gaurh",
+        "name_raw": "Gaurh",
+        "reservation": "GEN",
+        "district": "REWA DISTRICT",
+        "extent": "Gurh, Raipur and Delhi RICs, and PCs 6 and 7 in Bankuniya RIC, PCs 27 to 31 in Govindgarh RIC and PCs 33 and 42 to 45 in Rewa RIC, in Huzur tahsil. Rampur, Naigarhi, Deotalab and Sitapur RICs, and PCs 73 to 75 in Mauganj RIC in Mauganj tahsil. Hanumana, Khatkhari and Pahadi RICs and Mauganj RIC (excluding PCs 73 to 75) in Mauganj tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 55,
+        "seat_no_as_printed": 57,
+        "serial_ocr_repaired": true,
+        "name_en": "Churahat",
+        "name_raw": "Churahat",
+        "reservation": "GEN",
+        "district": "SIDHI DISTRICT",
+        "extent": "Churahat and Rampur RICs, Hanuniangarh RIC (excluding PCs 99 to 102, 108 and 109), and PCs 91 to 94 in Semaria RIC, and PCs 35, 36 and 39 in Im?liya RIC, in Gopadbanas tahsil. Sidhi and Deogawan RICs, and Imaliya RIC (excluding PCs 35, 36 and 39), and Semaria RIC (excluding PCs 91 to 94), in Gopad- banas tahsil. Deosar tahsi! (excluding Dhohani, RIC). Singrauli tahsil. Madwas, Kusumi, Maihauli and Tala RICs and PCs 99 to 102, 108 and 109 in Hanu- mangarh RIC in Gopadbanas tahsil; and Dhohani RIC in Deosar tahsil. * Beohari and Baraundha RICs, PCs 36 to 41 and 51 in Jaisinghnagar RIC, and PCs 52 to 61 in Amdih RIC, in Beohari s tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 63,
+        "seat_no_as_printed": 63,
+        "serial_ocr_repaired": false,
+        "name_en": "Umaria",
+        "name_raw": "Umaria",
+        "reservation": "GEN",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Umaria town, Chansura and Manpur RICs and Chandia RIC (excluding PCs 44, 45, 47 and 49) in Bhandhogarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 64,
+        "seat_no_as_printed": 64,
+        "serial_ocr_repaired": false,
+        "name_en": "Naorazabad",
+        "name_raw": "Naorazabad (ST)",
+        "reservation": "ST",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Naorozabad and Bilaspur RICs and PCs, 44, 45, 47 and 49 in Chandia RIC in Bandhogarh tahsil Pali RIC, and Johilla Colliery town (Pali town and PCs 45 and 46 in Sohagpur RIC in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 65,
+        "seat_no_as_printed": 65,
+        "serial_ocr_repaired": false,
+        "name_en": "Jaisinghanagar",
+        "name_raw": "Jaisinghanagar (ST)",
+        "reservation": "ST",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Jaisinghnagar RIC (excluding PCs 36 to 41 and 51), Amdih RIC (excluding PCs 52 to 61) in Beohari tahsil; Gohparu RIC, PCs 68 and 76 to 85 in Channaudhi RIC, PCs 44 and 47 to 49 in Sohagpur RIC and PC 53 in Burhar RIC, in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 66,
+        "seat_no_as_printed": 66,
+        "serial_ocr_repaired": false,
+        "name_en": "Sohagpur",
+        "name_raw": "Sohagpur",
+        "reservation": "GEN",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Sohagpur RIC (excluding PCs 44 to 49); Burhar RIC (excluding PC * 53) and Annuppur RIC (excluding PCs 162 to 168), in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 67,
+        "seat_no_as_printed": 67,
+        "serial_ocr_repaired": false,
+        "name_en": "Pushparajgarh",
+        "name_raw": "Pushparajgarh (ST)",
+        "reservation": "ST",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Pushparajgarh tahsil and PCs 164 and 165 in Annuppur RIC and PCs 178 and 181 to 1S4 in Jaithari RIC, in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 68,
+        "seat_no_as_printed": 68,
+        "serial_ocr_repaired": false,
+        "name_en": "Kotma",
+        "name_raw": "Kotma",
+        "reservation": "GEN",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Dhurwasin RIC, PCs 105, ro6 and 115 to 119 in Kotma RIC, PCs 133 to 138 in Biiu.ri RIC, PCs 162, 163 and 166 to i6g^ iii Annuppur RIC and Jaithari RIC (excluding PCs 178 and 181 to 184), in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 69,
+        "seat_no_as_printed": 69,
+        "serial_ocr_repaired": false,
+        "name_en": "Jaitpur",
+        "name_raw": "Jaitpur (ST)",
+        "reservation": "ST",
+        "district": "SHAHDOL DISTRICT",
+        "extent": "Jaitpur RIC, Kotma RIC (excluding PCs 105, 106 and 115 to 119) Bijuri RIC (excluding PCs 133 to 138), and Chan- naudhi RIC (excluding PCs 68 and 76 to 85), in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 70,
+        "seat_no_as_printed": 70,
+        "serial_ocr_repaired": false,
+        "name_en": "Manendragarh",
+        "name_raw": "Manendragarh (ST)",
+        "reservation": "ST",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Manendragarh tahsil (excluding PC 17, Chirimiri Colliery town, and PCs 19 to 26 in Kadgawan RIC): and Bharatpur tahsil. Baikunthpur tahsil; and PC 17 and Chirimiri",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 71,
+        "seat_no_as_printed": 71,
+        "serial_ocr_repaired": false,
+        "name_en": "Baikunthpur",
+        "name_raw": "Baikunthpur",
+        "reservation": "GEN",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Colliery town in Kadgawan RIC in Manen- dragarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 72,
+        "seat_no_as_printed": 72,
+        "serial_ocr_repaired": false,
+        "name_en": "Premnagar",
+        "name_raw": "Premnagar (ST)",
+        "reservation": "ST",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Premnagar RIC and Ramanujnagar RIC (ex- cluding PCs 58 to 63 and 94 to 96), in Surajpur tahsil and Udaipur RIC in Am- bikapur tahsil; and PCs 19 to 26 in Kadga- wan RIC in Manendragarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 73,
+        "seat_no_as_printed": 73,
+        "serial_ocr_repaired": false,
+        "name_en": "Surajpur",
+        "name_raw": "Surajpur",
+        "reservation": "GEN",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Surajpur and Bhaiyathan RICs, PCs 58 to 63 and 94 to 96 in Ramanujnagar RIC and PCs 11, 14 and 15 in Chandramedha RIC in Surajpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 74,
+        "seat_no_as_printed": 74,
+        "serial_ocr_repaired": false,
+        "name_en": "Pal",
+        "name_raw": "Pal (ST)",
+        "reservation": "ST",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Ramchandrapur, Basantpur and Chalgali RICs in Pal tahsil; and Pratappur RIC (ex- cluding PCs 21 to 23, 27, 28, 83 and 84) in Surajpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 75,
+        "seat_no_as_printed": 75,
+        "serial_ocr_repaired": false,
+        "name_en": "Samri",
+        "name_raw": "Samri (ST)",
+        "reservation": "ST",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Samri tahsil and Ramanujganj town and Balrampur RIC in Pal tahsi!.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 76,
+        "seat_no_as_printed": 76,
+        "serial_ocr_repaired": false,
+        "name_en": "Lundra",
+        "name_raw": "Lundra (ST)",
+        "reservation": "ST",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Lundra and Rajpur RICs in Ambikapur tahsil; and PCs 28 to 23, 27, 28, 83 and 84 in Pratappur RIC in Surajpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 77,
+        "seat_no_as_printed": 77,
+        "serial_ocr_repaired": false,
+        "name_en": "Ambikapur",
+        "name_raw": "Ambikapur",
+        "reservation": "GEN",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Nawagarh-I RIC, PCs 29 to 33, 40, 41 and 88 in Pilkha RIC and Chandramedha RIC (excluding PCs 11, 14 and H ) in Surajpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 78,
+        "seat_no_as_printed": 78,
+        "serial_ocr_repaired": false,
+        "name_en": "Lakhanpur",
+        "name_raw": "Lakhanpur",
+        "reservation": "GEN",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Lakhanpur and Nawagarh-II RICs in Ambika- pur tahsil; and Pilkha RIC (excluding PCs 29 to 33> 4°- 41 and 88) in Surajpur tahsil. Sitapur and",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 79,
+        "seat_no_as_printed": 79,
+        "serial_ocr_repaired": false,
+        "name_en": "Sitapur",
+        "name_raw": "Sitapur (ST)",
+        "reservation": "ST",
+        "district": "SURGUJA DISTRICT",
+        "extent": "Batauli RICs in Ambikapur tahsil. Bagicha and Sanna RTCs in Jashpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 82,
+        "seat_no_as_printed": 82,
+        "serial_ocr_repaired": false,
+        "name_en": "Tapkara",
+        "name_raw": "Tapkara (ST)",
+        "reservation": "ST",
+        "district": "RAIGARH DISTRICT",
+        "extent": "Tapkara RIC and PCs 86 to 96 in Kunkurf RIC in Jashpur tahsil; and PCs 23 to 28 1 in Pathalgaon RIC in Dharamjaigarb tahs.il.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 83,
+        "seat_no_as_printed": 83,
+        "serial_ocr_repaired": false,
+        "name_en": "Pathalgaon",
+        "name_raw": "Pathalgaon (ST)",
+        "reservation": "ST",
+        "district": "RAIGARH DISTRICT",
+        "extent": "Pathalgaon RIC (excluding PCs 23 to 28). and Kapu RIC in Dharamjaigarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 84,
+        "seat_no_as_printed": 84,
+        "serial_ocr_repaired": false,
+        "name_en": "Dharamjaigarh",
+        "name_raw": "Dharamjaigarh",
+        "reservation": "GEN",
+        "district": "RAIGARH DISTRICT",
+        "extent": "Dharamjaigarh RIC in Dharamjaigarh tahsil; and Kharsia RIC and PCs 15, 16 and 20 to 23 in Bhupdeopur RIC in Raigarh Tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 85,
+        "seat_no_as_printed": 85,
+        "serial_ocr_repaired": false,
+        "name_en": "Gharghoda",
+        "name_raw": "Gharghoda (ST)",
+        "reservation": "ST",
+        "district": "RAIGARH DISTRICT",
+        "extent": "Gharghoda tahsil (excluding PCs 33 to 37- in Tamnar RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 86,
+        "seat_no_as_printed": 86,
+        "serial_ocr_repaired": false,
+        "name_en": "Raigarh",
+        "name_raw": "Raigarh",
+        "reservation": "GEN",
+        "district": "RAIGARH DISTRICT",
+        "extent": "R?iparh I and Raigarh II RIG1; Bhupdeopur RIC (excluding PCs 15, 16 and 20 to 23} in Raigarh tahsil and PCs 33 to 37 in Tamnar RIC in Gharghoda TahsiL",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 87,
+        "seat_no_as_printed": 87,
+        "serial_ocr_repaired": false,
+        "name_en": "Pussour",
+        "name_raw": "Pussour",
+        "reservation": "GEN",
+        "district": "RAIGARH DISTRICT",
+        "extent": "/. Pussour RIC in Raigarh tahsil; Baramkela RIC and Saria RIC (excluding PCs 29, 3c and 38) in Sarangarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 88,
+        "seat_no_as_printed": 88,
+        "serial_ocr_repaired": false,
+        "name_en": "Sarangarh",
+        "name_raw": "Sarangarh (SC)",
+        "reservation": "SC",
+        "district": "RAIGARH DISTRICT",
+        "extent": "Sarangarh and Hardi RICs, and PCs 29. 30 and 38 in Saria RIC in Sarangarh tshsiL",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 89,
+        "seat_no_as_printed": 89,
+        "serial_ocr_repaired": false,
+        "name_en": "Rampur",
+        "name_raw": "Rampur (ST)",
+        "reservation": "ST",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Rampur RIC (excluding PCs 64 and 65),. Kobra RIC (excluding PCs 21 anc} 69), and PCs 14, 20 and 22 in Tanakhar RIC in Katghora tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 90,
+        "seat_no_as_printed": 90,
+        "serial_ocr_repaired": false,
+        "name_en": "Katghora",
+        "name_raw": "Katghora",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Katghora RIC, PCs 64 and 65 in Rampur RIC, PCs 21 and 69 in Kobra RIC and PCs 64 and 55 to 60 in Pali RIC, in Katghora tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 91,
+        "seat_no_as_printed": 91,
+        "serial_ocr_repaired": false,
+        "name_en": "Tanakhar",
+        "name_raw": "Tanakhar (ST)",
+        "reservation": "ST",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Tanakhar RIC (excluding PCs 14, 20 and 22) and Pali RIC (excluding PCs 46 and 55 to 60), and Pasan RIC in Katghora tahsii.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 92,
+        "seat_no_as_printed": 92,
+        "serial_ocr_repaired": false,
+        "name_en": "Marwahi",
+        "name_raw": "Marwahi (ST)",
+        "reservation": "ST",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Marwahi RIC, Gaurella RIC (excluding PCs 24 to 28) and PCs 31, 32, 33, 36 and 37 in Kota RIC, in Bilaspur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 93,
+        "seat_no_as_printed": 93,
+        "serial_ocr_repaired": false,
+        "name_en": "Kota",
+        "name_raw": "Kota",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Kota RIC (excluding PCs 31, 32, 33. 36 and :.r. 37), PCs 24 To 28 in Gaurella RIC and PCs. 64, 66, 67 and 78 to 80 in Ghutku-I RIC in Bilaspur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 94,
+        "seat_no_as_printed": 94,
+        "serial_ocr_repaired": false,
+        "name_en": "Lormi",
+        "name_raw": "Lormi",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Lormi RIC (excluding PCs 17, 35 and 36) and Pandaria RIC in Mungeli tahsil. ijr--",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 95,
+        "seat_no_as_printed": 95,
+        "serial_ocr_repaired": false,
+        "name_en": "Mungeli",
+        "name_raw": "Mungeli (SC)",
+        "reservation": "SC",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Mungeli and Kunda RICs land PCs 17, 35 and 36 in Lormi RIC, in Mungeli tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 96,
+        "seat_no_as_printed": 96,
+        "serial_ocr_repaired": false,
+        "name_en": "Jarhagaon",
+        "name_raw": "Jarhagaon",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Jarhagaon and Patharia RICs in Mungeli tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 97,
+        "seat_no_as_printed": 97,
+        "serial_ocr_repaired": false,
+        "name_en": "Takhatpur",
+        "name_raw": "Takhatpur",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Takhatpur RIC (excluding PCs 91 to 93), Ghutku I RIC (excluding PCs 64, 66, 67 and. 78 to 80) and Ghutku II, RIC in Bilaspur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 98,
+        "seat_no_as_printed": 98,
+        "serial_ocr_repaired": false,
+        "name_en": "Bilaspur",
+        "name_raw": "Bilaspur",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Bilaspur town, and Bilaspur RIC (excluding PCs 94, 95, 112, 117 and 130 to 132) H I in Bilaspur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 99,
+        "seat_no_as_printed": 99,
+        "serial_ocr_repaired": false,
+        "name_en": "Bilha",
+        "name_raw": "Bilha",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Bilha RIC (excluding PCs 125 to 127), PCs 94, 95, i n 112, 117 and 130 to 132 in Bilaspur RIC and PCs 91 to 93 in Takhat- pur RIC, in Bilaspur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 100,
+        "seat_no_as_printed": 100,
+        "serial_ocr_repaired": false,
+        "name_en": "Masturi",
+        "name_raw": "Masturi (SC)",
+        "reservation": "SC",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Masturi RIC, PCs 125 to 127 in Bslha RIC and PCs 105, 106 and 133 to 136, in Sipat RIC, in Bilaspur tahsil. Pamgarh and Nawagarh RICs in Janjgir tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 102,
+        "seat_no_as_printed": 102,
+        "serial_ocr_repaired": false,
+        "name_en": "Akaltara",
+        "name_raw": "Akaltara",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Akaltara RIC, PCs 34, 35, 43, 44, 46 and 53 in Janjgir RIC and PCs 1 to 3, 8 and 9 in Baloda RIC, in Janjgir tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 103,
+        "seat_no_as_printed": 103,
+        "serial_ocr_repaired": false,
+        "name_en": "Baloda",
+        "name_raw": "Baloda",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Baloda RIC (excluding PCs 1 to 3, 8 and 9 in Janjgir tahsil; and Sipat RIC (excluding PCs 105, 106 and 133 to 136) in Bilaspur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 104,
+        "seat_no_as_printed": 104,
+        "serial_ocr_repaired": false,
+        "name_en": "Champa",
+        "name_raw": "Champa",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Champa RIC, and Janjgir RIC (excluding PCs 34, 35, 43, 44, 46 and 53) in Janjgir tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 105,
+        "seat_no_as_printed": 105,
+        "serial_ocr_repaired": false,
+        "name_en": "Sakti",
+        "name_raw": "Sakti",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Sakti town, Sakti RIC and PCs 16 to 25 in Jaijaipur RIC in Sakti tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 106,
+        "seat_no_as_printed": 106,
+        "serial_ocr_repaired": false,
+        "name_en": "Malkharoda",
+        "name_raw": "Malkharoda (SC)",
+        "reservation": "SC",
+        "district": "BILASPUR DISTRICT",
+        "extent": "Malkharoda RIC (excluding PCs 51, 52, 53 and 60) and PCs 26 to 29, 31, 32, 33 and 36 to 40 in Jaijaipur RIC, in Sakti tahsil. Chandrapur RIC, and PCs 51, 52, 57 and 60",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 107,
+        "seat_no_as_printed": 107,
+        "serial_ocr_repaired": false,
+        "name_en": "Chandrapur",
+        "name_raw": "Chandrapur",
+        "reservation": "GEN",
+        "district": "BILASPUR DISTRICT",
+        "extent": "in Malkharoda RIC in Sakti tahsil. Abhanpur and Nawapara RICs, PCs 105 and; 116 to 119 in Raipur I RIC and PCs 68 to 73 in Mandirhasood RIC, in Raipur tahsil. Raipur Municipality (excluding Ward Nos. 20, 21, 34 and 35) and non-Municipal urban area within the Municipal limits of Raipur City. [PART If Arang and Kharora RICs and Mandirhasood' RIC (excluding PCs 68 to 73) in Raipur tahsil. Dharsiwan I, Dharsiwan II and Raipur II RICs, and Raipur I RIC (excluding PCs 105 and 116 to 119) and Ward Nos. 20, 21, 34 and 35 in Raipur Municipality and non- Municipal urban area outside the limits of Raipur City, in Raipur tahsil. Baloda Bazar RIC (excluding PCs 74 to 76,",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 112,
+        "seat_no_as_printed": 112,
+        "serial_ocr_repaired": false,
+        "name_en": "Baloda Bazar",
+        "name_raw": "Baloda Bazar",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "82, 83, 85 and 86) and Jarod RIC in Baloda Bazar tahsil; and Tilda RIC in Raipur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 113,
+        "seat_no_as_printed": 113,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhatapara",
+        "name_raw": "Bhatapara",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Bhatapara and Simga RICs in Baloda Bazar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 114,
+        "seat_no_as_printed": 114,
+        "serial_ocr_repaired": false,
+        "name_en": "Palari",
+        "name_raw": "Palari (SC)",
+        "reservation": "SC",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Palari RIC, and Lawan RIC (excluding PCs 97 to 103), and PCs 74 to 76, 82, 83, 85 and 86 in Baloda Bazar RIC, in Baloda Bazar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 115,
+        "seat_no_as_printed": 115,
+        "serial_ocr_repaired": false,
+        "name_en": "Kasdol",
+        "name_raw": "Kasdol",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Kasdol RIC, PCs 97 to T03 in Lawan RIC and\" PCs 145, 146 and 150 to 154 in Bilaigarh RIC, in Baloda Bazar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 116,
+        "seat_no_as_printed": 116,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhatgaon",
+        "name_raw": "Bhatgaon (SC)",
+        "reservation": "SC",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Bhatgaon RIC and Bilaigarh RIC (excluding PCs 145, 146 and 150 to 154), in Baloda Bazar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 117,
+        "seat_no_as_printed": 117,
+        "serial_ocr_repaired": false,
+        "name_en": "Saraipali",
+        "name_raw": "Saraipali",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Saraipali and Khamharpali RICs in Mahasa- mund tahsil. Basna and Bhanwarpur RICs in Mahasa- mund tahsil. Pithora and Patewa RICs and Khallari RIC excluding PCs 115 to 118 and 129) in Mahasamund tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 118,
+        "seat_no_as_printed": 120,
+        "serial_ocr_repaired": true,
+        "name_en": "Mahasamund",
+        "name_raw": "Mahasamund",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Mahasamund and Komakhan RICs and PCs 115 to 118 and 129 in Khallari RIC in Mahasamund tahsil. Rajim RIC, Chhura RIC (^excluding PCs",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 123,
+        "seat_no_as_printed": 123,
+        "serial_ocr_repaired": false,
+        "name_en": "Sihawa",
+        "name_raw": "Sihawa (ST)",
+        "reservation": "ST",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Sihawa RIC and Dhamtari RIC (excluding PCs 50 to 52 and 55 to 57) in Dhamtar| tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 124,
+        "seat_no_as_printed": 124,
+        "serial_ocr_repaired": false,
+        "name_en": "Dhamtari",
+        "name_raw": "Dhamtari",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "PCs 50 to 52 and 55 to 57 in Dhamtari. RIC and Bhotli RIC, in Dhamtari tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 125,
+        "seat_no_as_printed": 125,
+        "serial_ocr_repaired": false,
+        "name_en": "Kurud",
+        "name_raw": "Kurud",
+        "reservation": "GEN",
+        "district": "RAIPUR DISTRICT",
+        "extent": "Kurud and Magarlod RICs in Dhamtark tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 126,
+        "seat_no_as_printed": 126,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhanupratappur",
+        "name_raw": "Bhanupratappur(ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Bhanupratappur tahsil; and PCs 1 and 3 to- 12 in Charama RIC, and PCs 20 to 24 and 26 in Ranker RIC, in Ranker tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 127,
+        "seat_no_as_printed": 127,
+        "serial_ocr_repaired": false,
+        "name_en": "Ranker",
+        "name_raw": "Ranker (ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Ranker tahsil (excluding PCs 1 and 3 to 12 in. Charama RIC and PCs 20 to 24 and 26 in, Ranker RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 128,
+        "seat_no_as_printed": 128,
+        "serial_ocr_repaired": false,
+        "name_en": "Keskal",
+        "name_raw": "Keskal (ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Reskal RIC and Pharasgaon RIC (excluding PCs 18 and 29 to 31), in Rondagaon tahsil. Kondagaon RIC and PCs 18 and 29 to 31 in Pharasgaon RIC in Rondagaon tahsil;. and PCs 22 to 26 and 36 in Bhanpuri RIC in Jagdalpur tahsil. Bakawand RIC and Bhanpuri RIC (excluding PCs 22 to 26 and 36), in Jagdalpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 129,
+        "seat_no_as_printed": 13,
+        "serial_ocr_repaired": true,
+        "name_en": "r. Jagdalpur",
+        "name_raw": "r. Jagdalpur (ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Jagdalpur RIC and Reshloor RIC (excluding PCs 63 to 65, 67, 68, 79 and 80), in. Jagdalpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 132,
+        "seat_no_as_printed": 132,
+        "serial_ocr_repaired": false,
+        "name_en": "Chitrakot",
+        "name_raw": "Chitrakot (ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Chitrakot RIC and PCs 63 to 65, 67 and 68 in Reshloor RIC in Jagdalpur tahsil; and PCs 1 to 5, 8 and 9 in Dantewara RIC in<. Dantewara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 133,
+        "seat_no_as_printed": 133,
+        "serial_ocr_repaired": false,
+        "name_en": "Konta",
+        "name_raw": "Konta(ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Ronta tahsil; and PCs 79 and 80 in Reshloor RIC in Jagdalpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 134,
+        "seat_no_as_printed": 134,
+        "serial_ocr_repaired": false,
+        "name_en": "Dantewara",
+        "name_raw": "Dantewara (ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Dantewara tahsil (excluding PCs 1 to 5, 8 and.. 9 in Dantewara RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 135,
+        "seat_no_as_printed": 135,
+        "serial_ocr_repaired": false,
+        "name_en": "Bijapur",
+        "name_raw": "Bijapur(ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Bijapur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 136,
+        "seat_no_as_printed": 136,
+        "serial_ocr_repaired": false,
+        "name_en": "Narayanpur",
+        "name_raw": "Narayanpur (ST)",
+        "reservation": "ST",
+        "district": "BASTAR DISTRICT",
+        "extent": "Narayanpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 137,
+        "seat_no_as_printed": 137,
+        "serial_ocr_repaired": false,
+        "name_en": "Maro",
+        "name_raw": "Maro (SC)",
+        "reservation": "SC",
+        "district": "DURG DISTRICT",
+        "extent": "Maro and Nawagarh RICs and PCs 56, 57- and 61 to 66 in Rhandsara RIC, in Bemetara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 138,
+        "seat_no_as_printed": 138,
+        "serial_ocr_repaired": false,
+        "name_en": "Bemetara",
+        "name_raw": "Bemetara",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Bemetara RIC, Deokar RICJ (.excluding PCs 114 to 127), Anandgaon RIC (excluding PCs 143 to 152) and Rhandsara RIC (ex- cluding PCs 56, 57 and 61 to 66), and PCs. 67, 68, 83,84\"and 86 in SajaRIC, in Beme- tira tahsil. [PART II",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 139,
+        "seat_no_as_printed": 139,
+        "serial_ocr_repaired": false,
+        "name_en": "Dhamdha",
+        "name_raw": "Dhamdha(SC)",
+        "reservation": "SC",
+        "district": "DURG DISTRICT",
+        "extent": "Dhamdha RIC, Nankathi RIC (excluding PCs 26, 28 to 31, 37 and 38) and PCs 46 to 48 and 50 to 52 in Bhilai RIC in Durg tahsil; and PCs 143 to 152 in Anandgaon RIC in Bemetaratahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 140,
+        "seat_no_as_printed": 140,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhilai",
+        "name_raw": "Bhilai",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Bhilai RIC (excluding PCs 46 to 48, 50 to 52 and 60 to 66) and PCs 68 and 83 in Durg RIC in Durg tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 141,
+        "seat_no_as_printed": 141,
+        "serial_ocr_repaired": false,
+        "name_en": "Durg",
+        "name_raw": "Durg",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Durg RIC (excluding PCs 68 and 83), and PCs 26, 28 to 31, 37 and 38 in Nankathi. RIC, in Durg tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 142,
+        "seat_no_as_printed": 142,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhathagaon",
+        "name_raw": "Bhathagaon",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Bhathagaon and Patan RICs and PCs 60 to 66 in BhilaiRIC in Durgtahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 143,
+        "seat_no_as_printed": 143,
+        "serial_ocr_repaired": false,
+        "name_en": "Gunderdehi",
+        "name_raw": "Gunderdehi",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Gunderdehi and Anda RICs in Durg tahsil. Balod and Gurur RICs in Sanjari-Bafa",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 144,
+        "seat_no_as_printed": 144,
+        "serial_ocr_repaired": false,
+        "name_en": "Balod",
+        "name_raw": "Balod",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "tahsil. /' Dondi-Lohara and Kusum Kasa RICs in",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 145,
+        "seat_no_as_printed": 145,
+        "serial_ocr_repaired": false,
+        "name_en": "Dondi-Lohara",
+        "name_raw": "Dondi-Lohara (ST)",
+        "reservation": "ST",
+        "district": "DURG DISTRICT",
+        "extent": "Sanjari-Balod tahsil. Chowki, Mohala and Manpur RICs in",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 146,
+        "seat_no_as_printed": 146,
+        "serial_ocr_repaired": false,
+        "name_en": "Chowki",
+        "name_raw": "Chowki(ST)",
+        "reservation": "ST",
+        "district": "DURG DISTRICT",
+        "extent": "Sanjari-Balod tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 147,
+        "seat_no_as_printed": 147,
+        "serial_ocr_repaired": false,
+        "name_en": "Khujji",
+        "name_raw": "Khujji",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Khujji RIC and PCs. 31 to 34 m Rajnandgaon RIC in Rajnandgaon tahsil; and Khertha RIC in Sanjari-Balod tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 148,
+        "seat_no_as_printed": 148,
+        "serial_ocr_repaired": false,
+        "name_en": "Rajnandgaon",
+        "name_raw": "Rajnandgaon",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Rajnandgaon RIC(excluding PCs 31 to 34, 39 and 40) and Ghumka RIC in Rajnand- gaon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 149,
+        "seat_no_as_printed": 149,
+        "serial_ocr_repaired": false,
+        "name_en": "Dongargaon",
+        "name_raw": "Dongargaon",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Dongargaon and Chhuria RI Csand PCs 39 and 40 in Rajnandgaon RIC in Raj nand- gaon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 150,
+        "seat_no_as_printed": 150,
+        "serial_ocr_repaired": false,
+        "name_en": "Dongargarh",
+        "name_raw": "Dongargarh",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Dongargarh, Lai Bahadurnagar and Panda- dah RICs in Khairagarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 151,
+        "seat_no_as_printed": 151,
+        "serial_ocr_repaired": false,
+        "name_en": "Khairagarh",
+        "name_raw": "Khairagarh",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Khairagarh, Chhuikhadan and Gandai RICs in Khairagarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 152,
+        "seat_no_as_printed": 152,
+        "serial_ocr_repaired": false,
+        "name_en": "Birendranagar",
+        "name_raw": "Birendranagar",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Birendranagar and Sahaspur-Lohara RICs in Kawardha tahsil; Saja RIC (excluding PCs 67, 68, 83, 84 and 86), and PCs 114 to i27inDeokar RIC, in Bemetara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 153,
+        "seat_no_as_printed": 153,
+        "serial_ocr_repaired": false,
+        "name_en": "Kawardha",
+        "name_raw": "Kawardha",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Kawardha tahsil (excluding Birendranagar and Sahaspur-Lohara RICs).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 154,
+        "seat_no_as_printed": 154,
+        "serial_ocr_repaired": false,
+        "name_en": "Baihar",
+        "name_raw": "Baihar(ST)",
+        "reservation": "ST",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Baihar tahsil (excluding Paraswada RIG^and PCs 23 to 28 inPondi RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 155,
+        "seat_no_as_printed": 155,
+        "serial_ocr_repaired": false,
+        "name_en": "Lanji",
+        "name_raw": "Lanji",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Lanji RIC and PCs 39 and 46 to 53 in Kirna- pur RIC in Balaghat tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 156,
+        "seat_no_as_printed": 156,
+        "serial_ocr_repaired": false,
+        "name_en": "Kirnapur",
+        "name_raw": "Kirnapur",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Kirnapur RIC (excluding PCs. 39 and 46 to 53) and Hatta RIC in Balaghat tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 157,
+        "seat_no_as_printed": 157,
+        "serial_ocr_repaired": false,
+        "name_en": "Waraseoni",
+        "name_raw": "Waraseoni",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Waraseoni RIC in Waraseoni tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 158,
+        "seat_no_as_printed": 158,
+        "serial_ocr_repaired": false,
+        "name_en": "Khairalanjee",
+        "name_raw": "Khairalanjee",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Khairalanjee RIC in Waraseoni tahsiL",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 159,
+        "seat_no_as_printed": 159,
+        "serial_ocr_repaired": false,
+        "name_en": "Katangi",
+        "name_raw": "Katangi",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Katangi RIC in Waraseoni tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 160,
+        "seat_no_as_printed": 160,
+        "serial_ocr_repaired": false,
+        "name_en": "Balaghat",
+        "name_raw": "Balaghat",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Balaghat town, and PCs. 13 and 19 in Bala- ghat RIC in Balaghat tahsil; and Lalburra RIC in Waraseoni tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 161,
+        "seat_no_as_printed": 161,
+        "serial_ocr_repaired": false,
+        "name_en": "Paraswada",
+        "name_raw": "Paraswada",
+        "reservation": "GEN",
+        "district": "BALAGHAT DISTRICT",
+        "extent": "Paraswada RIC and PCs 23 to 28 in Pondi RIC in Baihar tahsil; and Balaghat I RIC (\"excluding PCs 13 and 19), and Balaghat II RIC in Balaghat tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 162,
+        "seat_no_as_printed": 162,
+        "serial_ocr_repaired": false,
+        "name_en": "Mandla",
+        "name_raw": "Mandla",
+        "reservation": "GEN",
+        "district": "MANDLA DISTRICT",
+        "extent": "Mandla, Maharajpur and Nainpur RICs, and PCs 24 to 27 and 45 to 47 in Bamhni RIC in Mandla tahsil. Bichhiya and Mawai RICs and Bamhni RIC (excluding PCs 24 to 27 and 45 to 47) in Mandla tahsil.1 Ghughri and Mohgaon RICs in Mandla tahsil; and Mehadwani RIC (excluding PCs 8=1 to 83 and 85 to 89) in Niwas tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 163,
+        "seat_no_as_printed": 165,
+        "serial_ocr_repaired": true,
+        "name_en": "Bajag",
+        "name_raw": "Bajag(ST)",
+        "reservation": "ST",
+        "district": "MANDLA DISTRICT",
+        "extent": "BajagandSamnapurRICs and PCs 34 to 43 in Dindori RIC, in Dindori tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 164,
+        "seat_no_as_printed": 166,
+        "serial_ocr_repaired": true,
+        "name_en": "Dindori",
+        "name_raw": "Dindori (ST)",
+        "reservation": "ST",
+        "district": "MANDLA DISTRICT",
+        "extent": "Dindori RIC (excluding PCs 34 to 43) and Shahpur RIC in Dindori tahsil; and Shab- pura RIC in Niwas tahsil. Niwas,Narayanganj and Bijadandi RICs and PCs 81 to 83 and 85 to 89 in Mehadwani RIC, in Niwas tahsil.^",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 165,
+        "seat_no_as_printed": 168,
+        "serial_ocr_repaired": true,
+        "name_en": "Bargi",
+        "name_raw": "Bargi",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Bargi and Kundam RICs and Khamaria RIC (excluding Khamaria town) and PC 10 in Panagar RIC, in Jabalpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 166,
+        "seat_no_as_printed": 169,
+        "serial_ocr_repaired": true,
+        "name_en": "Panagar",
+        "name_raw": "Panagar",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Panagar RIC (excluding PC 10), Jabalpur II RIC, and Ward Nos. 5,26,27,41 to 43 and 46 in Jabalpur Corporation. Ward Nos. 6, 7, 28, 37, 40, 44 and 45 in Jabalpur Corporation, Jabalpur Canton- ment and Khamaria town.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 171,
+        "seat_no_as_printed": 171,
+        "serial_ocr_repaired": false,
+        "name_en": "Jabalpur West",
+        "name_raw": "Jabalpur West",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Ward Nos. 1 to 3 and 12 to 25 in Jabalpur Corporation.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 172,
+        "seat_no_as_printed": 172,
+        "serial_ocr_repaired": false,
+        "name_en": "Jabalpur East",
+        "name_raw": "Jabalpur East",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Ward Nos. 4,8 to 11 and 29 to 36,38 and 39 in Jabalpur Corporation.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 173,
+        "seat_no_as_printed": 173,
+        "serial_ocr_repaired": false,
+        "name_en": "Patan",
+        "name_raw": "Patan(SC)",
+        "reservation": "SC",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Patan tahsil (excluding Katangi RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 174,
+        "seat_no_as_printed": 174,
+        "serial_ocr_repaired": false,
+        "name_en": "Katangi",
+        "name_raw": "Katangi",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "KatangiRICinPatantahsiljandMajholiRIC and PCs 52 to 54 and 56 to 59 in Khitola RIC in Sihora tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 175,
+        "seat_no_as_printed": 175,
+        "serial_ocr_repaired": false,
+        "name_en": "Sihora",
+        "name_raw": "Sihora",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Majhagawan RIC, Umaria RIC (excluding PCs H I to 117 and 119), and Khitola RIC (excluding PCs 52 to 54 and 56 to 59), in Sihora tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 176,
+        "seat_no_as_printed": 176,
+        "serial_ocr_repaired": false,
+        "name_en": "Bahoriband",
+        "name_raw": "Bahoriband",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Bahoriband and Sleemanabad RICs and PCs i n t o H7andii9 in Umaria RIC, in Sihora tahsil. _",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 177,
+        "seat_no_as_printed": 177,
+        "serial_ocr_repaired": false,
+        "name_en": "Murwara",
+        "name_raw": "Murwara",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Rithi and Murwara I RICs and PCs 46 t^ 48inMurwara URIC, in Murwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 178,
+        "seat_no_as_printed": 178,
+        "serial_ocr_repaired": false,
+        "name_en": "Badwara",
+        "name_raw": "Badwara",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Pahadi RIC and Badwara RIC (excluding PC 79) and Murwara II RIC (excluding PCs 46 to 48), in Murwara tahsil. )g-",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 179,
+        "seat_no_as_printed": 179,
+        "serial_ocr_repaired": false,
+        "name_en": "Vijairaghogarh",
+        "name_raw": "Vijairaghogarh",
+        "reservation": "GEN",
+        "district": "JABALPUR DISTRICT",
+        "extent": "Vijairaghogarh and Barhi RICs and PC 79 m Badwara RIC in Murwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 180,
+        "seat_no_as_printed": 180,
+        "serial_ocr_repaired": false,
+        "name_en": "Nohata",
+        "name_raw": "Nohata",
+        "reservation": "GEN",
+        "district": "DAMOH DISTRICT",
+        "extent": "Nohata RIC (excluding PCs 72 to 76) and Jabera, Tejgarh and Tendukhera RICs, in Damon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 181,
+        "seat_no_as_printed": 181,
+        "serial_ocr_repaired": false,
+        "name_en": "Danioh",
+        "name_raw": "Danioh",
+        "reservation": "GEN",
+        "district": "DAMOH DISTRICT",
+        "extent": "Damoh I, Damoh II and Hinderia RICs in Damoh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 182,
+        "seat_no_as_printed": 182,
+        "serial_ocr_repaired": false,
+        "name_en": "Hatta",
+        "name_raw": "Hatta",
+        "reservation": "GEN",
+        "district": "DAMOH DISTRICT",
+        "extent": "Hatta, Patera and Hinota RICs and PCs 5 to 8 in Fatehpur RIC in Hatta tahsil; and PCs 72 to 76 in Nohata RIC in Damoh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 183,
+        "seat_no_as_printed": 183,
+        "serial_ocr_repaired": false,
+        "name_en": "Patharia",
+        "name_raw": "Patharia(SC)",
+        "reservation": "SC",
+        "district": "DAMOH DISTRICT",
+        "extent": "« Patharia RIC in Damoh tahsil; and Fatehpur RIC (excluding PCs 5 to 8) and Batiagarh RIC in Hatta tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 184,
+        "seat_no_as_printed": 184,
+        "serial_ocr_repaired": false,
+        "name_en": "Banda",
+        "name_raw": "Banda",
+        "reservation": "GEN",
+        "district": "SAGAR DISTRICT",
+        "extent": "Banda tashil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 185,
+        "seat_no_as_printed": 185,
+        "serial_ocr_repaired": false,
+        "name_en": "Bina",
+        "name_raw": "Bina",
+        "reservation": "GEN",
+        "district": "SAGAR DISTRICT",
+        "extent": "Bina, Bhangarh and Barodia RICs in Khurai tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 186,
+        "seat_no_as_printed": 18,
+        "serial_ocr_repaired": true,
+        "name_en": "$. Khurai",
+        "name_raw": "$. Khurai (SC)",
+        "reservation": "SC",
+        "district": "SAGAR DISTRICT",
+        "extent": "Khurai and Bandri RICs in Khurai tafagil; and Nariyaoli RIC and PCs 78 to 82 85inSagar I RIC, in Sagar tashil.",
+        "name_ocr_suspect": true
+      },
+      {
+        "seat_no": 187,
+        "seat_no_as_printed": 187,
+        "serial_ocr_repaired": false,
+        "name_en": "Sagar",
+        "name_raw": "Sagar",
+        "reservation": "GEN",
+        "district": "SAGAR DISTRICT",
+        "extent": "Sagar Municipality* and Sagar Cantonment.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 188,
+        "seat_no_as_printed": 188,
+        "serial_ocr_repaired": false,
+        "name_en": "Surkhi",
+        "name_raw": "Surkhi(SC)",
+        "reservation": "SC",
+        "district": "SAGAR DISTRICT",
+        "extent": "Sagar tahsil (excluding Sagar Municipality* and Sagar Cantonment, Parsoriaamd Nariyaoli RICs and PCs 78 to 82 and 85 in Sagar I R I C )",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 189,
+        "seat_no_as_printed": 189,
+        "serial_ocr_repaired": false,
+        "name_en": "Rehli",
+        "name_raw": "Rehli",
+        "reservation": "GEN",
+        "district": "SAGAR DISTRICT",
+        "extent": "Rehli and Garhakota RICs in Rehli tahsil, and Parasoria RIC in Sagar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 190,
+        "seat_no_as_printed": 190,
+        "serial_ocr_repaired": false,
+        "name_en": "Deori",
+        "name_raw": "Deori",
+        "reservation": "GEN",
+        "district": "SAGAR DISTRICT",
+        "extent": "Rehli tahsil (excluding Rehli and Garhakota RICs).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 191,
+        "seat_no_as_printed": 191,
+        "serial_ocr_repaired": false,
+        "name_en": "Gadarwara",
+        "name_raw": "Gadarwara",
+        "reservation": "GEN",
+        "district": "NARSIMHAPUR DISTRICT",
+        "extent": "Gadarwara town, and PCs 42/1, 42/2, 43, 44 and 45 in Gadarwara RIC, and Sain- kheda and Chichli RICs in Gadarwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 192,
+        "seat_no_as_printed": 92,
+        "serial_ocr_repaired": true,
+        "name_en": "Bohani",
+        "name_raw": "Bohani",
+        "reservation": "GEN",
+        "district": "NARSIMHAPUR DISTRICT",
+        "extent": "Dobhi and Sihora RICs and Gadarwara RIC (excluding Gadarwara town, and PCs 42/1, 42/2, 43, 44 and 45) in Gadar- wara tahsil. Narsimhapur and Brahmand RICs and PCs 43 to 46 in Dangidana RIC, in Narsim- hapur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 194,
+        "seat_no_as_printed": 194,
+        "serial_ocr_repaired": false,
+        "name_en": "Gotegaon",
+        "name_raw": "Gotegaon",
+        "reservation": "GEN",
+        "district": "NARSIMHAPUR DISTRICT",
+        "extent": "Narsimhapur tahsil (excluding Narsimha- pur and Brahmand RICs and PCs 43 to 46 in Dangidana RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 195,
+        "seat_no_as_printed": 195,
+        "serial_ocr_repaired": false,
+        "name_en": "Lakhnadon",
+        "name_raw": "Lakhnadon (ST)",
+        "reservation": "ST",
+        "district": "SEONI DISTRICT",
+        "extent": "Lakhnadon and Dhuma RICs, Kahani RIC (excluding PCs. 65 to 68, 91 to 93 and 114), and Ghansor RIC (excluding PCs. 80 to 90, 116 and 117), in Lakh- nadon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 196,
+        "seat_no_as_printed": 196,
+        "serial_ocr_repaired": false,
+        "name_en": "Chhapara",
+        "name_raw": "Chhapara (ST)",
+        "reservation": "ST",
+        "district": "SEONI DISTRICT",
+        "extent": "Chhapara and Ganeshganj RICs, and PCs. 65 to 68, 91 to 93 and 114 in Kahani RIC and PCs. 80 to 90 and 116 and l\\-j in Ghansor RIC, in Lakhnadon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 197,
+        "seat_no_as_printed": 197,
+        "serial_ocr_repaired": false,
+        "name_en": "Keolari",
+        "name_raw": "Keolari",
+        "reservation": "GEN",
+        "district": "SEONI DISTRICT",
+        "extent": "Keolari RIC, Palari RIC (excluding PCs 57 to 60 and 105), BandolRIC (excluding PCs. 5,6 and 81 to 84) and PCs. 18 to 20, 64 to 68 and 72 to 74 in Bhoma RIC, in Seoni tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 198,
+        "seat_no_as_printed": 198,
+        "serial_ocr_repaired": false,
+        "name_en": "Barghat",
+        "name_raw": "Barghat",
+        "reservation": "GEN",
+        "district": "SEONI DISTRICT",
+        "extent": "Barghat RIG and Bhoma RIC (excluding PCs 18 to 20, 64 to 68 and 72 to 74) and PCs 57 to 60 and 105 in Palari RIC, in Seoni tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 199,
+        "seat_no_as_printed": 199,
+        "serial_ocr_repaired": false,
+        "name_en": "Seoni",
+        "name_raw": "Seoni",
+        "reservation": "GEN",
+        "district": "SEONI DISTRICT",
+        "extent": "Seoni I, Seoni II and Gopalganj RICs and PCs 5, 6 and 81 to 84 in Bandol RIC, in Seoni tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 200,
+        "seat_no_as_printed": 200,
+        "serial_ocr_repaired": false,
+        "name_en": "Chhindwara",
+        "name_raw": "Chhindwara",
+        "reservation": "GEN",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Chhindwara town, and PCs. 94, 95, 100, n 1 and 113 in Chhindwara RIC, Saori RIC and Ekalbehri RIC (excluding PCs. 124 to 128 and 130 to 132), in Chhindwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 201,
+        "seat_no_as_printed": 201,
+        "serial_ocr_repaired": false,
+        "name_en": "Parasia",
+        "name_raw": "Parasia (SC)",
+        "reservation": "SC",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Parasia RIC (excluding PCs 67, 72 and 73) and Jamai RIC (excluding PCs 16 to 24 and 28), in Chhindwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 202,
+        "seat_no_as_printed": 202,
+        "serial_ocr_repaired": false,
+        "name_en": "Damua",
+        "name_raw": "Damua (ST)",
+        "reservation": "ST",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Damua and Pagara RICs and PCs 16 to 24 and 28 in Jamai RIC in Chhindw^ tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 203,
+        "seat_no_as_printed": 203,
+        "serial_ocr_repaired": false,
+        "name_en": "Amarwara",
+        "name_raw": "Amarwara (ST)",
+        "reservation": "ST",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Amarwara, Harri and Surlakhappa RICs in Amarwara tahsil; and PCs 67, 72 and 73 in Parasia RIC in Chhindwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 204,
+        "seat_no_as_printed": 204,
+        "serial_ocr_repaired": false,
+        "name_en": "Chaurai",
+        "name_raw": "Chaurai",
+        "reservation": "GEN",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Chaurai and Chand RICs in Amarwara tahsil and Chhindwara RIC (excluding PCs 94, 95 100, i n and 113 and Chhindwara town), in Chhindwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 205,
+        "seat_no_as_printed": 205,
+        "serial_ocr_repaired": false,
+        "name_en": "Sausar",
+        "name_raw": "Sausar",
+        "reservation": "GEN",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Sausar and Ramakona RICs in Sausar tah- sil; and PCs 124 to 128 and 130 to 132 in Ekalbehri RIC in Chhindwara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 206,
+        "seat_no_as_printed": 206,
+        "serial_ocr_repaired": false,
+        "name_en": "Pandhurna",
+        "name_raw": "Pandhurna",
+        "reservation": "GEN",
+        "district": "CHHINDWARA DISTRICT",
+        "extent": "Pandhurna and Piplanarayanwar RICs in Sausar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 207,
+        "seat_no_as_printed": 207,
+        "serial_ocr_repaired": false,
+        "name_en": "Multai",
+        "name_raw": "Multai",
+        "reservation": "GEN",
+        "district": "BETUL DISTRICT",
+        "extent": "Multai and Amla RICs in Multai tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 208,
+        "seat_no_as_printed": 208,
+        "serial_ocr_repaired": false,
+        "name_en": "Masod",
+        "name_raw": "Masod",
+        "reservation": "GEN",
+        "district": "BETUL DISTRICT",
+        "extent": "Masod and Dunawa RICs in Multai tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 209,
+        "seat_no_as_printed": 209,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhainsdehi",
+        "name_raw": "Bhainsdehi (ST)",
+        "reservation": "ST",
+        "district": "BETUL DISTRICT",
+        "extent": "Bhainsdehi tahsil (excluding PCs 51 to 61 in Athner RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 210,
+        "seat_no_as_printed": 210,
+        "serial_ocr_repaired": false,
+        "name_en": "Betul",
+        "name_raw": "Betul",
+        "reservation": "GEN",
+        "district": "BETUL DISTRICT",
+        "extent": "Betul I and Betul II RICs and PCs 44 to 47 arid 59 to 68 in Chicholi RIC in Betul tahsil; and PCs 51 to 61 in Athner I 0 C in Bhainsdehi tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 211,
+        "seat_no_as_printed": 211,
+        "serial_ocr_repaired": false,
+        "name_en": "Ghoradongri",
+        "name_raw": "Ghoradongri (ST)",
+        "reservation": "ST",
+        "district": "BETUL DISTRICT",
+        "extent": "Betul tahsil (excluding Betul I and Betul II RICs and PCs 44 to 47 and 59 to 68 in Chhicholi RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 212,
+        "seat_no_as_printed": 212,
+        "serial_ocr_repaired": false,
+        "name_en": "Piparia",
+        "name_raw": "Piparia",
+        "reservation": "GEN",
+        "district": "HOSHANGABAD DISTRICT",
+        "extent": "Piparia and Bankhedi RICs, Pachmarhi town and Pachmarhi Cantonment, and PCs 30 to 40 in Sandia RIC, in Sohagpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 213,
+        "seat_no_as_printed": 213,
+        "serial_ocr_repaired": false,
+        "name_en": "Denwa",
+        "name_raw": "Denwa",
+        "reservation": "GEN",
+        "district": "HOSHANGABAD DISTRICT",
+        "extent": "Sohagpur tahsil (excluding Piparia and Bankhedi RICs, Pachmarhi town and Pachmarhi Cantonment, and PCs 30 to 40 in Sandia RIC); and Babai RIC in Hoshangabad tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 214,
+        "seat_no_as_printed": 214,
+        "serial_ocr_repaired": false,
+        "name_en": "Hoshangabad",
+        "name_raw": "Hoshangabad",
+        "reservation": "GEN",
+        "district": "HOSHANGABAD DISTRICT",
+        "extent": "Hoshangabad town, Hoshangabad I and Hoshangabad II RICs and Dolaria RIC (excluding PCs 13 to 21) in Hoshangabad tahsil; and Satwasa RIC (excluding PCs 27 to 30, 42 to 44 and 46 to 51) and PCs 1 to 15 in Pagdhal RIC in Seoni Malwa tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 215,
+        "seat_no_as_printed": 2,
+        "serial_ocr_repaired": true,
+        "name_en": "*5. Itarsi",
+        "name_raw": "*5. Itarsi",
+        "reservation": "GEN",
+        "district": "HOSHANGABAD DISTRICT",
+        "extent": "Itarsi RIC and PCs 13 to 21 in Dolaria RIC and the Forest villages in Hoshangabad tahsil; and PCs 27 to 30, 42 to 44 and 46 to 51 in Satwasa RIC and the Forest villages in Satwasa RIC in Seoni Malwa tahsil.",
+        "name_ocr_suspect": true
+      },
+      {
+        "seat_no": 216,
+        "seat_no_as_printed": 216,
+        "serial_ocr_repaired": false,
+        "name_en": "Timarni",
+        "name_raw": "Timarni (SC)",
+        "reservation": "SC",
+        "district": "HOSHANGABAD DISTRICT",
+        "extent": "Harda tahsil (excluding Harda, Sira'i and Khidkiya RICs); and PCs 16 to 26 and the Forest villages in Pagdhal RIC in Seoni Malwa tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 217,
+        "seat_no_as_printed": 217,
+        "serial_ocr_repaired": false,
+        "name_en": "Harda",
+        "name_raw": "Harda",
+        "reservation": "GEN",
+        "district": "HOSHANGABAD DISTRICT",
+        "extent": "Harda, Sirali and Khidkiya RICs in Harda tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 218,
+        "seat_no_as_printed": 218,
+        "serial_ocr_repaired": false,
+        "name_en": "Sanchi",
+        "name_raw": "Sanchi (SC)",
+        "reservation": "SC",
+        "district": "RAISEN DISTRICT",
+        "extent": "Raisen and Ghairatganj tahsils.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 219,
+        "seat_no_as_printed": 219,
+        "serial_ocr_repaired": false,
+        "name_en": "Udaipura",
+        "name_raw": "Udaipura",
+        "reservation": "GEN",
+        "district": "RAISEN DISTRICT",
+        "extent": "Udaipura and Deori RICs in Udaipura tahsil; Begumganj tahsil; and Jai- thari RIC in Silwani tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 220,
+        "seat_no_as_printed": 220,
+        "serial_ocr_repaired": false,
+        "name_en": "Bareli",
+        "name_raw": "Bareli",
+        "reservation": "GEN",
+        "district": "RAISEN DISTRICT",
+        "extent": "Bareli and Jamgarh RICs in Bareli tahsil; and Udaipura tahsil (excluding Udaipura and Deori RICs); and Silwani tahsil (excluding Jaithari RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 221,
+        "seat_no_as_printed": 22,
+        "serial_ocr_repaired": true,
+        "name_en": "i\\ Bhojpur",
+        "name_raw": "i\\ Bhojpur",
+        "reservation": "GEN",
+        "district": "RAISEN DISTRICT",
+        "extent": "Goharganj tahsil; and Bari and Bharkach RICs in Bareli tahsil.",
+        "name_ocr_suspect": true
+      },
+      {
+        "seat_no": 222,
+        "seat_no_as_printed": 222,
+        "serial_ocr_repaired": false,
+        "name_en": "Budhni",
+        "name_raw": "Budhni",
+        "reservation": "GEN",
+        "district": "SEHORE DISTRICT",
+        "extent": "Budhni and Nasrullaganj tahsils.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 223,
+        "seat_no_as_printed": 223,
+        "serial_ocr_repaired": false,
+        "name_en": "Ashta",
+        "name_raw": "Ashta (SC)",
+        "reservation": "SC",
+        "district": "SEHORE DISTRICT",
+        "extent": "Ashta tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 224,
+        "seat_no_as_printed": 224,
+        "serial_ocr_repaired": false,
+        "name_en": "Sehore",
+        "name_raw": "Sehore",
+        "reservation": "GEN",
+        "district": "SEHORE DISTRICT",
+        "extent": "Sehore tahsil (excluding RICs 1 and 2); and Ichhawar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 225,
+        "seat_no_as_printed": 225,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhopal",
+        "name_raw": "Bhopal",
+        "reservation": "GEN",
+        "district": "SEHORE DISTRICT",
+        "extent": "Ward Nos. 1 to 3, 7 to 16, 20 to 24 and 28 of Bhopal Municipality.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 226,
+        "seat_no_as_printed": 226,
+        "serial_ocr_repaired": false,
+        "name_en": "Govindpura",
+        "name_raw": "Govindpura",
+        "reservation": "GEN",
+        "district": "SEHORE DISTRICT",
+        "extent": "Heavy Electricals (Ltd.) township, Bhopal Municipality (excluding Ward Nos. 1 to 3, 7 to 16, 20 to 24 and 28); RIC 2 (\"ex- cluding PCs 12 to 19) and non-Municipal urban area (excluding Khannagaon) in Huzur tahsil. ^",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 227,
+        "seat_no_as_printed": 227,
+        "serial_ocr_repaired": false,
+        "name_en": "Bairagarh",
+        "name_raw": "Bairagarh",
+        "reservation": "GEN",
+        "district": "SEHORE DISTRICT",
+        "extent": "Bairagarh town and RIC 2 in Sehore tahsil; and RIC 1, 3 and 4 and PCs 12 to 19 in RIC 2 and Khannagaon non- Municipal urban area in Huzur tahsil. y",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 228,
+        "seat_no_as_printed": 228,
+        "serial_ocr_repaired": false,
+        "name_en": "Berasia",
+        "name_raw": "Berasia",
+        "reservation": "GEN",
+        "district": "SEHORE DISTRICT",
+        "extent": "Berasia tahsil; and RIC 1 in Sehore tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 229,
+        "seat_no_as_printed": 229,
+        "serial_ocr_repaired": false,
+        "name_en": "Kurwai",
+        "name_raw": "Kurwai",
+        "reservation": "GEN",
+        "district": "VIDISHA (BHILSA) DISTRICT",
+        "extent": "Kurwai tahsil; Tyonda RIC and PCs 58 to 62 in Kulhar RIC in Basoda tahsil; and Gyaraspur RIC in Vidisha tahsil. Vidisha tahsil (excluding Gyaraspur RIC). Basoda tahsil (excluding Tyonda RIC and",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 231,
+        "seat_no_as_printed": 231,
+        "serial_ocr_repaired": false,
+        "name_en": "Basoda",
+        "name_raw": "Basoda (SC)",
+        "reservation": "SC",
+        "district": "VIDISHA (BHILSA) DISTRICT",
+        "extent": "PCs 58 to 62 in Kulhar RIC). Sironj and Lateri tahsils.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 232,
+        "seat_no_as_printed": 232,
+        "serial_ocr_repaired": false,
+        "name_en": "Sironj",
+        "name_raw": "Sironj",
+        "reservation": "GEN",
+        "district": "VIDISHA (BHILSA) DISTRICT",
+        "extent": "Biaora tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 233,
+        "seat_no_as_printed": 233,
+        "serial_ocr_repaired": false,
+        "name_en": "Biaora",
+        "name_raw": "Biaora",
+        "reservation": "GEN",
+        "district": "RAJGARH DISTRICT",
+        "extent": "Narsingarh tahsil (excluding PCs 26, 27,",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 234,
+        "seat_no_as_printed": 234,
+        "serial_ocr_repaired": false,
+        "name_en": "Narsingarh",
+        "name_raw": "Narsingarh",
+        "reservation": "GEN",
+        "district": "RAJGARH DISTRICT",
+        "extent": "29 to 31 and 34 in Talen RIC). Sarangpur tahsil; and PCs 26, 27, 29 to 31",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 235,
+        "seat_no_as_printed": 235,
+        "serial_ocr_repaired": false,
+        "name_en": "Sarangpur",
+        "name_raw": "Sarangpur (SC)",
+        "reservation": "SC",
+        "district": "RAJGARH DISTRICT",
+        "extent": "and 34 in Talen RIC in Narsingarh^ tahsil. Rajgarh tahsil; and Bhojpur RIC and PCs",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 236,
+        "seat_no_as_printed": 236,
+        "serial_ocr_repaired": false,
+        "name_en": "Rajgarh",
+        "name_raw": "Rajgarh",
+        "reservation": "GEN",
+        "district": "RAJGARH DISTRICT",
+        "extent": "57 t 0 59 i° Khilchipur RIC in Khilchipur tahsil. V- Khilchipur tahsil (excluding Bhojpur RIC",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 237,
+        "seat_no_as_printed": 237,
+        "serial_ocr_repaired": false,
+        "name_en": "Khilchipur",
+        "name_raw": "Khilchipur",
+        "reservation": "GEN",
+        "district": "RAJGARH DISTRICT",
+        "extent": "and PCs 57 to 59 infKhilchipur RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 238,
+        "seat_no_as_printed": 338,
+        "serial_ocr_repaired": true,
+        "name_en": "Shujalpur",
+        "name_raw": "Shujalpur",
+        "reservation": "GEN",
+        "district": "SHAJAPUR DISTRICT",
+        "extent": "Shujalpur tahsil (excluding Akodia RIC). Guiana RIC and PCs 53 to 56 and 81 to 92 in Bercha RIC in Shajapur tahsilj and",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 239,
+        "seat_no_as_printed": 339,
+        "serial_ocr_repaired": true,
+        "name_en": "Guiana",
+        "name_raw": ", Guiana",
+        "reservation": "GEN",
+        "district": "SHAJAPUR DISTRICT",
+        "extent": "Akodia RIC in Shujalpur tahsil Shajapur tahsil (excluding Guiana RIC and",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 240,
+        "seat_no_as_printed": 240,
+        "serial_ocr_repaired": false,
+        "name_en": "Shajapur",
+        "name_raw": "Shajapur",
+        "reservation": "GEN",
+        "district": "SHAJAPUR DISTRICT",
+        "extent": "PCs 53 to 56 and 81 to 92 in Bercha RIC). Susner tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 241,
+        "seat_no_as_printed": 241,
+        "serial_ocr_repaired": false,
+        "name_en": "Susner",
+        "name_raw": "Susner",
+        "reservation": "GEN",
+        "district": "SHAJAPUR DISTRICT",
+        "extent": "Agar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 242,
+        "seat_no_as_printed": 242,
+        "serial_ocr_repaired": false,
+        "name_en": "Agar",
+        "name_raw": "Agar (SC)",
+        "reservation": "SC",
+        "district": "SHAJAPUR DISTRICT",
+        "extent": "Tarana tahsil; and PCs 17 to 24 in Ghatiya RIC in Ujjain tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 244,
+        "seat_no_as_printed": 244,
+        "serial_ocr_repaired": false,
+        "name_en": "Mahidpur",
+        "name_raw": "Mahidpur",
+        "reservation": "GEN",
+        "district": "UJJAIN DISTRICT",
+        "extent": "Mahidpur tahsil; and PCs 1 to 10 in Panbihar RIC, and PCs 13 to 16 in Ghatiya RIC in Ujjain tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 245,
+        "seat_no_as_printed": 245,
+        "serial_ocr_repaired": false,
+        "name_en": "Ujjain North",
+        "name_raw": "Ujjain North",
+        "reservation": "GEN",
+        "district": "UJJAIN DISTRICT",
+        "extent": "Ward Nos. 4 and 6 to 29 of Ujjain Muni- cipality.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 246,
+        "seat_no_as_printed": 246,
+        "serial_ocr_repaired": false,
+        "name_en": "Ujjain South",
+        "name_raw": "Ujjain South (SC)",
+        "reservation": "SC",
+        "district": "UJJAIN DISTRICT",
+        "extent": "Ujjain tahsil (excluding PCs 1 to 10 in Panbihar RIC, PCs 13 to 24 in Ghatiya RIC, and Ward Nos. 4 and 6 to 29 of Ujjain Municipality).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 247,
+        "seat_no_as_printed": 247,
+        "serial_ocr_repaired": false,
+        "name_en": "Khacharod",
+        "name_raw": "Khacharod",
+        "reservation": "GEN",
+        "district": "UJJAIN DISTRICT",
+        "extent": "Khacharod tahsil (excluding PCs 54 to 56 and 74 to 78 in Unhel RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 248,
+        "seat_no_as_printed": 248,
+        "serial_ocr_repaired": false,
+        "name_en": "Barnagar",
+        "name_raw": "Barnagar",
+        "reservation": "GEN",
+        "district": "UJJAIN DISTRICT",
+        "extent": "Barnagar tahsil; and PCs 54 to 56 and 74 to 78 in Unhel RIC in Khacharod tahsil. Depalpur tahsil; and PCs 1 to 4 and 7 to 9",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 249,
+        "seat_no_as_printed": 249,
+        "serial_ocr_repaired": false,
+        "name_en": "Depalpur",
+        "name_raw": "Depalpur",
+        "reservation": "GEN",
+        "district": "INDORE DISTRICT",
+        "extent": "in Indore RIC in Indore tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 250,
+        "seat_no_as_printed": 250,
+        "serial_ocr_repaired": false,
+        "name_en": "Mhow",
+        "name_raw": "Mhow",
+        "reservation": "GEN",
+        "district": "INDORE DISTRICT",
+        "extent": "Mhow tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 251,
+        "seat_no_as_printed": 251,
+        "serial_ocr_repaired": false,
+        "name_en": "Indore I",
+        "name_raw": "Indore I",
+        "reservation": "GEN",
+        "district": "INDORE DISTRICT",
+        "extent": "Ward Nos 32 to 35 and 37 to 44, Circle No. 142 of non-Municipal urban area, and PCs 5 and 6 in Indore RIC in Indore tahsil. Ward Nos. r to 9 and 18 to 20 in Indore City and PCs 15, 16 and 17 in Indore RIC iri Indore tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 253,
+        "seat_no_as_printed": 253,
+        "serial_ocr_repaired": false,
+        "name_en": "Indore III",
+        "name_raw": "Indore III",
+        "reservation": "GEN",
+        "district": "INDORE DISTRICT",
+        "extent": "Ward Nos. 15, 25 to 31, 36 and 45 to 48 and PCs 10, 11 and 14 in Indore RIC in Indore tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 254,
+        "seat_no_as_printed": 254,
+        "serial_ocr_repaired": false,
+        "name_en": "Indore IV",
+        "name_raw": "Indore IV",
+        "reservation": "GEN",
+        "district": "INDORE DISTRICT",
+        "extent": "Ward Nos. 10 to 14, 16, 17 and 21 to 24, Circle No. 140 of non-Municipal urban area and PCs 12 and 13 in Indore RIC, and PCs 25 and 26 in Khudel RIC, in Indore tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 255,
+        "seat_no_as_printed": 255,
+        "serial_ocr_repaired": false,
+        "name_en": "Sawer",
+        "name_raw": "Sawer (SC)",
+        "reservation": "SC",
+        "district": "INDORE DISTRICT",
+        "extent": "Sawet tahsil; and Khudel RIC (excluding PCs 25 and 26) and PC 18 in Indore RIC, in Indore tahsil.' Dewas tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 256,
+        "seat_no_as_printed": 256,
+        "serial_ocr_repaired": false,
+        "name_en": "Dewas",
+        "name_raw": "Dewas",
+        "reservation": "GEN",
+        "district": "DEWAS DISTRICT",
+        "extent": "",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 257,
+        "seat_no_as_printed": 257,
+        "serial_ocr_repaired": false,
+        "name_en": "Sonkatch",
+        "name_raw": "Sonkatch(SC)",
+        "reservation": "SC",
+        "district": "DEWAS DISTRICT",
+        "extent": "Sonkatch tahsil. ^",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 258,
+        "seat_no_as_printed": 258,
+        "serial_ocr_repaired": false,
+        "name_en": "Bagli",
+        "name_raw": "Bagli",
+        "reservation": "GEN",
+        "district": "DEWAS DISTRICT",
+        "extent": "Bagli tahsil; and Kantaphod RIC (ex- cluding PCs 23 and 28 to 34 ) in Khannod tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 259,
+        "seat_no_as_printed": 259,
+        "serial_ocr_repaired": false,
+        "name_en": "Khategaon",
+        "name_raw": "Khategaon",
+        "reservation": "GEN",
+        "district": "DEWAS DISTRICT",
+        "extent": "Khategaon tahsil; Kannod RIC and PQ& 23 and 28 to 34 in Kantaphod RIC in Kannod tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 260,
+        "seat_no_as_printed": 260,
+        "serial_ocr_repaired": false,
+        "name_en": "Harsud",
+        "name_raw": "Harsud",
+        "reservation": "GEN",
+        "district": "EAST NIMAR DISTRICT",
+        "extent": "Harsud tahsil (excluding PCs 6, j 27 to 33, 47 and 48). Mundi and Nimarkhedi RICs in Khandwa tahsil; and PCs 6, 7, 27 to 33, 47 and 48 in Harsud tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 262,
+        "seat_no_as_printed": 262,
+        "serial_ocr_repaired": false,
+        "name_en": "Pandhana",
+        "name_raw": "Pandhana(SC)",
+        "reservation": "SC",
+        "district": "EAST NIMAR DISTRICT",
+        "extent": "Pandhana, Chegaon-Makhan and Khandwa-I RICs in Khandwa tahsil. Khandwa town, Khandwa II and Singot",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 263,
+        "seat_no_as_printed": 263,
+        "serial_ocr_repaired": false,
+        "name_en": "Khandwa",
+        "name_raw": "Khandwa",
+        "reservation": "GEN",
+        "district": "EAST NIMAR DISTRICT",
+        "extent": "RICs in Khandwa tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 264,
+        "seat_no_as_printed": 264,
+        "serial_ocr_repaired": false,
+        "name_en": "Shahpur",
+        "name_raw": "Shahpur",
+        "reservation": "GEN",
+        "district": "EAST NIMAR DISTRICT",
+        "extent": "Burhanpur tahsil (excluding Burhanpur RIC) Burhanpur RIC in Burhanpur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 265,
+        "seat_no_as_printed": 265,
+        "serial_ocr_repaired": false,
+        "name_en": "Burhanpur",
+        "name_raw": "Burhanpur",
+        "reservation": "GEN",
+        "district": "EAST NIMAR DISTRICT",
+        "extent": "Bhikangaon tahsil (excluding PCs 48 to 50 in",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 266,
+        "seat_no_as_printed": 266,
+        "serial_ocr_repaired": false,
+        "name_en": "Bhikangaon",
+        "name_raw": "Bhikangaon",
+        "reservation": "GEN",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Chainpur RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 267,
+        "seat_no_as_printed": 267,
+        "serial_ocr_repaired": false,
+        "name_en": "Barwaha",
+        "name_raw": "Barwaha",
+        "reservation": "GEN",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Barwaha tahsil. No. 251 to 254 include a portion of circle No. i4 urban area (Railway Colony) falling within the respectiv e",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 268,
+        "seat_no_as_printed": 268,
+        "serial_ocr_repaired": false,
+        "name_en": "Maheshwar",
+        "name_raw": "Maheshwar(SC)",
+        "reservation": "SC",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Maheshvvar tahsil; and Multhan RIC in Kasrawad tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 269,
+        "seat_no_as_printed": 269,
+        "serial_ocr_repaired": false,
+        "name_en": "Khargone",
+        "name_raw": "Khargone",
+        "reservation": "GEN",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Khargone and Gogaon RICs in Khargone tahsii.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 270,
+        "seat_no_as_printed": 270,
+        "serial_ocr_repaired": false,
+        "name_en": "Dhulkot",
+        "name_raw": "Dhulkot (ST)",
+        "reservation": "ST",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Bistan and Segaon RICs and the Forest villages in Khargone tahsil; and PCs 48 to 50 in Chainpur RIC in Bhikangaon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 271,
+        "seat_no_as_printed": 271,
+        "serial_ocr_repaired": false,
+        "name_en": "Sendhwa",
+        "name_raw": "Sendhwa(ST)",
+        "reservation": "ST",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Sendhwa RIC in Sendhwa tahsil; and PCs 17 to 23 and 40 to 44 in Rajpur RIC in Rajpur tahsil,",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 272,
+        "seat_no_as_printed": 272,
+        "serial_ocr_repaired": false,
+        "name_en": "Rajpur",
+        "name_raw": "Rajpur (ST)",
+        "reservation": "ST",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Rajpur RIC (excluding PCs 17 to 23 and 40 to 44) in Rajpur tahsil and Pansemal RIC in Sendhwa tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 273,
+        "seat_no_as_printed": 273,
+        "serial_ocr_repaired": false,
+        "name_en": "Anjad",
+        "name_raw": "Anjad",
+        "reservation": "GEN",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Thikaii RIC in Rajpur tahsil; and Kasrawad RIC in Kasrawad tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 274,
+        "seat_no_as_printed": 274,
+        "serial_ocr_repaired": false,
+        "name_en": "Barwani",
+        "name_raw": "Barwani (ST)",
+        "reservation": "ST",
+        "district": "WEST NIMAR DISTRICT",
+        "extent": "Barwani tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 275,
+        "seat_no_as_printed": 275,
+        "serial_ocr_repaired": false,
+        "name_en": "Manawar",
+        "name_raw": "Manawar (ST)",
+        "reservation": "ST",
+        "district": "DHAR DISTRICT",
+        "extent": "Manawar RIC (excluding PCs 50, 51 and 54) and Gandhwani RIC in Manawar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 276,
+        "seat_no_as_printed": 276,
+        "serial_ocr_repaired": false,
+        "name_en": "Dharampuri",
+        "name_raw": "Dharampuri (ST)",
+        "reservation": "ST",
+        "district": "DHAR DISTRICT",
+        "extent": "Dharampuri and Bakaner RICs and PCs 50, 51 and 54 in Manawar RIC in Manawar tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 277,
+        "seat_no_as_printed": 277,
+        "serial_ocr_repaired": false,
+        "name_en": "Dhar",
+        "name_raw": "Dhar",
+        "reservation": "GEN",
+        "district": "DHAR DISTRICT",
+        "extent": "Dhar tahsil (excluding Dhar RIC). Badnawar tahsil; and Dhar RIC in Dhar",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 278,
+        "seat_no_as_printed": 278,
+        "serial_ocr_repaired": false,
+        "name_en": "Badnawar",
+        "name_raw": "Badnawar",
+        "reservation": "GEN",
+        "district": "DHAR DISTRICT",
+        "extent": "tahsil. Sardarpur tahsil; and Bagh RIC in Kukshi",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 279,
+        "seat_no_as_printed": 279,
+        "serial_ocr_repaired": false,
+        "name_en": "Sardarpur",
+        "name_raw": "Sardarpur (ST)",
+        "reservation": "ST",
+        "district": "DHAR DISTRICT",
+        "extent": "tahsil, Kukshi tafon (excluding Bagh RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 280,
+        "seat_no_as_printed": 280,
+        "serial_ocr_repaired": false,
+        "name_en": "Kukshi",
+        "name_raw": "Kukshi(ST)",
+        "reservation": "ST",
+        "district": "DHAR DISTRICT",
+        "extent": "",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 281,
+        "seat_no_as_printed": 281,
+        "serial_ocr_repaired": false,
+        "name_en": "Alirajpur",
+        "name_raw": "Alirajpur (ST)",
+        "reservation": "ST",
+        "district": "JHABUA DISTRICT",
+        "extent": "Alirajpur tahsil (excluding Kathiwara RIC) Jobat RIC in Jobat tahsil; and Kathiwara",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 282,
+        "seat_no_as_printed": 282,
+        "serial_ocr_repaired": false,
+        "name_en": "Jobat",
+        "name_raw": "Jobat(ST)",
+        "reservation": "ST",
+        "district": "JHABUA DISTRICT",
+        "extent": "RIC in Alirajpur tahsil. Jhabua tahsil (excluding PCs 1, 22 to 33 and.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 283,
+        "seat_no_as_printed": 283,
+        "serial_ocr_repaired": false,
+        "name_en": "Jhabua",
+        "name_raw": "Jhabua (ST)",
+        "reservation": "ST",
+        "district": "JHABUA DISTRICT",
+        "extent": "38 to 40 in Jhabua RIC); and Bori RIC in Jobat tahsil. Thandla tahsil and PCs 1 and 22 to 24",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 284,
+        "seat_no_as_printed": 284,
+        "serial_ocr_repaired": false,
+        "name_en": "Thandla",
+        "name_raw": "Thandla(ST)",
+        "reservation": "ST",
+        "district": "JHABUA DISTRICT",
+        "extent": "in Jhabua RIC in Jhabua Tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 285,
+        "seat_no_as_printed": 285,
+        "serial_ocr_repaired": false,
+        "name_en": "Petlawad",
+        "name_raw": "Petlawad (ST)",
+        "reservation": "ST",
+        "district": "JHABUA DISTRICT",
+        "extent": "Petlawad tahsil; and PCs 25 to 33 and 38 to 40 in Jhabua RIC in Jhabua tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 286,
+        "seat_no_as_printed": 286,
+        "serial_ocr_repaired": false,
+        "name_en": "Sailana",
+        "name_raw": "Sailana(ST)",
+        "reservation": "ST",
+        "district": "RATLAM DISTRICT",
+        "extent": "Sailana tahsil; PCs 3, 4 and 14 to 20 in Ratlam I RIC, PCs 21, 22, 31 to 33 and 37 to 39 in Ratlam II RIC, and PCs 34 to 36 in Dharad RIC, in Ratlam tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 287,
+        "seat_no_as_printed": 287,
+        "serial_ocr_repaired": false,
+        "name_en": "Ratlam",
+        "name_raw": "Ratlam",
+        "reservation": "GEN",
+        "district": "RATLAM DISTRICT",
+        "extent": "Ratlam tahsil (excluding Ratlam I RIC, PCs 21, 22, 31 to 33 and 37 to 39 in Ratlam II RIC, and PCs 34 to 36 in Dharad RIC).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 288,
+        "seat_no_as_printed": 288,
+        "serial_ocr_repaired": false,
+        "name_en": "Jaora",
+        "name_raw": "Jaora",
+        "reservation": "GEN",
+        "district": "RATLAM DISTRICT",
+        "extent": "Jaora tahsil (excluding PCs 16 to 24 in ^ gnod RIC and PCs 47 to 49 and 55 to 64 in Jaora RIC); and PCs 1, 2 and 5 to 13 in Ratlam I RIC in Ratlam tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 289,
+        "seat_no_as_printed": 289,
+        "serial_ocr_repaired": false,
+        "name_en": "Alot",
+        "name_raw": "Alot (SC)",
+        "reservation": "SC",
+        "district": "RATLAM DISTRICT",
+        "extent": "ASottahsil; PCs 16 to 24 in Ringnod RIC sgid PCs 47 to 49 and 55 to 64 in Jaora RIC, in Jaora tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 290,
+        "seat_no_as_printed": 290,
+        "serial_ocr_repaired": false,
+        "name_en": "Manasa",
+        "name_raw": "Manasa",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Manasa tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 291,
+        "seat_no_as_printed": 291,
+        "serial_ocr_repaired": false,
+        "name_en": "Garoth",
+        "name_raw": "Garoth",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Garoth RIC in Garoth tahsil; and Bhanpura tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 292,
+        "seat_no_as_printed": 292,
+        "serial_ocr_repaired": false,
+        "name_en": "= Suwasara",
+        "name_raw": "= Suwasara (SC)",
+        "reservation": "SC",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Suwasara and Kayampur RICs in Sitamau tahsil; and Shamgarh RIC in Garoth tahsil.",
+        "name_ocr_suspect": true
+      },
+      {
+        "seat_no": 293,
+        "seat_no_as_printed": 293,
+        "serial_ocr_repaired": false,
+        "name_en": "Sitamau",
+        "name_raw": "Sitamau",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Sitamau RIC in Sitamau tahsil; and Akodada and Dhundhadka RICs in Mandsaur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 294,
+        "seat_no_as_printed": 294,
+        "serial_ocr_repaired": false,
+        "name_en": "Mandsaur",
+        "name_raw": "Mandsaur",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Mandsaur RIC in Mandsaur tahsil; Budhar RIC and PCs 17 to 20 in Malhargarh Rtf~* in Malhargarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 295,
+        "seat_no_as_printed": 295,
+        "serial_ocr_repaired": false,
+        "name_en": "Neemuch",
+        "name_raw": "Neemuch",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Neemuch tahsil (excluding PCs 2 to 4,8 to 16 and 22 in Neemuch RIC); and ^ a l hargarh RIC (excluding PCs 17 u p 20) in Malhargarh tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 296,
+        "seat_no_as_printed": 296,
+        "serial_ocr_repaired": false,
+        "name_en": "Jawad",
+        "name_raw": "Jawad",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "Jawad tahsil; and PCs 2 to 4, 8 to 16 and 22 in Neemuch RIC in Neemuch tahsil. this Table to a district, tahsil or other territorial division area comprised within that district, tahsil or other 1st day of May, 1964. J. L. KAPUR, Chairman C. P. SINHA lMernb,rs",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 297,
+        "seat_no_as_printed": 13,
+        "serial_ocr_repaired": true,
+        "name_en": "th July, 1964",
+        "name_raw": "th July, 1964",
+        "reservation": "GEN",
+        "district": "MANDSAUR DISTRICT",
+        "extent": "K. V. K. Sundaram/ [No. 282/MP/64/(3)] By order P. S. SUBRAMANIAN, Secretary ERRATA of \"2610\". THE GENERAL MANAGER, GOVERNMENT OF INDIA PRESS",
+        "name_ocr_suspect": true
       }
     ],
     "TN": [
@@ -28323,24 +31286,13 @@
     "TR": [
       {
         "seat_no": 1,
-        "seat_no_as_printed": null,
-        "serial_ocr_repaired": true,
-        "name_en": "I Mohanpur",
-        "name_raw": "I Mohanpur",
-        "reservation": "GEN",
-        "district": null,
-        "extent": "Mohanpur and Simna tahsils in Sadar sub-division.",
-        "name_ocr_suspect": false
-      },
-      {
-        "seat_no": 2,
         "seat_no_as_printed": 3,
         "serial_ocr_repaired": true,
         "name_en": "Agartala Sadar I",
         "name_raw": "Agartala Sadar I (SC)",
         "reservation": "SC",
         "district": null,
-        "extent": "Bamutia tahsil and the villages in Sadar tahsil specified in item (1) of the Appendix, in Sadar sub-division.",
+        "extent": "Bamutia—tahsil and the villages in Sadar tahsil in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28351,7 +31303,7 @@
         "name_raw": "Agartala Sadar II",
         "reservation": "GEN",
         "district": null,
-        "extent": "The villages in Sadar tahsil specified in item (2) of the Appendix, in Sadar sub-division.",
+        "extent": "The villages—in Sadar tahsil specified in item (2)",
         "name_ocr_suspect": false
       },
       {
@@ -28362,7 +31314,7 @@
         "name_raw": "Agartala Sadar III",
         "reservation": "GEN",
         "district": null,
-        "extent": "Sadar tahsil [excluding the villages specified in items (1) and (2) of the Appendix], and Ward No. 6 of Agartala town, in Sadar sub-division.",
+        "extent": "Sadar tahsil—[excluding the villages specified in and Ward No. 6 of Agartala town,",
         "name_ocr_suspect": false
       },
       {
@@ -28373,7 +31325,7 @@
         "name_raw": "Agartala town",
         "reservation": "GEN",
         "district": null,
-        "extent": "Ward Nos. 1 to 5 of Agartala town in Sadar sub-division.",
+        "extent": "Ward Nos. 1 to—5 of Agartala town in Sadar sub-divi-",
         "name_ocr_suspect": false
       },
       {
@@ -28384,7 +31336,7 @@
         "name_raw": "Old Agartala",
         "reservation": "GEN",
         "district": null,
-        "extent": "The villages in Old Agartala tahsil specified in item (3) of the Appendix, in Sadar sub-division.",
+        "extent": "The villages in—Old Agartala tahsil specified in item (3)",
         "name_ocr_suspect": false
       },
       {
@@ -28395,29 +31347,29 @@
         "name_raw": "Uttar Debendranagar (ST.)",
         "reservation": "GEN",
         "district": null,
-        "extent": "Old Agartala tahsil [excluding the villages specified in item (3) of the Appendix], in Sadar sub-division.",
+        "extent": "Old—Agartala tahsil [excluding the villages in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 8,
-        "seat_no_as_printed": null,
-        "serial_ocr_repaired": true,
+        "seat_no_as_printed": 8,
+        "serial_ocr_repaired": false,
         "name_en": "Takarjala",
         "name_raw": "Takarjala (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Takarjala and Ishachandranagar tahsils in Sadar subdivision ; and the villages in Radhakishorepur tahsil specified in item (5) of the Appendix, in Udaipur sub-division.",
+        "extent": "Takarjala and—Ishachandranagar tahsils in Sadar sub- tahsil specified in item (5)",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 9,
-        "seat_no_as_printed": null,
-        "serial_ocr_repaired": true,
+        "seat_no_as_printed": 9,
+        "serial_ocr_repaired": false,
         "name_en": "Bishalgarh",
         "name_raw": "Bishalgarh",
         "reservation": "GEN",
         "district": null,
-        "extent": "Kamalasagar tahsil and Bishalgarh tahsil [excluding the villages specified in item (4) of the Appendix], in Sadar sub-division.",
+        "extent": "Kamalasagar tahsil—and Bishalgarh tahsil [excluding the Appendix], in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28428,7 +31380,7 @@
         "name_raw": "Charilam (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Charilam tahsil and the villages in Bishalgarh tahsil specified in item (4) of the Appendix, in Sadar sub-division.",
+        "extent": "Charilam tahsil—and the villages in Bishalgarh tahsil in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28439,7 +31391,7 @@
         "name_raw": "Sonamura North",
         "reservation": "GEN",
         "district": null,
-        "extent": "Baxanagar and Matinagar tahsils and the villages in Sonamura tahsil specified in item (6) of the Appendix, in Sonamura subdivision.",
+        "extent": "Baxanagar and—Matinagar tahsils and the villages in (6) of the Appendix, in Sonamura sub-",
         "name_ocr_suspect": false
       },
       {
@@ -28450,7 +31402,7 @@
         "name_raw": "Sonamara South",
         "reservation": "GEN",
         "district": null,
-        "extent": "Dhanpur and Kathalia tahsils and Sonamura tahsil [excluidng the villages specified in item (6) of the Appendix], in Sonamura sub-division.",
+        "extent": "Dhanpur and—Kathalia tahsils and Sonamura tahsil in item (6) of the Appendix], in Sona-",
         "name_ocr_suspect": false
       },
       {
@@ -28461,19 +31413,41 @@
         "name_raw": "Salgarh",
         "reservation": "GEN",
         "district": null,
-        "extent": "Salgarh tahsil in Udaipur sub-division. 14 Radhakishorepur Radhakishorepur tahsil [excluding the villages specified in item (5) of the Appendix], in Udaipur sub-divisions.",
+        "extent": "Salgarh tahsil in Udaipur—sub-division.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 14,
+        "seat_no_as_printed": 14,
+        "serial_ocr_repaired": false,
+        "name_en": "Radhakishorepur Radhakishorepur",
+        "name_raw": "Radhakishorepur Radhakishorepur",
+        "reservation": "GEN",
+        "district": null,
+        "extent": "tahsil [excluding the villages in Udaipur sub-divisions.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 15,
         "seat_no_as_printed": 15,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Belonia",
         "name_raw": "Belonia",
         "reservation": "GEN",
         "district": null,
-        "extent": "Siddhinagar, Radhanagar and Rajnagar tahsils and Belonia tahsil [excluding the villages specified in item (7) of the Appendix], in Belonia sub-division. 16 Muburipur •Muhuripur and Hrishyamukh tahsils in Belonia sub-; division.",
+        "extent": "Siddhinagar, Radhanagar—and Rajnagar tahsils and Belonia in item (7) of the Appendix], in",
         "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 16,
+        "seat_no_as_printed": 16,
+        "serial_ocr_repaired": false,
+        "name_en": "Muburipur •Muhuripur and Hrishyamukh",
+        "name_raw": "Muburipur •Muhuripur and Hrishyamukh",
+        "reservation": "GEN",
+        "district": null,
+        "extent": "tahsils in Belonia sub-;",
+        "name_ocr_suspect": true
       },
       {
         "seat_no": 17,
@@ -28483,7 +31457,7 @@
         "name_raw": "Sabroom (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Sabroom sub-division.",
+        "extent": "Sabroom sub-division.—",
         "name_ocr_suspect": false
       },
       {
@@ -28494,7 +31468,7 @@
         "name_raw": "Birganj (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Birganj tahsil in Amarpur sub-division; and the vilhgs in Belonia tahsil specified in item (7) of the Appendix, in Belonia subdivision. [PART I I -",
+        "extent": "Birganj tahsil in—Amarpur sub-division; and the vilhgs (7) of the Appendix, in Belonia sub-",
         "name_ocr_suspect": false
       },
       {
@@ -28505,7 +31479,7 @@
         "name_raw": "Dumburnagar (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Dumburnagar and Ampinagar tahsils in Amarpur sub-division ; and the villages in Teliamura tahsil specified in item (8) of the Appendix, in Khowai sub-division,",
+        "extent": "Dumburnagar—and Ampinagar tahsils in Amarpur tahsil specified in item (8) of",
         "name_ocr_suspect": false
       },
       {
@@ -28516,7 +31490,7 @@
         "name_raw": "Teliamura (SC)",
         "reservation": "SC",
         "district": null,
-        "extent": "Teliamura tahsil [excluding the villages specified in item (8) of the Appendix] and the villages in Kalyanpur tahsil specified in item (9) of the Appendix, in Khowai sub-division.",
+        "extent": "Teliamura tahsil [excluding—the villages specified in in Kalyanpur tahsil specified sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28527,7 +31501,7 @@
         "name_raw": "Kalyanpur (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Kalyanpur tahsil [excluding the villages specified in item (9) of the Appendix] and the villages in Khowai tahsil specified in item (10) of the Appendix, in Khowai sub-division.",
+        "extent": "Kalyanpur tahsil [excluding—the villages specified in in Khowai tahsil specified in sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28538,7 +31512,7 @@
         "name_raw": "Khowai",
         "reservation": "GEN",
         "district": null,
-        "extent": "Asharambari tahsil and Khowai tahsil [excluding the villages specified in item (10) of the Appendix], in Khowai sub-division.",
+        "extent": "Asharambari tahsil and Khowai—tahsil [excluding the villages in Khowai sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28549,7 +31523,7 @@
         "name_raw": "Kamalpur (SC)",
         "reservation": "SC",
         "district": null,
-        "extent": "Kamalpur tahsil in Kamalpur sub-division.",
+        "extent": "Kamalpur tahsil—in Kamalpur sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28560,7 +31534,7 @@
         "name_raw": "Kulaihower (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Kulaihower tahsil in Kamalpur sub-division j and Chawmanu tahsil in Kailashahar sub-division.",
+        "extent": "Kulaihower tahsil—in Kamalpur sub-division j and",
         "name_ocr_suspect": false
       },
       {
@@ -28571,7 +31545,7 @@
         "name_raw": "Fatikroy",
         "reservation": "GEN",
         "district": null,
-        "extent": "Fatikroy tahsil [excluding the villages specified in item (11) of the Appendix], in Kailashahar sub-division.",
+        "extent": "Fatikroy tahsil [excluding the—villages specified in item (11) of",
         "name_ocr_suspect": false
       },
       {
@@ -28582,7 +31556,7 @@
         "name_raw": "Kailashahar",
         "reservation": "GEN",
         "district": null,
-        "extent": "Kailashahar tahsil [excluding the villages specified in item (12) of the Appendix], in Kailashahar sub-division.",
+        "extent": "Kailashahar tahsil [excluding—the villages specified in item sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28593,7 +31567,7 @@
         "name_raw": "Dharmanagar South",
         "reservation": "GEN",
         "district": null,
-        "extent": "The villages in Fatikroy tahsil specified, in item (11) of the Appendix and the villages in Kailashahar tahsil specified in item (12) of the Appendix, in Kailashahar sub-division ; the villages in Kanchanpur tahsil specified in item (13) of the Appendix and the villages in Dharmanagar tahsil specified in item (14) of the Appendix, in Dharmanagar sub-division.",
+        "extent": "The villages—in Fatikroy tahsil specified, in item in Kailashahar tahsil specified in sub-division the villages in of the Appendix and the villages (14) of the Appendix, in Dhar-",
         "name_ocr_suspect": false
       },
       {
@@ -28604,7 +31578,7 @@
         "name_raw": "Kanchanpur (ST)",
         "reservation": "ST",
         "district": null,
-        "extent": "Longai tahsil and Kanchanpur tahsil [excludirigme villages specified in item (13) of the Appendix], in Dharmanagar subdivision.",
+        "extent": "Longai tahsil and—Kanchanpur tahsil [excludirigme Appendix], in Dharmanagar sub-",
         "name_ocr_suspect": false
       },
       {
@@ -28615,7 +31589,7 @@
         "name_raw": "Dharmanagar North",
         "reservation": "GEN",
         "district": null,
-        "extent": "Dharmanagar tahsil [excluding the villages specified in items (14) and (15) of the Appendix], in Dharmanagar subdivision.",
+        "extent": "Dharmanagar—tahsil [excluding the villages Appendix], in Dharmanagar sub-",
         "name_ocr_suspect": false
       },
       {
@@ -28626,7 +31600,7 @@
         "name_raw": "Kadamtala",
         "reservation": "GEN",
         "district": null,
-        "extent": "Kadamtala tahsil and the villages in Dharmanagar tahsil specified in item (15) of the Appendix, in Dharmanagar sub-division. NOTE :—Any reference in this Table to a sub-division, tahsil or other territorial division shall be taken to mean the area comprised within the sub-division tahsil or other territorial division on the 1st day of April, 1966. J. L.gKAPUR, Chairman..as. New The Delhi, 15th June, 1966. C. K.V.K P . SINHA, . SUNDARAM, \\ Members. J fee. 3(ii)]",
+        "extent": "Kadamtala tahsil and—the villages in Dharmanagar tahsil in Dharmanagar sub-division. tahsil or other territorial comprised within the sub-division 1st day of April, 1966. J. L.gKAPUR, Chairman..as. J \\ Members.",
         "name_ocr_suspect": false
       }
     ],

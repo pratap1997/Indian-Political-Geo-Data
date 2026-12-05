@@ -57,7 +57,13 @@ from pathlib import Path
 from typing import Any, NamedTuple
 
 from pipelines.delimitation_common import (
+    PAGE_NUMBER,
+    ROW_HEIGHT,
+    SPLIT_RANGE,
+    TOLERANCE,
+    Row,
     fold,
+    read_rows,
     ocr_suspect,
     repair_serials,
     reservation_of,
@@ -76,18 +82,12 @@ LICENCE = "Government Order (legal reference)"
 GRADE = "C"
 EDITION = "1961"
 
-# Rows are bucketed by y to this precision, in points. The order's body text
-# sets about six points to the line.
-ROW_HEIGHT = 6.0
-# How far ABOVE a seat name an extent line may start and still belong to it.
-# The two columns are not typeset on a shared baseline, so an extent's first
-# line commonly sits a point or two high; without this, every multi-line extent
-# loses its opening clause.
-TOLERANCE = 7.0
-# The column boundary is found per page, but a page of nothing but extent text
-# has no real gap, so a boundary outside this band is rejected as spurious and
-# the previous page's is reused.
-SPLIT_RANGE = (90.0, 300.0)
+# ROW_HEIGHT, TOLERANCE and SPLIT_RANGE are imported from
+# pipelines/delimitation_common.py along with the table reader itself. The
+# boundary between the two columns is still found per page here, which is what
+# this parser was built and tested on; the 1967 parser pools a whole part's
+# pages instead, because its two table states jitter badly page by page.
+#
 # An extent shorter than this is a bare name, not a description of territory.
 VILLAGE_EXTENT_CHARS = 25
 # The share of a page's numbered rows that must be bare names before the page
@@ -95,7 +95,13 @@ VILLAGE_EXTENT_CHARS = 25
 VILLAGE_LIST_SHARE = 0.6
 
 PART_A = re.compile(r"Part\s*[-.–—]?\s*A\b[^\n]{0,24}Parl", re.I)
-PART_B = re.compile(r"(?:Part\s*[-.–—]?\s*)?B\s*[-.–—]?\s*Assembly\s+C", re.I)
+# "Part B-Assembly Constituencies", with room for what the scan does to it.
+# Madras's heading on page 263 reads "Fart ... B- -Assembly Covshtu", and a
+# pattern allowing only one character between the B and the word missed it, so
+# forty pages of Madras stayed labelled Part A and the state's whole assembly
+# part - 206 seats - was read as nothing at all. Loosening the separator admits
+# page 263 and no other page in the order.
+PART_B = re.compile(r"(?:Part\s*[-.–—]?\s*)?B\s*[-.–—\s]{0,4}Assembly\s+C", re.I)
 SCHEDULE_HEAD = re.compile(r"SCHEDULE\s*[-.–—]?\s*([IVXL]{1,7})\b", re.I)
 COLUMN_HEAD = re.compile(
     r"Serial\s*No|Extent\s+(of|in\s+terms)|name\s+of\s*$|^\s*Part\s*$|"
@@ -109,12 +115,26 @@ DISTRICT_LINE = re.compile(r"^[A-Z][A-Z0-9 .,&'\-/()]{2,48}(DISTRICT|DlSTKIOT|DI
 # from the extents' constant cross-references to it ("specified in item (12) of
 # the Appendix"). What separates them is that the header stands alone on its
 # line, with nothing else on that line in either column.
-APPENDIX_ALONE = re.compile(r"^\s*(APPENDIX|ANNEXURE)\s*\.?\s*$", re.I)
+# "Appendix", optionally with the page number the running head sets beside it.
+# Madras's appendix head is one cell reading "Appendix 21", and a pattern that
+# allowed nothing after the word missed every odd page of it, so six pages of
+# village lists were read as constituencies. The trailing number is only
+# allowed because this match means nothing on its own: it has to be confirmed
+# by APPENDIX_BODY on the same page or the next before it ends a part.
+APPENDIX_ALONE = re.compile(r"^\s*(APPENDIX|ANNEXURE)\s*\.?\s*\d{0,3}\s*\.?\s*$", re.I)
 # The village lists themselves, which confirm an appendix has begun.
 APPENDIX_BODY = re.compile(
     r"(Villages?|Hamlets?)\s+in\b.{0,90}?(included\s+in|excluded\s+from)", re.I | re.S)
 
 ENTRY = re.compile(r"^[.,;:'\s]*(\d{1,3})\s*\.\s*(?=[^\d])")
+# Madras prints its serials with no full stop at all - "9 Mylapore", "21
+# Sriperumbudur" - where every other state in the order prints "9. Mylapore".
+# This is only ever tried on the NAME column of the table, where a number
+# followed by a name is the whole cell and there is nothing else it could be,
+# and only after the dotted form has failed. The length limit keeps it off a
+# line of extent prose that has strayed left of the column boundary.
+ENTRY_DOTLESS_CELL = re.compile(r"^[.,;:'\s]*(\d{1,3})\s+(?=[A-Za-z])")
+NAME_CELL_CHARS = 45
 # A seat whose serial the OCR destroyed, recognised by its name alone. Kept
 # narrow: in a table column a bare capitalised word IS the whole cell, so this
 # would be far too loose applied to the extent column.
@@ -131,12 +151,6 @@ class ParseError(RuntimeError):
     pass
 
 
-class Row(NamedTuple):
-    y: float
-    left: str
-    right: str
-
-
 class Part(NamedTuple):
     schedule: str
     state_name: str
@@ -145,46 +159,13 @@ class Part(NamedTuple):
     last_page: int
 
 
-def read_rows(page: Any, previous_split: float | None) -> tuple[list[Row], float | None]:
-    """Rebuild a page's table rows from word coordinates.
-
-    The column boundary is taken from the widest gap between the x positions at
-    which words BEGIN, not where they end: an extent line can run right up to
-    the margin, but no extent begins in the name column.
-    """
-    words = page.get_text("words")
-    if not words:
-        return [], previous_split
-    starts = sorted({round(w[0], 1) for w in words})
-    split = None
-    if len(starts) > 1:
-        gaps = sorted(
-            ((starts[i + 1] - starts[i], starts[i], starts[i + 1])
-             for i in range(len(starts) - 1)),
-            reverse=True,
-        )
-        for _, low, high in gaps:
-            candidate = (low + high) / 2
-            if SPLIT_RANGE[0] <= candidate <= SPLIT_RANGE[1]:
-                split = candidate
-                break
-    if split is None:
-        split = previous_split
-    if split is None:
-        return [], None
-
-    buckets: dict[int, list[tuple[float, float, str]]] = {}
-    for x0, y0, _x1, _y1, word, *_ in words:
-        buckets.setdefault(int(y0 / ROW_HEIGHT), []).append((x0, y0, word))
-    rows: list[Row] = []
-    for key in sorted(buckets):
-        items = sorted(buckets[key])
-        left = " ".join(w for x, _y, w in items if x < split).strip()
-        right = " ".join(w for x, _y, w in items if x >= split).strip()
-        if not left and not right:
-            continue
-        rows.append(Row(min(y for _x, y, _w in items), left, right))
-    return rows, split
+# The table reader - how a page's rows are rebuilt from word
+# coordinates, and where the boundary between the two columns is -
+# lives in pipelines/delimitation_common.py, because two of the 1967
+# orders are set as tables inside an otherwise prose volume and need
+# the same reading. ROW_HEIGHT, TOLERANCE and SPLIT_RANGE come from
+# there too; this parser keeps its per-page boundary, which is what it
+# was built and tested on.
 
 
 def state_on_page(text: str) -> str | None:
@@ -340,7 +321,20 @@ def collect_entries(doc: Any, part: Part, page_list: list[int]) -> tuple[list[di
         page_text = doc[p].get_text()
         for row in rows:
             line = row.left or row.right
-            if APPENDIX_ALONE.match(line) and not (row.left and row.right):
+            # Madras sets its appendix running head across both columns, as
+            # "Appendix" in one and the page number in the other, so a test
+            # that needed one column empty never fired and the parse read on
+            # into the village lists: 845 entries for a state with 206 seats.
+            # The number was reported, and the part withheld, so nothing wrong
+            # was published - but a figure like that in a report is worse than
+            # no figure, because it looks like a measurement.
+            if row.left and row.right:
+                if APPENDIX_ALONE.match(row.left) and PAGE_NUMBER.match(row.right):
+                    line = row.left
+                elif APPENDIX_ALONE.match(row.right) and PAGE_NUMBER.match(row.left):
+                    line = row.right
+            if APPENDIX_ALONE.match(line) and not (
+                    row.left and row.right and line not in (row.left, row.right)):
                 # Confirm with the village-list wording on this page or the
                 # next, so a stray "Appendix" in an extent cannot end the part.
                 ahead = page_text + (doc[p + 1].get_text() if p + 1 < doc.page_count else "")
@@ -358,6 +352,8 @@ def collect_entries(doc: Any, part: Part, page_list: list[int]) -> tuple[list[di
                 continue
             if row.left:
                 m = ENTRY.match(row.left)
+                if m is None and len(row.left) <= NAME_CELL_CHARS:
+                    m = ENTRY_DOTLESS_CELL.match(row.left)
                 if m:
                     entries.append({
                         "serial": int(m.group(1)),

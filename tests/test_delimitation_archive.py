@@ -26,15 +26,23 @@ from pathlib import Path
 
 import yaml
 
+from pipelines.delimitation_common import SPLIT_RANGE, read_rows, widest_gap
 from pipelines.inventory_delimitation_orders import CLAIMS, VERIFIED
 from pipelines.parse_dpaco_1961 import (
+    APPENDIX_ALONE,
     ENTRY,
+    ENTRY_DOTLESS_CELL,
+    NAME_CELL_CHARS,
+    PART_B,
     MAX_REPAIRED_SHARE,
     MIN_EXTENT_RECOVERY,
     VILLAGE_LIST_SHARE,
     Row,
     gate,
     state_on_page,
+)
+from pipelines.parse_dpaco_1961 import (  # the shared reader, as this parser sees it
+    read_rows as read_rows_1961,
     is_village_list_page,
 )
 
@@ -346,3 +354,97 @@ class TestEveryDelimitationIsAccountedFor(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMadrasWasRecoveredFromThe1961Order(unittest.TestCase):
+    """Three patterns, not a loosened bar.
+
+    Madras was the largest hole in the 1961 parse: its Part B heading was not
+    recognised, so forty pages stayed labelled Part A and the state's whole
+    assembly part read as nothing at all. These pin the three fixes, each
+    against the page in the order that forced it, because each of them is the
+    kind of narrow widening that is easy to widen further and should not be.
+    """
+
+    def test_the_part_b_heading_survives_what_the_scan_did_to_it(self) -> None:
+        """Page 263 reads "Fart ... B- -Assembly Covshtu"."""
+        self.assertIsNotNone(PART_B.search("B- -Assembly Covshtu"))
+        self.assertIsNotNone(PART_B.search("Part B-Assembly Constituencies"))
+        self.assertIsNotNone(PART_B.search("B\u2014Assembly Constituencies"))
+
+    def test_it_does_not_match_prose_about_assembly_constituencies(self) -> None:
+        self.assertIsNone(PART_B.search(
+            "the delimitation of parliamentary and assembly constituencies"))
+
+    def test_a_dotless_serial_is_read_in_the_name_cell(self) -> None:
+        """Madras prints "9 Mylapore" where the others print "9. Mylapore"."""
+        for cell, serial in (("9 Mylapore", 9), ("21 Sriperumbudur", 21)):
+            with self.subTest(cell=cell):
+                m = ENTRY_DOTLESS_CELL.match(cell)
+                self.assertIsNotNone(m)
+                self.assertEqual(int(m.group(1)), serial)
+
+    def test_the_dotless_form_is_bounded_by_the_width_of_a_name_cell(self) -> None:
+        """It is only ever tried on the name column, and only after the dotted
+        form has failed. The length limit is what keeps it off a line of extent
+        prose that has strayed left of the column boundary."""
+        self.assertLessEqual(NAME_CELL_CHARS, 60)
+        stray = ("9 Sriperumbudur taluk excluding Kunnathur and "
+                 "Serpanancheri firkas")
+        self.assertGreater(len(stray), NAME_CELL_CHARS)
+
+    def test_an_appendix_running_head_with_its_page_number_is_recognised(self) -> None:
+        """Madras sets "Appendix 21" in one cell. Missing it read six pages of
+        village lists as constituencies: 845 entries for a 206-seat state."""
+        for line in ("Appendix", "Appendix 21", "ANNEXURE 33", "Appendix."):
+            with self.subTest(line=line):
+                self.assertIsNotNone(APPENDIX_ALONE.match(line))
+
+    def test_it_is_still_not_an_extent_mentioning_the_appendix(self) -> None:
+        for line in ("of the Appendix, in Walajapet taluk.",
+                     "the villages specified in item (5) of the Appendix"):
+            with self.subTest(line=line):
+                self.assertIsNone(APPENDIX_ALONE.match(line))
+
+    def test_madras_is_published_and_its_highest_serial_is_right(self) -> None:
+        """41 parliamentary seats and 206 assembly, which is what Madras had
+        under this order. The parse reads 41 and 200 of them."""
+        report = load(REPORT_1961)
+        if report is None:
+            self.skipTest("report not built locally")
+        checks = report["per_state_checks"].get("TN")
+        self.assertIsNotNone(checks, "Madras is not in the 1961 parse at all")
+        self.assertTrue(checks["pc"]["published"])
+        self.assertEqual(checks["pc"]["highest"], 41)
+        self.assertTrue(checks["ac"]["published"])
+        self.assertEqual(checks["ac"]["highest"], 206)
+
+
+class TestTheSharedColumnReader(unittest.TestCase):
+    """One reader for the table-set orders of both editions.
+
+    It was written for the 1961 order, which is a table throughout, and is now
+    used for the three orders inside the otherwise-prose 1967 volume that are
+    also tables. The 1961 parse keeps its own per-page column boundary, which
+    is what it was built and tested on; the 1967 parse passes the median of a
+    run's pages. Both are this one function.
+    """
+
+    def test_the_1961_parser_uses_the_shared_reader(self) -> None:
+        self.assertIs(read_rows_1961, read_rows)
+
+    def test_a_boundary_outside_the_band_is_rejected(self) -> None:
+        """A page of nothing but extent prose has no real column, and its
+        widest gap means nothing."""
+        self.assertLess(SPLIT_RANGE[0], SPLIT_RANGE[1])
+
+        class FakePage:
+            def get_text(self, _kind="words"):
+                # A wide gap, but one that falls in the left margin: its middle
+                # is at x=20, which no column boundary in these orders is.
+                return [(5, 10, 10, 16, "a", 0, 0, 0),
+                        (35, 10, 40, 16, "b", 0, 0, 0)]
+
+        width, boundary = widest_gap(FakePage())
+        self.assertEqual((width, boundary), (0.0, None),
+                         "a gap whose middle is outside the band is not a column")

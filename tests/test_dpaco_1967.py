@@ -30,12 +30,16 @@ import yaml
 
 from pipelines.delimitation_common import (
     ENTRY_DOTLESS,
+    LEADER_ONLY,
     _entry_opening,
     split_entries,
+    widest_gap,
 )
 from pipelines.parse_dpaco_1967 import (
     AMENDS_STATE,
     APPENDIX_LINE,
+    COLUMN_ENTRY,
+    COLUMN_LAYOUT_GAP,
     DETERMINES,
     HYPHEN_BREAK,
     MAX_CONTRADICTION_SHARE,
@@ -505,3 +509,106 @@ class TestTheSourceRecord(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWhichReaderAnOrderGets(unittest.TestCase):
+    """Decided by measuring the typesetting, never by scoring the readings.
+
+    This is the test that matters most in this file, because the obvious
+    alternative - run both readers and keep whichever finds more seats - was
+    tried and is wrong. It picks the column reader for Manipur's parliamentary
+    table, where that reader finds eleven seats in a territory that had two,
+    and it picks the column reader for Andhra Pradesh's assembly table, where
+    it finds 310 seats and has to guess every single serial from position.
+    """
+
+    def test_the_threshold_sits_between_the_measured_layouts(self) -> None:
+        """Measured over each order's own pages: the table orders come out at
+        20.4, 30.1 and 30.8 points, the widest prose order at 17.0."""
+        self.assertGreater(COLUMN_LAYOUT_GAP, 17.0)
+        self.assertLessEqual(COLUMN_LAYOUT_GAP, 20.4)
+
+    def test_every_order_records_which_reader_read_it(self) -> None:
+        register = load(AC)
+        if register is None:
+            self.skipTest("register not built locally")
+        for code, order in register["orders"].items():
+            with self.subTest(state=code):
+                self.assertIn(order["read_as"], ("prose", "two_column_table"))
+                self.assertIsNotNone(order["median_column_gap_points"])
+
+    def test_the_reader_chosen_matches_the_measurement(self) -> None:
+        register = load(AC)
+        if register is None:
+            self.skipTest("register not built locally")
+        for code, order in register["orders"].items():
+            with self.subTest(state=code):
+                measured = order["median_column_gap_points"]
+                self.assertEqual(order["read_as"] == "two_column_table",
+                                 measured >= COLUMN_LAYOUT_GAP,
+                                 f"{code}: read as {order['read_as']} at a "
+                                 f"measured gap of {measured}")
+
+    def test_the_table_orders_are_the_ones_expected(self) -> None:
+        """Madhya Pradesh, Kerala and Tripura. If this set ever changes, the
+        threshold moved and somebody should look at why."""
+        register = load(AC)
+        if register is None:
+            self.skipTest("register not built locally")
+        tables = {code for code, order in register["orders"].items()
+                  if order["read_as"] == "two_column_table"}
+        self.assertEqual(tables, {"MP", "KL", "TR"})
+
+
+class TestTheColumnReader(unittest.TestCase):
+    def test_leader_dots_are_not_words(self) -> None:
+        """Madhya Pradesh's "26. Kolaras . . . . Kolaras tahsil:" - the dots
+        are typographic filler, and with them counted as words the column
+        boundary lands in the middle of the seat names."""
+        for token in (".", "..", ". .", ",", "-", "\u2019"):
+            with self.subTest(token=token):
+                self.assertIsNotNone(LEADER_ONLY.match(token.replace(" ", "")))
+
+    def test_a_real_word_is_not_a_leader(self) -> None:
+        for token in ("Kolaras", "tahsil:", "(SC).", "26.", "1-Dhanaha"):
+            with self.subTest(token=token):
+                self.assertIsNone(LEADER_ONLY.match(token))
+
+    def test_a_serial_in_the_name_cell_is_read_with_or_without_its_dot(self) -> None:
+        for cell, serial in (("26. Kolaras", 26), ("34- Kharagpur", 34),
+                             ("1 Manjeshwar", 1), ("29. Raghogarh (SC).", 29)):
+            with self.subTest(cell=cell):
+                m = COLUMN_ENTRY.match(cell)
+                self.assertIsNotNone(m)
+                self.assertEqual(int(m.group(1)), serial)
+
+    def test_the_widest_gap_is_measured_where_words_begin(self) -> None:
+        """Not where they end: an extent line can run to the right margin, but
+        no extent begins in the name column."""
+        class FakePage:
+            def __init__(self, words):
+                self._words = words
+
+            def get_text(self, _kind="words"):
+                return self._words
+
+        # names at x=50 and x=74, extents at x=210: a table.
+        table = FakePage([(50, 10, 60, 16, "26.", 0, 0, 0),
+                          (74, 10, 120, 16, "Kolaras", 0, 0, 0),
+                          (210, 10, 260, 16, "Kolaras", 0, 0, 0)])
+        width, boundary = widest_gap(table)
+        self.assertGreater(width, 100)
+        self.assertTrue(100 < boundary < 200)
+
+    def test_a_prose_page_has_no_wide_gap(self) -> None:
+        class FakePage:
+            def __init__(self, words):
+                self._words = words
+
+            def get_text(self, _kind="words"):
+                return self._words
+
+        prose = FakePage([(x, 10, x + 10, 16, "word", 0, 0, 0)
+                          for x in range(40, 420, 12)])
+        width, _boundary = widest_gap(prose)
+        self.assertLess(width, COLUMN_LAYOUT_GAP)
