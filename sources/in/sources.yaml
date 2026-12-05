@@ -104,6 +104,92 @@ sources:
       mandals, because the village layer carries lgd_subdistrict_code; it is
       not possible where the extent is sub-tehsil.
 
+  - source_id: eci-dpaco-1976
+    publisher: Election Commission of India
+    title: Delimitation of Parliamentary and Assembly Constituencies Order, 1976
+    url: https://www.eci.gov.in/146-archive-delimitation-orders
+    retrieved_at: "2026-12-05"
+    checksum_sha256: de0ad7820164477d450d7abb0300935fa169ee696a9522e896ad1922743164e6
+    licence: Government Order (legal reference)
+    licence_category: public_domain
+    redistributable: true
+    layers:
+      - ac
+      - pc
+    edition: "1976"
+    expected_grade: C
+    status: verified
+    notes: >-
+      THE AUTHORITATIVE LEGAL DEFINITION of every constituency in the third
+      delimitation - the map used from 1977 until the 2008 order replaced it,
+      and still the operative order for the seats 2008 left alone. 666 pages,
+      23.8 MB, fetched and parsed 2026-12-05 by pipelines/parse_dpaco_1976.py.
+
+      HOW TO GET IT, because the obvious route is broken. Every published
+      citation of this file points at https://eci.gov.in/files/file/3939-dpaco-1976/
+      and that page now returns "Found 0 Result(s) - No File Found": the ECI
+      site redesign dropped the Archive Delimitation Orders category from its
+      file browser, and the Internet Archive was offline when this was checked,
+      so the Wayback copy could not be reached either. The file is still served.
+      The category is fetched from the backend as
+      /eci-backend/public/api/get-file?categories=<token>, where the token is an
+      encrypted string the single-page app supplies rather than a readable id,
+      and each document's own download URL is likewise an encrypted
+      /eci-backend/public/api/download?url=<token>. Those tokens are opaque and
+      may be rotated, so NEITHER is recorded here as the source url: the url
+      above is the landing page a human can open, and checksum_sha256 is the
+      anchor that says whether what you fetched is what was parsed. Guessing
+      filenames under the legacy /Documents/Delimitation/ path, where the 2008
+      order still lives, does not work: that server answers every miss with a
+      200 and an HTML soft-404, so a wrong guess looks like a hit.
+
+      IT IS A SCAN, NOT DIGITAL TEXT, and this is the difference that matters
+      against the 2008 order. There is an OCR layer over all 666 pages, about
+      997,000 characters with no empty page, so nothing needs re-OCRing. But
+      the characters are damaged throughout, and worst on digits: "T?ble" for
+      Table, "i4i-Palrnaner" for 141-Palmaner, "I I ." for 11, "x." and "a."
+      for the first two serials of several schedules, "389" for 289. Hence
+      expected_grade C rather than the 2008 order's A. The parse recovers
+      structure reliably and characters unreliably, and reports which is which
+      rather than averaging them; see docs/dpaco_1976_parse_report.json.
+
+      SCHEDULES I AND II ARE NOT USABLE. They carry the Lok Sabha and assembly
+      seat allocations, which would be the natural cross-check on any parse,
+      but they are tables and the OCR has collapsed their columns into rubble
+      ("IC" for 10, counts interleaved with the SC and ST columns). They are
+      deliberately not parsed and nothing is validated against them.
+
+      STRUCTURE, which varies more than the 2008 order's does. Schedules III to
+      XXVIII, one per State/UT, each normally split into Part A (parliamentary
+      seats, stated as a list of assembly seats - the one place a constituency
+      is defined in terms this archive already holds) and Part B (assembly
+      seats, stated as extent prose). Exceptions that have to be handled
+      individually: Jammu and Kashmir (IX) and Delhi (XXV) print parliamentary
+      seats only, their assembly seats being in Annexures I and III; Nagaland
+      (XVI), Mizoram (XXVII) and Pondicherry (XXVIII) have no part division at
+      all, because each returns a single Lok Sabha seat allocated in Schedule I,
+      so the whole schedule is an assembly list; Himachal Pradesh (VIII) and
+      Manipur (XIV) number their parliamentary seats in ROMAN numerals. Annexure
+      II carries Sikkim's assembly seats as a block-and-elakha table rather than
+      serial-and-extent entries, and is not parsed. Each schedule's village
+      lists are printed in an APPENDIX after its constituencies, numbered 1..n;
+      those qualify the extents and are not constituencies.
+
+      As with 2008, the extents are NOT village lists - they are taluks,
+      tahsils, police stations, firkas, hoblis, circles, grama panchayats,
+      Revenue Inspector Circles and municipal wards - so they do not give a
+      route to geometry. There is no boundary geometry for the 1976 edition in
+      this archive.
+
+      RELATED EDITIONS AVAILABLE FROM THE SAME ECI CATEGORY, found while
+      hunting for this one and not yet ingested: DPACO 1951 (468pp), DPACO
+      Assam 1951 (613pp), Final Order of the Delimitation Commission 1953-1955
+      (781pp), DPACO 1956 (753pp and a second volume of 631pp), DPACO 1961
+      (653pp), Delimitation Commission 1964 (566pp), Delimitation Orders 1967
+      (558pp), and the Indian Delimitation Committee volumes of 1936 (330, 242
+      and 294pp). Together with this order and the 2008 one, that is the legal
+      record of every delimitation India has conducted.
+
   - source_id: datameet-municipal-wards
     publisher: DataMeet India community
     title: Municipal Spatial Data - municipal ward boundaries
