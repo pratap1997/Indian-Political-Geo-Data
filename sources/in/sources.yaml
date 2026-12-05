@@ -1526,3 +1526,112 @@ sources:
       of Daman and Diu with Dadra and Nagar Haveli, which leaves one fewer.
       ramSeraph's LGD boundaries, already held here, are better sourced and
       cover the same ground.
+
+  - source_id: eci-first-general-elections-1951-52-vol-ii
+    publisher: Election Commission of India
+    title: >-
+      Report on the First General Elections in India 1951-52, Volume II
+      (Statistical)
+    url: https://archive.org/download/in.ernet.dli.2015.449149/2015.449149.Report-On_text.pdf
+    retrieved_at: 2026-12-05
+    checksum_sha256: f5f4db9aca1eca63b6fb8a771c4d106c3222bf02f5f8eca16eea815e02ac24ca
+    licence: Government of India publication, 1955 (no licence stated)
+    licence_category: public_domain
+    redistributable: true
+    layers: ['ac', 'pc']
+    edition: '1951-1952'
+    expected_grade: C
+    status: verified
+    notes: >-
+      The Election Commission's own statistics for the first general election.
+      898 pages, 28.5 MB, 718 of them carrying text; parsed by
+      pipelines/parse_first_ge_seats_1951.py into
+      schema/v0/first_general_election_seats_1951.json. Archive.org item
+      in.ernet.dli.2015.449149.
+
+      IT IS HERE AS A REFEREE, not for its own sake. The Delimitation of
+      Parliamentary and Assembly Constituencies Order, 1951 cannot be verified
+      from itself: it carries no serial numbers, it states no state's total,
+      and its two tables describe districts and thanas rather than each other,
+      so a parse of it has nothing to be checked against. (The measurements
+      behind that are in the eci-dpaco-1951 notes.) This volume's Table 1
+      (House of the People, page 9) and Table 10 (Legislative Assemblies, page
+      190) are headed "Seats and Constituencies" and give, per state, the
+      total seats, the seats reserved for the Scheduled Castes and for the
+      Scheduled Tribes, and the number of constituencies returning one, two
+      and three members. That last is why it is the better referee of the two
+      candidates: the Order lists CONSTITUENCIES, each carrying a seat count,
+      and two-member constituencies were lawful until 1961, so "how many rows
+      should this table have" and "how many seats should they add to" are
+      different questions and this source answers both.
+
+      IT IS NOT THE ACT, and the substitution is recorded rather than glossed.
+      The obvious referee is the First and Second Schedules to the
+      Representation of the People Act, 1950 as originally enacted. That text
+      was looked for and is not available: every consolidated copy on India
+      Code, the Legislative Department site and the state election-commission
+      sites carries the schedules AS SUBSTITUTED by later delimitations, which
+      is useless for 1951, and no scan of the 12 May 1950 Gazette issue was
+      found. The untried route to it is archive.org's in.gazette.e.1950.*
+      collection, 348 Extraordinary Gazette items indexed by number. These
+      figures are also a different thing from the Act's schedule in substance:
+      they are the position AT THE ELECTION in the winter of 1951-52, that is,
+      the 1951 Order as amended up to polling rather than as originally made,
+      so a parse of the Order as made may legitimately differ and a difference
+      is a question to look into rather than proof of a bad parse.
+
+      HOW A COLUMN IS IDENTIFIED. These are double-page scans about 1,425
+      points wide and the figures are vertically adrift of the rows they
+      belong to - Madhya Pradesh's 29 prints a hundred points above Madhya
+      Pradesh - so the columns cannot be read by coordinate. They are read in
+      reading order and each column is then identified BY ITS OWN SUM: a run
+      of figures is accepted as a part's column only where it has exactly one
+      figure per state of that part and those figures add to the subtotal the
+      table prints for it. The subtotals are transcribed into the pipeline
+      with the exact string the scan prints for each, and then checked against
+      one another - the three parts must add to the grand total, and the
+      single, double and triple constituency counts must account for the seats
+      - so a subtotal mistyped into the file fails before a page is opened.
+
+      THE SUM ALONE IS NOT ENOUGH, which this scan demonstrates rather than
+      merely permits. An earlier version took its subtotals to be any figure
+      appearing anywhere on the page and accepted [4, 1, 1, 1, 1, 5, 1] as
+      Part B's assembly seat column, because those stray marks add to 14 and
+      14 is printed somewhere on the page. Small figures sum to small figures.
+      Worse, even with the right subtotal the first run of seven adjacent
+      figures adding to Part B's printed 525 is [1, 27, 136, 48, 4, 243, 66],
+      which would give Saurashtra 243 single-member constituencies out of 60
+      seats, while the column actually printed there is
+      [109, 59, 61, 40, 120, 50, 86] and adds to 525 as well. So a second
+      constraint from the statute is applied: no state reserves more seats
+      than it holds, and none has more constituencies than seats. That throws
+      the first run out and the search goes on to the real one.
+
+      WHAT IS PUBLISHED, AND WHAT IS WITHHELD. Table 10 reads well: all 22
+      states' assembly seat totals, each part checked against its printed
+      subtotal and the three reconciling to the printed 3,283; the Scheduled
+      Caste column for the 16 Part A and Part B states (335 and 108 as
+      printed); and the single-member constituency counts for the 7 Part B
+      states (525 as printed). Table 1 does not. Its Part B and Part C figures
+      are destroyed on this scan - Hyderabad's 25 prints as 'i "5' and the
+      Part C rows carry no figures at all in reading order - so only its nine
+      Part A states are published, verified against the printed 374, and the
+      rest is withheld with that reason recorded. A seat count guessed off a
+      damaged scan would be worse than none, because the whole purpose of this
+      register is to be the thing another parse is trusted against.
+
+      TWO CONFIRMATIONS WORTH RECORDING. Orissa's 140 and Uttar Pradesh's 430
+      assembly seats were read earlier from the Delimitation Commission's
+      Final Order of 1953-55 by an entirely separate pipeline off a different
+      scan, and they agree here; nothing is shared between the two reads but
+      the history. And the Part B single-member counts check themselves: every
+      state's seats minus its singles comes out even (Hyderabad 175-109=66,
+      Travancore-Cochin 108-86=22), which is exactly what two-member
+      constituencies and no triples require.
+
+      FOUR STATES HAVE NO ASSEMBLY ROW. Bilaspur, Kutch, Manipur and Tripura
+      returned an electoral college in 1951 rather than a Legislative
+      Assembly, so they are absent from Table 10 and absent here. A row giving
+      them nought assembly seats would be a different and false claim.
+
+      NO GEOMETRY. This is a statistical report and carries no boundaries.
