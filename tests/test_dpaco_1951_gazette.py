@@ -399,7 +399,8 @@ class TestAjmerChecksOut(unittest.TestCase):
         Tribe column: wrong about reservation and perfectly well-formed.
         """
         self.assertEqual(self.table["columns"], 4)
-        self.assertIn("Castes only", self.table["columns_decided_by"])
+        self.assertIn("four columns", self.table["columns_decided_by"])
+        self.assertIn("nor any page", self.table["columns_decided_by"])
 
     def test_no_page_of_it_was_refused(self):
         self.assertEqual(self.table["table_pages_refused"], [])
@@ -459,15 +460,16 @@ class TestTheRefusalsAreTheMainResult(unittest.TestCase):
                 self.assertEqual(found["table_pages_refused"], [],
                                  found["state_name"])
 
-    def test_the_count_of_published_tables_is_four(self):
-        self.assertEqual(self.built["tables_published"], 4)
+    def test_the_count_of_published_tables_is_five(self):
+        self.assertEqual(self.built["tables_published"], 5)
         self.assertEqual(self.built["published"],
-                         ["Ajmer (ac)", "Coorg (ac)", "Vindhya Pradesh (ac)",
+                         ["Ajmer (ac)", "Coorg (ac)",
+                          "Himachal Pradesh (ac)", "Vindhya Pradesh (ac)",
                           "West Bengal (pc)"])
 
-    def test_twenty_five_of_twenty_nine_tables_are_still_withheld(self):
+    def test_twenty_four_of_twenty_nine_tables_are_still_withheld(self):
         self.assertEqual(self.built["tables_read"], 29)
-        self.assertEqual(len(self.built["withheld"]), 25)
+        self.assertEqual(len(self.built["withheld"]), 24)
 
     def test_no_table_anywhere_reads_more_seats_than_its_referee_allows(self):
         """The one measurement that must never move.
@@ -796,8 +798,8 @@ class TestAGlyphInACountColumnMustMeasureLikeAFigure(unittest.TestCase):
         refused = sum(len(found["table_pages_refused"]) for found in tables())
         measured = sum(len(found["table_pages_measured"])
                        for found in tables())
-        self.assertEqual(refused, 59)
-        self.assertEqual(measured, 193)
+        self.assertEqual(refused, 47)
+        self.assertEqual(measured, 195)
         self.assertEqual(refused + measured,
                          sum(len(found["table_pages"]) for found in tables()))
         self.assertEqual(sum(len(found["blank_pages_not_part_of_the_table"])
@@ -1007,6 +1009,245 @@ class TestTooSparseIsNotTheSameAsWrong(unittest.TestCase):
                         ) for i in range(6)]
         self.assertFalse(G.witness(rows, 5)["confirmed"])
         self.assertGreaterEqual(G.MIN_CELLS_TO_JUDGE, 2)
+
+
+class TestTheAppendixIsNotTheTable(unittest.TestCase):
+    """Madhya Bharat's order is followed by an APPENDIX of village lists.
+
+    Ten of the eighteen pages given to its table are that appendix, set the
+    full width of the page with no columns at all. They were ten refused
+    table pages and they are not table pages.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = tables()
+
+    def _page(self, words, text=None):
+        return _TextPage(words, text)
+
+    def test_the_heading_and_an_item_together_open_an_appendix(self):
+        page = self._page(
+            [(24.7, 21.6, 53.2, 31.0, "SEC."),
+             (98.6, 21.6, 307.3, 31.0, "THE GAZETTE OF INDIA EXTRAORDINARY"),
+             (175.2, 46.0, 221.7, 56.0, "APPEJCDIX"),
+             (151.7, 64.2, 246.3, 74.0, "Villages of Rajpur Tehail")],
+            text="APPEJCDIX Villages of Rajpur Tehail")
+        self.assertTrue(G.opens_an_appendix(page))
+
+    def test_the_heading_alone_does_not(self):
+        page = self._page([(175.2, 46.0, 221.7, 56.0, "APPENDIX")],
+                          text="APPENDIX")
+        self.assertFalse(G.opens_an_appendix(page))
+
+    def test_an_extent_that_cites_the_appendix_does_not(self):
+        """Why the word alone cannot decide it.
+
+        The extent column refers to the appendix by item number on nearly
+        every page of this order and of Bhopal's, so "Appendix" is on the
+        page, sometimes alone on a line because the extent wraps. It is set
+        in ordinary case and it is not a heading.
+        """
+        page = self._page(
+            [(60.0, 197.0, 95.0, 207.0, "Such"),
+             (100.0, 197.0, 180.0, 207.0, "of the villages of Beraaia"),
+             (185.0, 197.0, 260.0, 207.0, "Tehsil as are specified"),
+             (265.0, 197.0, 310.0, 207.0, "in item (2) of the"),
+             (315.0, 197.0, 355.0, 207.0, "Appendix.")],
+            text="Such of the villages of Beraaia Tehsil as are specified "
+                 "in item (2) of the Appendix.")
+        self.assertFalse(G.opens_an_appendix(page))
+
+    def test_exactly_one_page_in_the_edition_opens_an_appendix(self):
+        found = [(found["state_name"], found["house_key"],
+                  found["pages_of_the_orders_appendix"])
+                 for found in self.tables
+                 if found["pages_of_the_orders_appendix"]]
+        self.assertEqual(found, [("Madhya Bharat", "ac",
+                                  [10, 11, 12, 13, 14, 15, 16, 17, 18, 19])])
+
+    def test_an_appendix_page_is_not_counted_as_a_table_page(self):
+        found = [f for f in self.tables if f["state_name"] == "Madhya Bharat"
+                 and f["house_key"] == "ac"][0]
+        for number in found["pages_of_the_orders_appendix"]:
+            self.assertNotIn(number, found["table_pages"])
+            self.assertNotIn(number, found["table_pages_refused"])
+
+    def test_an_unmeasurable_page_is_never_dropped_for_being_unmeasurable(self):
+        """The circularity this had to avoid.
+
+        If a page left the range because it could not be measured, the gate
+        would mean only that every page it managed to read was confirmed,
+        which is no gate at all. A page leaves the range on positive
+        evidence of what it is - blank, another order's, or the appendix -
+        and on nothing else.
+        """
+        for found in self.tables:
+            dropped = set(found["blank_pages_not_part_of_the_table"]
+                          + found["pages_where_another_order_begins"]
+                          + found["pages_of_the_orders_appendix"])
+            self.assertFalse(dropped & set(found["table_pages_refused"]))
+
+
+class TestAGroupingHeadingIsNotAConstituency(unittest.TestCase):
+    """Several tables group their constituencies under a district heading."""
+
+    def test_a_district_heading_is_recognised(self):
+        for name in ("Mandi District", "Chamba District", "Goalpara District",
+                     "North Cachar Hilh District", "BEAWAR SUB-DIVISION"):
+            self.assertTrue(G.grouping_heading(name), name)
+
+    def test_a_constituency_is_not(self):
+        for name in ("Nabadwip", "Solan", "Thana", "Ajmer-VI", "Ponnampet"):
+            self.assertFalse(G.grouping_heading(name), name)
+
+    def test_a_single_word_is_never_a_grouping_heading(self):
+        """"Thana" is a Bombay constituency and "District" alone is damage."""
+        self.assertFalse(G.grouping_heading("Thana"))
+        self.assertFalse(G.grouping_heading("District"))
+
+    def test_a_constituency_named_for_a_taluka_keeps_its_seats(self):
+        """The row decides, not the word. A constituency may be NAMED after a
+        district or a taluka and eight here are, each with an extent beside
+        it and a seat count, so none is touched."""
+        rows = [C.Cells(100.0, ("Ratlam Tehsil", "Tho Ratlam Tohail", "1",
+                                "", "")),
+                C.Cells(112.0, ("Mandi District", "", "", "", "")),
+                C.Cells(124.0, ("Solan", "Solan tehsil and Arki tehsil", "2",
+                                "1", ""))]
+        found = G.blocks(rows, 5)
+        self.assertEqual([entry["name"] for entry in found],
+                         ["Ratlam Tehsil", "Solan"])
+        self.assertEqual(found[1]["district"], "Mandi District")
+
+    def test_a_row_is_never_dropped_for_merely_having_no_extent(self):
+        """A constituency whose extent the scan lost stays visible as damage.
+
+        Bhopal's "Berasia" and "Am.ara.vad" have extents and no figures, and
+        Bhopal is short exactly the two seats they would carry.
+        """
+        rows = [C.Cells(100.0, ("Berasia", "", "", "", ""))]
+        self.assertEqual([entry["name"] for entry in G.blocks(rows, 5)],
+                         ["Berasia"])
+
+
+class TestTheFifthColumnMustBeFound(unittest.TestCase):
+    """Three tables were read a column short because the recital was damaged.
+
+    Bihar's assembly order prints it as "SshedoW Tribe-j" and Hyderabad's as
+    "Scheduled Tribal", so a search for "Scheduled Tribes" found neither and
+    both were read on four columns when they have five. Every Scheduled Tribe
+    figure was then read as a Scheduled Caste reservation.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = tables()
+
+    def test_the_heading_counts_only_over_a_count_column(self):
+        height, width = 660.0, 440.0
+        over_a_count_column = _TextPage(
+            [(386.3, 88.0, 410.0, 98.0, "Tribes")], height=height)
+        self.assertTrue(G.tribe_column_printed([over_a_count_column], [0]))
+        # The same word at the left margin is a footnote legend, not a
+        # column heading: Assam prints "For Plain Tribes" under its table.
+        a_footnote = _TextPage([(60.0, 88.0, 95.0, 98.0, "Tribes")],
+                               height=height)
+        self.assertFalse(G.tribe_column_printed([a_footnote], [0]))
+        # And far down the page it is not a heading either.
+        far_down = _TextPage([(386.3, 500.0, 410.0, 510.0, "Tribes")],
+                             height=height)
+        self.assertFalse(G.tribe_column_printed([far_down], [0]))
+
+    def test_the_spellings_this_scan_leaves(self):
+        for word in ("Tribes", "Tribee", "Tribse", "Tribcaj", "Tribf",
+                     "TribeJ", "Tribe*", "Tribes]"):
+            page = _TextPage([(386.3, 88.0, 410.0, 98.0, word)])
+            self.assertTrue(G.tribe_column_printed([page], [0]), word)
+
+    def test_the_three_tables_that_needed_it_have_five_columns(self):
+        for state, house in (("Bihar", "ac"), ("Hyderabad", "ac"),
+                             ("Coorg", "ac")):
+            found = [f for f in self.tables if f["state_name"] == state
+                     and f["house_key"] == house][0]
+            self.assertEqual(found["columns"], 5, state)
+            self.assertIn("prints a Scheduled Tribes heading",
+                          found["columns_decided_by"], state)
+
+    def test_the_nine_four_column_tables_are_untouched(self):
+        four = {(f["state_name"], f["house_key"]) for f in self.tables
+                if f["columns"] == 4}
+        self.assertEqual(four, {("Mysore", "ac"), ("Mysore", "pc"),
+                                ("Punjab", "ac"), ("Punjab", "pc"),
+                                ("Uttar Pradesh", "ac"),
+                                ("Uttar Pradesh", "pc"),
+                                ("Himachal Pradesh", "ac"), ("Ajmer", "ac"),
+                                ("Delhi", "ac")})
+
+    def test_the_referee_confirms_the_column_bihar_was_missing(self):
+        """The independent check that settles it.
+
+        Bihar is known to have reserved 44 assembly seats for the Scheduled
+        Castes. Read on four columns the table gave 59, which is impossible
+        and was its Tribe column; read on five it gives 38, short by the
+        figures the scan lost. The gate now refuses a table that reads past
+        the reserved seats the state is known to have had.
+        """
+        found = [f for f in self.tables if f["state_name"] == "Bihar"
+                 and f["house_key"] == "ac"][0]
+        verdict = found["verdict"]
+        self.assertEqual(verdict["seats_reserved_sc_expected"], 44)
+        self.assertLessEqual(verdict["seats_reserved_sc"], 44)
+        self.assertTrue(verdict["checks"][
+            "the Scheduled Caste seats are not more than the state reserved"])
+
+    def test_no_table_reads_past_the_reserved_seats_it_is_known_to_have(self):
+        for found in self.tables:
+            self.assertTrue(
+                found["verdict"]["checks"][
+                    "the Scheduled Caste seats are not more than the state "
+                    "reserved"],
+                f"{found['state_name']} ({found['house_key']})")
+
+
+class TestAFigureNoConstituencyCouldHold(unittest.TestCase):
+    """A count cell reading 8 or 9 is not a seat count, whatever it measures."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = tables()
+
+    def test_a_lawful_figure_is_kept(self):
+        for cell, value in (("1", 1), ("2", 2), ("3", 3), ("l", 1)):
+            self.assertEqual(G.seat_figure(cell), value, cell)
+
+    def test_a_figure_above_three_is_refused(self):
+        for cell in ("8", "9", "4", "12"):
+            self.assertIsNone(G.seat_figure(cell), cell)
+
+    def test_the_refusals_are_counted_and_not_silent(self):
+        rows = [C.Cells(100.0, ("Makhtal", "Makhtal Taluk", "9", "1", "")),
+                C.Cells(112.0, ("Solan", "Solan tehsil", "2", "1", ""))]
+        self.assertEqual(G.impossible_figures(rows, 5), 1)
+        total = sum(f["verdict"][
+            "count_cells_holding_a_figure_no_constituency_could_hold"]
+            for f in self.tables)
+        self.assertEqual(total, 45)
+
+    def test_hyderabads_phantom_seats_are_gone(self):
+        """What this cost and gained.
+
+        Four cells put 35 seats into Hyderabad's assembly table that the
+        Gazette does not print, carrying it to 176 against the 175 Hyderabad
+        is known to have had - the only over-read this reading has ever
+        produced. It now reads 141 and is withheld for the 34 it is short,
+        which is the truth about the scan.
+        """
+        found = [f for f in self.tables if f["state_name"] == "Hyderabad"
+                 and f["house_key"] == "ac"][0]
+        self.assertEqual(found["verdict"]["seats"], 141)
+        self.assertEqual(found["verdict"]["seats_expected"], 175)
+        self.assertFalse(found["verdict"]["published"])
 
 
 class TestALostSeatFigureIsVisibleNotFolded(unittest.TestCase):

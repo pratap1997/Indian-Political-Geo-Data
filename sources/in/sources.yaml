@@ -1795,7 +1795,7 @@ sources:
       schema/v0/ac_1951_gazette_register.json and
       schema/v0/pc_1951_gazette_register.json, with per-table measurements in
       docs/dpaco_1951_gazette_parse_report.json. The checksum above is
-      Ajmer's issue, one of the four tables that publish; every issue's
+      Ajmer's issue, one of the five tables that publish; every issue's
       checksum is in the pipeline's ISSUES table and is checked on each
       run.
 
@@ -1867,7 +1867,7 @@ sources:
       orders, No. 140 of 19 September, S.R.O. 1410 to 1416, which are a
       different house and not part of this edition.
 
-      WHAT IS PUBLISHED: four tables of twenty-nine.
+      WHAT IS PUBLISHED: five tables of twenty-nine.
 
       Ajmer's assembly order - 24 constituencies holding 30 seats, 18
       single-member and 6 two-member, 6 of the 30 reserved for the Scheduled
@@ -1881,7 +1881,25 @@ sources:
       against the 24 Coorg is known to have had. It publishes because its
       range stopped over-running: pages 8 to 11 were given to it and page 11
       is the first page of a different order, the Council of States order for
-      Kutch, which was being refused as an unmeasurable page of Coorg's.
+      Kutch, which was being refused as an unmeasurable page of Coorg's. Its
+      reservations were later CORRECTED, and the correction is the clearest
+      illustration in this edition of why reconciling is not the same as
+      being right: Coorg's table has five columns, not four, and read as four
+      its six reserved seats were all recorded as Scheduled Caste. Its page 9
+      prints column numbers running 1 to 5, and Srimangala reads "2", then
+      the printed nil marker, then "1" - a Scheduled TRIBE seat. Coorg
+      reserves 3 for the Castes and 3 for the Tribes. The seat total was
+      right throughout, because the total column was never the one
+      misplaced.
+
+      Himachal Pradesh's assembly order - 28 constituencies holding 36
+      seats, 20 single-member and 8 two-member, 9 reserved for the Scheduled
+      Castes - against the 36 Himachal Pradesh is known to have had. It
+      publishes because its four district headings - "Mandi District",
+      "Chamba District" and two more, set in ordinary case rather than
+      capitals - stopped being read as constituencies. It had accounted for
+      all 36 of its seats across what it called 32 constituencies, four of
+      which were those headings.
 
       Vindhya Pradesh's assembly order - 48 constituencies holding 60 seats,
       36 single-member and 12 two-member, 6 reserved for the Scheduled Castes
@@ -1907,26 +1925,34 @@ sources:
       constituencies. The seat total is verified. The constituency count is
       read and unverified.
 
-      WHAT IS WITHHELD AND WHY, because twenty-five refusals are the main
+      WHAT IS WITHHELD AND WHY, because twenty-four refusals are the main
       result and each is stated per table in the parse report.
 
       Most tables are short of their own seats, and for two reasons that
       compound. Pages are refused: the gate asks that EVERY page of a table
-      be read on a grid its own content confirms, and 59 of 252 are not. And
+      be read on a grid its own content confirms, and 47 of 242 are not. And
       within the pages that ARE read, individual seat figures are missing
-      from the scan - 459 entries of the 2,256 read have no figure. Uttar
-      Pradesh's assembly table reads 337 of its 430 seats, Bihar's 230 of
+      from the scan - 377 entries of the 2,244 read have no figure. Uttar
+      Pradesh's assembly table reads 337 of its 430 seats, Bihar's 289 of
       330, Bombay's 269 of 315, Assam's 98 of 108. A partial table is not a
       register. This is better than the compilation, which gave three fifths
       of the seats and no way to bound an entry at all, and it is not good
       enough to publish.
 
-      Every one of these is SHORT. Not one table in this edition, published
-      or withheld, reads more seats than its referee allows, and that has
-      held at every step of the work: the reading loses seats, it does not
-      invent them. A table short of its referee is withheld and the shortfall
-      is printed; a table over it would mean the referee had been satisfied
-      by something made up.
+      Every one of these is SHORT. No table in this edition, published or
+      withheld, reads more seats than its referee allows, nor more reserved
+      seats than the referee allows either: the reading loses seats, it does
+      not invent them. A table short of its referee is withheld and the
+      shortfall is printed; a table over it would mean the referee had been
+      satisfied by something made up. That has held at every step but one,
+      and the exception is worth recording rather than smoothing over.
+      Finding a missing fifth column in Hyderabad's assembly table moved its
+      boundaries, and four count cells reading 8 or 9 - figures no
+      constituency could lawfully hold - then fell into its seats column and
+      carried it to 176 against its known 175. It was the only over-read
+      this work has produced and it lasted one run: such a cell is now
+      refused as a figure rather than recorded as one, and Hyderabad reads
+      141 of 175.
 
       WEST BENGAL'S PARLIAMENTARY TABLE WAS THE CLOSEST MISS IN THE ARCHIVE
       and was the second table to publish, and the way it was closed is
@@ -1961,9 +1987,9 @@ sources:
       People column. It is read, it is complete, and it is withheld.
 
       HOW A PAGE IS MEASURED. Each boundary comes from the witness that can
-      see it, because no one of the three sees them all. Of 252 table pages,
-      193 are measured: 111 by the white bands, 52 by the printed column
-      numbers, 30 by the printed rules.
+      see it, because no one of the three sees them all. Of 242 table pages,
+      195 are measured: 110 by the white bands, 52 by the printed column
+      numbers, 33 by the printed rules.
 
       The white bands - the full-height gaps between words - give the truest
       boundaries and are tried first, including for the wide and unequal name
@@ -2112,13 +2138,75 @@ sources:
       sparse column cost four tables, and passing a page with no evidence at
       all would have passed pages on nothing.
 
-      WHAT IS STILL REFUSED, and it is a different problem. Of the 59
-      remaining, 35 yielded no grid at all - neither the white bands, nor the
-      printed column numbers, nor the rules in the image gave boundaries that
-      could be checked - which is the grid finder's limit and not the gate's.
-      The other 24 were read on a grid their own content then vetoed, which
-      is the gate working: on 10 of them the boundaries had shifted far
-      enough left that place names were landing in a count column.
+      HOW MANY COLUMNS THE TABLE HAS is settled before anything is
+      measured, and getting it wrong is worse than failing to measure.
+      Four - serial name, extent, total seats, Scheduled Castes reserved -
+      or five where the order reserves for the Scheduled Tribes as well. Two
+      witnesses answer and five wins if either says so, because each can only
+      fail by missing a column that is there. The first is the order's own
+      recital of what it reserves, and it is the better witness where the
+      scan keeps it. It did not keep it three times: Bihar's assembly order
+      prints it as "SshedoW Tribe-j" and Hyderabad's as "Scheduled Tribal",
+      so both of those tables - 330 seats and 175 - were read on four
+      columns when they have five, and every Scheduled Tribe figure was read
+      as a Caste reservation. Bihar's table gave 59 Caste seats against the
+      44 Bihar is independently known to have reserved, which is impossible
+      and is what caught it. The second witness is the heading the table
+      itself prints: loosely spelt, because the scan leaves it as "Tribee",
+      "Tribse", "Tribcaj", but required to stand both in the TOP of the page,
+      where headings are, and over a COUNT COLUMN, where a reservation column
+      is. A footnote legend about tribes sits at the left margin and a
+      constituency named for one sits in the name column, so neither
+      qualifies. It agrees with the recital on all 26 tables the recital
+      settles and disagrees on the three that print the heading. Coorg was
+      the third, and Coorg had reconciled at 24 of 24 all along.
+
+      A NINTH CHECK came out of that: a table may not read PAST the reserved
+      seats the state is known to have had, where the Election Commission's
+      report reconciled that column. It is one-sided on purpose - a table
+      short of its reserved seats is short because the scan lost figures,
+      which is ordinary damage, while a table over them has read something
+      that is not a Caste reservation. No table fails it now.
+
+      A FIGURE NO CONSTITUENCY COULD HOLD IS NOT A FIGURE. Two-member
+      constituencies were ordinary in 1951 and three-member ones existed, but
+      four was not possible, so a count cell reading 8 or 9 is not a seat
+      count however cleanly it measures as a numeral. Forty-five such cells
+      are refused across the edition and counted per table. An entry reading
+      "Makhtal, 9 seats" states something about the Gazette that is false
+      while an entry with no figure states what is true, which is the same
+      choice made for a glyph that does not measure like a numeral.
+
+      THE APPENDIX IS NOT THE TABLE. Madhya Bharat's assembly order is
+      followed by an APPENDIX listing the villages of each tehsil its extents
+      refer to by item number, and ten of the eighteen pages given to its
+      table are that appendix - running village lists set the full width of
+      the page with no columns in them. A page leaves a table's range only on
+      POSITIVE evidence of what it is, never for being unmeasurable, which
+      would be circular: the gate would then mean only that every page it
+      managed to read was confirmed. Two marks are required, the heading in
+      capitals standing alone at the top of the page and the opening of its
+      first item beneath it, because the word alone is on nearly every table
+      page of this order and of Bhopal's, their extents citing it by item
+      number. Across all 252 pages exactly one carries both. The cost needs
+      saying: that appendix is part of the order, so the extents of those two
+      tables are incomplete here - they name an item number in a list this
+      register does not carry.
+
+      WHAT IS STILL REFUSED, and it is a different problem from all of the
+      above. Of the 47 remaining, 25 yielded no grid at all - neither the
+      white bands, nor the printed column numbers, nor the rules in the image
+      gave boundaries that could be checked - which is the grid finder's
+      limit and not the gate's. Uttar Pradesh's parliamentary table shows
+      that it is not a small limit: five of its seven pages print no column
+      numbers at all, its white bands place two of the three boundaries
+      needed, and the rules found in its images stand at a spacing of about
+      27.8 points while the bands on its measurable pages put the count
+      columns 21 apart. Two witnesses that disagree do not make a
+      measurement, and nothing in the document says which is right. The other
+      22 were read on a grid their own content then vetoed, which is the gate
+      working: on several the boundaries had shifted far enough left that
+      place names were landing in a count column.
 
       A LOST SEAT FIGURE IS VISIBLE AND NOT FOLDED AWAY, which is the other
       thing this pass changed. A name too long for its column continues on

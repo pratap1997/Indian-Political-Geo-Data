@@ -173,11 +173,50 @@ the table.
   anyway: being too sparse to judge is not the same as being wrong, but it
   cannot become a way of passing on no evidence either. See witness.
 
-  Of the 59 that remain, 35 yielded no grid at all from any of the three
-  witnesses, which is the grid finder's limit and a separate problem. The
-  other 24 were read on a grid their content then vetoed, which is the gate
-  working: on 10 of them the boundaries had shifted far enough left that
-  place names were landing in a count column.
+  AND PAGES THAT ARE NOT TABLE AT ALL. Madhya Bharat's order is followed by
+  an APPENDIX listing the villages of each tehsil its extents refer to by
+  item number, and ten of the eighteen pages given to that table are the
+  appendix: running village lists set the full width of the page with no
+  columns in them. A page leaves the range only on POSITIVE evidence of what
+  it is - the appendix heading in capitals at the top of the page with the
+  first item beneath it - and never for being unmeasurable, which would be
+  circular. The cost is worth stating: that appendix is part of the order,
+  and the extents of Madhya Bharat's table and Bhopal's refer to it, so those
+  extents are incomplete here. See opens_an_appendix.
+
+  Of the 47 refusals that remain, 25 yielded no grid at all from any of the
+  three witnesses, which is the grid finder's limit and a separate problem.
+  Uttar Pradesh's parliamentary table shows that it is not a small one: five
+  of its seven pages print no column numbers at all, its white bands place
+  two of the three boundaries needed, and the rules found in the image stand
+  at a spacing of about 27.8 points while the bands on its measurable pages
+  put the count columns 21 apart. Two witnesses that disagree do not make a
+  measurement. The other 22 were read on a grid their content then vetoed,
+  which is the gate working: on several the boundaries had shifted far enough
+  left that place names were landing in a count column.
+
+A FIGURE NO CONSTITUENCY COULD HOLD IS NOT A FIGURE. Two-member
+constituencies were ordinary in 1951 and three-member ones existed, but four
+was not possible, so a count cell reading 8 or 9 is not a seat count however
+cleanly it measures as a numeral. Hyderabad's assembly table had four such
+cells, putting 35 seats into it that the Gazette does not print and carrying
+it to 176 against the 175 Hyderabad is known to have had - the only over-read
+this reading has ever produced, and it lasted one run. Forty-five such cells
+are refused across the edition and counted in the report. An entry reading
+"Makhtal, 9 seats" states something about the Gazette that is false; an entry
+with no figure states what is true. See seat_figure.
+
+A GROUPING HEADING IS NOT A CONSTITUENCY. Several tables set a district
+heading over the constituencies of each district, and where it is in capitals
+it was already recognised; Himachal Pradesh sets its in ordinary case -
+"Mandi District", "Chamba District" - and those four headings were being read
+as constituencies with a name, no extent and no seat count. Himachal accounted
+for all 36 of its seats across what it called 32 constituencies, four of which
+were its district headings; it has 28, and it publishes. The row decides and
+not the word: eight constituencies here are NAMED after a district or a taluka
+and each has an extent and a seat count, so none is touched. No row is dropped
+for merely having no extent, because a constituency whose extent the scan lost
+must stay visible as damage. See grouping_heading.
 
 A LOST SEAT FIGURE IS VISIBLE AND NOT FOLDED AWAY. A name too long for its
 column continues on the next row, and such a continuation must be folded back
@@ -746,12 +785,65 @@ def sections(doc: Any, issue: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 
+# "Scheduled Tribes" as the column heading over a reservation column, in the
+# spellings this scan leaves: Tribes, Tribee, Tribse, Tribcaj, Tribf, TribeJ.
+# Loose enough to be unsafe on its own, which is why it counts only where the
+# word stands; see tribe_column_printed.
+TRIBE_HEADING = re.compile(r"^t[rn][il1][bh][a-z]{0,3}$", re.I)
+
+
+def tribe_column_printed(doc: Any, pages: range | list[int]) -> bool:
+    """Do these pages print a Scheduled Tribes heading over a count column?
+
+    Asked because the recital is not always legible and three tables were
+    read a column short. The recital is the order's own sentence about what
+    it reserves, and where the scan keeps it, it is the best witness there
+    is. But Bihar's assembly order prints it as "SshedoW Tribe-j" and
+    Hyderabad's as "Scheduled Tribal", so a search for "Scheduled Tribes"
+    found neither, and both tables - 330 seats and 175 - were read on four
+    columns when they have five. The last boundary then falls to the right of
+    the Scheduled Castes column instead of between Castes and Tribes, and
+    every Tribe figure is read as a Castes reservation. Coorg was the third,
+    and it reconciled anyway because its Tribe column is empty: being right
+    about the seats is not being right about the table.
+
+    Two positions are required and that is what makes the loose spelling
+    safe. The word must stand in the TOP of the page, where column headings
+    are, and in the COUNT BAND, the last fifth of the measure, where a
+    reservation column is. A footnote legend about tribes sits at the left
+    margin and a constituency named for a tribe sits in the name column, so
+    neither qualifies. Across the 29 tables this agrees with the recital on
+    all 26 the recital settles, and the three it disagrees with are the three
+    that print the heading.
+    """
+    for number in pages:
+        page = doc[number]
+        top = float(page.rect.height) * HEADING_REGION
+        left = float(page.rect.width) * COUNT_BAND
+        for word in page.get_text("words"):
+            if word[1] >= top or word[0] < left:
+                continue
+            letters = "".join(ch for ch in word[4] if ch.isalpha())
+            if TRIBE_HEADING.match(letters):
+                return True
+    return False
+
+
 def column_count(doc: Any, section: dict[str, Any]) -> int:
-    """Four columns, or five where the order reserves for the Tribes too."""
+    """Four columns, or five where the order reserves for the Tribes too.
+
+    Two witnesses, and five columns if EITHER says so, because each can only
+    fail by missing a column that is there: the recital says nothing of the
+    Tribes when the scan has damaged it, and the heading is not printed on
+    every page.
+    """
     first = max(0, section["first_page"] - 2)
     opening = "".join(doc[page].get_text()
                       for page in range(first, section["first_page"] + 1))
-    return 5 if TRIBES.search(opening) else 4
+    if TRIBES.search(opening):
+        return 5
+    pages = range(section["first_page"], section["last_page"] + 1)
+    return 5 if tribe_column_printed(doc, pages) else 4
 
 
 def identify(doc: Any, issue: dict[str, Any], order: dict[str, Any],
@@ -1824,6 +1916,91 @@ def continues(first: str, second: str) -> bool:
     return bool(letters) and letters[0].islower()
 
 
+# The words these tables group their constituencies under. A row whose name
+# ENDS in one of these, with no extent and no seat count, is the printer's
+# heading for a group of constituencies and not a constituency.
+GROUPING_WORDS = ("district", "districts", "division", "divisions",
+                  "subdivision", "subdivisions", "tehsil", "tehsils",
+                  "taluka", "talukas", "thana", "thanas")
+
+
+def grouping_heading(name: str) -> bool:
+    """Is this name a heading for a group of constituencies?
+
+    The capitals test above catches the headings this printing sets in
+    capitals. Several tables set them in ordinary case instead - Himachal
+    Pradesh prints "Mandi District" and "Chamba District" over the
+    constituencies of each district - and those were being read as
+    constituencies with a name, no extent and no seat count, which is three
+    of the gate's checks failed by a row that is not a constituency at all.
+    Himachal Pradesh accounted for all 36 of its seats across what it called
+    32 constituencies, four of which were its four district headings.
+
+    All three conditions are needed, and the two about the row matter more
+    than the word. A constituency may perfectly well be NAMED after a
+    district or a taluka, and eight here are - Bombay's "Thana", Madhya
+    Bharat's "Ratlam Tehsil" - but each of those has an extent beside it and
+    a seat count, so none is touched. Across the edition 48 rows meet all
+    three conditions and every one of them is a heading.
+
+    No row is dropped for merely having no extent. A constituency whose
+    extent the scan lost must stay visible as damage: Bhopal's "Berasia" and
+    "Am.ara.vad" have extents and no figures, and Bhopal is short exactly the
+    two seats they would carry. That is the shape of the damage and it is not
+    hidden.
+    """
+    words = [word for word in name.replace("-", " ").split() if word]
+    if len(words) < 2:
+        return False
+    last = "".join(ch for ch in words[-1] if ch.isalpha()).lower()
+    return last in GROUPING_WORDS
+
+
+# The most seats a constituency could lawfully hold in 1951. Two-member
+# constituencies were ordinary and three-member ones existed - North Bengal
+# returned three - but four was not possible under the Representation of the
+# People Act, 1950, and the gate checks for it.
+MOST_SEATS_A_CONSTITUENCY_MAY_HOLD = 3
+
+
+def seat_figure(cell: str) -> int | None:
+    """The seat count this cell holds, or nothing where it cannot be one.
+
+    A count column of these tables cannot lawfully hold a figure above three,
+    for the total or for a reservation, so a cell reading 8 or 9 is not a
+    seat count however cleanly it measures as a numeral. Hyderabad's assembly
+    table has four such cells - a lone "9" at x=353 on page 4, an "8" at 380
+    on page 9, two more 9s on page 10 - and they put 35 seats into the table
+    that the Gazette does not print, which carried it past the 175 seats
+    Hyderabad is known to have had.
+
+    Refusing the figure rather than recording it is the same choice made for
+    a glyph that does not measure like a numeral, and for the same reason: an
+    entry reading "Makhtal, 9 seats" states something about the Gazette that
+    is false, while an entry with no figure states what is true, that the
+    scan gave something unreadable. The count of them is reported.
+
+    This does not make the gate's three-seat check idle. That check is on the
+    entry, after a block's figures have been gathered, and it still catches a
+    cell whose digits have been stitched out of two columns.
+    """
+    value = digits(cell)
+    if value is None or value > MOST_SEATS_A_CONSTITUENCY_MAY_HOLD:
+        return None
+    return value
+
+
+def impossible_figures(rows: list[Any], columns: int) -> int:
+    """How many count cells held a figure no constituency could hold."""
+    found = 0
+    for row in rows:
+        for cell in row.cells[2:columns]:
+            value = digits(cell)
+            if value is not None and value > MOST_SEATS_A_CONSTITUENCY_MAY_HOLD:
+                found += 1
+    return found
+
+
 def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
     """The rows cut into constituencies.
 
@@ -1851,7 +2028,7 @@ def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
     for row in rows:
         name = row.cells[0].strip()
         extent = row.cells[1].strip()
-        figures = [digits(cell) for cell in row.cells[2:columns]]
+        figures = [seat_figure(cell) for cell in row.cells[2:columns]]
         has_figure = any(value is not None and value > 0 for value in figures)
         # A heading's extent cell is empty, or holds a dash where the
         # printing has ruled the cell off. Bhopal sets "SEHORE DISTRICT"
@@ -1860,6 +2037,12 @@ def blocks(rows: list[Any], columns: int) -> list[dict[str, Any]]:
         # a name, no extent and no seats, which is three of the gate's
         # checks failed for a row that is not a constituency at all.
         bare = not extent or bool(EMPTY.match(extent))
+        if name and bare and not has_figure and grouping_heading(name):
+            # A district heading set in ordinary case - "Goalpara District",
+            # "Mandi District". See grouping_heading.
+            district = name if heading_broken else f"{district} {name}"
+            heading_broken = False
+            continue
         if name and bare and not has_figure and not name.islower():
             letters = [ch for ch in name if ch.isalpha()]
             if letters and not any(ch.islower() for ch in letters):
@@ -1972,7 +2155,8 @@ def referee(state: str, house: str) -> dict[str, Any] | None:
 
 def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
           identity: dict[str, Any], pages_read: list[int],
-          pages_refused: list[int]) -> dict[str, Any]:
+          pages_refused: list[int],
+          refused_figures: int = 0) -> dict[str, Any]:
     """Whether this table may be published, and on what evidence."""
     seats = sum(entry["seats"] or 0 for entry in entries)
     by_size = {size: sum(1 for entry in entries if entry["seats"] == size)
@@ -1997,6 +2181,20 @@ def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
             all((entry["seats_reserved_sc"] or 0)
                 + (entry["seats_reserved_st"] or 0) <= (entry["seats"] or 0)
                 for entry in entries),
+        # The referee reconciled the Scheduled Caste column for fourteen of
+        # the twenty-two assemblies, and where it has a figure the table may
+        # not read PAST it. This is a one-sided check on purpose: a table
+        # short of its reserved seats is short because the scan lost figures,
+        # which is ordinary damage, while a table over them has read
+        # something that is not a Caste reservation. It is here because it
+        # catches the fault that cost three tables a column: Bihar's
+        # assembly table read 59 Caste seats against the 44 Bihar is known
+        # to have reserved, which was its Scheduled TRIBE column, there
+        # being no fifth column to put it in.
+        "the Scheduled Caste seats are not more than the state reserved":
+            known is None or known.get("seats_reserved_sc") is None
+            or (sum(entry["seats_reserved_sc"] or 0 for entry in entries)
+                <= known["seats_reserved_sc"]),
         "every table page was read on a grid its own content confirms":
             bool(pages_read) and not pages_refused,
     }
@@ -2018,6 +2216,7 @@ def judge(entries: list[dict[str, Any]], known: dict[str, Any] | None,
             None if known is None else known.get("constituencies_single")),
         "entries_whose_seat_figure_the_scan_lost": sum(
             1 for entry in entries if entry.get("seats_figure_missing")),
+        "count_cells_holding_a_figure_no_constituency_could_hold": refused_figures,
         "entries_missing_something": [
             entry["name"] for entry in entries if entry not in complete],
     }
@@ -2056,6 +2255,67 @@ def opens_another_order(page: Any) -> bool:
     return bool(SRO_LINE.search(text)) and bool(NOTIFICATION.search(text))
 
 
+# The order's appendix heading, and the opening of its first item. Both are
+# matched loosely because the scan damages them - "APPEJCDIX" for APPENDIX -
+# and the loose matching is safe only because BOTH are required; see
+# opens_an_appendix.
+APPENDIX_HEADING = re.compile(r"^app?e[a-z]{0,3}d[a-z]{0,2}x$", re.I)
+APPENDIX_ITEM = re.compile(r"\bvi[l1]{1,2}ages?\W{0,3}\s+of\s+\w", re.I)
+
+
+def opens_an_appendix(page: Any) -> bool:
+    """Does the order's appendix begin on this page?
+
+    Madhya Bharat's assembly order is followed by an APPENDIX, and ten of
+    the eighteen pages given to its table are that appendix: running lists
+    of village names, set the full width of the page with no columns at all.
+    They were ten refused table pages, and they are not table pages.
+
+    This cannot be decided by the word alone. The extent column refers to
+    the appendix constantly - "such of the villages of Beraaia Tehsil as are
+    specified in item (2) of the Appendix" - so "Appendix" appears on nearly
+    every table page of this order and of Bhopal's, and sometimes alone on a
+    line, because the extent wraps. Nor can it be decided by the page being
+    unmeasurable, which would be circular: a page that cannot be measured
+    would then drop out of the range instead of refusing the table, and the
+    gate would mean only that every page it managed to read was confirmed.
+
+    So two positive marks are required, both on the page. The heading, which
+    is set in CAPITALS and stands alone on its line in the top of the page,
+    where no extent cell of this printing is ever set in capitals. And the
+    opening of the appendix's first item beneath it - "Villages of Rajpur
+    Tehail". Across all 252 table pages exactly one page carries both, and
+    it is Madhya Bharat's page 10, where the heading stands at y=46 directly
+    under the running head with the first item at y=64.
+
+    What this costs is worth stating plainly: the appendix is part of the
+    order, and the extents of this table and of Bhopal's REFER to it by item
+    number. Those extents are therefore incomplete in the register, and the
+    register says so.
+    """
+    heading = False
+    limit = float(page.rect.height) * HEADING_REGION
+    for word in page.get_text("words"):
+        if word[1] >= limit:
+            continue
+        text = word[4].strip()
+        if not text.isupper():
+            continue
+        if not APPENDIX_HEADING.match("".join(ch for ch in text
+                                              if ch.isalpha())):
+            continue
+        row = [other for other in page.get_text("words")
+               if abs(other[1] - word[1]) <= ROW_TOLERANCE
+               and abs((other[0] + other[2]) / 2
+                       - (word[0] + word[2]) / 2) < page.rect.width / 3]
+        if len(row) == 1:
+            heading = True
+            break
+    if not heading:
+        return False
+    return bool(APPENDIX_ITEM.search(page.get_text()))
+
+
 def blank(page: Any) -> bool:
     """Is there nothing on this page at all?
 
@@ -2081,6 +2341,10 @@ def read_table(doc: Any, section: dict[str, Any],
     """One table of one order: measured, read, and judged."""
     order = section["order"]
     columns = column_count(doc, section)
+    recital_tribes = bool(TRIBES.search("".join(
+        doc[page].get_text()
+        for page in range(max(0, section["first_page"] - 2),
+                          section["first_page"] + 1))))
     pages = list(range(section["first_page"], section["last_page"] + 1))
     # A table runs to the next thing in the issue, so its last page is
     # sometimes the blank verso of the leaf the order ends on. Such a page
@@ -2097,6 +2361,16 @@ def read_table(doc: Any, section: dict[str, Any],
     # the table. None of the seven blank pages here is of that kind.
     blanks: list[int] = []
     others: list[int] = []
+    appendix: list[int] = []
+    # The appendix runs from its heading to the end of the order, so the cut
+    # is made at the heading rather than walked back from the end: the pages
+    # after it carry no heading of their own, being the appendix's own
+    # continuation.
+    for index, number in enumerate(pages):
+        if index and opens_an_appendix(doc[number]):
+            appendix = pages[index:]
+            pages = pages[:index]
+            break
     while len(pages) > 1:
         if blank(doc[pages[-1]]):
             blanks.append(pages.pop())
@@ -2145,7 +2419,8 @@ def read_table(doc: Any, section: dict[str, Any],
     entries = blocks(rows, columns)
     known = (None if order.get("many_states_in_one_table")
              else referee(order["state"], order["house"]))
-    verdict = judge(entries, known, identity, measured, refused)
+    verdict = judge(entries, known, identity, measured, refused,
+                    impossible_figures(rows, columns))
     if order.get("many_states_in_one_table"):
         verdict["published"] = False
         verdict["checks"]["the seats are the seats this state is known to "
@@ -2173,12 +2448,16 @@ def read_table(doc: Any, section: dict[str, Any],
         "archive_file": issue["archive_file"],
         "columns": columns,
         "columns_decided_by": (
-            "the order's own recital: it reserves seats for the Scheduled "
-            + ("Castes and the Scheduled Tribes, so the table has five "
-               "columns." if columns == 5 else
-               "Castes only and says nothing of the Tribes, so the table has "
-               "four columns and there is no Scheduled Tribe column to "
-               "read.")),
+            ("five columns: " + (
+                "the order's recital reserves seats for the Scheduled Tribes "
+                "as well as the Scheduled Castes."
+                if recital_tribes else
+                "the recital did not survive the scan legibly, but the table "
+                "prints a Scheduled Tribes heading over a count column."))
+            if columns == 5 else
+            "four columns: neither the order's recital nor any page of the "
+            "table mentions the Scheduled Tribes, so there is no Scheduled "
+            "Tribe column to read."),
         "table_found_by": section["found_by"],
         "count_column_pitch": None if pitch is None else round(pitch, 1),
         "seat_figure_measures": (
@@ -2193,6 +2472,7 @@ def read_table(doc: Any, section: dict[str, Any],
         "table_pages": pages,
         "blank_pages_not_part_of_the_table": sorted(blanks),
         "pages_where_another_order_begins": sorted(others),
+        "pages_of_the_orders_appendix": sorted(appendix),
         "table_pages_measured": measured,
         "table_pages_refused": refused,
         "page_witnesses": witnesses,
@@ -2336,7 +2616,8 @@ def build() -> dict[str, Any]:
                 "allows - the reading loses seats, it does not invent "
                 "them."),
             "what_is_still_refused": (
-                "Of the 59 that remain, 35 yielded no grid at all: neither "
+                "Of the 59 that remained at that point, 35 yielded no "
+                "grid at all: neither "
                 "the white bands between words, nor the printed column "
                 "numbers, nor the rules printed on the page gave boundaries "
                 "that could be checked. That is the grid finder's limit and "
@@ -2344,6 +2625,105 @@ def build() -> dict[str, Any]:
                 "content then vetoed, which is the gate working: on 10 of "
                 "them the boundaries had shifted far enough left that place "
                 "names were landing in a count column."),
+        },
+        "a_page_that_is_not_the_table_and_a_figure_that_is_not_a_count": {
+            "what_happened": (
+                "Of the 35 pages that yielded no grid at all, ten were not "
+                "table pages. Madhya Bharat's assembly order is followed by "
+                "an APPENDIX listing the villages of each tehsil, and ten of "
+                "the eighteen pages given to its table are that appendix - "
+                "running village lists set the full width of the page with "
+                "no columns in them. Looking into the rest turned up two "
+                "faults that had nothing to do with grids: three tables were "
+                "being read a column short, and four count cells held "
+                "figures no constituency could hold."),
+            "the_appendix": (
+                "A page leaves a table's range only on positive evidence of "
+                "what it is, and never for being unmeasurable, which would "
+                "be circular - the gate would then mean only that every page "
+                "it managed to read was confirmed. Two marks are required: "
+                "the appendix heading, in capitals and standing alone at the "
+                "top of the page, and the opening of its first item beneath "
+                "it. The word alone will not do, because the extent column "
+                "cites the appendix by item number on nearly every page of "
+                "this order and of Bhopal's. Across all 252 pages exactly "
+                "one carries both marks. The cost: that appendix is part of "
+                "the order and those two tables' extents refer to it, so "
+                "their extents are incomplete here."),
+            "the_fifth_column": (
+                "Four columns, or five where the order reserves for the "
+                "Scheduled Tribes as well. The recital is the order's own "
+                "sentence about what it reserves and is the best witness "
+                "there is, but Bihar's assembly order prints it as "
+                "\"SshedoW Tribe-j\" and Hyderabad's as \"Scheduled "
+                "Tribal\", so a search for \"Scheduled Tribes\" found "
+                "neither and both were read on four columns. The last "
+                "boundary then fell to the right of the Caste column instead "
+                "of between Castes and Tribes, and every Tribe figure was "
+                "read as a Caste reservation: Bihar's table gave 59 Caste "
+                "seats against the 44 Bihar is independently known to have "
+                "reserved. The table's own printed heading is now read as a "
+                "second witness, loosely spelt but required to stand both in "
+                "the top of the page and over a count column. It agrees with "
+                "the recital on all 26 tables the recital settles and "
+                "disagrees on the three that print the heading. Coorg was "
+                "the third, and it reconciled at 24 seats of 24 either way, "
+                "because the figures in its Tribe column are three: being "
+                "right about the seats is not being right about the table. "
+                "Its page 9 settles it - Srimangala reads 2, the printed nil "
+                "marker, then 1, under printed column numbers running 1 to "
+                "5. Coorg's reservations are 3 Caste and 3 Tribe, not 6 "
+                "Caste, and that is a correction to a published table."),
+            "a_figure_no_constituency_could_hold": (
+                "Hyderabad's assembly table held four count cells reading 8 "
+                "or 9 - a lone 9 at x=353 on page 4, an 8 at 380 on page 9, "
+                "two more on page 10. They put 35 seats into the table that "
+                "the Gazette does not print and carried it to 176 against "
+                "the 175 Hyderabad is known to have had: the only over-read "
+                "this reading has produced at any step, and it lasted one "
+                "run. Four was not a lawful size, so such a cell is refused "
+                "as a figure rather than recorded as one, which is the same "
+                "choice made for a glyph that does not measure like a "
+                "numeral and for the same reason. Forty-five cells across "
+                "the edition are refused this way and counted per table. "
+                "Hyderabad now reads 141 of 175 and is withheld for the 34 "
+                "it is short."),
+            "a_grouping_heading": (
+                "Himachal Pradesh sets a district heading over the "
+                "constituencies of each district in ordinary case - \"Mandi "
+                "District\", \"Chamba District\" - where the capitals test "
+                "already in place catches only the ones set in capitals. Its "
+                "four headings were being read as constituencies with a "
+                "name, no extent and no seat count, so a table that "
+                "accounted for all 36 of its seats was withheld for three "
+                "failed checks. It has 28 constituencies, not 32, and it "
+                "publishes. The row decides and not the word: 48 rows across "
+                "the edition have a grouping name with no extent and no "
+                "figure and every one is a heading, while the eight "
+                "constituencies NAMED after a district or taluka all have an "
+                "extent and a seat count and are untouched."),
+            "what_it_cost_and_gained": (
+                "Refused pages 59 to 47, pages read 193 to 195, table pages "
+                "252 to 242 as the appendix left the range. Published tables "
+                "four to five, Himachal Pradesh joining Ajmer, Coorg, "
+                "Vindhya Pradesh and West Bengal, each accounting for its "
+                "referee's seats exactly. Bihar's assembly table rose from "
+                "230 seats to 289 of 330 and its reservations from 59 Caste "
+                "and 0 Tribe - impossible - to 38 and 24. A ninth check was "
+                "added, that a table may not read PAST the reserved seats "
+                "the state is known to have had, which is what caught the "
+                "missing column; no table fails it now."),
+            "what_is_still_refused": (
+                "25 pages yield no grid from any of the three witnesses. "
+                "Uttar Pradesh's parliamentary table shows that this is not "
+                "a small problem: five of its seven pages print no column "
+                "numbers at all, its white bands place two of the three "
+                "boundaries needed, and the rules found in the image stand "
+                "at a spacing of about 27.8 points while the bands on its "
+                "measurable pages put the count columns 21 apart. Two "
+                "witnesses that disagree do not make a measurement, and "
+                "nothing here can say which is right. The other 22 refusals "
+                "are pages read on a grid their own content vetoed."),
         },
         "issues": issues,
     }
