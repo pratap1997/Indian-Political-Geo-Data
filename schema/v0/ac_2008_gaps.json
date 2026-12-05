@@ -441,6 +441,45 @@
       "HindustanTimesLabs/shapefiles city/delhi/ward (Delhi only - not a city in question)"
     ],
     "second_opinion": "Checked again on 2026-12-05 against a second, independently published Ahmedabad ward layer - DataMeet's Municipal_Spatial_Data, CC BY 4.0 - and the verdict is the same. It carries the same modern 48-ward scheme, and of the twelve absent Ahmedabad seats only one has its own name among its wards, which is chance: the order's Naranpura is wards 11-14 while this layer numbers Naranpura 9, and the order's Asarwa is wards 17-20 while this layer numbers Asarwa 15. Two publishers agreeing on a numbering that disagrees with the order is good evidence the order used a different scheme, not that one layer is wrong. The upstream of both states its own temporal coverage as 'Source reference dates unverified' and names Swachh Bharat Mission, a 2014-onward programme, among its sources.",
-    "still_missing": "No ward layer found for Surat or Indore at all beyond the modern ones already rejected; DataMeet's municipal collection covers Ahmedabad and Vadodara in Gujarat but neither Surat nor Indore."
+    "still_missing": "No ward layer found for Surat or Indore at all beyond the modern ones already rejected; DataMeet's municipal collection covers Ahmedabad and Vadodara in Gujarat but neither Surat nor Indore.",
+    "ward_scheme_in_2008": {
+      "searched_on": "2026-12-05",
+      "note": "Which ward scheme the order actually used, established by searching rather than assumed. Each city's 2008 count is consistent with the highest ward the order cites for it, and each has since been superseded - which is why every modern layer fails.",
+      "GJ_ahmedabad": {
+        "wards_in_2008": 45,
+        "highest_ward_cited_by_the_order": 44,
+        "evidence": "A Supreme Court filing records a State Government notification of 8 June 2005 raising Ahmedabad's wards from 43 to 45, which triggered a fresh delimitation. 45 wards accommodates the order's highest reference of 44; today's layers carry 48.",
+        "evidence_grade": "secondary"
+      },
+      "GJ_surat": {
+        "wards_in_2008": 66,
+        "highest_ward_cited_by_the_order": 66,
+        "evidence": "Inferred from the order itself, which cites wards up to 66 across the eight Surat seats with none repeated. Not independently confirmed: the corporation's own site could not be read, its TLS certificate being issued for a different address. The available layer is a roughly 2019 scheme of 30 wards.",
+        "evidence_grade": "inferred"
+      },
+      "MP_indore": {
+        "wards_in_2008": 69,
+        "highest_ward_cited_by_the_order": 66,
+        "evidence": "Indore had 69 wards before its recent expansion, and the 85-ward layer in circulation is explicitly a 2024 delimitation. 69 accommodates the order's highest reference of 66.",
+        "evidence_grade": "secondary"
+      }
+    },
+    "candidate_sources_not_obtained": [
+      {
+        "name": "ML Infomap city ward boundaries linked to Census 2011",
+        "via": "Baruch College Geoportal and MIT GeoWeb",
+        "covers": "Ahmedabad, Surat and Indore",
+        "why_promising": "A 2011 vintage predates all three redelimitations, so Indore's would carry 69 wards and Surat's plausibly 66 - the schemes the order used. Produced in 2017 but representing 2011.",
+        "why_not_obtained": "Baruch's geoportal refuses access outside its campus network and asks for a college VPN. ML Infomap is a commercial publisher, so redistribution terms would need settling before anything derived from it could enter this archive - which for this project is as much of a blocker as access."
+      },
+      {
+        "name": "Ahmedabad ward boundaries, 2001",
+        "via": "MIT GeoWeb",
+        "covers": "Ahmedabad only",
+        "why_promising": "Closest dated layer found for Ahmedabad.",
+        "why_not_obtained": "2001 is the 43-ward scheme, before the June 2005 notification took it to 45, so it is the wrong scheme by two wards even if obtained. Worth a look only to see whether wards 1-43 kept their numbering."
+      }
+    ],
+    "best_remaining_path": "A records request to the Gujarat and Madhya Pradesh State Election Commissions for the ward delimitation in force at the 2008 order - 45 wards for Ahmedabad, 66 for Surat, 69 for Indore - or to the three corporations directly. The per-seat ward lists already recorded here turn any such boundary file into the 24 missing constituencies by dissolution, with no estimation."
   }
 }
