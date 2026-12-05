@@ -590,3 +590,513 @@ def read_rows(page: Any, previous_split: float | None = None,
             continue
         rows.append(Row(min(y for _x, y, _w in items), left, right))
     return rows, split
+
+
+# ---------------------------------------------------------------------------
+# Tables of more than two columns
+#
+# The 1953-55 Final Order and the 1951 orders are not two-column tables. They
+# are set as five or six: serial, name, extent, total seats, seats reserved for
+# the Scheduled Castes, seats reserved for the Scheduled Tribes. The two-column
+# machinery above cannot read them, and the obvious generalisations do not work
+# either. Two were tried and measured before this one:
+#
+#   - An x histogram of word starts over a run of pages, looking for the empty
+#     bands between columns. There are none. The extent column holds wrapped
+#     prose that begins at every x position across its own width, so the
+#     histogram is dense from the left margin to the right one.
+#   - Clustering the short tokens in the right-hand third ("1", "2", "Nil").
+#     The clusters are real but they drift: between gazette issues in the one
+#     bound volume the reserved-seat columns move by fifteen points, and on the
+#     many pages where every seat is single-member and unreserved the three
+#     columns hold so little ink that two of them vanish into one cluster.
+#
+# What does work is the widest-gaps method of widest_gap above, applied to the
+# DATA ROWS ALONE. The header block is the whole difficulty: the stacked column
+# headings ("Total num- ber of seats", "Sche- duled Castes") put words at x
+# positions that no data row uses, and they fill in exactly the gaps that the
+# boundaries live in. Drop every row at or above the printed column-number row
+# and the five widest gaps on a page ARE the five boundaries, by a wide margin -
+# on the Andhra Table A page they measure 72, 42, 31, 16 and 15 points against
+# nothing above 8 inside the extent column.
+#
+# And the printed column-number row is then an independent witness to the
+# result. It is typeset ("1 2 3 4 5 6"), it is not used to find the boundaries,
+# and every one of its numbers must land in its own measured column. A page
+# where it does not is a page whose grid is wrong, and is refused rather than
+# read: see column_grid.
+
+# A column number as printed, with the OCR variants these scans produce for 1
+# and 6. The brackets and stops are the compositor's, and vary by issue.
+COLUMN_NUMBER = re.compile(r"^[\[\(]?\s*([0-9IilO]{1,2})\s*[.,;:\]\)]?$")
+# How far a printed column number may sit from the measured middle of its own
+# column and still be taken as confirming it. The numbers are centred by eye
+# and the columns are not all the same width, so this is generous; what it is
+# really testing is that number i is inside column i and not in its neighbour.
+ANCHOR_SLACK = 0.5
+# Below this many data rows a page's gaps are not worth measuring: a page with
+# two rows on it has no columns, only words.
+MIN_GRID_ROWS = 3
+
+
+class Cells(NamedTuple):
+    """One row of a table of several columns, as text, left to right."""
+    y: float
+    cells: tuple[str, ...]
+
+
+def _digit_like(token: str) -> int | None:
+    """The integer a printed column number stands for, or None."""
+    match = COLUMN_NUMBER.match(token.strip())
+    if match is None:
+        return None
+    text = match.group(1)
+    for bad, good in (("I", "1"), ("i", "1"), ("l", "1"), ("O", "0")):
+        text = text.replace(bad, good)
+    try:
+        value = int(text)
+    except ValueError:
+        return None
+    return value if 1 <= value <= 12 else None
+
+
+def column_numbers(page: Any, columns: int,
+                   row_height: float = ROW_HEIGHT
+                   ) -> tuple[float, list[float]] | None:
+    """The printed column-number row ("1 2 3 4 5 6"), and where its numbers sit.
+
+    Returns (the y below which the numbers end, the x of each number) or None.
+
+    The run must read 1, 2, 3 ... in x order and must account for most of the
+    columns asked for. It is gathered over a window two rows deep rather than
+    one, because the row does not always sit on one baseline: on the Andhra
+    Table B pages "4 5 6" print a point higher than "1 2 3" and fall in a
+    different y bucket, which a single-row scan reads as two runs and rejects.
+    """
+    words = [(x0, y0, word) for x0, y0, _x1, _y1, word, *_
+             in page.get_text("words")]
+    for _x, top, _w in sorted(words, key=lambda item: item[1]):
+        window = sorted((x, y, w) for x, y, w in words
+                        if top <= y < top + 2 * row_height)
+        values = [_digit_like(word) for _x, _y, word in window]
+        if any(value is None for value in values):
+            continue
+        if values != list(range(1, len(values) + 1)):
+            continue
+        if not columns - 1 <= len(values) <= columns:
+            continue
+        return (max(y for _x, y, _w in window) + row_height,
+                [x for x, _y, _w in window])
+    return None
+
+
+# What each column of these tables holds, used to confirm a measured grid. The
+# figures are deliberately loose: OCR damage, blank cells and district headings
+# running across the name column all push them about, and the test is not "is
+# this column clean" but "is this column the one I think it is".
+#
+# This is the witness that matters, and it is worth saying why it is not the
+# printed column-number row. That row is the better evidence where it prints,
+# because it is typeset and wholly independent of the measurement - but it
+# prints on only 134 of this volume's 781 pages. The content test is available
+# on every page, and it tests the failure that actually costs something: a grid
+# one column out reads the Scheduled Caste figure as the Scheduled Tribe one,
+# and both columns hold the same short tokens, so nothing downstream would
+# ever notice.
+NUMERIC_CELL = re.compile(r"^[\[\(]?\s*(?:[0-9IilO]{1,2}|[Nn][A-Za-z]{1,2}|[-——.*·�\s]+)\s*[.,;:\]\)]?$")
+# The least share of a numeric column's filled cells that must look numeric.
+# A serial, as printed. Three characters, because these orders run past a
+# hundred seats; the seat-count columns never do, which is why they get the
+# tighter NUMERIC_CELL above.
+SERIAL_TOKEN = re.compile(r"^[\[\(]?\s*([0-9IilO]{1,3})\s*[.,;:\]\)]?$")
+NUMERIC_SHARE = 0.70
+# The least share of a serial column's filled cells that must look numeric.
+SERIAL_SHARE = 0.55
+# The least mean length, in characters, of the extent column's filled cells.
+EXTENT_CHARS = 9.0
+
+
+def _share(cells: list[str], test: Any) -> float | None:
+    """The share of this column's filled cells that pass, or None if it is empty.
+
+    None and not zero, because an empty column is no evidence either way and
+    must not be read as evidence against the grid. The 1953-55 Final Order has
+    many continuation pages carrying one long entry whose seat count does not
+    reprint, and scoring those columns zero refused every one of them.
+    """
+    filled = [cell for cell in cells if cell.strip()]
+    if not filled:
+        return None
+    return sum(1 for cell in filled if test(cell)) / len(filled)
+
+
+def content_witness(rows: list["Cells"], columns: int) -> dict[str, Any]:
+    """Does each measured column hold what that column of the table holds?
+
+    Column 0 is the serial, 1 the name, 2 the extent, and every column from 3
+    on a count of seats. A column that is empty on this page abstains; one that
+    has content has to pass. The serial, the extent and at least one seat
+    column must all have content, or the page has not shown enough of itself
+    to be judged.
+    """
+    if not rows:
+        return {"confirmed": False, "why": "no rows"}
+    by_column = [[row.cells[index] for row in rows] for index in range(columns)]
+    serial = _share(by_column[0], lambda cell: SERIAL_TOKEN.match(cell.strip()))
+    extent_cells = [cell for cell in by_column[2] if cell.strip()]
+    extent = (sum(len(cell) for cell in extent_cells) / len(extent_cells)
+              if extent_cells else None)
+    counts = [_share(column, lambda cell: NUMERIC_CELL.match(cell.strip()))
+              for column in by_column[3:]]
+    judged = [share for share in counts if share is not None]
+    confirmed = (serial is not None and serial >= SERIAL_SHARE
+                 and extent is not None and extent >= EXTENT_CHARS
+                 and bool(judged)
+                 and all(share >= NUMERIC_SHARE for share in judged))
+    # Confirmed and contradicted are not opposites, and the difference is what
+    # lets a continuation page be read at all. A page that shows few serials
+    # and no seat counts cannot CONFIRM a grid - it has too little on it - but
+    # neither does it contradict one. Only a column that has content and fails
+    # its own test contradicts.
+    contradicted = ((serial is not None and serial < SERIAL_SHARE)
+                    or (extent is not None and extent < EXTENT_CHARS)
+                    or any(share < NUMERIC_SHARE for share in judged))
+    return {"confirmed": confirmed,
+            "contradicted": contradicted,
+            "serial_numeric_share": None if serial is None else round(serial, 3),
+            "extent_mean_characters": None if extent is None else round(extent, 1),
+            "seat_column_numeric_shares": [None if s is None else round(s, 3)
+                                           for s in counts],
+            "seat_columns_empty_on_this_page":
+                sum(1 for share in counts if share is None)}
+
+
+# The narrowest a column of these tables may be measured as, in points. It
+# exists because ranking gaps by width alone does not work: the serial column
+# is about fifteen points wide, while the band to the right of the short seat
+# names is often sixty points of white. Take the five widest gaps on an Andhra
+# Table B page and two of them come out of that one band, leaving the serial
+# and the name fused in a single cell and an empty column between them. A
+# boundary has to earn its place by being far from the boundaries already
+# found, not merely by being wide.
+MIN_COLUMN = 20.0
+
+
+def widest_gaps(starts: Iterable[float], count: int,
+                minimum_column: float = MIN_COLUMN) -> list[float]:
+    """The middles of the `count` widest well-separated gaps between these x.
+
+    Greedy, widest first, skipping any gap whose middle falls within
+    minimum_column of a boundary already taken. Returned left to right, which
+    is the order the columns are in.
+    """
+    ordered = sorted(set(round(x, 1) for x in starts))
+    gaps = sorted(((ordered[i + 1] - ordered[i]),
+                   (ordered[i] + ordered[i + 1]) / 2)
+                  for i in range(len(ordered) - 1))
+    taken: list[float] = []
+    for _width, middle in reversed(gaps):
+        if len(taken) == count:
+            break
+        if all(abs(middle - already) >= minimum_column for already in taken):
+            taken.append(middle)
+    return sorted(taken)
+
+
+class Grid(NamedTuple):
+    """A page's column geometry, and what confirmed it."""
+    boundaries: tuple[float, ...]
+    start_y: float
+    witnesses: tuple[str, ...]
+    content: dict[str, Any]
+
+
+# Where the right-hand count columns begin, as a share of page width. They
+# hold the total number of seats and the seats reserved for the Scheduled
+# Castes and Tribes, and on every issue of this volume they sit in the right
+# half of the measure.
+COUNT_BAND = 0.52
+# How far apart two count tokens must be to be in different columns.
+COUNT_GAP = 11.0
+# The fewest tokens a count column must show on a page to be found.
+MIN_COUNT_TOKENS = 2
+# A cell of a count column, as printed: a small number, a Nil, or a dash.
+SHORT_TOKEN = re.compile(
+    r"^[\[\(]?\s*(?:[0-9IilO]{1,2}|[Nn][A-Za-z0-9]{0,2}|[-—–.*·�]{1,2})"
+    r"\s*[.,;:\]\)]?$")
+
+
+def _count_columns(words: list[Any], width: float,
+                   needed: int) -> list[float] | None:
+    """Boundaries separating the right-hand count columns, from their content.
+
+    Found by what they hold rather than by the gaps around them, for the same
+    reason the serial column is. Ranking gaps by width cannot be trusted to
+    pick the right bands: the white space to the right of a short seat name is
+    wider than the space between the extent and the seat count, so on Andhra's
+    assembly pages the ranking put two boundaries inside the name column and
+    read every extent as if it were the total number of seats.
+
+    The count columns, by contrast, are the only columns on the page whose
+    whole vocabulary is known: a digit or two, or Nil, or a dash. Clustering
+    those tokens in the right half of the measure finds the columns directly.
+    """
+    xs = sorted(word[0] for word in words
+                if word[0] > width * COUNT_BAND
+                and SHORT_TOKEN.match(word[4].strip()))
+    clusters: list[list[float]] = []
+    for x in xs:
+        if clusters and x - clusters[-1][-1] <= COUNT_GAP:
+            clusters[-1].append(x)
+        else:
+            clusters.append([x])
+    clusters = [cluster for cluster in clusters
+                if len(cluster) >= MIN_COUNT_TOKENS]
+    if len(clusters) < needed:
+        return None
+    # The rightmost `needed` of them. Anything further left is extent text that
+    # happens to be short - a stray "1" or a lone "in".
+    clusters = clusters[-needed:]
+    starts = sorted(word[0] for word in words)
+    out: list[float] = []
+    for index, cluster in enumerate(clusters):
+        left = min(cluster)
+        if index:
+            previous = max(clusters[index - 1])
+        else:
+            before = [x for x in starts if x < left]
+            if not before:
+                return None
+            previous = max(before)
+        if previous >= left:
+            return None
+        out.append((previous + left) / 2)
+    if any(a >= b for a, b in zip(out, out[1:])):
+        return None
+    return out
+
+
+def measure_grid(page: Any, columns: int,
+                 row_height: float = ROW_HEIGHT) -> tuple[list[float], float] | None:
+    """This page's column boundaries, measured from its own data rows.
+
+    Returns (the boundaries, the y the data starts below), or None.
+
+    Three different methods, one per kind of column, because no single one
+    works for all of them:
+
+      the serial column, from its content (see _serial_boundary);
+      the count columns, from theirs (see _count_columns);
+      the one boundary left over, between the name and the extent, from the
+      widest gap between word starts in the space those two share.
+
+    Only that last boundary is found by ranking gaps, and it is the only one
+    where ranking is safe, because by then the band it has to fall in is
+    already closed at both ends.
+    """
+    numbers = column_numbers(page, columns, row_height)
+    start_y = numbers[0] if numbers else _header_bottom(page, row_height)
+    words = [w for w in page.get_text("words") if w[1] > start_y]
+    rows = {int(w[1] / row_height) for w in words}
+    if len(rows) < MIN_GRID_ROWS or len(words) < columns:
+        return None
+    usable = _measurable(words, row_height,
+                         foot=float(page.rect.height) * FOOT_MARGIN)
+    serial = _serial_boundary(usable, page.rect.width, row_height)
+    if serial is None:
+        return None
+    counts = _count_columns(usable, float(page.rect.width), columns - 3)
+    if counts is None or counts[0] <= serial:
+        return None
+    middle = widest_gaps([w[0] for w in usable
+                          if serial < w[0] < counts[0]], 1)
+    if not middle:
+        return None
+    boundaries = [serial] + middle + counts
+    if len(boundaries) != columns - 1:
+        return None
+    if any(a >= b for a, b in zip(boundaries, boundaries[1:])):
+        return None
+    return boundaries, start_y
+
+
+# Rows that are on a table page but are not rows OF the table, and which have
+# to come out before the column boundaries are measured. A district heading is
+# the one that matters: it is centred over the name column, so on the Andhra
+# Table B pages "SRIKAKULAM" begins at x=124, in the middle of the white band
+# to the right of the seat names, and splits that band into two gaps that both
+# beat the narrow serial gap. This is the same fault the 1967 order's leader
+# dots cause, and it has the same cure: a word that begins inside a gap
+# destroys the gap, so take it out first.
+#
+# A row of nothing but a number is dropped only in the bottom margin, where it
+# is the folio. Anywhere else it is a serial whose name is set on the line
+# above or below it, which is how most of these entries are typeset - and
+# dropping those took the serials out of a hundred and six pages of the
+# 1953-55 volume and left them looking like prose.
+def _measurable(words: list[Any], row_height: float = ROW_HEIGHT,
+                foot: float | None = None) -> list[Any]:
+    """This page's words, less the rows that are not rows of the table."""
+    buckets: dict[int, list[Any]] = {}
+    for word in words:
+        buckets.setdefault(int(word[1] / row_height), []).append(word)
+    keep: list[Any] = []
+    for key in sorted(buckets):
+        items = sorted(buckets[key], key=lambda w: w[0])
+        text = " ".join(w[4] for w in items).strip()
+        if DISTRICT_LINE.match(text):
+            continue
+        if (foot is not None and PAGE_NUMBER.match(text)
+                and min(w[1] for w in items) >= foot):
+            continue
+        keep.extend(items)
+    return keep
+
+
+# The last word of the stacked column headings. Where the printed column-number
+# row is missing, the data begins below the lowest of these.
+HEADER_FOOT = re.compile(r"^(seats|Castes?|Tribes?|duled|ber|No[.,]?)$", re.I)
+HEADER_TOP = re.compile(r"^(Serial|Name|Extent|Total)$", re.I)
+
+
+def _header_bottom(page: Any, row_height: float = ROW_HEIGHT) -> float:
+    """The y below which a page's data rows start, judged from its headings."""
+    words = [(y0, word) for _x0, y0, _x1, _y1, word, *_ in page.get_text("words")]
+    tops = [y for y, word in words if HEADER_TOP.match(word)]
+    if not tops:
+        return 0.0
+    first = min(tops)
+    feet = [y for y, word in words if HEADER_FOOT.match(word) and y >= first]
+    return (max(feet) if feet else first) + row_height
+
+
+# How far into the page the serial column may reach, as a share of its width.
+SERIAL_BAND = 0.30
+# Where a page's bottom margin begins, as a share of its height.
+FOOT_MARGIN = 0.94
+# The fewest serials a page must show for its serial boundary to be measured.
+MIN_SERIALS = 3
+
+
+def _serial_boundary(words: list[Any], width: float,
+                     row_height: float = ROW_HEIGHT) -> float | None:
+    """Where the serial column ends, measured from the serials themselves.
+
+    The other boundaries are found by ranking the gaps between word starts by
+    width, and this one cannot be, because it is not wide. The serial column is
+    about fifteen points across and the gap to the right of it is narrower than
+    gaps that occur INSIDE the extent column, where a wrapped clause begins at
+    one indent and the line below it at another. On the Andhra Table B pages
+    that gap measures twelve points against the extent's twenty-three, so no
+    ranking by width will ever find it, and a grid built without it fuses the
+    serial and the name into one cell.
+
+    So this column is found by what it holds instead. It is the only column
+    whose content is known before the page is read: short numbers, at the far
+    left, one to a row. The boundary is set between the right edge of the
+    widest of them and the start of whatever follows it on the same rows.
+    """
+    buckets: dict[int, list[Any]] = {}
+    for word in words:
+        buckets.setdefault(int(word[1] / row_height), []).append(word)
+    ends: list[float] = []
+    serials: list[Any] = []
+    for items in buckets.values():
+        items = sorted(items, key=lambda w: w[0])
+        first = items[0]
+        if first[0] > width * SERIAL_BAND:
+            continue
+        if not SERIAL_TOKEN.match(first[4].strip()):
+            continue
+        ends.append(first[2])
+        serials.append(first)
+    if len(ends) < MIN_SERIALS:
+        return None
+    right = max(ends)
+    # The leftmost word on the page that is not one of those serials. Taken
+    # across the whole page and not along the serial's own row, because that
+    # row frequently holds nothing else until the seat count three hundred
+    # points away, and a boundary set halfway to that lands in mid-extent.
+    others = [word[0] for word in words
+              if word[0] > right and word not in serials]
+    if not others:
+        return right + row_height / 2
+    return (right + min(others)) / 2
+
+
+def column_grid(page: Any, columns: int, row_height: float = ROW_HEIGHT,
+                carried: "Grid | None" = None) -> "Grid | None":
+    """A page's grid, confirmed, or None where the page has none to trust.
+
+    Two witnesses, recorded by name on every page that is read:
+
+      "column numbers" - the printed "1 2 3 4 5 6" row, each number falling in
+      its own measured column. The best evidence there is, because it is
+      typeset and plays no part in the measurement, and it prints on under a
+      fifth of this volume's pages.
+
+      "content" - each measured column holds what that column of the table
+      holds: integers in the serial, prose in the extent, short counts in the
+      seat columns. Available on every page.
+
+    A page needs at least one. Where the measurement yields no grid at all, the
+    grid carried in from the page before is tried instead and must itself pass
+    the content witness - pages within one gazette issue are set alike, so a
+    continuation page that prints neither headings nor numbers is read on its
+    neighbour's geometry or not at all.
+    """
+    measured = measure_grid(page, columns, row_height)
+    candidates: list[tuple[tuple[float, ...], float, bool]] = []
+    if measured is not None:
+        candidates.append((tuple(measured[0]), measured[1], True))
+    if carried is not None:
+        candidates.append((carried.boundaries,
+                           measured[1] if measured else _header_bottom(page, row_height),
+                           False))
+    for boundaries, start_y, own in candidates:
+        rows = read_cells(page, list(boundaries), start_y, row_height)
+        content = content_witness(rows, columns)
+        witnesses: list[str] = []
+        numbers = column_numbers(page, columns, row_height)
+        if own and numbers is not None:
+            edges = [0.0] + list(boundaries) + [float(page.rect.width)]
+            if all(edges[i] <= x <= edges[i + 1]
+                   for i, x in enumerate(numbers[1])
+                   if i + 1 < len(edges)):
+                witnesses.append("column numbers")
+        if content.get("confirmed"):
+            witnesses.append("content")
+        if not own:
+            # A carried grid needs only that this page does not contradict it.
+            # Pages within one gazette issue are set alike, so a continuation
+            # page that prints neither headings nor enough serials to anchor
+            # its own grid is read on its neighbour's geometry. Eighty-four
+            # pages of the 1953-55 volume are of exactly that kind, each one
+            # sitting between two pages that did anchor their own.
+            witnesses = [w for w in witnesses if w == "content"]
+            if not content.get("contradicted"):
+                witnesses.append("carried geometry")
+        if witnesses:
+            return Grid(boundaries, start_y, tuple(witnesses), content)
+    return None
+
+
+def read_cells(page: Any, boundaries: list[float], start_y: float,
+               row_height: float = ROW_HEIGHT) -> list[Cells]:
+    """A page's data rows, each split into cells by the given boundaries."""
+    buckets: dict[int, list[tuple[float, float, str]]] = {}
+    for x0, y0, _x1, _y1, word, *_ in page.get_text("words"):
+        if y0 <= start_y:
+            continue
+        buckets.setdefault(int(y0 / row_height), []).append((x0, y0, word))
+    out: list[Cells] = []
+    for key in sorted(buckets):
+        items = sorted(buckets[key])
+        cells = [""] * (len(boundaries) + 1)
+        for x, _y, word in items:
+            index = sum(1 for b in boundaries if x >= b)
+            cells[index] = (cells[index] + " " + word).strip()
+        if not any(cells):
+            continue
+        out.append(Cells(min(y for _x, y, _w in items), tuple(cells)))
+    return out

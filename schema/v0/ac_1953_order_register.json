@@ -1,0 +1,16 @@
+{
+  "register": "ac_1953_order",
+  "edition": "1953-1955",
+  "source_id": "eci-final-order-delimitation-commission-1953-1955",
+  "quality_grade": "C",
+  "licence_category": "public_domain",
+  "coverage": {
+    "parts_found": 22,
+    "parts_published": 0,
+    "parts_withheld": 22,
+    "seats": 0,
+    "constituencies": 0,
+    "note": "Seats and constituencies are different numbers in this edition and both are given. Two-member constituencies were lawful until 1961, so a state's seat total exceeds its constituency count wherever it had any. Nor is a state PRESENT here necessarily one whose every seat was read: the gate tests the serials, the share of them repaired, the share of seat counts unread and, where the Commission's determination of numbers could be read, the seat total against it."
+  },
+  "rows": []
+}
