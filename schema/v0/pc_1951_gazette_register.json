@@ -8,7 +8,7 @@
   "what_this_is": "Constituencies of the 1951 delimitation, read from the Gazette of India Extraordinary issues the Presidential orders were published in rather than from the Election Commission's bound compilation. The compilation's scan loses the seat-count column on enough rows that nothing from it could be published; see docs/dpaco_1951_parse_report.json. The Gazette scans are a different OCR pass over the same printing and the column survives them.",
   "how_a_state_is_verified": "Eight checks, all of which must hold, and the one that decides most of them comes from outside the document: the seats read must equal the seats the state is independently known to have had, from schema/v0/first_general_election_seats_1951.json, which is the Election Commission's own statistical report and owes nothing to this read. The constituencies must account for the seats, one from a single member, two from a double, three from a triple. Every entry must have a name, an extent and a seat count. The order printed in the issue must be the order the issue was fetched for, proved by its own title naming the state, with the masthead number or the S.R.O. number agreeing as well. No constituency may hold more than three seats nor reserve more seats than it holds. And every page of the table must have been read on a grid its own content confirms. A state failing any of them is absent from this register rather than partly in it.",
   "what_is_not_here_and_why": "A table with no referee is not published, however well it reads. The seats register verified the House of the People column for the nine Part A states only, so the seven Part B states' parliamentary tables and the Part C states' single joint parliamentary table are read and withheld: there is nothing outside those documents to check them against, and a table that only checks itself is not evidence. The three Council of States orders of 15 November 1951 - Kutch, Manipur and Tripura, which had no Legislative Assembly - are identified and not read at all, that house having no referee here.",
-  "the_amendments_are_not_applied": "These orders were amended before the election was held, by S.R.O. 1418 to 1423 of 20 September 1951 and S.R.O. 1691 to 1696 of 2 November 1951, and the amending issues are held but not applied. So this register is the orders AS FIRST MADE. That the seat totals still agree with the Election Commission's figures for the election as held means the amendments moved boundaries without moving seats between states, which is evidence about the amendments and not a reason to think them absent. Anything that needs the constituencies as they stood on polling day needs those two issues read first.",
+  "the_amendments_are_read_and_not_applied": "These orders were altered before the election was held, by nine amendment orders made by the President on 20 September 1951 (S.R.O. 1418 to 1426, Gazette No. 146) and eleven corrigenda published on 2 November 1951 (S.R.O. 1691 to 1701, Gazette No. 169). Both issues have now been READ, order by order, and neither is applied, so this register is the orders AS FIRST MADE. What the reading settles is which published table each instrument can reach, and the answer is almost none of them. No instrument in either issue names Coorg, Vindhya Pradesh or Ajmer, and none could: those orders were made on 15 and 18 November 1951, after both issues were published, and an order cannot be amended before it is made. West Bengal's amendment, S.R.O. 1425, reaches only Table B, the Legislative Assembly, and the West Bengal table published here is Table A. One instrument reaches one published table: S.R.O. 1701 corrects one word of one extent in the Himachal Pradesh order, and that row carries the correction in its corrections_published_later field. Every instrument is listed per table in the parse report, with the reason where it does not reach. Eight of the corrigenda correct an order \"as modified by Parliament\", a stage of these orders' history this archive does not record at all.",
   "a_null_reservation_is_not_a_nought": "A nought in a reservation column means the table printed its nil marker - these tables print a pair of dots - and a null means the cell came back blank, so nothing is claimed for it. The distinction is kept rather than flattened, which means the total of a reservation column is a lower bound. Unlike the seats, the reservation figures have no verified referee: the Election Commission's Table 10 agrees with what is read here for the states where both exist, but that column was never reconciled to its own printed total, so it corroborates and does not verify.",
   "names_are_not_corrected": "Names are given as the scan yields them. Line-break hyphens are joined and leader dots and dirt are stripped from the ends of a cell, both mechanical; nothing inside a name is altered. Where a name carries the fingerprints of OCR damage it is flagged by constituency_name_ocr_suspect rather than guessed at. That flag is a floor and not the damage rate. It sees a digit or a glyph no name is set in, a name that begins in lower case because its first letter is gone, and a capital standing inside a word where a letter was misread. It cannot see a letter swapped for another of the same case, and the West Bengal parliamentary table published here shows what that costs: Ghatal is flagged, because it arrives as hatal, and Howrah is flagged, because it arrives as HowTah, but Bankura read as Bankuia, Berhampore as Berhumpors and Barrackpore as Bfuraekpore are not flagged at all. Five of its twenty-six names carry the flag and more than five are damaged. Assembly side, Ajmer-III still prints as Ajmer-m and Nayanagar as Nnyanagar, both unflagged. Read the extent, which is long enough to survive the film, before trusting a name in this register.",
   "position_is_not_a_serial": "These orders carry no serial numbers. position_in_order is where the entry falls in the order as printed, which is useful for citation and is not a number the document assigns. Nothing in this archive should treat it as one.",
@@ -417,7 +417,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -434,7 +435,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -451,7 +453,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -468,7 +471,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -485,7 +489,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -502,7 +507,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -519,7 +525,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -536,7 +543,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -553,7 +561,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -570,7 +579,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -587,7 +597,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -604,7 +615,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -621,7 +633,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -638,7 +651,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -655,7 +669,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -672,7 +687,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -689,7 +705,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -706,7 +723,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -723,7 +741,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -740,7 +759,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -757,7 +777,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -774,7 +795,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -791,7 +813,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -808,7 +831,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -825,7 +849,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     },
     {
       "edition": "1951",
@@ -842,7 +867,8 @@
       "seats_reserved_st": null,
       "legal_order": "Delimitation of Parliamentary and Assembly Constituencies (West Bengal) Order, 1951",
       "made_under": "sections 6 and 9 of the Representation of the People Act, 1950",
-      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699"
+      "gazette": "Gazette of India Extraordinary No. 74, Part II Section 3, 1951-05-15, S.R.O. 699",
+      "corrections_published_later": []
     }
   ]
 }

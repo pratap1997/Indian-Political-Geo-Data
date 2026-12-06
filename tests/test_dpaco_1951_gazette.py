@@ -573,7 +573,7 @@ class TestTheRegistersSayWhatTheyDoAndDoNotKnow(unittest.TestCase):
 
     def test_both_registers_say_the_amendments_are_not_applied(self):
         for register in (self.ac, self.pc):
-            text = register["the_amendments_are_not_applied"].lower()
+            text = register["the_amendments_are_read_and_not_applied"].lower()
             self.assertIn("1418", text)
             self.assertIn("1691", text)
             self.assertIn("as first made", text)
@@ -606,7 +606,8 @@ class TestTheRegistersSayWhatTheyDoAndDoNotKnow(unittest.TestCase):
 
     def test_the_amendment_issues_are_recorded_with_their_numbers(self):
         built = json.loads(REPORT.read_text(encoding="utf-8"))
-        numbers = {a["gazette_number"] for a in built["amendments_not_applied"]}
+        numbers = {a["gazette_number"]
+                   for a in built["amending_issues_read_and_not_applied"]}
         self.assertEqual(numbers, {146, 169})
 
 
@@ -1248,6 +1249,191 @@ class TestAFigureNoConstituencyCouldHold(unittest.TestCase):
         self.assertEqual(found["verdict"]["seats"], 141)
         self.assertEqual(found["verdict"]["seats_expected"], 175)
         self.assertFalse(found["verdict"]["published"])
+
+
+class TestTheAmendingIssuesAreReadAndNotApplied(unittest.TestCase):
+    """What the two amending issues of 1951 actually reach.
+
+    These orders were altered before the election was held, and the register
+    is the orders AS FIRST MADE. Reading the amending issues does not change
+    that; what it settles is WHICH published table each instrument can reach,
+    which was previously an open question and is now a list.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = tables()
+        cls.ac = json.loads(AC.read_text(encoding="utf-8"))
+        cls.pc = json.loads(PC.read_text(encoding="utf-8"))
+
+    def test_the_september_issue_carries_nine_amendment_orders(self):
+        """The record said six, by a range of S.R.O. numbers, and was short.
+
+        Gazette No. 146 runs S.R.O. 1418 to 1426, and three of the states it
+        amends - Madhya Pradesh, Punjab and Hyderabad - were missing from the
+        record altogether.
+        """
+        issue = G.AMENDING_ISSUES[0]
+        self.assertEqual(issue["gazette_number"], 146)
+        self.assertEqual([order["sro"] for order in issue["orders"]],
+                         [str(n) for n in range(1418, 1427)])
+        self.assertIn("Madhya Pradesh",
+                      [order["state"] for order in issue["orders"]])
+        self.assertIn("Punjab", [order["state"] for order in issue["orders"]])
+        self.assertIn("Hyderabad",
+                      [order["state"] for order in issue["orders"]])
+
+    def test_the_november_issue_carries_eleven_corrigenda(self):
+        issue = G.AMENDING_ISSUES[1]
+        self.assertEqual(issue["gazette_number"], 169)
+        self.assertEqual([order["sro"] for order in issue["orders"]],
+                         [str(n) for n in range(1691, 1702)])
+        self.assertIn("Corrigenda", issue["what_these_are"])
+
+    def test_the_two_issues_are_different_instruments(self):
+        """September amends, November corrects, and they are not the same act.
+
+        The September orders are made by the President under section 12 of
+        the Representation of the People Act, 1950 and substitute entries.
+        The November items are corrigenda signed by a Joint Secretary, set as
+        tables of page number, constituency, column and correction, and eight
+        of them correct an order "as modified by Parliament" - a stage of
+        these orders' history this archive does not record at all.
+        """
+        self.assertIn("section 12", G.AMENDING_ISSUES[0]["what_these_are"])
+        self.assertIn("Joint Secretary",
+                      G.AMENDING_ISSUES[1]["what_these_are"])
+        self.assertIn("modified by Parliament",
+                      G.AMENDING_ISSUES[1]["what_these_are"])
+
+    def test_an_order_cannot_be_amended_before_it_is_made(self):
+        """Which is the whole answer for three of the five published tables.
+
+        Coorg's, Vindhya Pradesh's and Ajmer's orders were made on 15 and 18
+        November 1951, after both amending issues were published.
+        """
+        reached = G.amending_instruments("West Bengal", "pc", "1951-05-18")
+        self.assertTrue(reached, "the September issue does name West Bengal")
+        # The same instrument against an order made after it.
+        later = G.amending_instruments("West Bengal", "pc", "1951-12-01")
+        self.assertTrue(all(not item["reaches_this_table"] for item in later))
+        self.assertIn("before this order was made", later[0]["why_not"])
+
+    def test_west_bengals_published_table_is_not_reached(self):
+        """Its amendment reaches Table B; the table published here is Table A.
+
+        S.R.O. 1425 substitutes "Chhatri and Pathra" for "Chhatri, Dumuria
+        and Chunpara" in the extents of Gopiballavpur and Jhargram, both
+        assembly constituencies. West Bengal's ASSEMBLY table is withheld
+        here, and its parliamentary table is untouched.
+        """
+        found = [f for f in self.tables if f["state_name"] == "West Bengal"
+                 and f["house_key"] == "pc"][0]
+        self.assertTrue(found["verdict"]["published"])
+        instruments = found["amending_instruments"]
+        self.assertEqual([item["sro"] for item in instruments], ["1425"])
+        self.assertFalse(instruments[0]["reaches_this_table"])
+        self.assertIn("Table B", instruments[0]["why_not"])
+
+    def test_exactly_one_instrument_reaches_exactly_one_published_table(self):
+        reaching = [(found["state_name"], found["house_key"], item["sro"])
+                    for found in self.tables
+                    if found["verdict"]["published"]
+                    for item in found["amending_instruments"]
+                    if item["reaches_this_table"]]
+        self.assertEqual(reaching, [("Himachal Pradesh", "ac", "1701")])
+
+    def test_the_correction_is_recorded_against_the_row_it_corrects(self):
+        carrying = [row for row in self.ac["rows"]
+                    if row["corrections_published_later"]]
+        self.assertEqual(len(carrying), 1)
+        row = carrying[0]
+        self.assertEqual(row["state_name"], "Himachal Pradesh")
+        self.assertEqual(row["constituency_name"], "Sandhol")
+        fix = row["corrections_published_later"][0]
+        self.assertEqual((fix["as_printed"], fix["read_instead"]),
+                         ("Dhar", "Pihr"))
+        self.assertEqual(fix["sro"], "1701")
+        self.assertIn("page 1052", fix["the_order_says"])
+
+    def test_the_word_the_correction_names_is_in_the_row_exactly_once(self):
+        """A correction is only usable if the word it names is really there.
+
+        This reading can change, and a correction saying to replace a word
+        that is no longer in the row would be a false instruction. So the
+        word is looked for, counted, and the record says how many times it
+        was found.
+        """
+        fix = [row for row in self.ac["rows"]
+               if row["corrections_published_later"]
+               ][0]["corrections_published_later"][0]
+        self.assertEqual(fix["times_the_word_is_in_this_row_as_read"], 1)
+        self.assertTrue(fix["the_correction_is_unambiguous"])
+
+    def test_the_boundary_is_a_name_boundary_and_not_a_word_boundary(self):
+        """Why a plain word boundary would not do.
+
+        Sandhol's extent also holds Gadi-Dhar, Dharta and Dharampur. A word
+        boundary matches the "Dhar" in "Gadi-Dhar", because a hyphen is not a
+        word character, and that village is not the one the corrigendum
+        corrects. The hyphen has to count as part of the name.
+        """
+        row = [row for row in self.ac["rows"]
+               if row["corrections_published_later"]][0]
+        for other in ("Gadi-Dhar", "Dharta", "Dharampur"):
+            self.assertIn(other, row["extent"])
+
+    def test_the_correction_is_not_applied_to_the_extent(self):
+        """The edition is the orders as first made, and stays so.
+
+        Silently correcting one state's text would make the edition
+        inconsistent with its own description of itself. The row carries both
+        the text as printed and the correction, and the reader chooses.
+        """
+        row = [row for row in self.ac["rows"]
+               if row["corrections_published_later"]][0]
+        self.assertIn("Dhar", row["extent"])
+        self.assertNotIn("Pihr", row["extent"])
+
+    def test_every_other_published_row_carries_an_empty_list(self):
+        for register in (self.ac, self.pc):
+            carrying = sum(1 for row in register["rows"]
+                           if row["corrections_published_later"])
+            self.assertLessEqual(carrying, 1)
+            for row in register["rows"]:
+                self.assertIsInstance(row["corrections_published_later"],
+                                      list)
+
+    def test_both_registers_say_the_issues_were_read(self):
+        for register in (self.ac, self.pc):
+            note = register["the_amendments_are_read_and_not_applied"]
+            self.assertIn("read", note)
+            self.assertIn("1426", note)
+            self.assertIn("1701", note)
+            self.assertIn("modified by Parliament", note)
+
+
+class TestTheSourceHasNoStrayControlCharacters(unittest.TestCase):
+    """A guard against a mistake that has cost this pipeline twice.
+
+    Patching a source file through a script that writes the new text as an
+    ordinary Python string turns "\\b" into a BACKSPACE, and the result still
+    parses, still runs, and silently never matches. It happened once to the
+    pattern that recognises an order's file reference, which therefore never
+    matched anything, and again to the word boundary used to find the word a
+    corrigendum corrects. Neither was visible in a diff.
+    """
+
+    def test_no_pipeline_or_test_file_holds_a_control_character(self):
+        root = Path(__file__).resolve().parents[1]
+        for folder in ("pipelines", "tests"):
+            for path in sorted((root / folder).glob("*.py")):
+                text = path.read_text(encoding="utf-8")
+                for index, char in enumerate(text):
+                    if ord(char) < 32 and char not in "\n\t":
+                        line = text[:index].count("\n") + 1
+                        self.fail(f"{path.name}:{line} holds "
+                                  f"U+{ord(char):04X}")
 
 
 class TestALostSeatFigureIsVisibleNotFolded(unittest.TestCase):

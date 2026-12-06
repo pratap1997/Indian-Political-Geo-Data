@@ -42,32 +42,64 @@ Reading the text layer of all 316 issues locates every one of these orders:
   and Tripura (S.R.O. 1750 to 1755), then Ajmer (No. 182, S.R.O. 1787) and
   Delhi (No. 184, S.R.O. 1790).
 
-  20 September and 2 November 1951, the AMENDING orders, S.R.O. 1418 to 1423
-  and 1691 to 1696, which altered the tables before the election was held.
-  Those two issues are held and are not applied; see AMENDMENTS.
+  20 September and 2 November 1951, the instruments that ALTERED the tables
+  before the election was held: nine amendment orders made by the President
+  under section 12 of the Representation of the People Act, 1950 (No. 146,
+  S.R.O. 1418 to 1426) and eleven corrigenda signed by a Joint Secretary
+  (No. 169, S.R.O. 1691 to 1701). Both issues are read, order by order, and
+  neither is applied; see AMENDING_ISSUES and WHAT THE AMENDMENTS REACH.
 
-WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and FOUR
+WHAT THE AMENDMENTS REACH, which is the difference between this register and
+the constituencies as they stood on polling day. Both amending issues have
+been read and neither is applied, so this is the orders AS FIRST MADE - but
+reading them settles which published table each instrument can reach, and it
+is almost none of them. An order cannot be amended before it is made, and no
+instrument in either issue names Coorg, Vindhya Pradesh or Ajmer, whose
+orders were made on 15 and 18 November 1951, after both issues. West Bengal's
+amendment, S.R.O. 1425, reaches only Table B - it substitutes "Chhatri and
+Pathra" for "Chhatri, Dumuria and Chunpara" in the extents of Gopiballavpur
+and Jhargram, both assembly constituencies - and the West Bengal table
+published here is Table A. ONE instrument reaches ONE published table: S.R.O.
+1701 corrects one word of one extent in the Himachal Pradesh order, "at page
+1052, against the Sandhol constituency, for 'Dhar' in line 1 of column 2,
+read 'Pihr'". The page of that order carrying Sandhol prints the folio 1052
+and its extent begins "Pandol, Dhar, Chaimtra", so the instrument and the
+table agree about where the word is. That row carries the correction rather
+than having it applied, because silently correcting one state's text would
+make the edition inconsistent with its own description of itself; and the
+word is looked for and counted, because a correction naming a word no longer
+in the row would be a false instruction. It must be applied as a NAME and
+not as a word: the same extent holds Gadi-Dhar, Dharta and Dharampur.
+
+Eight of the eleven corrigenda correct an order "as modified by Parliament",
+which is a stage of these orders' history this archive does not record at
+all. The September record here was short before this reading: it had six
+orders where there are nine, and left out three of the states whose orders it
+amends - Madhya Pradesh, Punjab and Hyderabad.
+
+WHAT THIS READS AND WHAT IT REFUSES. Twenty-nine tables are measured and FIVE
 are published, each accounting for its referee's seats exactly: Ajmer's
-assembly order (24 constituencies, 30 seats), Coorg's (18 and 24), Vindhya
-Pradesh's (48 and 60), and West Bengal's parliamentary order (26 and 34),
-whose names are the worst of any table published here and whose cut into 26
-constituencies has no referee - the seats register carries no constituency
-breakdown for any state. Every other table is withheld, and the reasons
-divide into three kinds, all of them stated per table in
-docs/dpaco_1951_gazette_parse_report.json.
+assembly order (24 constituencies, 30 seats), Coorg's (18 and 24), Himachal
+Pradesh's (28 and 36), Vindhya Pradesh's (48 and 60), and West Bengal's
+parliamentary order (26 and 34), whose names are the worst of any table
+published here and whose cut into 26 constituencies has no referee - the
+seats register carries no constituency breakdown for any state. Every other
+table is withheld, and the reasons divide into three kinds, all of them
+stated per table in docs/dpaco_1951_gazette_parse_report.json.
 
   Most are short of their own seats, for two reasons that compound. Pages are
   refused: the gate asks that EVERY page of a table be read on a grid its own
-  content confirms, and 59 of 252 are not. And within the pages that are
-  read, individual seat figures are missing from the scan - 459 entries of
-  2,256. Uttar Pradesh's assembly table reads 337 of its 430 seats, Bihar's
-  230 of 330, Bombay's 269 of 315. Not one table anywhere, published or
-  withheld, reads MORE seats than its referee allows: this reading loses
-  seats, it does not invent them. The obstacle in these tables is the refused
-  pages, which carry away whole entries, and not the missing figures: across
-  all 29 tables the seat total pinned a missing figure by arithmetic alone in
-  exactly one case, West Bengal's, and the page itself had already supplied
-  it. See numeral_type.
+  content confirms, and 47 of 242 are not. And within the pages that are
+  read, individual seat figures are missing from the scan - 377 entries of
+  2,244. Uttar Pradesh's assembly table reads 337 of its 430 seats, Bihar's
+  289 of 330, Bombay's 269 of 315. Not one table anywhere, published or
+  withheld, reads MORE seats than its referee allows, nor more reserved seats
+  than the referee allows either: this reading loses seats, it does not
+  invent them. The obstacle in these tables is the refused pages, which carry
+  away whole entries, and not the missing figures: across all 29 tables the
+  seat total pinned a missing figure by arithmetic alone in exactly one case,
+  West Bengal's, and the page itself had already supplied it. See
+  numeral_type.
 
   Five issues - Madras, Patiala and East Punjab States Union, Rajasthan,
   Saurashtra and Travancore-Cochin - lost the word TABLE from every page, and
@@ -83,7 +115,22 @@ docs/dpaco_1951_gazette_parse_report.json.
   documents to check them against. The three Council of States orders are
   identified and not read: that house has no referee here.
 
-HOW A TABLE IS VERIFIED. Eight checks, and the one that does the work comes
+HOW MANY COLUMNS THE TABLE HAS is decided before anything is measured, and
+getting it wrong is worse than failing to measure. Four columns - name,
+extent, total seats, Scheduled Castes reserved - or five where the order
+reserves for the Scheduled Tribes as well. Two witnesses answer and five wins
+if EITHER says so, because each can only fail by missing a column that is
+there: the order's own recital, and a Scheduled Tribes heading printed over a
+count column on any page of the table. The recital alone was not enough.
+Bihar's assembly order prints it as "SshedoW Tribe-j" and Hyderabad's as
+"Scheduled Tribal", so both were read on four columns when they have five,
+and every Scheduled Tribe figure was read as a Caste reservation: Bihar's
+table gave 59 Caste seats against the 44 Bihar is independently known to have
+reserved. Coorg was the third, and it RECONCILED anyway at 24 seats of 24,
+because the figures in its Tribe column are three - being right about the
+seats is not being right about the table. See tribe_column_printed.
+
+HOW A TABLE IS VERIFIED. Nine checks, and the one that does the work comes
 from outside the document: the seats read must equal the seats the state is
 independently known to have had, from
 schema/v0/first_general_election_seats_1951.json, which is the Election
@@ -92,8 +139,10 @@ constituencies must account for the seats; every entry must have a name, an
 extent and a seat count; the order in the issue must be the order the issue
 was fetched for, proved by its own title naming the state with a printed
 identifier agreeing as well; no constituency may hold more than three seats
-nor reserve more than it holds; and every table page must have been read on a
-grid its own content confirms.
+nor reserve more than it holds; the Scheduled Caste seats must not be MORE
+than the state is known to have reserved, where the referee reconciled that
+column, which is the check that caught the missing fifth column; and every
+table page must have been read on a grid its own content confirms.
 
 HOW A PAGE IS MEASURED, which is where the work went. Each boundary is taken
 from the witness that can see it, because no one of the three sees them all.
@@ -455,20 +504,153 @@ ISSUES: list[dict[str, Any]] = [
     },
 ]
 
-# The amendment issues. These alter the orders above rather than making them,
-# and they are NOT applied: they are recorded so that the gap between this
-# register and the election as actually held is visible rather than silent.
-AMENDMENTS = [
-    {"gazette_number": 146, "gazette_date": "1951-09-20",
-     "archive_item": "in.gazette.e.1951.257", "sro_range": "1418 to 1423",
-     "states": ["Assam", "Bihar", "Bombay", "Madras", "West Bengal",
-                "Uttar Pradesh"]},
-    {"gazette_number": 169, "gazette_date": "1951-11-02",
-     "archive_item": "in.gazette.e.1951.229", "sro_range": "1691 to 1696",
-     "states": ["Assam", "Bombay", "Himachal Pradesh", "Madhya Pradesh",
-                "Madras", "Mysore", "Orissa", "Punjab", "Rajasthan",
-                "Travancore-Cochin", "Uttar Pradesh"]},
+# The two issues that alter the orders above rather than making them, read
+# order by order so that the gap between this register and the election as
+# actually held is a list and not a gesture. The earlier version of this
+# table recorded both issues by a range of S.R.O. numbers and a list of
+# states, and both ranges were short: September runs to 1426 and carries
+# nine orders, not six, and November runs to 1701 and carries eleven. Three
+# states the September issue amends - Madhya Pradesh, Punjab and Hyderabad -
+# were missing from the record altogether.
+#
+# "tables" is which of an order's tables the instrument reaches into, as the
+# instrument itself says: "A" for Table A, the House of the People, "B" for
+# Table B, the Legislative Assembly. A Part C assembly order has no lettered
+# tables, and for those it is "the whole order". This matters because it is
+# what decides whether a table PUBLISHED here is affected: West Bengal's
+# amendment reaches only Table B, and the West Bengal table published here
+# is Table A.
+AMENDING_ISSUES: list[dict[str, Any]] = [
+    {
+        "gazette_number": 146,
+        "gazette_date": "1951-09-20",
+        "archive_item": "in.gazette.e.1951.257",
+        "local": "amend_sep_1951_257.pdf",
+        "what_these_are": (
+            "Amendment orders made by the President under section 12 of the "
+            "Representation of the People Act, 1950, each signed RAJENDRA "
+            "PRASAD, President. They substitute entries in the tables: the "
+            "West Bengal order, for instance, substitutes \"Chhatri and "
+            "Pathra\" for \"Chhatri, Dumuria and Chunpara\" in the extents "
+            "of Gopiballavpur and Jhargram."),
+        "orders": [
+            {"sro": "1418", "state": "Assam", "tables": ["B"]},
+            {"sro": "1419", "state": "Bihar", "tables": ["B"]},
+            {"sro": "1420", "state": "Bombay", "tables": ["A", "B"]},
+            {"sro": "1421", "state": "Madhya Pradesh", "tables": ["A", "B"]},
+            {"sro": "1422", "state": "Madras", "tables": ["A", "B"]},
+            {"sro": "1423", "state": "Punjab", "tables": ["A", "B"]},
+            {"sro": "1424", "state": "Uttar Pradesh", "tables": ["A", "B"]},
+            {"sro": "1425", "state": "West Bengal", "tables": ["B"]},
+            {"sro": "1426", "state": "Hyderabad", "tables": ["B"]},
+        ],
+    },
+    {
+        "gazette_number": 169,
+        "gazette_date": "1951-11-02",
+        "archive_item": "in.gazette.e.1951.229",
+        "local": "amend_nov_1951_229.pdf",
+        "what_these_are": (
+            "Corrigenda, not orders, signed S. N. MUKERJEE, Joint Secretary, "
+            "and set as tables of page number, constituency, column and "
+            "correction. Several are dated 10 October and published in this "
+            "issue of 2 November. Eight of the eleven correct an order "
+            "\"as modified by Parliament\", which is a stage of these "
+            "orders' history this archive does not otherwise record."),
+        "orders": [
+            {"sro": "1691", "state": "Bombay", "tables": ["B"]},
+            {"sro": "1692", "state": "Assam", "tables": ["A", "B"]},
+            {"sro": "1693", "state": "Madhya Pradesh", "tables": ["A", "B"]},
+            {"sro": "1694", "state": "Madras", "tables": ["A", "B"]},
+            {"sro": "1695", "state": "Orissa", "tables": ["B"]},
+            {"sro": "1696", "state": "Punjab", "tables": ["B"]},
+            {"sro": "1697", "state": "Uttar Pradesh", "tables": ["A", "B"]},
+            {"sro": "1698", "state": "Mysore", "tables": ["A", "B"]},
+            {"sro": "1699", "state": "Rajasthan", "tables": ["A", "B"]},
+            {"sro": "1700", "state": "Travancore-Cochin", "tables": ["A"]},
+            {"sro": "1701", "state": "Himachal Pradesh",
+             "tables": ["the whole order"]},
+        ],
+    },
 ]
+
+# Which of an order's lettered tables each house is.
+TABLE_OF_HOUSE = {"pc": "A", "ac": "B"}
+
+
+# Every correction one of the instruments above makes to a table PUBLISHED
+# here, written out in full. There is exactly one, and that is the result of
+# this reading rather than an assumption: of the five tables published, three
+# are orders of 15 and 18 November 1951 and so POST-DATE both amending
+# issues, which cannot amend an order that does not yet exist; West Bengal's
+# is Table A and its amendment reaches only Table B; and Himachal Pradesh's
+# is reached by this one corrigendum.
+#
+# It is recorded and NOT applied, because this edition is the orders as first
+# made and silently correcting one state's text would make the edition
+# inconsistent with its own description. The row carries the correction so
+# that anyone who wants the text as it stood on polling day can apply it, and
+# `the_order_says` is the instrument's own sentence.
+RECORDED_CORRECTIONS: list[dict[str, Any]] = [
+    {
+        "sro": "1701",
+        "gazette": ("Gazette of India Extraordinary No. 169, Part II "
+                    "Section 3, 1951-11-02, S.R.O. 1701"),
+        "state_name": "Himachal Pradesh",
+        "house_key": "ac",
+        "constituency": "Sandhol",
+        "column": "extent",
+        "as_printed": "Dhar",
+        "read_instead": "Pihr",
+        "the_order_says": (
+            "At page 1052, against the Sandhol constituency, for \"Dhar\" in "
+            "line 1 of column 2, read \"Pihr\"."),
+        "the_table_agrees": (
+            "The page of the Himachal Pradesh order carrying Sandhol prints "
+            "the folio 1052, which is the page the corrigendum names, and "
+            "Sandhol's extent begins \"Pandol, Dhar, Chaimtra\" - the "
+            "word is in the first line of column 2, where the corrigendum "
+            "says it is."),
+        "how_to_apply_it": (
+            "As a whole word and not a substring: this extent also holds "
+            "Gadi-Dhar, Dharta and Dharampur, and none of those is what the "
+            "corrigendum corrects."),
+    },
+]
+
+
+def amending_instruments(state: str, house: str,
+                         made: str) -> list[dict[str, Any]]:
+    """Every amending instrument that reaches this table, and why.
+
+    An order cannot be amended before it is made, so an instrument published
+    before the order is not an amendment of it however well the state matches
+    - which is the whole answer for three of the five tables published here.
+    """
+    out: list[dict[str, Any]] = []
+    for issue in AMENDING_ISSUES:
+        for order in issue["orders"]:
+            if normalise(order["state"]) != normalise(state):
+                continue
+            reaches = (TABLE_OF_HOUSE[house] in order["tables"]
+                       or "the whole order" in order["tables"])
+            out.append({
+                "sro": order["sro"],
+                "gazette_number": issue["gazette_number"],
+                "gazette_date": issue["gazette_date"],
+                "reaches_this_table": bool(reaches)
+                and issue["gazette_date"] > made,
+                "tables_it_reaches": order["tables"],
+                "why_not": (
+                    None if bool(reaches) and issue["gazette_date"] > made
+                    else f"published {issue['gazette_date']}, before this "
+                         f"order was made on {made}"
+                    if issue["gazette_date"] <= made
+                    else f"reaches only Table "
+                         f"{' and '.join(order['tables'])}, and this table "
+                         f"is Table {TABLE_OF_HOUSE[house]}"),
+            })
+    return out
 
 # Whether the order reserves seats for the Scheduled Tribes as well as the
 # Scheduled Castes, which is what decides the table's column count.
@@ -2459,6 +2641,9 @@ def read_table(doc: Any, section: dict[str, Any],
             "table mentions the Scheduled Tribes, so there is no Scheduled "
             "Tribe column to read."),
         "table_found_by": section["found_by"],
+        "amending_instruments": amending_instruments(
+            order["title_state"].title(), order["house"],
+            issue["gazette_date"]),
         "count_column_pitch": None if pitch is None else round(pitch, 1),
         "seat_figure_measures": (
             None if measure is None
@@ -2530,7 +2715,9 @@ def build() -> dict[str, Any]:
                             for t in published),
         "withheld": sorted(f"{t['state_name']} ({t['house_key']})"
                            for t in tables if not t["verdict"]["published"]),
-        "amendments_not_applied": AMENDMENTS,
+        "amending_issues_read_and_not_applied": AMENDING_ISSUES,
+        "corrections_recorded_against_a_published_table":
+            RECORDED_CORRECTIONS,
         "a_refused_figure_is_not_a_lost_one": {
             "what_happened": (
                 "West Bengal's parliamentary table read 33 seats against the "
@@ -2733,6 +2920,39 @@ AC_OUT = ROOT / "schema" / "v0" / "ac_1951_gazette_register.json"
 PC_OUT = ROOT / "schema" / "v0" / "pc_1951_gazette_register.json"
 
 
+def corrections_for(state: str, house: str,
+                    entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Any later correction to this row, with the text it corrects checked.
+
+    The check matters more than the record. A correction written down against
+    a constituency name and a word is only usable if that word is still in
+    that row, and this reading can change: if the Himachal Pradesh table were
+    read differently tomorrow and Sandhol's extent no longer held "Dhar" as a
+    word, a correction saying to replace it would be a false instruction.
+    So the word is looked for, and where it is not found the record says so
+    rather than pretending.
+    """
+    out: list[dict[str, Any]] = []
+    for fix in RECORDED_CORRECTIONS:
+        if fix["house_key"] != house:
+            continue
+        if normalise(fix["state_name"]) != normalise(state):
+            continue
+        if normalise(fix["constituency"]) != normalise(entry["name"] or ""):
+            continue
+        text = entry.get(fix["column"]) or ""
+        edge = "[A-Za-z-]"
+        word = ("(?<!" + edge + ")" + re.escape(fix["as_printed"])
+                + "(?!" + edge + ")")
+        found = re.findall(word, text)
+        record = {key: value for key, value in fix.items()
+                  if key not in ("state_name", "house_key", "constituency")}
+        record["times_the_word_is_in_this_row_as_read"] = len(found)
+        record["the_correction_is_unambiguous"] = len(found) == 1
+        out.append(record)
+    return out
+
+
 def _rows(built: dict[str, Any], house: str) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for issue in built["issues"]:
@@ -2758,6 +2978,10 @@ def _rows(built: dict[str, Any], house: str) -> list[dict[str, Any]]:
                     "legal_order": table["order_title"],
                     "made_under": table["made_under"],
                     "gazette": table["gazette"],
+                    # Empty for all but one row in this edition; see
+                    # RECORDED_CORRECTIONS.
+                    "corrections_published_later": corrections_for(
+                        table["state_name"], house, entry),
                 })
     return rows
 
@@ -2812,17 +3036,29 @@ def _register(built: dict[str, Any], house: str) -> dict[str, Any]:
             "orders of 15 November 1951 - Kutch, Manipur and Tripura, which "
             "had no Legislative Assembly - are identified and not read at "
             "all, that house having no referee here."),
-        "the_amendments_are_not_applied": (
-            "These orders were amended before the election was held, by "
-            "S.R.O. 1418 to 1423 of 20 September 1951 and S.R.O. 1691 to "
-            "1696 of 2 November 1951, and the amending issues are held but "
-            "not applied. So this register is the orders AS FIRST MADE. That "
-            "the seat totals still agree with the Election Commission's "
-            "figures for the election as held means the amendments moved "
-            "boundaries without moving seats between states, which is "
-            "evidence about the amendments and not a reason to think them "
-            "absent. Anything that needs the constituencies as they stood on "
-            "polling day needs those two issues read first."),
+        "the_amendments_are_read_and_not_applied": (
+            "These orders were altered before the election was held, by nine "
+            "amendment orders made by the President on 20 September 1951 "
+            "(S.R.O. 1418 to 1426, Gazette No. 146) and eleven corrigenda "
+            "published on 2 November 1951 (S.R.O. 1691 to 1701, Gazette No. "
+            "169). Both issues have now been READ, order by order, and "
+            "neither is applied, so this register is the orders AS FIRST "
+            "MADE. What the reading settles is which published table each "
+            "instrument can reach, and the answer is almost none of them. "
+            "No instrument in either issue names Coorg, Vindhya Pradesh or "
+            "Ajmer, and none could: those orders were made on 15 and 18 "
+            "November 1951, after both issues were published, and an order "
+            "cannot be amended before it is made. West Bengal's amendment, "
+            "S.R.O. 1425, reaches only Table "
+            "B, the Legislative Assembly, and the West Bengal table "
+            "published here is Table A. One instrument reaches one published "
+            "table: S.R.O. 1701 corrects one word of one extent in the "
+            "Himachal Pradesh order, and that row carries the correction in "
+            "its corrections_published_later field. Every instrument is "
+            "listed per table in the parse report, with the reason where it "
+            "does not reach. Eight of the corrigenda correct an order \"as "
+            "modified by Parliament\", a stage of these orders' history this "
+            "archive does not record at all."),
         "a_null_reservation_is_not_a_nought": (
             "A nought in a reservation column means the table printed its "
             "nil marker - these tables print a pair of dots - and a null "

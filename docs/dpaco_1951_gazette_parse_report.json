@@ -37,39 +37,190 @@
     "Uttar Pradesh (pc)",
     "West Bengal (ac)"
   ],
-  "amendments_not_applied": [
+  "amending_issues_read_and_not_applied": [
     {
       "gazette_number": 146,
       "gazette_date": "1951-09-20",
       "archive_item": "in.gazette.e.1951.257",
-      "sro_range": "1418 to 1423",
-      "states": [
-        "Assam",
-        "Bihar",
-        "Bombay",
-        "Madras",
-        "West Bengal",
-        "Uttar Pradesh"
+      "local": "amend_sep_1951_257.pdf",
+      "what_these_are": "Amendment orders made by the President under section 12 of the Representation of the People Act, 1950, each signed RAJENDRA PRASAD, President. They substitute entries in the tables: the West Bengal order, for instance, substitutes \"Chhatri and Pathra\" for \"Chhatri, Dumuria and Chunpara\" in the extents of Gopiballavpur and Jhargram.",
+      "orders": [
+        {
+          "sro": "1418",
+          "state": "Assam",
+          "tables": [
+            "B"
+          ]
+        },
+        {
+          "sro": "1419",
+          "state": "Bihar",
+          "tables": [
+            "B"
+          ]
+        },
+        {
+          "sro": "1420",
+          "state": "Bombay",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1421",
+          "state": "Madhya Pradesh",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1422",
+          "state": "Madras",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1423",
+          "state": "Punjab",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1424",
+          "state": "Uttar Pradesh",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1425",
+          "state": "West Bengal",
+          "tables": [
+            "B"
+          ]
+        },
+        {
+          "sro": "1426",
+          "state": "Hyderabad",
+          "tables": [
+            "B"
+          ]
+        }
       ]
     },
     {
       "gazette_number": 169,
       "gazette_date": "1951-11-02",
       "archive_item": "in.gazette.e.1951.229",
-      "sro_range": "1691 to 1696",
-      "states": [
-        "Assam",
-        "Bombay",
-        "Himachal Pradesh",
-        "Madhya Pradesh",
-        "Madras",
-        "Mysore",
-        "Orissa",
-        "Punjab",
-        "Rajasthan",
-        "Travancore-Cochin",
-        "Uttar Pradesh"
+      "local": "amend_nov_1951_229.pdf",
+      "what_these_are": "Corrigenda, not orders, signed S. N. MUKERJEE, Joint Secretary, and set as tables of page number, constituency, column and correction. Several are dated 10 October and published in this issue of 2 November. Eight of the eleven correct an order \"as modified by Parliament\", which is a stage of these orders' history this archive does not otherwise record.",
+      "orders": [
+        {
+          "sro": "1691",
+          "state": "Bombay",
+          "tables": [
+            "B"
+          ]
+        },
+        {
+          "sro": "1692",
+          "state": "Assam",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1693",
+          "state": "Madhya Pradesh",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1694",
+          "state": "Madras",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1695",
+          "state": "Orissa",
+          "tables": [
+            "B"
+          ]
+        },
+        {
+          "sro": "1696",
+          "state": "Punjab",
+          "tables": [
+            "B"
+          ]
+        },
+        {
+          "sro": "1697",
+          "state": "Uttar Pradesh",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1698",
+          "state": "Mysore",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1699",
+          "state": "Rajasthan",
+          "tables": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "sro": "1700",
+          "state": "Travancore-Cochin",
+          "tables": [
+            "A"
+          ]
+        },
+        {
+          "sro": "1701",
+          "state": "Himachal Pradesh",
+          "tables": [
+            "the whole order"
+          ]
+        }
       ]
+    }
+  ],
+  "corrections_recorded_against_a_published_table": [
+    {
+      "sro": "1701",
+      "gazette": "Gazette of India Extraordinary No. 169, Part II Section 3, 1951-11-02, S.R.O. 1701",
+      "state_name": "Himachal Pradesh",
+      "house_key": "ac",
+      "constituency": "Sandhol",
+      "column": "extent",
+      "as_printed": "Dhar",
+      "read_instead": "Pihr",
+      "the_order_says": "At page 1052, against the Sandhol constituency, for \"Dhar\" in line 1 of column 2, read \"Pihr\".",
+      "the_table_agrees": "The page of the Himachal Pradesh order carrying Sandhol prints the folio 1052, which is the page the corrigendum names, and Sandhol's extent begins \"Pandol, Dhar, Chaimtra\" - the word is in the first line of column 2, where the corrigendum says it is.",
+      "how_to_apply_it": "As a whole word and not a substring: this extent also holds Gadi-Dhar, Dharta and Dharampur, and none of those is what the corrigendum corrects."
     }
   ],
   "a_refused_figure_is_not_a_lost_one": {
@@ -124,6 +275,29 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1418",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            },
+            {
+              "sro": "1692",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 18.7,
           "seat_figure_measures": {
             "width": 3.63,
@@ -324,6 +498,29 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1418",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1692",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 18.7,
           "seat_figure_measures": {
             "width": 3.96,
@@ -1663,6 +1860,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1419",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            }
+          ],
           "count_column_pitch": 19.4,
           "seat_figure_measures": {
             "width": 4.45,
@@ -2212,6 +2421,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the recital did not survive the scan legibly, but the table prints a Scheduled Tribes heading over a count column.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1419",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.2,
           "seat_figure_measures": {
             "width": 3.96,
@@ -5449,6 +5670,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1695",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            }
+          ],
           "count_column_pitch": null,
           "seat_figure_measures": {
             "width": 4.0,
@@ -5678,6 +5911,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1695",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 3.96,
@@ -6767,6 +7012,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1425",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            }
+          ],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 3.96,
@@ -7170,6 +7427,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1425",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.2,
           "seat_figure_measures": {
             "width": 3.96,
@@ -9684,6 +9953,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1426",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            }
+          ],
           "count_column_pitch": 18.5,
           "seat_figure_measures": {
             "width": 3.92,
@@ -10005,6 +10286,18 @@
           "columns": 5,
           "columns_decided_by": "five columns: the recital did not survive the scan legibly, but the table prints a Scheduled Tribes heading over a count column.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1426",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 3.96,
@@ -11586,6 +11879,7 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 3.92,
@@ -11774,6 +12068,7 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": null,
           "seat_figure_measures": {
             "width": 4.45,
@@ -12867,6 +13162,29 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1420",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1691",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            }
+          ],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 3.96,
@@ -13309,6 +13627,29 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1420",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1691",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 3.96,
@@ -16968,6 +17309,30 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1421",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1693",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.2,
           "seat_figure_measures": {
             "width": 4.45,
@@ -17351,6 +17716,30 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1421",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1693",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 19.0,
           "seat_figure_measures": {
             "width": 4.0,
@@ -19312,6 +19701,19 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1698",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": null,
           "seat_figure_measures": {
             "width": 4.46,
@@ -19541,6 +19943,19 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1698",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 30.5,
           "seat_figure_measures": {
             "width": 3.96,
@@ -20393,6 +20808,29 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1423",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1696",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": false,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": "reaches only Table B, and this table is Table A"
+            }
+          ],
           "count_column_pitch": null,
           "seat_figure_measures": {
             "width": 3.96,
@@ -20599,6 +21037,29 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1423",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1696",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 27.7,
           "seat_figure_measures": {
             "width": 4.45,
@@ -21810,6 +22271,30 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1424",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1697",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": null,
           "seat_figure_measures": {
             "width": 3.96,
@@ -22278,6 +22763,30 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1424",
+              "gazette_number": 146,
+              "gazette_date": "1951-09-20",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            },
+            {
+              "sro": "1697",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "A",
+                "B"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 27.4,
           "seat_figure_measures": {
             "width": 3.96,
@@ -26711,6 +27220,7 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "no legible table heading: every page from the order to the appendix",
+          "amending_instruments": [],
           "count_column_pitch": 19.2,
           "seat_figure_measures": {
             "width": 3.96,
@@ -27103,6 +27613,18 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [
+            {
+              "sro": "1701",
+              "gazette_number": 169,
+              "gazette_date": "1951-11-02",
+              "reaches_this_table": true,
+              "tables_it_reaches": [
+                "the whole order"
+              ],
+              "why_not": null
+            }
+          ],
           "count_column_pitch": 20.9,
           "seat_figure_measures": {
             "width": 4.5,
@@ -27539,6 +28061,7 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": 21.8,
           "seat_figure_measures": {
             "width": 4.95,
@@ -27889,6 +28412,7 @@
           "columns": 5,
           "columns_decided_by": "five columns: the recital did not survive the scan legibly, but the table prints a Scheduled Tribes heading over a count column.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": 21.8,
           "seat_figure_measures": {
             "width": 4.95,
@@ -28224,6 +28748,7 @@
           "columns": 5,
           "columns_decided_by": "five columns: the order's recital reserves seats for the Scheduled Tribes as well as the Scheduled Castes.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": 21.6,
           "seat_figure_measures": {
             "width": 4.95,
@@ -28970,6 +29495,7 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": 21.5,
           "seat_figure_measures": {
             "width": 4.95,
@@ -29333,6 +29859,7 @@
           "columns": 4,
           "columns_decided_by": "four columns: neither the order's recital nor any page of the table mentions the Scheduled Tribes, so there is no Scheduled Tribe column to read.",
           "table_found_by": "its own table heading",
+          "amending_instruments": [],
           "count_column_pitch": 21.8,
           "seat_figure_measures": {
             "width": 4.95,
