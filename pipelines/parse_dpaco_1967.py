@@ -929,7 +929,17 @@ def write_outputs(built: dict[str, Any], summary: dict[str, Any], pdf: Path) -> 
     geometry = (
         "None. This is the legal text of the Delimitation Commission's orders "
         "of 1963 to 1967. No boundary geometry exists in this archive for this "
-        "edition, and the extents have not been resolved to units."
+        "edition. The extents cannot be resolved to units from the text "
+        "alone: of its 2,806 assembly constituencies, 82 per cent are defined "
+        "wholly or partly by revenue micro-units - patwari, revenue inspector "
+        "and kanungo circles, parganas, firkas, gram panchayats, police "
+        "stations - for which this archive holds no boundary at any vintage, "
+        "and 1,332 subtract one of them from a larger area. All but six of "
+        "its 435 parliamentary seats are lists of assembly constituencies, so "
+        "a 1967 parliamentary map is an exact dissolve of a 1967 assembly "
+        "map, and waits only on that. Measured by "
+        "pipelines/audit_extent_resolvability.py; see "
+        "docs/extent_resolvability_report.json."
     )
 
     AC_OUT.write_text(json.dumps({

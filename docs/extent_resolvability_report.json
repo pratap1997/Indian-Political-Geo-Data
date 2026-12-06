@@ -1,0 +1,1658 @@
+{
+  "reference": "What it would take to draw the constituencies of 1951 to 2008, measured from the orders' own extent descriptions",
+  "generated_by": "pipelines/audit_extent_resolvability.py",
+  "what_this_measures": "Of each constituency, the finest kind of area its extent names, and whether this archive holds any boundary for that kind of area. It does not attempt to draw anything.",
+  "reachable_at_best_is_a_ceiling": "These extents are OCR off damaged scans and the damage falls on the very words this audit keys on - 'Polioe Stations', 'sud-division', 'RiC', 'municipnlity'. A micro-unit word mangled past recognition makes its constituency look reachable when it is not, so every reachable count here is an upper bound. An extent with no recognised unit word is counted unclassified, never reachable.",
+  "what_reachable_would_cost": {
+    "district": "in-district-{edition} district geometry, at the right vintage",
+    "subdistrict": "a dissolve of 2011 Survey of India villages grouped by lgd_subdistrict_code, which is an anachronism: 2011 footprints standing in for a historical tahsil",
+    "block": "a dissolve of 2011 Survey of India villages grouped by block_name, the same anachronism one tier finer",
+    "village": "2011 Survey of India village polygons matched by name",
+    "micro": "nothing in this archive, and nothing open this project has found"
+  },
+  "constituencies_read": 14603,
+  "reachable_at_best": 2518,
+  "reachable_exactly": 484,
+  "drawable_as_described": 1961,
+  "share_reachable_at_best": 0.1724,
+  "the_three_counts_mean_different_things": "reachable_at_best counts constituencies whose finest named tier has geometry of some kind, however anachronistic, and is a ceiling. reachable_exactly counts only those needing no approximation at all: whole districts at the right vintage, whole states, and parliamentary seats dissolved from an assembly map this archive holds. drawable_as_described adds the further test that the extent subtracts nothing and defers to no appendix, so what is held would draw it as written, with nothing left over.",
+  "the_finding": "The pre-2008 constituency geometry gap is blocked, not undone. Between 71 and 91 per cent of assembly constituencies in every edition are defined by revenue micro-units - lekhpal, patwari, revenue inspector and kanungo circles, gram panchayats, parganas, firkas, police stations - for which no boundary exists in this archive or in any open dataset this project has found, at any vintage. Many are not even named: Uttar Pradesh numbers its lekhpal circles, and a bare circle number inside a 1976 pargana cannot be matched against anything but that department's own paper of that decade.",
+  "what_would_close_it": "Boundary data for revenue circles, decade by decade. That is a different kind of source from anything here. The nearest thing this archive indexes, boundaries.in's pre-2008 assembly maps for Uttar Pradesh (source boundaries-in-up-1976), is licence Unconfirmed and redistributable false, so it is blocked on permission rather than on technique.",
+  "the_parliamentary_houses_are_one_input_away": "From 1961 onward a parliamentary extent is a list of assembly constituencies, not a description of area, so a parliamentary map is an exact dissolve of the assembly map of the same edition - no name matching, nothing approximated. Those editions become reachable the moment their assembly geometry is, and not before.",
+  "editions": {
+    "1951": {
+      "ac": {
+        "register": "ac_1951_gazette_register.json",
+        "house": "ac",
+        "constituencies": 118,
+        "reachable_at_best": 24,
+        "reachable_exactly": 0,
+        "drawable_as_described": 16,
+        "share_reachable_at_best": 0.2034,
+        "carry_an_exclusion": 20,
+        "defer_to_an_appendix": 9,
+        "verdicts": {
+          "needs_revenue_micro_units": 84,
+          "whole_villages_only": 16,
+          "unclassified": 10,
+          "whole_subdistricts_only": 8
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "patwar": 41,
+          "circle": 33,
+          "circles": 29,
+          "pargana": 20,
+          "ta": 18,
+          "municip": 11,
+          "ward": 8,
+          "station": 3,
+          "notified area": 3,
+          "division": 2,
+          "gram": 2,
+          "thana": 1,
+          "town": 1
+        },
+        "states": {
+          "Ajmer": {
+            "constituencies": 24,
+            "reachable_at_best": 6,
+            "verdicts": {
+              "needs_revenue_micro_units": 15,
+              "whole_villages_only": 6,
+              "unclassified": 3
+            }
+          },
+          "Coorg": {
+            "constituencies": 18,
+            "reachable_at_best": 10,
+            "verdicts": {
+              "whole_villages_only": 10,
+              "needs_revenue_micro_units": 6,
+              "unclassified": 2
+            }
+          },
+          "HP": {
+            "constituencies": 28,
+            "reachable_at_best": 3,
+            "verdicts": {
+              "needs_revenue_micro_units": 23,
+              "whole_subdistricts_only": 3,
+              "unclassified": 2
+            }
+          },
+          "Vindhya Pradesh": {
+            "constituencies": 48,
+            "reachable_at_best": 5,
+            "verdicts": {
+              "needs_revenue_micro_units": 40,
+              "whole_subdistricts_only": 5,
+              "unclassified": 3
+            }
+          }
+        }
+      },
+      "pc": {
+        "register": "pc_1951_gazette_register.json",
+        "house": "pc",
+        "constituencies": 26,
+        "reachable_at_best": 2,
+        "reachable_exactly": 2,
+        "drawable_as_described": 2,
+        "share_reachable_at_best": 0.0769,
+        "carry_an_exclusion": 9,
+        "defer_to_an_appendix": 0,
+        "verdicts": {
+          "needs_revenue_micro_units": 24,
+          "whole_districts_only": 2
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "division": 37,
+          "station": 17,
+          "stations": 14,
+          "ta": 5,
+          "pargana": 3,
+          "wards": 3,
+          "ward": 2,
+          "municip": 2,
+          "gram": 1,
+          "diviaion": 1,
+          "diviuion": 1
+        },
+        "states": {
+          "WB": {
+            "constituencies": 26,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "needs_revenue_micro_units": 24,
+              "whole_districts_only": 2
+            }
+          }
+        }
+      }
+    },
+    "1961": {
+      "ac": {
+        "register": "ac_1961_order_register.json",
+        "house": "ac",
+        "constituencies": 2053,
+        "reachable_at_best": 251,
+        "reachable_exactly": 0,
+        "drawable_as_described": 87,
+        "share_reachable_at_best": 0.1223,
+        "carry_an_exclusion": 872,
+        "defer_to_an_appendix": 280,
+        "verdicts": {
+          "needs_revenue_micro_units": 1667,
+          "whole_villages_only": 157,
+          "unclassified": 103,
+          "whole_subdistricts_only": 94,
+          "no_extent_text": 32
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "station": 833,
+          "firka": 681,
+          "division": 567,
+          "pargana": 534,
+          "circles": 501,
+          "circle": 241,
+          "municip": 208,
+          "wards": 177,
+          "ta": 169,
+          "thana": 156,
+          "ward": 121,
+          "town": 104,
+          "mouza": 88,
+          "stations": 79,
+          "corporation": 53,
+          "divisions": 42,
+          "cantonment": 32,
+          "r.i.c": 30,
+          "r. i. c": 29,
+          "gram": 25,
+          "notified area": 24,
+          "patwar": 22,
+          "kanungo": 9,
+          "lc": 4,
+          "anchal": 4
+        },
+        "states": {
+          "AP": {
+            "constituencies": 274,
+            "reachable_at_best": 19,
+            "verdicts": {
+              "needs_revenue_micro_units": 250,
+              "whole_subdistricts_only": 19,
+              "no_extent_text": 4,
+              "unclassified": 1
+            }
+          },
+          "AS": {
+            "constituencies": 87,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 77,
+              "unclassified": 10
+            }
+          },
+          "BR": {
+            "constituencies": 286,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 286
+            }
+          },
+          "GJ": {
+            "constituencies": 116,
+            "reachable_at_best": 55,
+            "verdicts": {
+              "whole_villages_only": 55,
+              "unclassified": 30,
+              "needs_revenue_micro_units": 24,
+              "no_extent_text": 7
+            }
+          },
+          "KA": {
+            "constituencies": 169,
+            "reachable_at_best": 81,
+            "verdicts": {
+              "needs_revenue_micro_units": 80,
+              "whole_subdistricts_only": 54,
+              "whole_villages_only": 27,
+              "no_extent_text": 5,
+              "unclassified": 3
+            }
+          },
+          "MH": {
+            "constituencies": 267,
+            "reachable_at_best": 71,
+            "verdicts": {
+              "needs_revenue_micro_units": 131,
+              "whole_villages_only": 71,
+              "unclassified": 53,
+              "no_extent_text": 12
+            }
+          },
+          "TN": {
+            "constituencies": 200,
+            "reachable_at_best": 10,
+            "verdicts": {
+              "needs_revenue_micro_units": 187,
+              "whole_subdistricts_only": 6,
+              "whole_villages_only": 4,
+              "no_extent_text": 2,
+              "unclassified": 1
+            }
+          },
+          "UP": {
+            "constituencies": 405,
+            "reachable_at_best": 15,
+            "verdicts": {
+              "needs_revenue_micro_units": 388,
+              "whole_subdistricts_only": 15,
+              "no_extent_text": 1,
+              "unclassified": 1
+            }
+          },
+          "WB": {
+            "constituencies": 249,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 244,
+              "unclassified": 4,
+              "no_extent_text": 1
+            }
+          }
+        }
+      },
+      "pc": {
+        "register": "pc_1961_order_register.json",
+        "house": "pc",
+        "constituencies": 306,
+        "reachable_at_best": 0,
+        "reachable_exactly": 0,
+        "drawable_as_described": 0,
+        "share_reachable_at_best": 0.0,
+        "carry_an_exclusion": 0,
+        "defer_to_an_appendix": 0,
+        "verdicts": {
+          "composed_of_acs": 306
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "ta": 24,
+          "gram": 8,
+          "cantonment": 3,
+          "thana": 2
+        },
+        "states": {
+          "AP": {
+            "constituencies": 34,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 34
+            }
+          },
+          "BR": {
+            "constituencies": 40,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 40
+            }
+          },
+          "GJ": {
+            "constituencies": 10,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 10
+            }
+          },
+          "KA": {
+            "constituencies": 22,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 22
+            }
+          },
+          "MH": {
+            "constituencies": 43,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 43
+            }
+          },
+          "TN": {
+            "constituencies": 41,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 41
+            }
+          },
+          "UP": {
+            "constituencies": 82,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 82
+            }
+          },
+          "WB": {
+            "constituencies": 34,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 34
+            }
+          }
+        }
+      }
+    },
+    "1967": {
+      "ac": {
+        "register": "ac_1967_order_register.json",
+        "house": "ac",
+        "constituencies": 2806,
+        "reachable_at_best": 382,
+        "reachable_exactly": 0,
+        "drawable_as_described": 270,
+        "share_reachable_at_best": 0.1361,
+        "carry_an_exclusion": 1332,
+        "defer_to_an_appendix": 398,
+        "verdicts": {
+          "needs_revenue_micro_units": 2287,
+          "whole_subdistricts_only": 262,
+          "unclassified": 133,
+          "whole_blocks_only": 75,
+          "whole_villages_only": 43,
+          "no_extent_text": 4,
+          "whole_districts_only": 2
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "division": 942,
+          "station": 722,
+          "ta": 580,
+          "municip": 453,
+          "panchayat": 415,
+          "circles": 412,
+          "k.c": 411,
+          "ric": 410,
+          "circle": 385,
+          "firka": 323,
+          "pcs": 275,
+          "thana": 209,
+          "p.cs": 182,
+          "g.ps": 177,
+          "g p.": 156,
+          "grama": 156,
+          "g. ps": 134,
+          "mouza": 129,
+          "stations": 110,
+          "corporation": 109,
+          "wards": 101,
+          "town": 98,
+          "gram": 66,
+          "ward": 52,
+          "cantonment": 47
+        },
+        "states": {
+          "AP": {
+            "constituencies": 274,
+            "reachable_at_best": 25,
+            "verdicts": {
+              "needs_revenue_micro_units": 249,
+              "whole_subdistricts_only": 25
+            }
+          },
+          "AS": {
+            "constituencies": 104,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 104
+            }
+          },
+          "BR": {
+            "constituencies": 291,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 291
+            }
+          },
+          "HP": {
+            "constituencies": 58,
+            "reachable_at_best": 3,
+            "verdicts": {
+              "needs_revenue_micro_units": 55,
+              "whole_districts_only": 2,
+              "whole_subdistricts_only": 1
+            }
+          },
+          "HR": {
+            "constituencies": 69,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "needs_revenue_micro_units": 68,
+              "whole_subdistricts_only": 1
+            }
+          },
+          "KA": {
+            "constituencies": 207,
+            "reachable_at_best": 101,
+            "verdicts": {
+              "needs_revenue_micro_units": 106,
+              "whole_subdistricts_only": 65,
+              "whole_villages_only": 36
+            }
+          },
+          "MH": {
+            "constituencies": 248,
+            "reachable_at_best": 28,
+            "verdicts": {
+              "unclassified": 110,
+              "needs_revenue_micro_units": 110,
+              "whole_blocks_only": 23,
+              "whole_subdistricts_only": 3,
+              "whole_villages_only": 2
+            }
+          },
+          "MN": {
+            "constituencies": 29,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 29
+            }
+          },
+          "MP": {
+            "constituencies": 266,
+            "reachable_at_best": 43,
+            "verdicts": {
+              "needs_revenue_micro_units": 219,
+              "whole_subdistricts_only": 43,
+              "unclassified": 2,
+              "no_extent_text": 2
+            }
+          },
+          "OR": {
+            "constituencies": 109,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 109
+            }
+          },
+          "PB": {
+            "constituencies": 96,
+            "reachable_at_best": 12,
+            "verdicts": {
+              "needs_revenue_micro_units": 82,
+              "whole_subdistricts_only": 12,
+              "unclassified": 2
+            }
+          },
+          "RJ": {
+            "constituencies": 172,
+            "reachable_at_best": 62,
+            "verdicts": {
+              "needs_revenue_micro_units": 110,
+              "whole_subdistricts_only": 62
+            }
+          },
+          "TN": {
+            "constituencies": 210,
+            "reachable_at_best": 29,
+            "verdicts": {
+              "needs_revenue_micro_units": 179,
+              "whole_subdistricts_only": 29,
+              "unclassified": 2
+            }
+          },
+          "TR": {
+            "constituencies": 29,
+            "reachable_at_best": 11,
+            "verdicts": {
+              "needs_revenue_micro_units": 18,
+              "whole_subdistricts_only": 6,
+              "whole_villages_only": 5
+            }
+          },
+          "UP": {
+            "constituencies": 396,
+            "reachable_at_best": 67,
+            "verdicts": {
+              "needs_revenue_micro_units": 328,
+              "whole_blocks_only": 52,
+              "whole_subdistricts_only": 15,
+              "no_extent_text": 1
+            }
+          },
+          "WB": {
+            "constituencies": 248,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 230,
+              "unclassified": 17,
+              "no_extent_text": 1
+            }
+          }
+        }
+      },
+      "pc": {
+        "register": "pc_1967_order_register.json",
+        "house": "pc",
+        "constituencies": 435,
+        "reachable_at_best": 0,
+        "reachable_exactly": 0,
+        "drawable_as_described": 0,
+        "share_reachable_at_best": 0.0,
+        "carry_an_exclusion": 0,
+        "defer_to_an_appendix": 0,
+        "verdicts": {
+          "composed_of_acs": 429,
+          "no_extent_text": 4,
+          "unclassified": 2
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "ta": 49,
+          "cantonment": 10,
+          "gram": 7,
+          "thana": 3,
+          "t. a": 1,
+          "town": 1,
+          "anchal": 1
+        },
+        "states": {
+          "AP": {
+            "constituencies": 40,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 38,
+              "no_extent_text": 1,
+              "unclassified": 1
+            }
+          },
+          "AS": {
+            "constituencies": 13,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 12,
+              "unclassified": 1
+            }
+          },
+          "BR": {
+            "constituencies": 45,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 45
+            }
+          },
+          "GJ": {
+            "constituencies": 21,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 21
+            }
+          },
+          "HP": {
+            "constituencies": 5,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 5
+            }
+          },
+          "HR": {
+            "constituencies": 8,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 8
+            }
+          },
+          "KA": {
+            "constituencies": 22,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 22
+            }
+          },
+          "KL": {
+            "constituencies": 17,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 17
+            }
+          },
+          "MH": {
+            "constituencies": 42,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 41,
+              "no_extent_text": 1
+            }
+          },
+          "MP": {
+            "constituencies": 35,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 35
+            }
+          },
+          "OR": {
+            "constituencies": 19,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 19
+            }
+          },
+          "PB": {
+            "constituencies": 13,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 13
+            }
+          },
+          "TN": {
+            "constituencies": 36,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 36
+            }
+          },
+          "UP": {
+            "constituencies": 80,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 80
+            }
+          },
+          "WB": {
+            "constituencies": 39,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 37,
+              "no_extent_text": 2
+            }
+          }
+        }
+      }
+    },
+    "1976": {
+      "ac": {
+        "register": "ac_1976_order_register.json",
+        "house": "ac",
+        "constituencies": 3683,
+        "reachable_at_best": 291,
+        "reachable_exactly": 0,
+        "drawable_as_described": 257,
+        "share_reachable_at_best": 0.079,
+        "carry_an_exclusion": 1456,
+        "defer_to_an_appendix": 311,
+        "verdicts": {
+          "needs_revenue_micro_units": 3351,
+          "whole_subdistricts_only": 211,
+          "whole_villages_only": 75,
+          "unclassified": 32,
+          "no_extent_text": 9,
+          "whole_districts_only": 5
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "division": 1492,
+          "station": 1140,
+          "ric": 917,
+          "panchayat": 877,
+          "municip": 777,
+          "pargana": 711,
+          "circle": 690,
+          "ta": 503,
+          "k.c": 414,
+          "l. cs": 321,
+          "p.cs": 310,
+          "firka": 306,
+          "thana": 276,
+          "grams": 250,
+          "wards": 243,
+          "town": 211,
+          "g. ps": 194,
+          "g p.": 193,
+          "l.cs": 191,
+          "t.a": 190,
+          "mouza": 183,
+          "grama": 167,
+          "stations": 154,
+          "corporation": 144,
+          "circles": 120
+        },
+        "states": {
+          "AP": {
+            "constituencies": 285,
+            "reachable_at_best": 24,
+            "verdicts": {
+              "needs_revenue_micro_units": 259,
+              "whole_subdistricts_only": 24,
+              "no_extent_text": 2
+            }
+          },
+          "AR": {
+            "constituencies": 28,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 28
+            }
+          },
+          "AS": {
+            "constituencies": 123,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "needs_revenue_micro_units": 121,
+              "whole_districts_only": 1,
+              "no_extent_text": 1
+            }
+          },
+          "BR": {
+            "constituencies": 310,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 310
+            }
+          },
+          "GDD": {
+            "constituencies": 30,
+            "reachable_at_best": 12,
+            "verdicts": {
+              "needs_revenue_micro_units": 16,
+              "whole_villages_only": 11,
+              "unclassified": 2,
+              "whole_districts_only": 1
+            }
+          },
+          "GJ": {
+            "constituencies": 179,
+            "reachable_at_best": 13,
+            "verdicts": {
+              "needs_revenue_micro_units": 150,
+              "unclassified": 16,
+              "whole_villages_only": 12,
+              "whole_districts_only": 1
+            }
+          },
+          "HP": {
+            "constituencies": 68,
+            "reachable_at_best": 12,
+            "verdicts": {
+              "needs_revenue_micro_units": 56,
+              "whole_subdistricts_only": 10,
+              "whole_districts_only": 2
+            }
+          },
+          "HR": {
+            "constituencies": 90,
+            "reachable_at_best": 17,
+            "verdicts": {
+              "needs_revenue_micro_units": 73,
+              "whole_subdistricts_only": 17
+            }
+          },
+          "KA": {
+            "constituencies": 213,
+            "reachable_at_best": 3,
+            "verdicts": {
+              "needs_revenue_micro_units": 209,
+              "whole_subdistricts_only": 2,
+              "no_extent_text": 1,
+              "whole_villages_only": 1
+            }
+          },
+          "KL": {
+            "constituencies": 131,
+            "reachable_at_best": 7,
+            "verdicts": {
+              "needs_revenue_micro_units": 123,
+              "whole_subdistricts_only": 7,
+              "unclassified": 1
+            }
+          },
+          "MH": {
+            "constituencies": 282,
+            "reachable_at_best": 48,
+            "verdicts": {
+              "needs_revenue_micro_units": 231,
+              "whole_subdistricts_only": 48,
+              "unclassified": 2,
+              "no_extent_text": 1
+            }
+          },
+          "ML": {
+            "constituencies": 60,
+            "reachable_at_best": 5,
+            "verdicts": {
+              "needs_revenue_micro_units": 55,
+              "whole_villages_only": 5
+            }
+          },
+          "MN": {
+            "constituencies": 59,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 59
+            }
+          },
+          "MP": {
+            "constituencies": 304,
+            "reachable_at_best": 57,
+            "verdicts": {
+              "needs_revenue_micro_units": 244,
+              "whole_subdistricts_only": 31,
+              "whole_villages_only": 26,
+              "no_extent_text": 2,
+              "unclassified": 1
+            }
+          },
+          "MZ": {
+            "constituencies": 30,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "needs_revenue_micro_units": 29,
+              "whole_villages_only": 1
+            }
+          },
+          "NL": {
+            "constituencies": 58,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 58
+            }
+          },
+          "OR": {
+            "constituencies": 128,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 127,
+              "no_extent_text": 1
+            }
+          },
+          "PB": {
+            "constituencies": 114,
+            "reachable_at_best": 10,
+            "verdicts": {
+              "needs_revenue_micro_units": 104,
+              "whole_subdistricts_only": 10
+            }
+          },
+          "PY": {
+            "constituencies": 30,
+            "reachable_at_best": 18,
+            "verdicts": {
+              "whole_villages_only": 18,
+              "needs_revenue_micro_units": 12
+            }
+          },
+          "RJ": {
+            "constituencies": 194,
+            "reachable_at_best": 43,
+            "verdicts": {
+              "needs_revenue_micro_units": 151,
+              "whole_subdistricts_only": 43
+            }
+          },
+          "TN": {
+            "constituencies": 212,
+            "reachable_at_best": 7,
+            "verdicts": {
+              "needs_revenue_micro_units": 204,
+              "whole_subdistricts_only": 6,
+              "unclassified": 1,
+              "whole_villages_only": 1
+            }
+          },
+          "TR": {
+            "constituencies": 56,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 56
+            }
+          },
+          "UP": {
+            "constituencies": 418,
+            "reachable_at_best": 13,
+            "verdicts": {
+              "needs_revenue_micro_units": 396,
+              "whole_subdistricts_only": 13,
+              "unclassified": 9
+            }
+          },
+          "WB": {
+            "constituencies": 281,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 280,
+              "no_extent_text": 1
+            }
+          }
+        }
+      },
+      "pc": {
+        "register": "pc_1976_order_register.json",
+        "house": "pc",
+        "constituencies": 523,
+        "reachable_at_best": 1,
+        "reachable_exactly": 0,
+        "drawable_as_described": 0,
+        "share_reachable_at_best": 0.0019,
+        "carry_an_exclusion": 1,
+        "defer_to_an_appendix": 1,
+        "verdicts": {
+          "composed_of_acs": 511,
+          "unclassified": 6,
+          "no_extent_text": 5,
+          "whole_districts_only": 1
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "ta": 55,
+          "cantonment": 12,
+          "gram": 11,
+          "town": 8,
+          "thana": 6
+        },
+        "states": {
+          "AP": {
+            "constituencies": 42,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 42
+            }
+          },
+          "AR": {
+            "constituencies": 2,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "AS": {
+            "constituencies": 13,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 13
+            }
+          },
+          "BR": {
+            "constituencies": 52,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 52
+            }
+          },
+          "DL": {
+            "constituencies": 7,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 7
+            }
+          },
+          "GDD": {
+            "constituencies": 2,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "GJ": {
+            "constituencies": 23,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 23
+            }
+          },
+          "HP": {
+            "constituencies": 4,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 4
+            }
+          },
+          "HR": {
+            "constituencies": 10,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 10
+            }
+          },
+          "JK": {
+            "constituencies": 6,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "no_extent_text": 5,
+              "whole_districts_only": 1
+            }
+          },
+          "KA": {
+            "constituencies": 27,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 27
+            }
+          },
+          "KL": {
+            "constituencies": 20,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 20
+            }
+          },
+          "MH": {
+            "constituencies": 48,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 48
+            }
+          },
+          "ML": {
+            "constituencies": 2,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "MN": {
+            "constituencies": 2,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "MP": {
+            "constituencies": 38,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 38
+            }
+          },
+          "OR": {
+            "constituencies": 20,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 20
+            }
+          },
+          "PB": {
+            "constituencies": 13,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 13
+            }
+          },
+          "RJ": {
+            "constituencies": 23,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 23
+            }
+          },
+          "TN": {
+            "constituencies": 38,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 38
+            }
+          },
+          "TR": {
+            "constituencies": 2,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "UP": {
+            "constituencies": 90,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 84,
+              "unclassified": 6
+            }
+          },
+          "WB": {
+            "constituencies": 39,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "composed_of_acs": 39
+            }
+          }
+        }
+      }
+    },
+    "2008": {
+      "ac": {
+        "register": "ac_2008_order_register.json",
+        "house": "ac",
+        "constituencies": 4119,
+        "reachable_at_best": 1079,
+        "reachable_exactly": 0,
+        "drawable_as_described": 841,
+        "share_reachable_at_best": 0.262,
+        "carry_an_exclusion": 1232,
+        "defer_to_an_appendix": 38,
+        "verdicts": {
+          "needs_revenue_micro_units": 2925,
+          "whole_subdistricts_only": 665,
+          "whole_villages_only": 250,
+          "whole_blocks_only": 161,
+          "unclassified": 108,
+          "no_extent_text": 7,
+          "whole_districts_only": 3
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "ward": 1060,
+          "circle": 867,
+          "kc": 751,
+          "pc": 673,
+          "ta": 672,
+          "pcs": 585,
+          "division": 464,
+          "panchayat": 376,
+          "gps": 355,
+          "circles": 339,
+          "municip": 324,
+          "gram": 271,
+          "thana": 258,
+          "mouza": 229,
+          "revenue circle": 229,
+          "gp": 192,
+          "station": 114,
+          "patwar": 114,
+          "corporation": 80,
+          "town": 45,
+          "stations": 45,
+          "wards": 41,
+          "g.ps": 39,
+          "revenue blocks": 29,
+          "cantonment": 16
+        },
+        "states": {
+          "AP": {
+            "constituencies": 294,
+            "reachable_at_best": 202,
+            "verdicts": {
+              "whole_subdistricts_only": 197,
+              "needs_revenue_micro_units": 91,
+              "whole_villages_only": 5,
+              "unclassified": 1
+            }
+          },
+          "AR": {
+            "constituencies": 60,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 60
+            }
+          },
+          "AS": {
+            "constituencies": 126,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "needs_revenue_micro_units": 125,
+              "whole_districts_only": 1
+            }
+          },
+          "BR": {
+            "constituencies": 243,
+            "reachable_at_best": 106,
+            "verdicts": {
+              "needs_revenue_micro_units": 136,
+              "whole_blocks_only": 106,
+              "no_extent_text": 1
+            }
+          },
+          "CT": {
+            "constituencies": 90,
+            "reachable_at_best": 13,
+            "verdicts": {
+              "needs_revenue_micro_units": 77,
+              "whole_subdistricts_only": 13
+            }
+          },
+          "DL": {
+            "constituencies": 70,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 69,
+              "unclassified": 1
+            }
+          },
+          "GA": {
+            "constituencies": 40,
+            "reachable_at_best": 6,
+            "verdicts": {
+              "unclassified": 23,
+              "needs_revenue_micro_units": 11,
+              "whole_villages_only": 6
+            }
+          },
+          "GJ": {
+            "constituencies": 182,
+            "reachable_at_best": 60,
+            "verdicts": {
+              "needs_revenue_micro_units": 96,
+              "whole_villages_only": 59,
+              "unclassified": 26,
+              "whole_subdistricts_only": 1
+            }
+          },
+          "HP": {
+            "constituencies": 68,
+            "reachable_at_best": 16,
+            "verdicts": {
+              "needs_revenue_micro_units": 52,
+              "whole_subdistricts_only": 14,
+              "whole_districts_only": 2
+            }
+          },
+          "HR": {
+            "constituencies": 90,
+            "reachable_at_best": 16,
+            "verdicts": {
+              "needs_revenue_micro_units": 74,
+              "whole_subdistricts_only": 16
+            }
+          },
+          "JH": {
+            "constituencies": 81,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 81
+            }
+          },
+          "JK": {
+            "constituencies": 87,
+            "reachable_at_best": 3,
+            "verdicts": {
+              "needs_revenue_micro_units": 83,
+              "whole_subdistricts_only": 2,
+              "whole_blocks_only": 1,
+              "unclassified": 1
+            }
+          },
+          "KA": {
+            "constituencies": 224,
+            "reachable_at_best": 37,
+            "verdicts": {
+              "needs_revenue_micro_units": 187,
+              "whole_subdistricts_only": 37
+            }
+          },
+          "KL": {
+            "constituencies": 140,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "needs_revenue_micro_units": 138,
+              "whole_subdistricts_only": 2
+            }
+          },
+          "MH": {
+            "constituencies": 288,
+            "reachable_at_best": 53,
+            "verdicts": {
+              "needs_revenue_micro_units": 234,
+              "whole_subdistricts_only": 53,
+              "unclassified": 1
+            }
+          },
+          "ML": {
+            "constituencies": 60,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 60
+            }
+          },
+          "MN": {
+            "constituencies": 60,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 60
+            }
+          },
+          "MP": {
+            "constituencies": 230,
+            "reachable_at_best": 47,
+            "verdicts": {
+              "needs_revenue_micro_units": 181,
+              "whole_subdistricts_only": 47,
+              "no_extent_text": 2
+            }
+          },
+          "MZ": {
+            "constituencies": 40,
+            "reachable_at_best": 32,
+            "verdicts": {
+              "whole_villages_only": 24,
+              "needs_revenue_micro_units": 8,
+              "whole_blocks_only": 8
+            }
+          },
+          "NL": {
+            "constituencies": 60,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 60
+            }
+          },
+          "OR": {
+            "constituencies": 147,
+            "reachable_at_best": 46,
+            "verdicts": {
+              "needs_revenue_micro_units": 97,
+              "whole_blocks_only": 46,
+              "unclassified": 4
+            }
+          },
+          "PB": {
+            "constituencies": 117,
+            "reachable_at_best": 41,
+            "verdicts": {
+              "needs_revenue_micro_units": 76,
+              "whole_subdistricts_only": 41
+            }
+          },
+          "PY": {
+            "constituencies": 30,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 29,
+              "no_extent_text": 1
+            }
+          },
+          "RJ": {
+            "constituencies": 200,
+            "reachable_at_best": 83,
+            "verdicts": {
+              "needs_revenue_micro_units": 116,
+              "whole_subdistricts_only": 83,
+              "unclassified": 1
+            }
+          },
+          "SK": {
+            "constituencies": 31,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 31
+            }
+          },
+          "TN": {
+            "constituencies": 234,
+            "reachable_at_best": 173,
+            "verdicts": {
+              "whole_villages_only": 156,
+              "needs_revenue_micro_units": 61,
+              "whole_subdistricts_only": 17
+            }
+          },
+          "TR": {
+            "constituencies": 60,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 60
+            }
+          },
+          "UK": {
+            "constituencies": 70,
+            "reachable_at_best": 7,
+            "verdicts": {
+              "needs_revenue_micro_units": 63,
+              "whole_subdistricts_only": 7
+            }
+          },
+          "UP": {
+            "constituencies": 403,
+            "reachable_at_best": 135,
+            "verdicts": {
+              "needs_revenue_micro_units": 264,
+              "whole_subdistricts_only": 135,
+              "no_extent_text": 3,
+              "unclassified": 1
+            }
+          },
+          "WB": {
+            "constituencies": 294,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "needs_revenue_micro_units": 245,
+              "unclassified": 49
+            }
+          }
+        }
+      },
+      "pc": {
+        "register": "pc_2008_order_register.json",
+        "house": "pc",
+        "constituencies": 534,
+        "reachable_at_best": 488,
+        "reachable_exactly": 482,
+        "drawable_as_described": 488,
+        "share_reachable_at_best": 0.9139,
+        "carry_an_exclusion": 0,
+        "defer_to_an_appendix": 0,
+        "verdicts": {
+          "composed_of_acs": 479,
+          "unclassified": 29,
+          "needs_revenue_micro_units": 16,
+          "whole_districts_only": 6,
+          "the_whole_state": 3,
+          "no_extent_text": 1
+        },
+        "the_micro_unit_vocabulary_actually_found": {
+          "ta": 53,
+          "gram": 12,
+          "thana": 5,
+          "town": 4,
+          "division": 4,
+          "mouza": 2,
+          "ward": 2,
+          "station": 1,
+          "cantonment": 1,
+          "municip": 1,
+          "anchal": 1
+        },
+        "states": {
+          "AP": {
+            "constituencies": 42,
+            "reachable_at_best": 42,
+            "verdicts": {
+              "composed_of_acs": 42
+            }
+          },
+          "AR": {
+            "constituencies": 2,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "AS": {
+            "constituencies": 14,
+            "reachable_at_best": 14,
+            "verdicts": {
+              "composed_of_acs": 14
+            }
+          },
+          "BR": {
+            "constituencies": 40,
+            "reachable_at_best": 40,
+            "verdicts": {
+              "composed_of_acs": 40
+            }
+          },
+          "CT": {
+            "constituencies": 11,
+            "reachable_at_best": 11,
+            "verdicts": {
+              "composed_of_acs": 11
+            }
+          },
+          "DL": {
+            "constituencies": 7,
+            "reachable_at_best": 7,
+            "verdicts": {
+              "composed_of_acs": 7
+            }
+          },
+          "GA": {
+            "constituencies": 2,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "GJ": {
+            "constituencies": 26,
+            "reachable_at_best": 26,
+            "verdicts": {
+              "composed_of_acs": 26
+            }
+          },
+          "HP": {
+            "constituencies": 4,
+            "reachable_at_best": 4,
+            "verdicts": {
+              "composed_of_acs": 4
+            }
+          },
+          "HR": {
+            "constituencies": 10,
+            "reachable_at_best": 10,
+            "verdicts": {
+              "composed_of_acs": 10
+            }
+          },
+          "JH": {
+            "constituencies": 11,
+            "reachable_at_best": 10,
+            "verdicts": {
+              "composed_of_acs": 10,
+              "no_extent_text": 1
+            }
+          },
+          "JK": {
+            "constituencies": 6,
+            "reachable_at_best": 6,
+            "verdicts": {
+              "whole_districts_only": 6
+            }
+          },
+          "KA": {
+            "constituencies": 28,
+            "reachable_at_best": 28,
+            "verdicts": {
+              "composed_of_acs": 28
+            }
+          },
+          "KL": {
+            "constituencies": 20,
+            "reachable_at_best": 20,
+            "verdicts": {
+              "composed_of_acs": 20
+            }
+          },
+          "MH": {
+            "constituencies": 48,
+            "reachable_at_best": 48,
+            "verdicts": {
+              "composed_of_acs": 48
+            }
+          },
+          "ML": {
+            "constituencies": 2,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "MN": {
+            "constituencies": 2,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "MP": {
+            "constituencies": 29,
+            "reachable_at_best": 29,
+            "verdicts": {
+              "composed_of_acs": 29
+            }
+          },
+          "MZ": {
+            "constituencies": 1,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "the_whole_state": 1
+            }
+          },
+          "OR": {
+            "constituencies": 21,
+            "reachable_at_best": 21,
+            "verdicts": {
+              "composed_of_acs": 21
+            }
+          },
+          "PB": {
+            "constituencies": 13,
+            "reachable_at_best": 13,
+            "verdicts": {
+              "composed_of_acs": 13
+            }
+          },
+          "PY": {
+            "constituencies": 1,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "the_whole_state": 1
+            }
+          },
+          "RJ": {
+            "constituencies": 25,
+            "reachable_at_best": 25,
+            "verdicts": {
+              "composed_of_acs": 25
+            }
+          },
+          "SK": {
+            "constituencies": 1,
+            "reachable_at_best": 1,
+            "verdicts": {
+              "the_whole_state": 1
+            }
+          },
+          "TN": {
+            "constituencies": 39,
+            "reachable_at_best": 38,
+            "verdicts": {
+              "composed_of_acs": 38,
+              "unclassified": 1
+            }
+          },
+          "TR": {
+            "constituencies": 2,
+            "reachable_at_best": 2,
+            "verdicts": {
+              "composed_of_acs": 2
+            }
+          },
+          "UK": {
+            "constituencies": 5,
+            "reachable_at_best": 5,
+            "verdicts": {
+              "composed_of_acs": 5
+            }
+          },
+          "UP": {
+            "constituencies": 80,
+            "reachable_at_best": 78,
+            "verdicts": {
+              "composed_of_acs": 78,
+              "unclassified": 2
+            }
+          },
+          "WB": {
+            "constituencies": 42,
+            "reachable_at_best": 0,
+            "verdicts": {
+              "unclassified": 26,
+              "needs_revenue_micro_units": 16
+            }
+          }
+        }
+      }
+    }
+  }
+}

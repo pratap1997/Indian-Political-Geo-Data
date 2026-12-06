@@ -566,7 +566,19 @@ def write_outputs(built: dict[str, Any], summary: dict[str, Any], pdf: Path) -> 
         "geometry": (
             "None. This is the legal text of the 1976 order: seat names, "
             "reservations and extents. No boundary geometry exists in this archive "
-            "for the 1976 edition, and the extents have not been resolved to units."
+            "for the 1976 edition, and the extents cannot be resolved to "
+            "units from the text alone. Of its 3,683 assembly constituencies, "
+            "91 per cent - the worst of any edition - are defined wholly or "
+            "partly by revenue micro-units, and the order does not even name "
+            "many of them: Uttar Pradesh numbers its lekhpal circles, and a "
+            "bare circle number inside a 1976 pargana cannot be matched "
+            "against anything but that department's own paper of that decade. "
+            "1,456 extents subtract such a unit from a larger area. All but "
+            "twelve of its 523 parliamentary seats are lists of assembly "
+            "constituencies, so a 1976 parliamentary map is an exact dissolve "
+            "of a 1976 assembly map, and waits only on that. Measured by "
+            "pipelines/audit_extent_resolvability.py; see "
+            "docs/extent_resolvability_report.json."
         ),
         "states": summary["ac_states"],
         "constituencies": summary["ac_seats"],

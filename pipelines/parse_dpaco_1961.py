@@ -689,7 +689,17 @@ def write_outputs(built: dict[str, Any], summary: dict[str, Any], pdf: Path) -> 
         "geometry": (
             "None. This is the legal text of the 1961 order. No boundary "
             "geometry exists in this archive for the 1961 edition, and the "
-            "extents have not been resolved to units."
+            "extents cannot be resolved to units from the text alone. Of its "
+            "2,053 assembly constituencies, 81 per cent are defined wholly or "
+            "partly by revenue micro-units - patwari and revenue inspector "
+            "circles, parganas, firkas, gram panchayats, police stations - for "
+            "which this archive holds no boundary at any vintage, and 872 "
+            "subtract one of them from a larger area. Its parliamentary table "
+            "is a different case: all 306 seats are lists of assembly "
+            "constituencies, so a 1961 parliamentary map is an exact dissolve "
+            "of a 1961 assembly map, and waits only on that. Measured by "
+            "pipelines/audit_extent_resolvability.py; see "
+            "docs/extent_resolvability_report.json."
         ),
         "states": summary["ac_states"],
         "constituencies": summary["ac_seats"],
