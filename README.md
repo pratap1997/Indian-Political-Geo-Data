@@ -41,3 +41,8 @@ python validation/validate.py
 ```
 
 See [docs/blueprint.md](docs/blueprint.md) for the full architecture and [docs/LICENSING.md](docs/LICENSING.md) for data-licensing rules.
+
+[docs/REGISTER.md](docs/REGISTER.md) is where to look first: one sheet per house,
+delimitation edition and state, saying what the archive holds of it and, where it
+holds nothing, why not. Every reason there names the report it was measured in.
+Rebuild it with `python -m pipelines.build_register`.
