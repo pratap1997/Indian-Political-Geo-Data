@@ -490,3 +490,30 @@ layers:
       is only as good as the assembly layer it is built from, and that layer's
       positional accuracy is not established here. See
       docs/pre2008_pc_ingest_report.json.
+
+  - layer_id: in-ac-pre2008-boundariesin
+    unit_type: ac
+    edition: "pre-2008"
+    valid_from: "1976-12-01"
+    valid_to: "2008-05-19"
+    expected_count: 1576
+    source_id: boundaries-in-pre2008-georeferenced
+    file: boundaries/in/in_ac_pre2008_boundariesin.parquet
+    tracked: false
+    size_mb: 3.5
+    source_archive: data/raw/boundaries_in (67 files fetched 2026-12-07)
+    source_sha256: 2ca0ad577ab009458950b278adc12af1722c5b06f25e02caae392ede6b9e378e
+    build_sha256: 40e74d4300b75a5b82e04511c8f69e82c368a3069800668c7e74a444d9ad211f
+    rebuild: python -m pipelines.georeference_boundaries_in
+    status: indexed_only
+    notes: >-
+      A CROSS-CHECK INSTRUMENT, NOT A MAP. boundaries.in's pre-2008 plates
+      fitted from rendered SVG to coordinates, to set against in-ac-pre2008
+      and bound its positional error. Grade D, is_draft true, gitignored, not
+      redistributable. Noise floor about 1.5 km, measured on Assam before the
+      layer was built. 11 states of the 16 without insets: Gujarat, Jammu and
+      Kashmir, Karnataka and Maharashtra are refused because their outlines
+      would not fit to 0.93, and Delhi because its constituencies are 2.6 km
+      across against a 1.5 km error. Agreement with in-ac-pre2008 runs from
+      0.926 in Uttarakhand and 0.913 in Assam down to 0.510 in West Bengal,
+      median 0.676.

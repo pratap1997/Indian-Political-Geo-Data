@@ -796,6 +796,43 @@ sources:
       AC_ID and Dist_LGD columns, and the historical release, which this audit did
       not cover.
 
+  - source_id: boundaries-in-pre2008-georeferenced
+    publisher: Boundaries (boundaries.in), Deepesh Gulgulia; georeferenced here
+    title: boundaries.in pre-2008 assembly plates, fitted to coordinates as a cross-check
+    url: https://boundaries.in/
+    retrieved_at: "2026-12-07"
+    checksum_sha256: 2ca0ad577ab009458950b278adc12af1722c5b06f25e02caae392ede6b9e378e
+    licence: Derived from boundaries.in by permission; research use with attribution to Deepesh Gulgulia
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [ac]
+    edition: "pre-2008"
+    expected_grade: D
+    status: indexed_only
+    notes: >-
+      boundaries.in publishes its maps as rendered SVG with no coordinate
+      system. This fits them to coordinates and exists for ONE purpose:
+      checking in-ac-pre2008, a third-party digitisation whose positional
+      accuracy is recorded as not established. Two independent
+      reconstructions of the same map bound each other where they agree and
+      localise the doubt where they do not. It is NOT a boundary source -
+      grade D, is_draft true, gitignored, not redistributable. Its own error
+      was measured BEFORE it was built, on Assam, whose pre-2008 map this
+      archive already holds exactly: fitted on 126 labelled seats it reaches
+      0.871 median IoU and 665 m median error; fitted on the state outline,
+      which is the only anchor available elsewhere, 0.791 and 1,505 m. The
+      second is the method used, so the layer carries a noise floor of about
+      1.5 km and can catch a displaced or swapped seat but cannot certify an
+      imprecise one. The fit anchors on in-district-2001, which is DataMeet's
+      work and shares no ancestry with the layer under test; anchoring on
+      that layer itself would force agreement and measure nothing. Two gates
+      refuse a state rather than publish noise: the outline must fit to 0.93,
+      which Gujarat, Jammu and Kashmir, Karnataka and Maharashtra fail, and
+      the median constituency must be wider than four times the error, which
+      Delhi fails at 2.6 km. Eleven of the sixteen inset-free states remain,
+      1,576 seats, agreeing with in-ac-pre2008 at a median of 0.676. See
+      docs/boundaries_in_georeference_report.json.
+
   - source_id: sukhtankar-patnam-pre2008-pc
     publisher: Sandip Sukhtankar and Manasa Patnam; reconstruction by India Geodata
     title: Parliamentary constituencies of India 1977 to 2008, reconstructed for 16 states
