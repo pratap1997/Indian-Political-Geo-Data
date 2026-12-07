@@ -29,3 +29,51 @@ layers:
       authority is not evidence about this particular file. Attribution is a
       licence condition: the National Water Data Portal and Survey of India
       must be acknowledged wherever this layer is published.
+
+  - layer_id: as-ac-1976
+    unit_type: ac
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: null
+    expected_count: 126
+    source_id: derived-deferred-delimitation
+    file: boundaries/as/as_ac_1976.parquet
+    build_sha256: ba7d21b5696a1f833e8647e9c0c703926bbae646805c6677f14e8b905eecc5ec
+    rebuild: python -m pipelines.extend_deferred_delimitation
+    status: verified
+    notes: >-
+      Assembly constituencies of Assam as delimited by the 1976 order and
+      STILL IN FORCE. The Delimitation Act, 2002 exercise was deferred in this
+      state, so the boundaries this archive publishes as the 2008 edition were
+      never redrawn here. The geometry is a copy of
+      boundaries/in/in_ac_2008.parquet filtered to AS; nothing is
+      redrawn and no new source is used. What is new is the date, and the
+      evidence for it: this archive's 1976 and 2008 registers agree on the name
+      and number of 117 of 123
+      comparable seats, and every disagreement is a reading fault listed in
+      docs/deferred_delimitation_evidence.json, not a boundary that moved.
+      valid_to is null because these constituencies are still the ones in use.
+
+  - layer_id: as-pc-1976
+    unit_type: pc
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: null
+    expected_count: 14
+    source_id: derived-deferred-delimitation
+    file: boundaries/as/as_pc_1976.parquet
+    build_sha256: e6b156edd1e837d055890d50af1544388c5ce38c712ad46ca7c2ab8a6d305bc4
+    rebuild: python -m pipelines.extend_deferred_delimitation
+    status: verified
+    notes: >-
+      Parliamentary constituencies of Assam as delimited by the 1976 order and
+      STILL IN FORCE. The Delimitation Act, 2002 exercise was deferred in this
+      state, so the boundaries this archive publishes as the 2008 edition were
+      never redrawn here. The geometry is a copy of
+      boundaries/in/in_pc_2008.parquet filtered to AS; nothing is
+      redrawn and no new source is used. What is new is the date, and the
+      evidence for it: this archive's 1976 and 2008 registers agree on the name
+      and number of 12 of 13
+      comparable seats, and every disagreement is a reading fault listed in
+      docs/deferred_delimitation_evidence.json, not a boundary that moved.
+      valid_to is null because these constituencies are still the ones in use.

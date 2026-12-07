@@ -796,6 +796,41 @@ sources:
       AC_ID and Dist_LGD columns, and the historical release, which this audit did
       not cover.
 
+  - source_id: derived-deferred-delimitation
+    publisher: India Political Geography Commons (derived)
+    title: 2008-edition constituency geometry dated from 1976 where delimitation was deferred
+    url: https://projects.datameet.org/maps/assembly-constituencies/
+    retrieved_at: "2026-12-07"
+    checksum_sha256: null
+    licence: CC BY 4.0
+    licence_category: open_permissive
+    redistributable: true
+    layers: [ac, pc]
+    edition: "1976"
+    expected_grade: B
+    status: verified
+    notes: >-
+      Not a new source. Every polygon is a copy of one in
+      boundaries/in/in_ac_2008.parquet or in_pc_2008.parquet, which come from
+      the DataMeet community maps under CC BY 2.5 India, so that attribution
+      carries through to these layers too. What is derived is the DATE. The
+      Delimitation Act, 2002 exercise was deferred in Assam, Manipur and
+      Nagaland and the constituencies delimited by the 1976 order stayed in
+      force, so the geometry published as the 2008 edition was never redrawn
+      in those states. These five layers are that geometry dated from when it
+      actually applied, 1 December 1976, and they are the first constituency
+      boundaries in this archive from before 2008. The claim is checked
+      against this archive's own two registers seat by seat: Assam agrees on
+      117 of 123 comparable assembly seats, Manipur on 58 of 60, Nagaland on
+      54 of 58, Assam on 12 of 13 parliamentary and Manipur on 2 of 2. Every
+      disagreement is listed in docs/deferred_delimitation_evidence.json and
+      is a reading fault - a damaged name, a name field that swallowed extent
+      text, or this archive's own known two-seat drift in the Assam 1976
+      parse - never a boundary that moved. Arunachal Pradesh and Mizoram were
+      deferred too and are REFUSED: both went from 30 seats to 60 and 40 on
+      statehood in 1987, so their present map is the 1987 one and neither
+      matches the 1976 order on a single seat.
+
   - source_id: boundaries-in-pre2008
     publisher: Boundaries (boundaries.in), Deepesh Gulgulia
     title: Pre-2008 delimitation record of India's state assemblies
