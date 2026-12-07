@@ -343,6 +343,28 @@ def build() -> dict[str, Any]:
             "serial - the bullet in '*67. Kattumannarkoil', the caret in "
             "'>66. Bhanjanagar' - which recovered 17 seats here and 26 in "
             "the 1967 order, and brought the shortfall to 90.",
+        "what_has_been_tried_against_the_90_missing_seats_and_rejected":
+            "Three changes, each measured here and each reverted, so the next "
+            "attempt starts from what is known rather than from the same "
+            "ideas. ONE, widening the opener to admit serials the scan turned "
+            "into letters ('iO.' for 10, 'So.' for 80) and serials separated "
+            "from the name by a space alone (':2 Harbour.-'): it recovered 49 "
+            "seats and drove rows correct on number and name from 2,027 down "
+            "to 1,927, doubled the reservation disagreements and made one "
+            "state read more seats than exist. TWO, the obvious diagnosis of "
+            "that failure - that the recovered entries were landing on wrong "
+            "serials because a lost serial was filled from document order "
+            "alone, never from the serials that follow - was implemented and "
+            "did not rescue it: 1,923, no better. The recovered entries are "
+            "not merely misnumbered. THREE, that same serial anchoring on its "
+            "own was neutral on 1976 (2,027 unchanged, three fewer "
+            "reservation disagreements) and cost the 1967 order 58 entries "
+            "outright, because an inferred serial can collide with its "
+            "neighbour's and the colliding row is then lost. FOUR, dropping "
+            "the 14 rows that hold a seat number with no name at all left the "
+            "correct count exactly unchanged at 2,027 while discarding 17 "
+            "rows of real extent text. The remaining 90 seats are not a "
+            "regex problem.",
         "how_this_pipeline_is_used_to_judge_a_parser_change":
             "By seats correct on BOTH number and name, never by the seat "
             "count, which can be improved while the register gets worse. A "
