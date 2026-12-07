@@ -50,3 +50,4 @@ viewer/districts/
 # author's own download, whose checksum the manifest pins:
 #   python -m pipelines.ingest_pre2008_ac
 boundaries/in/in_ac_pre2008.parquet
+boundaries/in/in_pc_pre2008.parquet

@@ -453,3 +453,40 @@ layers:
       records against an 87-seat assembly, and the State column disagrees with
       its own ST_CODE on 59 rows, so state is taken from ST_CODE throughout.
       See docs/pre2008_ac_ingest_report.json.
+
+  - layer_id: in-pc-pre2008
+    unit_type: pc
+    edition: "pre-2008"
+    valid_from: "1977-03-16"
+    valid_to: "2008-05-19"
+    expected_count: 338
+    source_id: sukhtankar-patnam-pre2008-pc
+    file: boundaries/in/in_pc_pre2008.parquet
+    tracked: false
+    size_mb: 2.5
+    source_archive: india-pc-pre2008-reconstructed.parquet
+    source_sha256: baf9c527f0d215cd91ef8fdbab306e92fdd2e6a998e2bb73f755306d45485fad
+    build_sha256: 5a1a18bf4149490aa479ece94a389bf63b770e14d99a8b6b0a7d637cbefa59f9
+    rebuild: python -m pipelines.ingest_pre2008_pc
+    status: verified
+    notes: >-
+      India's parliamentary constituencies from 1977 to 2008, reconstructed by
+      grouping the pre-2008 assembly polygons on the Election Commission's own
+      statements of which assembly seats each parliamentary seat contained.
+      NOT COMMITTED: research use with credit to Sandip Sukhtankar and Manasa
+      Patnam, rebuilt from the published file whose checksum is pinned above.
+      NOT A NATIONAL MAP - 338 seats across 16 states, complete within each,
+      with Uttar Pradesh, Bihar, Madhya Pradesh and the rest absent from the
+      source. A dissolve is the method the law describes rather than an
+      approximation of it: from 1961 a parliamentary extent in these orders is
+      a list of assembly constituencies and not a description of territory,
+      511 of 523 in the 1976 order, measured in
+      docs/extent_resolvability_report.json. Checked twice. Every one of the
+      2,584 assembly numbers this layer cites exists in in-ac-pre2008, which
+      tests the composition rather than the spelling; and its seat names agree
+      with this archive's 1976 parliamentary register on 89.7 per cent of
+      comparable seats against 13.9 per cent for the 2008 register, the
+      six-to-one lean a map of this vintage should show. Grade C: the geometry
+      is only as good as the assembly layer it is built from, and that layer's
+      positional accuracy is not established here. See
+      docs/pre2008_pc_ingest_report.json.

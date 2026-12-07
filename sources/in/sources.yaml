@@ -796,6 +796,37 @@ sources:
       AC_ID and Dist_LGD columns, and the historical release, which this audit did
       not cover.
 
+  - source_id: sukhtankar-patnam-pre2008-pc
+    publisher: Sandip Sukhtankar and Manasa Patnam; reconstruction by India Geodata
+    title: Parliamentary constituencies of India 1977 to 2008, reconstructed for 16 states
+    url: https://github.com/yashveeeeeeer/india-geodata/releases/tag/electoral-gis-2026-11-28-v3
+    retrieved_at: "2026-12-07"
+    checksum_sha256: baf9c527f0d215cd91ef8fdbab306e92fdd2e6a998e2bb73f755306d45485fad
+    licence: Research use with credit to Sandip Sukhtankar and Manasa Patnam
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [pc]
+    edition: "pre-2008"
+    expected_grade: C
+    status: verified
+    notes: >-
+      338 parliamentary seats across 16 states, built by grouping the same
+      authors' pre-2008 assembly polygons on the Election Commission's
+      published composition tables. The geometry and its terms come from
+      source sukhtankar-patnam-pre2008-ac; the composition is the
+      reconstruction. NOT REDISTRIBUTABLE, so the built layer is gitignored
+      and rebuilt, and anything derived from it that this archive publishes
+      must credit Sandip Sukhtankar and Manasa Patnam. It is NOT a national
+      map: Uttar Pradesh, Bihar, Madhya Pradesh and the rest are absent, so it
+      holds 338 of the 543 seats of that era. Grouping assembly seats is what
+      the orders themselves prescribe - from 1961 a parliamentary extent is a
+      list of assembly constituencies, not a description of territory - so
+      this is the method the law describes and not an approximation of it. Two
+      checks are recorded in docs/pre2008_pc_ingest_report.json: all 2,584
+      assembly numbers it cites exist in the assembly layer, and its names
+      agree with this archive's 1976 parliamentary register on 89.7 per cent
+      of comparable seats against 13.9 per cent for the 2008 register.
+
   - source_id: sukhtankar-patnam-pre2008-ac
     publisher: Sandip Sukhtankar and Manasa Patnam
     title: Pre-2008 assembly constituency boundaries of India (corrected ECI file, April 2012)
