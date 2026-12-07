@@ -1,0 +1,6821 @@
+{
+  "reference": "This archive's reading of the 1976 and 2008 delimitation orders, set against an independent one",
+  "generated_by": "pipelines/crosscheck_boundaries_in.py",
+  "outside_source": "boundaries-in-pre2008",
+  "neither_reading_is_authoritative": "Both are readings of the same scanned orders. boundaries.in documents its own weaknesses and states that its record is a reconstruction; this archive's registers are OCR off damaged paper. A disagreement locates a question, it does not settle one. Only the 2008 leg has a third and verified witness.",
+  "the_2008_leg_calibrates_the_1976_leg": "How well the outside reading does against the verified 2008 referee is the measure of how much weight its 1976 reading can carry, which matters because the 1976 leg has no referee at all.",
+  "post_2008": {
+    "what_this_is": "Three witnesses: this archive's parse of the 2008 order, boundaries.in's reading of it, and the verified per-state counts in ac_2008_expected.json.",
+    "states_judged_against_the_referee": 20,
+    "their_counts_matching_the_referee": 20,
+    "our_counts_matching_the_referee": 20,
+    "states": {
+      "AP": {
+        "ours": 294,
+        "theirs": 294,
+        "matched_on_seat_number": 175,
+        "names_agree": 117,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 87,
+            "kind": "disagreement",
+            "ours": "Nagarjuna",
+            "theirs": "Nagarjuna Sagar"
+          },
+          {
+            "seat_no": 98,
+            "kind": "spelling_variant",
+            "ours": "Jangaon",
+            "theirs": "Jangoan"
+          },
+          {
+            "seat_no": 120,
+            "kind": "disagreement",
+            "ours": "Ichchapuram",
+            "theirs": "Gudur"
+          },
+          {
+            "seat_no": 121,
+            "kind": "disagreement",
+            "ours": "Palasa",
+            "theirs": "Sullurpeta"
+          },
+          {
+            "seat_no": 122,
+            "kind": "disagreement",
+            "ours": "Tekkali",
+            "theirs": "Venkatagiri"
+          },
+          {
+            "seat_no": 123,
+            "kind": "disagreement",
+            "ours": "Pathapatnam",
+            "theirs": "Udayagiri"
+          },
+          {
+            "seat_no": 124,
+            "kind": "disagreement",
+            "ours": "Srikakulam",
+            "theirs": "Badvel"
+          },
+          {
+            "seat_no": 125,
+            "kind": "disagreement",
+            "ours": "Amadalavalasa",
+            "theirs": "Rajampet"
+          },
+          {
+            "seat_no": 126,
+            "kind": "disagreement",
+            "ours": "Etcherla",
+            "theirs": "Kadapa"
+          },
+          {
+            "seat_no": 127,
+            "kind": "disagreement",
+            "ours": "Narasannapeta",
+            "theirs": "Kodur"
+          },
+          {
+            "seat_no": 128,
+            "kind": "disagreement",
+            "ours": "Rajam",
+            "theirs": "Rayachoti"
+          },
+          {
+            "seat_no": 129,
+            "kind": "disagreement",
+            "ours": "Palakonda",
+            "theirs": "Pulivendla"
+          },
+          {
+            "seat_no": 130,
+            "kind": "disagreement",
+            "ours": "Kurupam",
+            "theirs": "Kamalapuram"
+          },
+          {
+            "seat_no": 131,
+            "kind": "disagreement",
+            "ours": "Parvathipuram",
+            "theirs": "Jammalamadugu"
+          },
+          {
+            "seat_no": 132,
+            "kind": "disagreement",
+            "ours": "Salur",
+            "theirs": "Proddatur"
+          },
+          {
+            "seat_no": 133,
+            "kind": "disagreement",
+            "ours": "Bobbili",
+            "theirs": "Mydukur"
+          },
+          {
+            "seat_no": 134,
+            "kind": "disagreement",
+            "ours": "Cheepurupalli",
+            "theirs": "Allagadda"
+          },
+          {
+            "seat_no": 135,
+            "kind": "disagreement",
+            "ours": "Gajapathinagaram",
+            "theirs": "Srisailam"
+          },
+          {
+            "seat_no": 136,
+            "kind": "disagreement",
+            "ours": "Nellimarla",
+            "theirs": "Nandikotkur"
+          },
+          {
+            "seat_no": 137,
+            "kind": "disagreement",
+            "ours": "Vizianagaram",
+            "theirs": "Kurnool"
+          },
+          {
+            "seat_no": 138,
+            "kind": "disagreement",
+            "ours": "Srungavarapukota",
+            "theirs": "Panyam"
+          },
+          {
+            "seat_no": 139,
+            "kind": "disagreement",
+            "ours": "Bhimili",
+            "theirs": "Nandyal"
+          },
+          {
+            "seat_no": 140,
+            "kind": "disagreement",
+            "ours": "Visakhapatnam East",
+            "theirs": "Banaganapalle"
+          },
+          {
+            "seat_no": 141,
+            "kind": "disagreement",
+            "ours": "Visakhapatnam South",
+            "theirs": "Dhone"
+          },
+          {
+            "seat_no": 142,
+            "kind": "disagreement",
+            "ours": "Visakhapatnam North",
+            "theirs": "Pattikonda"
+          },
+          {
+            "seat_no": 143,
+            "kind": "disagreement",
+            "ours": "Visakhapatnam West",
+            "theirs": "Kodumur"
+          },
+          {
+            "seat_no": 144,
+            "kind": "disagreement",
+            "ours": "Gajuwaka",
+            "theirs": "Yemmiganur"
+          },
+          {
+            "seat_no": 145,
+            "kind": "disagreement",
+            "ours": "Chodavaram",
+            "theirs": "Mantralayam"
+          },
+          {
+            "seat_no": 146,
+            "kind": "disagreement",
+            "ours": "Madugula",
+            "theirs": "Adoni"
+          },
+          {
+            "seat_no": 147,
+            "kind": "disagreement",
+            "ours": "Araku",
+            "theirs": "Alur"
+          },
+          {
+            "seat_no": 148,
+            "kind": "disagreement",
+            "ours": "Paderu",
+            "theirs": "Rayadurg"
+          },
+          {
+            "seat_no": 149,
+            "kind": "disagreement",
+            "ours": "Anakapalle",
+            "theirs": "Uravakonda"
+          },
+          {
+            "seat_no": 150,
+            "kind": "disagreement",
+            "ours": "Pendurthi",
+            "theirs": "Guntakal"
+          },
+          {
+            "seat_no": 151,
+            "kind": "disagreement",
+            "ours": "Yelamanchili",
+            "theirs": "Tadpatri"
+          },
+          {
+            "seat_no": 152,
+            "kind": "disagreement",
+            "ours": "Payakaraopet",
+            "theirs": "Singanamala"
+          },
+          {
+            "seat_no": 153,
+            "kind": "disagreement",
+            "ours": "Narsipatnam",
+            "theirs": "Anantapur Urban"
+          },
+          {
+            "seat_no": 154,
+            "kind": "disagreement",
+            "ours": "Tuni",
+            "theirs": "Kalyandurg"
+          },
+          {
+            "seat_no": 155,
+            "kind": "disagreement",
+            "ours": "Prathipadu",
+            "theirs": "Raptadu"
+          },
+          {
+            "seat_no": 156,
+            "kind": "disagreement",
+            "ours": "Pithapuram",
+            "theirs": "Madakasira"
+          },
+          {
+            "seat_no": 157,
+            "kind": "disagreement",
+            "ours": "Kakinada",
+            "theirs": "Hindupur"
+          },
+          {
+            "seat_no": 158,
+            "kind": "disagreement",
+            "ours": "Peddapuram",
+            "theirs": "Penukonda"
+          },
+          {
+            "seat_no": 159,
+            "kind": "disagreement",
+            "ours": "Anaparthy",
+            "theirs": "Puttaparthi"
+          },
+          {
+            "seat_no": 160,
+            "kind": "disagreement",
+            "ours": "Kakinada",
+            "theirs": "Dharmavaram"
+          },
+          {
+            "seat_no": 161,
+            "kind": "disagreement",
+            "ours": "Ramachandrapur am",
+            "theirs": "Kadiri"
+          },
+          {
+            "seat_no": 162,
+            "kind": "disagreement",
+            "ours": "Mummidivaram",
+            "theirs": "Thamballapalle"
+          },
+          {
+            "seat_no": 163,
+            "kind": "disagreement",
+            "ours": "Amalapuram",
+            "theirs": "Pileru"
+          },
+          {
+            "seat_no": 164,
+            "kind": "disagreement",
+            "ours": "Razole",
+            "theirs": "Madanapalle"
+          },
+          {
+            "seat_no": 165,
+            "kind": "disagreement",
+            "ours": "Gannavaram",
+            "theirs": "Punganur"
+          },
+          {
+            "seat_no": 166,
+            "kind": "disagreement",
+            "ours": "Kothapeta",
+            "theirs": "Chandragiri"
+          },
+          {
+            "seat_no": 167,
+            "kind": "disagreement",
+            "ours": "Mandapeta",
+            "theirs": "Tirupati"
+          },
+          {
+            "seat_no": 168,
+            "kind": "disagreement",
+            "ours": "Rajanagaram",
+            "theirs": "Srikalahasti"
+          },
+          {
+            "seat_no": 169,
+            "kind": "disagreement",
+            "ours": "Rajahmundry City",
+            "theirs": "Satyavedu"
+          },
+          {
+            "seat_no": 170,
+            "kind": "disagreement",
+            "ours": "Rajahmundry Rural",
+            "theirs": "Nagari"
+          },
+          {
+            "seat_no": 171,
+            "kind": "disagreement",
+            "ours": "Jaggampeta",
+            "theirs": "Gangadhara Nellore"
+          },
+          {
+            "seat_no": 172,
+            "kind": "disagreement",
+            "ours": "Rampachodavar am",
+            "theirs": "Chittoor"
+          },
+          {
+            "seat_no": 173,
+            "kind": "disagreement",
+            "ours": "Kovvur",
+            "theirs": "Puthalapattu"
+          },
+          {
+            "seat_no": 174,
+            "kind": "disagreement",
+            "ours": "Nidadavole",
+            "theirs": "Palamaner"
+          },
+          {
+            "seat_no": 175,
+            "kind": "disagreement",
+            "ours": "Achanta",
+            "theirs": "Kuppam"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 57,
+          "spelling_variant": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [
+          {
+            "seat_no": 120,
+            "name": "Gudur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 121,
+            "name": "Sullurpeta",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 124,
+            "name": "Badvel",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 127,
+            "name": "Kodur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 128,
+            "name": "Rayachoti",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 129,
+            "name": "Pulivendla",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 130,
+            "name": "Kamalapuram",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 131,
+            "name": "Jammalamadugu",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 132,
+            "name": "Proddatur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 136,
+            "name": "Nandikotkur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 143,
+            "name": "Kodumur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 147,
+            "name": "Alur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 148,
+            "name": "Rayadurg",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 156,
+            "name": "Madakasira",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 163,
+            "name": "Pileru",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 164,
+            "name": "Madanapalle",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 165,
+            "name": "Punganur",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 169,
+            "name": "Satyavedu",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 171,
+            "name": "Gangadhara Nellore",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 172,
+            "name": "Chittoor",
+            "ours": "ST",
+            "theirs": "GEN"
+          }
+        ],
+        "referee": 294,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "AS": {
+        "ours": 126,
+        "theirs": 126,
+        "matched_on_seat_number": 126,
+        "names_agree": 1,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 1,
+            "kind": "disagreement",
+            "ours": "Ratabari",
+            "theirs": "Gossaigaon"
+          },
+          {
+            "seat_no": 2,
+            "kind": "disagreement",
+            "ours": "Patharkandi",
+            "theirs": "Dotma"
+          },
+          {
+            "seat_no": 3,
+            "kind": "disagreement",
+            "ours": "Karimganj North",
+            "theirs": "Kokrajhar"
+          },
+          {
+            "seat_no": 4,
+            "kind": "disagreement",
+            "ours": "Karimganj South",
+            "theirs": "Baokhungri"
+          },
+          {
+            "seat_no": 5,
+            "kind": "disagreement",
+            "ours": "Badarpur",
+            "theirs": "Parbatjhora"
+          },
+          {
+            "seat_no": 6,
+            "kind": "disagreement",
+            "ours": "Hailakandi",
+            "theirs": "Golakganj"
+          },
+          {
+            "seat_no": 7,
+            "kind": "disagreement",
+            "ours": "Katlichera",
+            "theirs": "Gauripur"
+          },
+          {
+            "seat_no": 8,
+            "kind": "disagreement",
+            "ours": "Algapur",
+            "theirs": "Dhubri"
+          },
+          {
+            "seat_no": 9,
+            "kind": "disagreement",
+            "ours": "Silchar",
+            "theirs": "Birsing Jarua"
+          },
+          {
+            "seat_no": 10,
+            "kind": "disagreement",
+            "ours": "Sonai",
+            "theirs": "Bilasipara"
+          },
+          {
+            "seat_no": 11,
+            "kind": "disagreement",
+            "ours": "Dholai",
+            "theirs": "Mankachar"
+          },
+          {
+            "seat_no": 12,
+            "kind": "disagreement",
+            "ours": "Udharbond",
+            "theirs": "Jaleshwar"
+          },
+          {
+            "seat_no": 13,
+            "kind": "disagreement",
+            "ours": "Lakhipur",
+            "theirs": "Goalpara West"
+          },
+          {
+            "seat_no": 14,
+            "kind": "disagreement",
+            "ours": "Barkhola",
+            "theirs": "Goalpara East"
+          },
+          {
+            "seat_no": 15,
+            "kind": "disagreement",
+            "ours": "Katigora",
+            "theirs": "Dudhnai"
+          },
+          {
+            "seat_no": 16,
+            "kind": "disagreement",
+            "ours": "Haflong",
+            "theirs": "Abhayapuri"
+          },
+          {
+            "seat_no": 17,
+            "kind": "disagreement",
+            "ours": "Bokajan",
+            "theirs": "Srijangram"
+          },
+          {
+            "seat_no": 18,
+            "kind": "disagreement",
+            "ours": "Howraghat",
+            "theirs": "Bongaigaon"
+          },
+          {
+            "seat_no": 19,
+            "kind": "disagreement",
+            "ours": "Diphu",
+            "theirs": "Sidli–Chirang"
+          },
+          {
+            "seat_no": 20,
+            "kind": "disagreement",
+            "ours": "Baithalangso",
+            "theirs": "Bijni"
+          },
+          {
+            "seat_no": 21,
+            "kind": "disagreement",
+            "ours": "Mankachar",
+            "theirs": "Bhowanipur–Sorbhog"
+          },
+          {
+            "seat_no": 22,
+            "kind": "disagreement",
+            "ours": "Salmara South",
+            "theirs": "Mandia"
+          },
+          {
+            "seat_no": 23,
+            "kind": "disagreement",
+            "ours": "Dhubri",
+            "theirs": "Chenga"
+          },
+          {
+            "seat_no": 24,
+            "kind": "disagreement",
+            "ours": "Gauripur",
+            "theirs": "Barpeta"
+          },
+          {
+            "seat_no": 25,
+            "kind": "disagreement",
+            "ours": "Golakganj",
+            "theirs": "Pakabetbari"
+          },
+          {
+            "seat_no": 26,
+            "kind": "disagreement",
+            "ours": "Bilasipara West",
+            "theirs": "Bajali"
+          },
+          {
+            "seat_no": 27,
+            "kind": "disagreement",
+            "ours": "Bilasipara East",
+            "theirs": "Chamaria"
+          },
+          {
+            "seat_no": 28,
+            "kind": "disagreement",
+            "ours": "Gossaigaon",
+            "theirs": "Boko–Chaygaon"
+          },
+          {
+            "seat_no": 29,
+            "kind": "disagreement",
+            "ours": "Kokrajhar West",
+            "theirs": "Palasbari"
+          },
+          {
+            "seat_no": 30,
+            "kind": "disagreement",
+            "ours": "Kokrajhar East",
+            "theirs": "Hajo–Sualkuchi"
+          },
+          {
+            "seat_no": 31,
+            "kind": "disagreement",
+            "ours": "Sidli",
+            "theirs": "Rangiya"
+          },
+          {
+            "seat_no": 32,
+            "kind": "disagreement",
+            "ours": "Bongaigaon",
+            "theirs": "Kamalpur"
+          },
+          {
+            "seat_no": 33,
+            "kind": "disagreement",
+            "ours": "Bijni",
+            "theirs": "Dispur"
+          },
+          {
+            "seat_no": 34,
+            "kind": "disagreement",
+            "ours": "Abhayapuri North",
+            "theirs": "Dimoria"
+          },
+          {
+            "seat_no": 35,
+            "kind": "disagreement",
+            "ours": "Abhayapuri South",
+            "theirs": "New Guwahati"
+          },
+          {
+            "seat_no": 36,
+            "kind": "disagreement",
+            "ours": "Dudhnai",
+            "theirs": "Guwahati Central"
+          },
+          {
+            "seat_no": 37,
+            "kind": "disagreement",
+            "ours": "Goalpara East",
+            "theirs": "Jalukbari"
+          },
+          {
+            "seat_no": 38,
+            "kind": "disagreement",
+            "ours": "Goalpara West",
+            "theirs": "Barkhetri"
+          },
+          {
+            "seat_no": 39,
+            "kind": "disagreement",
+            "ours": "Jaleswar",
+            "theirs": "Nalbari"
+          },
+          {
+            "seat_no": 40,
+            "kind": "disagreement",
+            "ours": "Sorbhog",
+            "theirs": "Tihu"
+          },
+          {
+            "seat_no": 41,
+            "kind": "disagreement",
+            "ours": "Bhabanipur",
+            "theirs": "Manas"
+          },
+          {
+            "seat_no": 42,
+            "kind": "disagreement",
+            "ours": "Patacharkuchi",
+            "theirs": "Baksa"
+          },
+          {
+            "seat_no": 43,
+            "kind": "disagreement",
+            "ours": "Barpeta",
+            "theirs": "Tamulpur"
+          },
+          {
+            "seat_no": 44,
+            "kind": "disagreement",
+            "ours": "Jania",
+            "theirs": "Goreshwar"
+          },
+          {
+            "seat_no": 45,
+            "kind": "disagreement",
+            "ours": "Baghbar",
+            "theirs": "Bhergaon"
+          },
+          {
+            "seat_no": 46,
+            "kind": "disagreement",
+            "ours": "Sarukhetri",
+            "theirs": "Udalguri"
+          },
+          {
+            "seat_no": 47,
+            "kind": "disagreement",
+            "ours": "Chenga",
+            "theirs": "Majbat"
+          },
+          {
+            "seat_no": 48,
+            "kind": "disagreement",
+            "ours": "Boko",
+            "theirs": "Tangla"
+          },
+          {
+            "seat_no": 49,
+            "kind": "disagreement",
+            "ours": "Chaygaon",
+            "theirs": "Sipajhar"
+          },
+          {
+            "seat_no": 50,
+            "kind": "disagreement",
+            "ours": "Palasbari",
+            "theirs": "Mangaldai"
+          },
+          {
+            "seat_no": 51,
+            "kind": "disagreement",
+            "ours": "Jalukbari",
+            "theirs": "Dalgaon"
+          },
+          {
+            "seat_no": 52,
+            "kind": "disagreement",
+            "ours": "Dispur",
+            "theirs": "Jagiroad"
+          },
+          {
+            "seat_no": 53,
+            "kind": "disagreement",
+            "ours": "Gauhati East",
+            "theirs": "Laharighat"
+          },
+          {
+            "seat_no": 54,
+            "kind": "disagreement",
+            "ours": "Gauhati West",
+            "theirs": "Morigaon"
+          },
+          {
+            "seat_no": 55,
+            "kind": "disagreement",
+            "ours": "Hajo",
+            "theirs": "Dhing"
+          },
+          {
+            "seat_no": 56,
+            "kind": "disagreement",
+            "ours": "Kamalpur",
+            "theirs": "Rupohihat"
+          },
+          {
+            "seat_no": 57,
+            "kind": "disagreement",
+            "ours": "Rangiya",
+            "theirs": "Kaliabor"
+          },
+          {
+            "seat_no": 58,
+            "kind": "disagreement",
+            "ours": "Tamulpur",
+            "theirs": "Samaguri"
+          },
+          {
+            "seat_no": 59,
+            "kind": "disagreement",
+            "ours": "Nalbari",
+            "theirs": "Barhampur"
+          },
+          {
+            "seat_no": 60,
+            "kind": "disagreement",
+            "ours": "Barkhetry",
+            "theirs": "Nagaon–Batadraba"
+          },
+          {
+            "seat_no": 61,
+            "kind": "disagreement",
+            "ours": "Dharmapur",
+            "theirs": "Raha"
+          },
+          {
+            "seat_no": 62,
+            "kind": "disagreement",
+            "ours": "Barama",
+            "theirs": "Binnakandi"
+          },
+          {
+            "seat_no": 63,
+            "kind": "disagreement",
+            "ours": "Chapaguri",
+            "theirs": "Hojai"
+          },
+          {
+            "seat_no": 64,
+            "kind": "disagreement",
+            "ours": "Panery",
+            "theirs": "Lumding"
+          },
+          {
+            "seat_no": 65,
+            "kind": "disagreement",
+            "ours": "Kalaigaon",
+            "theirs": "Dhekiajuli"
+          },
+          {
+            "seat_no": 66,
+            "kind": "disagreement",
+            "ours": "Sipajhar",
+            "theirs": "Barchalla"
+          },
+          {
+            "seat_no": 67,
+            "kind": "disagreement",
+            "ours": "Mangaldoi",
+            "theirs": "Tezpur"
+          },
+          {
+            "seat_no": 68,
+            "kind": "disagreement",
+            "ours": "Dalgaon",
+            "theirs": "Rangapara"
+          },
+          {
+            "seat_no": 69,
+            "kind": "disagreement",
+            "ours": "UdalgUri",
+            "theirs": "Nadaur"
+          },
+          {
+            "seat_no": 70,
+            "kind": "disagreement",
+            "ours": "Majbat",
+            "theirs": "Biswanath"
+          },
+          {
+            "seat_no": 71,
+            "kind": "disagreement",
+            "ours": "Dhekiajuli",
+            "theirs": "Behali"
+          },
+          {
+            "seat_no": 72,
+            "kind": "disagreement",
+            "ours": "Barchalla",
+            "theirs": "Gohpur"
+          },
+          {
+            "seat_no": 73,
+            "kind": "disagreement",
+            "ours": "Tezpur",
+            "theirs": "Bihpuria"
+          },
+          {
+            "seat_no": 74,
+            "kind": "disagreement",
+            "ours": "Rangapara",
+            "theirs": "Rongonadi"
+          },
+          {
+            "seat_no": 75,
+            "kind": "disagreement",
+            "ours": "Sootea",
+            "theirs": "Naoboicha"
+          },
+          {
+            "seat_no": 76,
+            "kind": "disagreement",
+            "ours": "Biswanath",
+            "theirs": "Lakhimpur"
+          },
+          {
+            "seat_no": 77,
+            "kind": "disagreement",
+            "ours": "Behali",
+            "theirs": "Dhakuakhana"
+          },
+          {
+            "seat_no": 78,
+            "kind": "disagreement",
+            "ours": "Gohpur",
+            "theirs": "Dhemaji"
+          },
+          {
+            "seat_no": 79,
+            "kind": "disagreement",
+            "ours": "Jagiroad",
+            "theirs": "Sissiborgaon"
+          },
+          {
+            "seat_no": 80,
+            "kind": "disagreement",
+            "ours": "Marigaon",
+            "theirs": "Jonai"
+          },
+          {
+            "seat_no": 81,
+            "kind": "disagreement",
+            "ours": "Laharighat",
+            "theirs": "Sadiya"
+          },
+          {
+            "seat_no": 82,
+            "kind": "disagreement",
+            "ours": "Raha",
+            "theirs": "Doom Dooma"
+          },
+          {
+            "seat_no": 83,
+            "kind": "disagreement",
+            "ours": "Dhing",
+            "theirs": "Margherita"
+          },
+          {
+            "seat_no": 84,
+            "kind": "disagreement",
+            "ours": "Batadroba",
+            "theirs": "Digboi"
+          },
+          {
+            "seat_no": 85,
+            "kind": "disagreement",
+            "ours": "Rupohihat",
+            "theirs": "Makum"
+          },
+          {
+            "seat_no": 86,
+            "kind": "disagreement",
+            "ours": "Nowgong",
+            "theirs": "Tinsukia"
+          },
+          {
+            "seat_no": 87,
+            "kind": "disagreement",
+            "ours": "Barhampur",
+            "theirs": "Chabua–Lahowal"
+          },
+          {
+            "seat_no": 88,
+            "kind": "disagreement",
+            "ours": "Samaguri",
+            "theirs": "Dibrugarh"
+          },
+          {
+            "seat_no": 89,
+            "kind": "disagreement",
+            "ours": "Kaliabor",
+            "theirs": "Khowang"
+          },
+          {
+            "seat_no": 90,
+            "kind": "disagreement",
+            "ours": "Jamunamukh",
+            "theirs": "Duliajan"
+          },
+          {
+            "seat_no": 91,
+            "kind": "disagreement",
+            "ours": "Hojai",
+            "theirs": "Tingkhong"
+          },
+          {
+            "seat_no": 92,
+            "kind": "disagreement",
+            "ours": "Lumding",
+            "theirs": "Naharkatia"
+          },
+          {
+            "seat_no": 93,
+            "kind": "disagreement",
+            "ours": "Bokakhat",
+            "theirs": "Sonari"
+          },
+          {
+            "seat_no": 94,
+            "kind": "disagreement",
+            "ours": "Sarupathar",
+            "theirs": "Mahmora"
+          },
+          {
+            "seat_no": 95,
+            "kind": "disagreement",
+            "ours": "Golaghat",
+            "theirs": "Demow"
+          },
+          {
+            "seat_no": 96,
+            "kind": "disagreement",
+            "ours": "Khumtai",
+            "theirs": "Sibsagar"
+          },
+          {
+            "seat_no": 97,
+            "kind": "disagreement",
+            "ours": "Dergaon",
+            "theirs": "Nazira"
+          },
+          {
+            "seat_no": 98,
+            "kind": "disagreement",
+            "ours": "Jorhat",
+            "theirs": "Majuli"
+          },
+          {
+            "seat_no": 99,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Majuli",
+            "theirs": "Teok"
+          },
+          {
+            "seat_no": 100,
+            "kind": "disagreement",
+            "ours": "Titabar",
+            "theirs": "Jorhat"
+          },
+          {
+            "seat_no": 102,
+            "kind": "disagreement",
+            "ours": "Teok",
+            "theirs": "Titabor"
+          },
+          {
+            "seat_no": 103,
+            "kind": "disagreement",
+            "ours": "Amguri",
+            "theirs": "Golaghat"
+          },
+          {
+            "seat_no": 104,
+            "kind": "disagreement",
+            "ours": "Nazira",
+            "theirs": "Dergaon"
+          },
+          {
+            "seat_no": 105,
+            "kind": "disagreement",
+            "ours": "Mahmara",
+            "theirs": "Bokakhat"
+          },
+          {
+            "seat_no": 106,
+            "kind": "disagreement",
+            "ours": "Sonari",
+            "theirs": "Khumtai"
+          },
+          {
+            "seat_no": 107,
+            "kind": "disagreement",
+            "ours": "Thowra",
+            "theirs": "Sarupathar"
+          },
+          {
+            "seat_no": 108,
+            "kind": "disagreement",
+            "ours": "Sibsagar",
+            "theirs": "Bokajan"
+          },
+          {
+            "seat_no": 109,
+            "kind": "disagreement",
+            "ours": "Bihpuria",
+            "theirs": "Howraghat"
+          },
+          {
+            "seat_no": 110,
+            "kind": "disagreement",
+            "ours": "Naoboicha",
+            "theirs": "Diphu"
+          },
+          {
+            "seat_no": 111,
+            "kind": "disagreement",
+            "ours": "Lakhimpur",
+            "theirs": "Rongkhang"
+          },
+          {
+            "seat_no": 112,
+            "kind": "disagreement",
+            "ours": "Dhakuakhana",
+            "theirs": "Amri"
+          },
+          {
+            "seat_no": 113,
+            "kind": "disagreement",
+            "ours": "Dhemaji",
+            "theirs": "Haflong"
+          },
+          {
+            "seat_no": 114,
+            "kind": "disagreement",
+            "ours": "Jonai",
+            "theirs": "Lakhipur"
+          },
+          {
+            "seat_no": 115,
+            "kind": "disagreement",
+            "ours": "Moran",
+            "theirs": "Udharbond"
+          },
+          {
+            "seat_no": 116,
+            "kind": "disagreement",
+            "ours": "Dibrugarh",
+            "theirs": "Katigorah"
+          },
+          {
+            "seat_no": 117,
+            "kind": "disagreement",
+            "ours": "Lahowal",
+            "theirs": "Borkhola"
+          },
+          {
+            "seat_no": 118,
+            "kind": "disagreement",
+            "ours": "Duliajan",
+            "theirs": "Silchar"
+          },
+          {
+            "seat_no": 119,
+            "kind": "disagreement",
+            "ours": "Tingkhong",
+            "theirs": "Sonai"
+          },
+          {
+            "seat_no": 120,
+            "kind": "disagreement",
+            "ours": "Naharkatia",
+            "theirs": "Dholai"
+          },
+          {
+            "seat_no": 121,
+            "kind": "disagreement",
+            "ours": "Chabua",
+            "theirs": "Hailakandi"
+          },
+          {
+            "seat_no": 122,
+            "kind": "disagreement",
+            "ours": "Tinsukia",
+            "theirs": "Algapur–Katlicherra"
+          },
+          {
+            "seat_no": 123,
+            "kind": "disagreement",
+            "ours": "Digboi.",
+            "theirs": "Karimganj North"
+          },
+          {
+            "seat_no": 124,
+            "kind": "disagreement",
+            "ours": "Margherita",
+            "theirs": "Karimganj South"
+          },
+          {
+            "seat_no": 125,
+            "kind": "disagreement",
+            "ours": "Doom Dooma",
+            "theirs": "Patharkandi"
+          },
+          {
+            "seat_no": 126,
+            "kind": "disagreement",
+            "ours": "Sadiya. Villages in Ratabari 1. Amdahar",
+            "theirs": "Ram Krishna Nagar"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 124,
+          "alignment_drift_our_number_too_high": 1
+        },
+        "first_seat_where_the_numbering_drifts": 99,
+        "seats_showing_alignment_drift": 1,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 98,
+          "our_name": "Jorhat",
+          "their_name": "Majuli"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 1,
+            "name": "Gossaigaon",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 2,
+            "name": "Dotma",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 3,
+            "name": "Kokrajhar",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 11,
+            "name": "Mankachar",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 13,
+            "name": "Goalpara West",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 15,
+            "name": "Dudhnai",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 16,
+            "name": "Abhayapuri",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 17,
+            "name": "Srijangram",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 18,
+            "name": "Bongaigaon",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 20,
+            "name": "Bijni",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 24,
+            "name": "Barpeta",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 28,
+            "name": "Boko–Chaygaon",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 29,
+            "name": "Palasbari",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 30,
+            "name": "Hajo–Sualkuchi",
+            "ours": "ST",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 31,
+            "name": "Rangiya",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 34,
+            "name": "Dimoria",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 35,
+            "name": "New Guwahati",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 36,
+            "name": "Guwahati Central",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 42,
+            "name": "Baksa",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 43,
+            "name": "Tamulpur",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 46,
+            "name": "Udalguri",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 48,
+            "name": "Tangla",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 52,
+            "name": "Jagiroad",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 61,
+            "name": "Raha",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 62,
+            "name": "Binnakandi",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 63,
+            "name": "Hojai",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 67,
+            "name": "Tezpur",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 69,
+            "name": "Nadaur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 71,
+            "name": "Behali",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 75,
+            "name": "Naoboicha",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 77,
+            "name": "Dhakuakhana",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 78,
+            "name": "Dhemaji",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 79,
+            "name": "Sissiborgaon",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 80,
+            "name": "Jonai",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 82,
+            "name": "Doom Dooma",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 97,
+            "name": "Nazira",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 98,
+            "name": "Majuli",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 99,
+            "name": "Teok",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 108,
+            "name": "Bokajan",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 109,
+            "name": "Howraghat",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 110,
+            "name": "Diphu",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 111,
+            "name": "Rongkhang",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 114,
+            "name": "Lakhipur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 120,
+            "name": "Dholai",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 126,
+            "name": "Ram Krishna Nagar",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "referee": 126,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "BR": {
+        "ours": 243,
+        "theirs": 243,
+        "matched_on_seat_number": 243,
+        "names_agree": 228,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 29,
+            "kind": "spelling_variant",
+            "ours": "Runnisaidpur",
+            "theirs": "Runisaidpur"
+          },
+          {
+            "seat_no": 44,
+            "kind": "spelling_variant",
+            "ours": "Triveniganj",
+            "theirs": "Tribeniganj"
+          },
+          {
+            "seat_no": 74,
+            "kind": "spelling_variant",
+            "ours": "Sonbarsha",
+            "theirs": "Sonbarsa"
+          },
+          {
+            "seat_no": 79,
+            "kind": "spelling_variant",
+            "ours": "Gaura Bauram",
+            "theirs": "Gora Bauram"
+          },
+          {
+            "seat_no": 91,
+            "kind": "spelling_variant",
+            "ours": "Bochahan",
+            "theirs": "Bochaha"
+          },
+          {
+            "seat_no": 103,
+            "kind": "spelling_variant",
+            "ours": "Bhore",
+            "theirs": "Bhorey"
+          },
+          {
+            "seat_no": 109,
+            "kind": "spelling_variant",
+            "ours": "Daraunda",
+            "theirs": "Daraundha"
+          },
+          {
+            "seat_no": 111,
+            "kind": "spelling_variant",
+            "ours": "Goriakothi",
+            "theirs": "Goriyakothi"
+          },
+          {
+            "seat_no": 129,
+            "kind": "spelling_variant",
+            "ours": "Mahnar",
+            "theirs": "Manhar"
+          },
+          {
+            "seat_no": 138,
+            "kind": "spelling_variant",
+            "ours": "Bibhutipur",
+            "theirs": "Bibhutpur"
+          },
+          {
+            "seat_no": 160,
+            "kind": "spelling_variant",
+            "ours": "Dhoraiya",
+            "theirs": "Dhuraiya"
+          },
+          {
+            "seat_no": 183,
+            "kind": "spelling_variant",
+            "ours": "Kumhrar",
+            "theirs": "Kumhrarh"
+          },
+          {
+            "seat_no": 185,
+            "kind": "disagreement",
+            "ours": "Fatuha",
+            "theirs": "Fatwah"
+          },
+          {
+            "seat_no": 199,
+            "kind": "spelling_variant",
+            "ours": "Brahampur",
+            "theirs": "Barhampur"
+          },
+          {
+            "seat_no": 216,
+            "kind": "spelling_variant",
+            "ours": "Jehanabad",
+            "theirs": "Jahanabad"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 14,
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 243,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "CT": {
+        "ours": 90,
+        "theirs": 90,
+        "matched_on_seat_number": 90,
+        "names_agree": 87,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 70,
+            "kind": "spelling_variant",
+            "ours": "Nawagarh",
+            "theirs": "Navagarh"
+          },
+          {
+            "seat_no": 78,
+            "kind": "spelling_variant",
+            "ours": "Mohla-Manpur",
+            "theirs": "Mohala-Manpur"
+          },
+          {
+            "seat_no": 87,
+            "kind": "disagreement",
+            "ours": "Chitrakot 16 – DISTRICT",
+            "theirs": "Chitrakot"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 2,
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 90,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "DL": {
+        "ours": 70,
+        "theirs": 70,
+        "matched_on_seat_number": 70,
+        "names_agree": 70,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [],
+        "name_difference_kinds": {},
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 70,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "GJ": {
+        "ours": 182,
+        "theirs": 182,
+        "matched_on_seat_number": 182,
+        "names_agree": 179,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 51,
+            "kind": "spelling_variant",
+            "ours": "Dariapur",
+            "theirs": "Dariyapur"
+          },
+          {
+            "seat_no": 77,
+            "kind": "disagreement",
+            "ours": "Jamnagar Rural",
+            "theirs": "Jamnagar"
+          },
+          {
+            "seat_no": 177,
+            "kind": "spelling_variant",
+            "ours": "Bansda",
+            "theirs": "Vansda"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 2,
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 182,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "HP": {
+        "ours": 68,
+        "theirs": 68,
+        "matched_on_seat_number": 68,
+        "names_agree": 68,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [],
+        "name_difference_kinds": {},
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 68,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "HR": {
+        "ours": 90,
+        "theirs": 90,
+        "matched_on_seat_number": 90,
+        "names_agree": 89,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 88,
+            "kind": "spelling_variant",
+            "ours": "Ballabgarh",
+            "theirs": "Ballabhgarh"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [
+          {
+            "seat_no": 10,
+            "name": "Radaur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 16,
+            "name": "Kalayat",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 23,
+            "name": "Assandh",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 33,
+            "name": "Baroda",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 43,
+            "name": "Dabwali",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 46,
+            "name": "Ellenabad",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "referee": 90,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "JH": {
+        "ours": 81,
+        "theirs": 81,
+        "matched_on_seat_number": 81,
+        "names_agree": 70,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 5,
+            "kind": "spelling_variant",
+            "ours": "Pakaur",
+            "theirs": "Pakhur"
+          },
+          {
+            "seat_no": 7,
+            "kind": "spelling_variant",
+            "ours": "Sikaripara",
+            "theirs": "Shikaripara"
+          },
+          {
+            "seat_no": 24,
+            "kind": "spelling_variant",
+            "ours": "Mandu",
+            "theirs": "Mandhu"
+          },
+          {
+            "seat_no": 34,
+            "kind": "spelling_variant",
+            "ours": "Gomia",
+            "theirs": "Gomiya"
+          },
+          {
+            "seat_no": 37,
+            "kind": "spelling_variant",
+            "ours": "Chandankiyari",
+            "theirs": "Chandankyari"
+          },
+          {
+            "seat_no": 45,
+            "kind": "spelling_variant",
+            "ours": "Ghatsila",
+            "theirs": "Ghatshila"
+          },
+          {
+            "seat_no": 47,
+            "kind": "spelling_variant",
+            "ours": "Jugsalai",
+            "theirs": "Jugashlai"
+          },
+          {
+            "seat_no": 51,
+            "kind": "spelling_variant",
+            "ours": "Seraikella",
+            "theirs": "Saraikella"
+          },
+          {
+            "seat_no": 53,
+            "kind": "spelling_variant",
+            "ours": "Majhgaon",
+            "theirs": "Majhganon"
+          },
+          {
+            "seat_no": 57,
+            "kind": "spelling_variant",
+            "ours": "Kharsawan",
+            "theirs": "Kharasawan"
+          },
+          {
+            "seat_no": 78,
+            "kind": "spelling_variant",
+            "ours": "Chhatarpur",
+            "theirs": "Chattarpur"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 11
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 81,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "JK": {
+        "ours": 87,
+        "theirs": 90,
+        "matched_on_seat_number": 87,
+        "names_agree": 8,
+        "seats_only_in_their_reading": [
+          88,
+          89,
+          90
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 2,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kupwara",
+            "theirs": "Trehgam"
+          },
+          {
+            "seat_no": 3,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Lolab",
+            "theirs": "Kupwara"
+          },
+          {
+            "seat_no": 4,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Handwara",
+            "theirs": "Lolab"
+          },
+          {
+            "seat_no": 5,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Langate",
+            "theirs": "Handwara"
+          },
+          {
+            "seat_no": 6,
+            "kind": "disagreement",
+            "ours": "Uri",
+            "theirs": "Langate"
+          },
+          {
+            "seat_no": 7,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Rafiabad",
+            "theirs": "Sopore"
+          },
+          {
+            "seat_no": 8,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Sopore",
+            "theirs": "Rafiabad"
+          },
+          {
+            "seat_no": 9,
+            "kind": "disagreement",
+            "ours": "Gurez",
+            "theirs": "Uri"
+          },
+          {
+            "seat_no": 10,
+            "kind": "disagreement",
+            "ours": "Bandipora",
+            "theirs": "Baramulla"
+          },
+          {
+            "seat_no": 11,
+            "kind": "disagreement",
+            "ours": "Sonawari",
+            "theirs": "Gulmarg"
+          },
+          {
+            "seat_no": 12,
+            "kind": "disagreement",
+            "ours": "Sangrama",
+            "theirs": "Wagoora - Kreeri"
+          },
+          {
+            "seat_no": 13,
+            "kind": "disagreement",
+            "ours": "Baramulla",
+            "theirs": "Pattan"
+          },
+          {
+            "seat_no": 14,
+            "kind": "disagreement",
+            "ours": "Gulmarg",
+            "theirs": "Sonawari"
+          },
+          {
+            "seat_no": 15,
+            "kind": "disagreement",
+            "ours": "Pattan",
+            "theirs": "Bandipora"
+          },
+          {
+            "seat_no": 16,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kangan",
+            "theirs": "Gurez"
+          },
+          {
+            "seat_no": 17,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Ganderbal",
+            "theirs": "Kangan"
+          },
+          {
+            "seat_no": 18,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Hazratbal",
+            "theirs": "Ganderbal"
+          },
+          {
+            "seat_no": 19,
+            "kind": "disagreement",
+            "ours": "Zadibal",
+            "theirs": "Hazratbal"
+          },
+          {
+            "seat_no": 20,
+            "kind": "disagreement",
+            "ours": "Idgah",
+            "theirs": "Khanyar"
+          },
+          {
+            "seat_no": 21,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Khanyar",
+            "theirs": "Habbakadal"
+          },
+          {
+            "seat_no": 22,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Habbakadal",
+            "theirs": "Lal Chowk"
+          },
+          {
+            "seat_no": 23,
+            "kind": "disagreement",
+            "ours": "Amirakadal",
+            "theirs": "Channapora"
+          },
+          {
+            "seat_no": 24,
+            "kind": "disagreement",
+            "ours": "Sonawar",
+            "theirs": "Zadibal"
+          },
+          {
+            "seat_no": 25,
+            "kind": "disagreement",
+            "ours": "Batamaloo",
+            "theirs": "Eidgah"
+          },
+          {
+            "seat_no": 26,
+            "kind": "disagreement",
+            "ours": "Chadoora",
+            "theirs": "Central Shalteng"
+          },
+          {
+            "seat_no": 27,
+            "kind": "spelling_variant",
+            "ours": "Badgam",
+            "theirs": "Budgam"
+          },
+          {
+            "seat_no": 31,
+            "kind": "disagreement",
+            "ours": "Tral",
+            "theirs": "Chadoora"
+          },
+          {
+            "seat_no": 33,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Pulwama",
+            "theirs": "Tral"
+          },
+          {
+            "seat_no": 34,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Rajpora",
+            "theirs": "Pulwama"
+          },
+          {
+            "seat_no": 35,
+            "kind": "disagreement",
+            "ours": "Wachi",
+            "theirs": "Rajpora"
+          },
+          {
+            "seat_no": 36,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Shopian",
+            "theirs": "Zainapora"
+          },
+          {
+            "seat_no": 37,
+            "kind": "disagreement",
+            "ours": "Noorabad",
+            "theirs": "Shopian"
+          },
+          {
+            "seat_no": 38,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kulgam",
+            "theirs": "D. H. Pora"
+          },
+          {
+            "seat_no": 39,
+            "kind": "disagreement",
+            "ours": "Home-shalibugh",
+            "theirs": "Kulgam"
+          },
+          {
+            "seat_no": 40,
+            "kind": "disagreement",
+            "ours": "Anantnag",
+            "theirs": "Devsar"
+          },
+          {
+            "seat_no": 41,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Devsar",
+            "theirs": "Dooru"
+          },
+          {
+            "seat_no": 42,
+            "kind": "disagreement",
+            "ours": "Doru",
+            "theirs": "Kokernag"
+          },
+          {
+            "seat_no": 43,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kokernag",
+            "theirs": "Anantnag West"
+          },
+          {
+            "seat_no": 44,
+            "kind": "disagreement",
+            "ours": "Shangus",
+            "theirs": "Anantnag"
+          },
+          {
+            "seat_no": 45,
+            "kind": "disagreement",
+            "ours": "Bijbehara",
+            "theirs": "Srigufwara - Bijbehara"
+          },
+          {
+            "seat_no": 46,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Pahalgam",
+            "theirs": "Shangus - Anantnag East"
+          },
+          {
+            "seat_no": 47,
+            "kind": "disagreement",
+            "ours": "Nobra",
+            "theirs": "Pahalgam"
+          },
+          {
+            "seat_no": 48,
+            "kind": "disagreement",
+            "ours": "Leh",
+            "theirs": "Inderwal"
+          },
+          {
+            "seat_no": 49,
+            "kind": "disagreement",
+            "ours": "Kargil",
+            "theirs": "Kishtwar"
+          },
+          {
+            "seat_no": 50,
+            "kind": "disagreement",
+            "ours": "Zanskar",
+            "theirs": "Padder - Nagseni"
+          },
+          {
+            "seat_no": 51,
+            "kind": "disagreement",
+            "ours": "Kishtwar",
+            "theirs": "Bhadarwah"
+          },
+          {
+            "seat_no": 52,
+            "kind": "disagreement",
+            "ours": "Inderwal",
+            "theirs": "Doda"
+          },
+          {
+            "seat_no": 53,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Doda",
+            "theirs": "Doda West"
+          },
+          {
+            "seat_no": 54,
+            "kind": "disagreement",
+            "ours": "Bhaderwah",
+            "theirs": "Ramban"
+          },
+          {
+            "seat_no": 55,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Ramban",
+            "theirs": "Banihal"
+          },
+          {
+            "seat_no": 56,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Banihal",
+            "theirs": "Gulabgarh"
+          },
+          {
+            "seat_no": 57,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Gulabgarh",
+            "theirs": "Reasi"
+          },
+          {
+            "seat_no": 58,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Reasi",
+            "theirs": "Shri Mata Vaishno Devi"
+          },
+          {
+            "seat_no": 59,
+            "kind": "disagreement",
+            "ours": "Gool Arnas",
+            "theirs": "Udhampur West"
+          },
+          {
+            "seat_no": 60,
+            "kind": "disagreement",
+            "ours": "Udhampur",
+            "theirs": "Udhampur East"
+          },
+          {
+            "seat_no": 64,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Basohli",
+            "theirs": "Billawar"
+          },
+          {
+            "seat_no": 65,
+            "kind": "disagreement",
+            "ours": "Kathua",
+            "theirs": "Basohli"
+          },
+          {
+            "seat_no": 66,
+            "kind": "disagreement",
+            "ours": "Billawar",
+            "theirs": "Jasrota"
+          },
+          {
+            "seat_no": 67,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Hiranagar",
+            "theirs": "Kathua"
+          },
+          {
+            "seat_no": 68,
+            "kind": "disagreement",
+            "ours": "Samba",
+            "theirs": "Hiranagar"
+          },
+          {
+            "seat_no": 69,
+            "kind": "disagreement",
+            "ours": "Vijaypur",
+            "theirs": "Ramgarh"
+          },
+          {
+            "seat_no": 70,
+            "kind": "disagreement",
+            "ours": "Nagrota",
+            "theirs": "Samba"
+          },
+          {
+            "seat_no": 71,
+            "kind": "disagreement",
+            "ours": "Gandhinagar",
+            "theirs": "Vijaypur"
+          },
+          {
+            "seat_no": 72,
+            "kind": "disagreement",
+            "ours": "Jammu East",
+            "theirs": "Bishnah"
+          },
+          {
+            "seat_no": 73,
+            "kind": "disagreement",
+            "ours": "Jammu West",
+            "theirs": "Suchetgarh"
+          },
+          {
+            "seat_no": 74,
+            "kind": "disagreement",
+            "ours": "Bishnah",
+            "theirs": "R. S. Pura- Jammu South"
+          },
+          {
+            "seat_no": 75,
+            "kind": "disagreement",
+            "ours": "R. S. Pura",
+            "theirs": "Bahu"
+          },
+          {
+            "seat_no": 76,
+            "kind": "disagreement",
+            "ours": "Suehetgarh",
+            "theirs": "Jammu East"
+          },
+          {
+            "seat_no": 77,
+            "kind": "disagreement",
+            "ours": "Marh",
+            "theirs": "Nagrota"
+          },
+          {
+            "seat_no": 78,
+            "kind": "disagreement",
+            "ours": "Raipur Domana",
+            "theirs": "Jammu West"
+          },
+          {
+            "seat_no": 79,
+            "kind": "disagreement",
+            "ours": "Akhnoor",
+            "theirs": "Jammu North"
+          },
+          {
+            "seat_no": 80,
+            "kind": "disagreement",
+            "ours": "Chhamb",
+            "theirs": "Marh"
+          },
+          {
+            "seat_no": 81,
+            "kind": "disagreement",
+            "ours": "Nowshara",
+            "theirs": "Akhnoor"
+          },
+          {
+            "seat_no": 82,
+            "kind": "disagreement",
+            "ours": "Darhal",
+            "theirs": "Chhamb"
+          },
+          {
+            "seat_no": 83,
+            "kind": "disagreement",
+            "ours": "Rajouri",
+            "theirs": "Kalakote - Sunderbani"
+          },
+          {
+            "seat_no": 84,
+            "kind": "disagreement",
+            "ours": "Kalakote",
+            "theirs": "Nowshera"
+          },
+          {
+            "seat_no": 85,
+            "kind": "disagreement",
+            "ours": "Surankote",
+            "theirs": "Rajouri"
+          },
+          {
+            "seat_no": 86,
+            "kind": "disagreement",
+            "ours": "Mendhar",
+            "theirs": "Budhal"
+          },
+          {
+            "seat_no": 87,
+            "kind": "disagreement",
+            "ours": "Poonch Haveli",
+            "theirs": "Thannamandi"
+          }
+        ],
+        "name_difference_kinds": {
+          "alignment_drift_our_number_too_low": 15,
+          "disagreement": 53,
+          "alignment_drift_our_number_too_high": 10,
+          "spelling_variant": 1
+        },
+        "first_seat_where_the_numbering_drifts": 2,
+        "seats_showing_alignment_drift": 25,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 1,
+          "our_name": "Karnah",
+          "their_name": "Karnah"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 16,
+            "name": "Gurez",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 17,
+            "name": "Kangan",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 42,
+            "name": "Kokernag",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 55,
+            "name": "Banihal",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 56,
+            "name": "Gulabgarh",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 61,
+            "name": "Chenani",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 62,
+            "name": "Ramnagar",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 68,
+            "name": "Hiranagar",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 69,
+            "name": "Ramgarh",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 72,
+            "name": "Bishnah",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 73,
+            "name": "Suchetgarh",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 75,
+            "name": "Bahu",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 78,
+            "name": "Jammu West",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 81,
+            "name": "Akhnoor",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 85,
+            "name": "Rajouri",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 86,
+            "name": "Budhal",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 87,
+            "name": "Thannamandi",
+            "ours": "GEN",
+            "theirs": "ST"
+          }
+        ],
+        "referee": 87,
+        "referee_applies": false,
+        "why": "these 90 seats are the 2022 Jammu and Kashmir order, not the 2008 order the referee counts"
+      },
+      "KA": {
+        "ours": 224,
+        "theirs": 224,
+        "matched_on_seat_number": 224,
+        "names_agree": 213,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 35,
+            "kind": "spelling_variant",
+            "ours": "Jewargi",
+            "theirs": "Jevargi"
+          },
+          {
+            "seat_no": 111,
+            "kind": "disagreement",
+            "ours": "Shimoga",
+            "theirs": "Shimoga Rural"
+          },
+          {
+            "seat_no": 128,
+            "kind": "spelling_variant",
+            "ours": "Chikkanayaka-nahalli",
+            "theirs": "Chiknayakanhalli"
+          },
+          {
+            "seat_no": 132,
+            "kind": "disagreement",
+            "ours": "Tumkur",
+            "theirs": "Tumkur City"
+          },
+          {
+            "seat_no": 133,
+            "kind": "disagreement",
+            "ours": "Tumkur",
+            "theirs": "Tumkur Rural"
+          },
+          {
+            "seat_no": 176,
+            "kind": "disagreement",
+            "ours": "Bangalore",
+            "theirs": "Bangalore South"
+          },
+          {
+            "seat_no": 177,
+            "kind": "disagreement",
+            "ours": "Anekal * AC No. 153-Yeshvanthapura,",
+            "theirs": "Anekal"
+          },
+          {
+            "seat_no": 190,
+            "kind": "spelling_variant",
+            "ours": "Srirangapatna",
+            "theirs": "Shrirangapattana"
+          },
+          {
+            "seat_no": 202,
+            "kind": "spelling_variant",
+            "ours": "Mangalore North",
+            "theirs": "Mangalore City North"
+          },
+          {
+            "seat_no": 203,
+            "kind": "spelling_variant",
+            "ours": "Mangalore South",
+            "theirs": "Mangalore City South"
+          },
+          {
+            "seat_no": 224,
+            "kind": "disagreement",
+            "ours": "Gundlupet Abbreviations:",
+            "theirs": "Gundlupet"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 5,
+          "disagreement": 6
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 224,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "KL": {
+        "ours": 140,
+        "theirs": 140,
+        "matched_on_seat_number": 140,
+        "names_agree": 123,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 27,
+            "kind": "disagreement",
+            "ours": "Kozhikode",
+            "theirs": "Kozhikode North"
+          },
+          {
+            "seat_no": 28,
+            "kind": "disagreement",
+            "ours": "Kozhikode",
+            "theirs": "Kozhikode South"
+          },
+          {
+            "seat_no": 32,
+            "kind": "spelling_variant",
+            "ours": "Thiruvambadi",
+            "theirs": "Thiruvambady"
+          },
+          {
+            "seat_no": 34,
+            "kind": "spelling_variant",
+            "ours": "Ernad",
+            "theirs": "Eranad"
+          },
+          {
+            "seat_no": 42,
+            "kind": "spelling_variant",
+            "ours": "Vallikunnu",
+            "theirs": "Vallikkunnu"
+          },
+          {
+            "seat_no": 52,
+            "kind": "spelling_variant",
+            "ours": "Ottappalam",
+            "theirs": "Ottapalam"
+          },
+          {
+            "seat_no": 54,
+            "kind": "spelling_variant",
+            "ours": "Mannarkkad",
+            "theirs": "Mannarkad"
+          },
+          {
+            "seat_no": 59,
+            "kind": "spelling_variant",
+            "ours": "Nemmara",
+            "theirs": "Nenmara"
+          },
+          {
+            "seat_no": 70,
+            "kind": "spelling_variant",
+            "ours": "Irinjalakuda",
+            "theirs": "Irinjalakkuda"
+          },
+          {
+            "seat_no": 71,
+            "kind": "spelling_variant",
+            "ours": "Pudukkad",
+            "theirs": "Puthukkad"
+          },
+          {
+            "seat_no": 72,
+            "kind": "spelling_variant",
+            "ours": "Chalakudy",
+            "theirs": "Chalakkudy"
+          },
+          {
+            "seat_no": 79,
+            "kind": "spelling_variant",
+            "ours": "Vypeen",
+            "theirs": "Vypen"
+          },
+          {
+            "seat_no": 82,
+            "kind": "spelling_variant",
+            "ours": "Ernakulam",
+            "theirs": "Eranakulam"
+          },
+          {
+            "seat_no": 105,
+            "kind": "spelling_variant",
+            "ours": "Ambalappuzha",
+            "theirs": "Ambalapuzha"
+          },
+          {
+            "seat_no": 109,
+            "kind": "spelling_variant",
+            "ours": "Mavelikkara",
+            "theirs": "Mavelikara"
+          },
+          {
+            "seat_no": 126,
+            "kind": "spelling_variant",
+            "ours": "Chathannoor",
+            "theirs": "Chathannur"
+          },
+          {
+            "seat_no": 132,
+            "kind": "spelling_variant",
+            "ours": "Kazhakoottam",
+            "theirs": "Kazhakkoottam"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 2,
+          "spelling_variant": 15
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [
+          {
+            "seat_no": 17,
+            "name": "Mananthavady",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 18,
+            "name": "Sulthanbathery",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 25,
+            "name": "Balusseri",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 61,
+            "name": "Chelakkara",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 84,
+            "name": "Kunnathunad",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 88,
+            "name": "Devikulam",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 118,
+            "name": "Kunnathur",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "referee": 140,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "MH": {
+        "ours": 288,
+        "theirs": 288,
+        "matched_on_seat_number": 288,
+        "names_agree": 284,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 115,
+            "kind": "disagreement",
+            "ours": "Malegaon",
+            "theirs": "Malegaon Outer"
+          },
+          {
+            "seat_no": 225,
+            "kind": "spelling_variant",
+            "ours": "Ahmednagar City",
+            "theirs": "Ahmednagar"
+          },
+          {
+            "seat_no": 274,
+            "kind": "disagreement",
+            "ours": "Kolhapur",
+            "theirs": "Kolhapur South"
+          },
+          {
+            "seat_no": 276,
+            "kind": "disagreement",
+            "ours": "Kolhapur",
+            "theirs": "Kolhapur North"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 3,
+          "spelling_variant": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 288,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "MP": {
+        "ours": 230,
+        "theirs": 230,
+        "matched_on_seat_number": 230,
+        "names_agree": 197,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "kind": "spelling_variant",
+            "ours": "Sabalgarh",
+            "theirs": "Sabalagadh"
+          },
+          {
+            "seat_no": 4,
+            "kind": "disagreement",
+            "ours": "Joura",
+            "theirs": "Jaura"
+          },
+          {
+            "seat_no": 5,
+            "kind": "disagreement",
+            "ours": "Sumawali",
+            "theirs": "Sumaoli"
+          },
+          {
+            "seat_no": 18,
+            "kind": "spelling_variant",
+            "ours": "Bhitarwar",
+            "theirs": "Bhitrwar"
+          },
+          {
+            "seat_no": 19,
+            "kind": "spelling_variant",
+            "ours": "Dabra",
+            "theirs": "Dabara"
+          },
+          {
+            "seat_no": 30,
+            "kind": "spelling_variant",
+            "ours": "Chachoura",
+            "theirs": "Chachoda"
+          },
+          {
+            "seat_no": 40,
+            "kind": "disagreement",
+            "ours": "Naryoli",
+            "theirs": "Naryawali"
+          },
+          {
+            "seat_no": 59,
+            "kind": "spelling_variant",
+            "ours": "Gunnaor",
+            "theirs": "Gunnour"
+          },
+          {
+            "seat_no": 80,
+            "kind": "spelling_variant",
+            "ours": "Singrauli",
+            "theirs": "Singarouli"
+          },
+          {
+            "seat_no": 82,
+            "kind": "spelling_variant",
+            "ours": "Dhauhani",
+            "theirs": "Dhouhani"
+          },
+          {
+            "seat_no": 86,
+            "kind": "spelling_variant",
+            "ours": "Kotma",
+            "theirs": "Kotama"
+          },
+          {
+            "seat_no": 88,
+            "kind": "spelling_variant",
+            "ours": "Pushprajgarh",
+            "theirs": "Pusprajgarh"
+          },
+          {
+            "seat_no": 90,
+            "kind": "spelling_variant",
+            "ours": "Manpur",
+            "theirs": "Manapur"
+          },
+          {
+            "seat_no": 91,
+            "kind": "spelling_variant",
+            "ours": "Barwara",
+            "theirs": "Badwara"
+          },
+          {
+            "seat_no": 93,
+            "kind": "spelling_variant",
+            "ours": "Murwara",
+            "theirs": "Mudwara"
+          },
+          {
+            "seat_no": 97,
+            "kind": "disagreement",
+            "ours": "Jabalpur Purba",
+            "theirs": "Jabalpur East"
+          },
+          {
+            "seat_no": 98,
+            "kind": "disagreement",
+            "ours": "Jabalpur Uttar",
+            "theirs": "Jabalpur North"
+          },
+          {
+            "seat_no": 100,
+            "kind": "disagreement",
+            "ours": "Jabalpur Paschim",
+            "theirs": "Jabalpur West"
+          },
+          {
+            "seat_no": 117,
+            "kind": "spelling_variant",
+            "ours": "Lakhnadon",
+            "theirs": "Lakhanadon"
+          },
+          {
+            "seat_no": 125,
+            "kind": "spelling_variant",
+            "ours": "Saunsar",
+            "theirs": "Sausar"
+          },
+          {
+            "seat_no": 127,
+            "kind": "spelling_variant",
+            "ours": "Parasia",
+            "theirs": "Parasiya"
+          },
+          {
+            "seat_no": 132,
+            "kind": "spelling_variant",
+            "ours": "Ghoradongri",
+            "theirs": "Ghodadongri"
+          },
+          {
+            "seat_no": 152,
+            "kind": "spelling_variant",
+            "ours": "Bhopal Dakshin-Paschim",
+            "theirs": "Bhopal Dakshina-Pashchim"
+          },
+          {
+            "seat_no": 174,
+            "kind": "spelling_variant",
+            "ours": "Bagali",
+            "theirs": "Bagli"
+          },
+          {
+            "seat_no": 182,
+            "kind": "spelling_variant",
+            "ours": "Badwah",
+            "theirs": "Badwaha"
+          },
+          {
+            "seat_no": 187,
+            "kind": "spelling_variant",
+            "ours": "Sendhawa",
+            "theirs": "Sendhwa (S.T.)"
+          },
+          {
+            "seat_no": 188,
+            "kind": "spelling_variant",
+            "ours": "Rajpur",
+            "theirs": "Rajpur (S.T.)"
+          },
+          {
+            "seat_no": 189,
+            "kind": "spelling_variant",
+            "ours": "Pansemal",
+            "theirs": "Pansemal (S.T.)"
+          },
+          {
+            "seat_no": 190,
+            "kind": "disagreement",
+            "ours": "Badwani",
+            "theirs": "Barwani (S.T.)"
+          },
+          {
+            "seat_no": 212,
+            "kind": "spelling_variant",
+            "ours": "Nagada-Khachrod",
+            "theirs": "Nagada - Khacharod"
+          },
+          {
+            "seat_no": 216,
+            "kind": "disagreement",
+            "ours": "Ujjain Uttar",
+            "theirs": "Ujjain North"
+          },
+          {
+            "seat_no": 217,
+            "kind": "disagreement",
+            "ours": "Ujjain Dakshin",
+            "theirs": "Ujjain South"
+          },
+          {
+            "seat_no": 223,
+            "kind": "spelling_variant",
+            "ours": "Alot",
+            "theirs": "Alote"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 24,
+          "disagreement": 9
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 230,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "OR": {
+        "ours": 147,
+        "theirs": 147,
+        "matched_on_seat_number": 147,
+        "names_agree": 140,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 13,
+            "kind": "spelling_variant",
+            "ours": "RAJGANGPUR",
+            "theirs": "Rajgangapur"
+          },
+          {
+            "seat_no": 50,
+            "kind": "spelling_variant",
+            "ours": "BARACHANA",
+            "theirs": "Barchana"
+          },
+          {
+            "seat_no": 73,
+            "kind": "spelling_variant",
+            "ours": "UMERKOTE",
+            "theirs": "Umarkote"
+          },
+          {
+            "seat_no": 103,
+            "kind": "spelling_variant",
+            "ours": "BALIKUDA-ERASAMA",
+            "theirs": "Balikuda-Ersama"
+          },
+          {
+            "seat_no": 108,
+            "kind": "spelling_variant",
+            "ours": "BRAHMAGIRI",
+            "theirs": "Bramhagiri"
+          },
+          {
+            "seat_no": 125,
+            "kind": "spelling_variant",
+            "ours": "KABISURYANAGAR",
+            "theirs": "Kabisuryangar"
+          },
+          {
+            "seat_no": 139,
+            "kind": "disagreement",
+            "ours": "BISSAM",
+            "theirs": "Bissam Cuttack"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 6,
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 147,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "PB": {
+        "ours": 117,
+        "theirs": 117,
+        "matched_on_seat_number": 117,
+        "names_agree": 116,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 117,
+            "kind": "disagreement",
+            "ours": "Shutrana ( ) The wards in MC Patiala",
+            "theirs": "Shutrana"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 117,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "RJ": {
+        "ours": 200,
+        "theirs": 200,
+        "matched_on_seat_number": 200,
+        "names_agree": 200,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [],
+        "name_difference_kinds": {},
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 200,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "TN": {
+        "ours": 234,
+        "theirs": 234,
+        "matched_on_seat_number": 234,
+        "names_agree": 229,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 10,
+            "kind": "spelling_variant",
+            "ours": "Tiruvottiyur",
+            "theirs": "Thiruvottiyur"
+          },
+          {
+            "seat_no": 60,
+            "kind": "spelling_variant",
+            "ours": "Pappireddippatti",
+            "theirs": "Pappireddipatti"
+          },
+          {
+            "seat_no": 189,
+            "kind": "disagreement",
+            "ours": "Madurai",
+            "theirs": "Madurai East"
+          },
+          {
+            "seat_no": 191,
+            "kind": "disagreement",
+            "ours": "Madurai",
+            "theirs": "Madurai North"
+          },
+          {
+            "seat_no": 231,
+            "kind": "spelling_variant",
+            "ours": "Colachel",
+            "theirs": "Colachal"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 3,
+          "disagreement": 2
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [
+          {
+            "seat_no": 5,
+            "name": "Poonamallee",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 38,
+            "name": "Arakkonam",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 46,
+            "name": "Gudiyattam",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 51,
+            "name": "Uthangarai",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 69,
+            "name": "Vandavasi",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 80,
+            "name": "Kallakurichi",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 92,
+            "name": "Rasipuram",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 101,
+            "name": "Dharapuram",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 130,
+            "name": "Nilakkottai",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 146,
+            "name": "Thuraiyur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 147,
+            "name": "Perambalur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 187,
+            "name": "Manamadurai",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 190,
+            "name": "Sholavandan",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 199,
+            "name": "Periyakulam",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 203,
+            "name": "Srivilliputhur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 209,
+            "name": "Paramakudi",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 217,
+            "name": "Ottapidaram",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "referee": 234,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "UK": {
+        "ours": 70,
+        "theirs": 70,
+        "matched_on_seat_number": 70,
+        "names_agree": 68,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 41,
+            "kind": "disagreement",
+            "ours": "Kotdwar (#) Remaining",
+            "theirs": "Kotdwar"
+          },
+          {
+            "seat_no": 54,
+            "kind": "spelling_variant",
+            "ours": "Lohaghat",
+            "theirs": "Lohagat"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 1,
+          "spelling_variant": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [],
+        "referee": 70,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "UP": {
+        "ours": 403,
+        "theirs": 403,
+        "matched_on_seat_number": 403,
+        "names_agree": 397,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 40,
+            "kind": "disagreement",
+            "ours": "Naugawan",
+            "theirs": "Naugawan Sadat"
+          },
+          {
+            "seat_no": 47,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Meerut",
+            "theirs": "Meerut Cantt."
+          },
+          {
+            "seat_no": 58,
+            "kind": "disagreement",
+            "ours": "Dhaulana",
+            "theirs": "Dholana"
+          },
+          {
+            "seat_no": 109,
+            "kind": "spelling_variant",
+            "ours": "Kishni",
+            "theirs": "Kishani"
+          },
+          {
+            "seat_no": 154,
+            "kind": "disagreement",
+            "ours": "Sawayazpur",
+            "theirs": "Sawaijpur"
+          },
+          {
+            "seat_no": 247,
+            "kind": "disagreement",
+            "ours": "Vishwanath",
+            "theirs": "Bishwavnathganj"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 4,
+          "alignment_drift_our_number_too_low": 1,
+          "spelling_variant": 1
+        },
+        "first_seat_where_the_numbering_drifts": 47,
+        "seats_showing_alignment_drift": 1,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 46,
+          "our_name": "Kithore",
+          "their_name": "Kithore"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 6,
+            "name": "Rampur Maniharan",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 39,
+            "name": "Dhanaura",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 45,
+            "name": "Hastinapur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 252,
+            "name": "Manjhanpur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 255,
+            "name": "Soraon",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 294,
+            "name": "Balrampur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 402,
+            "name": "Obra",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 403,
+            "name": "Duddhi",
+            "ours": "SC",
+            "theirs": "ST"
+          }
+        ],
+        "referee": 403,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      },
+      "WB": {
+        "ours": 294,
+        "theirs": 294,
+        "matched_on_seat_number": 294,
+        "names_agree": 286,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 19,
+            "kind": "spelling_variant",
+            "ours": "ABGRAM-FULBARI",
+            "theirs": "Dabgram-Phulbari"
+          },
+          {
+            "seat_no": 62,
+            "kind": "spelling_variant",
+            "ours": "BHAGAWANGOLA",
+            "theirs": "Bhagabangola"
+          },
+          {
+            "seat_no": 74,
+            "kind": "disagreement",
+            "ours": "NOWDA",
+            "theirs": "Naoda"
+          },
+          {
+            "seat_no": 125,
+            "kind": "disagreement",
+            "ours": "BASIRHAT",
+            "theirs": "Basirhat Uttar"
+          },
+          {
+            "seat_no": 170,
+            "kind": "disagreement",
+            "ours": "HOWRAH",
+            "theirs": "Howrah Uttar"
+          },
+          {
+            "seat_no": 176,
+            "kind": "disagreement",
+            "ours": "ULUBERIA",
+            "theirs": "Uluberia Purba"
+          },
+          {
+            "seat_no": 177,
+            "kind": "disagreement",
+            "ours": "ULUBERIA",
+            "theirs": "Uluberia Uttar"
+          },
+          {
+            "seat_no": 281,
+            "kind": "disagreement",
+            "ours": "ASANSOL",
+            "theirs": "Asansol Uttar"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 2,
+          "disagreement": 6
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [
+          {
+            "seat_no": 9,
+            "name": "Tufanganj",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 10,
+            "name": "Kumargram",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 11,
+            "name": "Kalchini",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 14,
+            "name": "Madarihat",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 20,
+            "name": "Mal",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 21,
+            "name": "Nagrakata",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 27,
+            "name": "Phansidewa",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 35,
+            "name": "Raiganj",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 40,
+            "name": "Tapan",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 43,
+            "name": "Habibpur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 60,
+            "name": "Sagardighi",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 121,
+            "name": "Haroa",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 123,
+            "name": "Sandeshkhali",
+            "ours": "ST",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 133,
+            "name": "Kulpi",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 202,
+            "name": "Khanakul",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 220,
+            "name": "Nayagram",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 223,
+            "name": "Keshiary",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 237,
+            "name": "Binpur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 238,
+            "name": "Bandwan",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 239,
+            "name": "Balarampur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 243,
+            "name": "Manbazar",
+            "ours": "ST",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 244,
+            "name": "Kashipur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 249,
+            "name": "Ranibandh",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 250,
+            "name": "Raipur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 271,
+            "name": "Ketugram",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 290,
+            "name": "Mayureswar",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 292,
+            "name": "Hansan",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "referee": 294,
+        "referee_applies": true,
+        "their_count_matches_referee": true,
+        "our_count_matches_referee": true
+      }
+    }
+  },
+  "pre_2008": {
+    "what_this_is": "Two witnesses only. The 1976 register has never had a seat-count referee: the order's own Schedules I and II were left unparsed because the OCR destroyed them. This is its first outside check.",
+    "comparable_states": 13,
+    "our_seats": 2300,
+    "their_seats": 2404,
+    "we_are_short_by": 104,
+    "not_comparable": {
+      "bihar": "Bihar was divided in 2000, before the 2008 order, and the successor was renumbered 1 to 243; the 1976 order numbers undivided Bihar's 324 seats.",
+      "jharkhand": "Constituted in 2000 and numbered 1 to 81 afresh; those numbers do not appear in the 1976 order.",
+      "madhya-pradesh": "Divided in 2000 and renumbered 1 to 230; the 1976 order numbers undivided Madhya Pradesh's 320 seats.",
+      "chhattisgarh": "Constituted in 2000 and numbered 1 to 90 afresh.",
+      "uttar-pradesh": "Divided in 2000 and renumbered 1 to 403; the 1976 order numbers undivided Uttar Pradesh's 425 seats.",
+      "uttarakhand": "Constituted in 2000 with 70 seats newly delimited rather than carved from the old list, which is why 403 plus 70 is 473 and not 425.",
+      "delhi": "Delhi has no table in this archive's 1976 register.",
+      "jammu-kashmir": "Jammu and Kashmir delimits separately and is not in the 1976 order."
+    },
+    "states": {
+      "AP": {
+        "ours": 285,
+        "theirs": 294,
+        "matched_on_seat_number": 285,
+        "names_agree": 233,
+        "seats_only_in_their_reading": [
+          56,
+          57,
+          79,
+          80,
+          111,
+          136,
+          171,
+          221,
+          222
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 1,
+            "kind": "spelling_variant",
+            "ours": "Ichapuram",
+            "theirs": "Ichchapuram"
+          },
+          {
+            "seat_no": 6,
+            "kind": "spelling_variant",
+            "ours": "Patapatnam",
+            "theirs": "Pathapatnam"
+          },
+          {
+            "seat_no": 19,
+            "kind": "spelling_variant",
+            "ours": "Csajapathinagaram",
+            "theirs": "Gajapathinagaram"
+          },
+          {
+            "seat_no": 34,
+            "kind": "spelling_variant",
+            "ours": "ElamancWli",
+            "theirs": "Elamanchili"
+          },
+          {
+            "seat_no": 47,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kakinada",
+            "theirs": "Sampara"
+          },
+          {
+            "seat_no": 48,
+            "kind": "disagreement",
+            "ours": "Tallarevw",
+            "theirs": "Kakinada"
+          },
+          {
+            "seat_no": 49,
+            "kind": "disagreement",
+            "ours": "Anaparthi",
+            "theirs": "Tallarevu"
+          },
+          {
+            "seat_no": 50,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Ramachandrapuram",
+            "theirs": "Anaparthy"
+          },
+          {
+            "seat_no": 51,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Alamuru",
+            "theirs": "Ramachandrapuram"
+          },
+          {
+            "seat_no": 52,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Mummidivaram",
+            "theirs": "Alamuru"
+          },
+          {
+            "seat_no": 53,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Allavaram",
+            "theirs": "Mummidivaram"
+          },
+          {
+            "seat_no": 54,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Amalapuram",
+            "theirs": "Allavaram"
+          },
+          {
+            "seat_no": 55,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kothapeta",
+            "theirs": "Amalapuram"
+          },
+          {
+            "seat_no": 68,
+            "kind": "spelling_variant",
+            "ours": "Ungutur",
+            "theirs": "Unguturu"
+          },
+          {
+            "seat_no": 69,
+            "kind": "spelling_variant",
+            "ours": "Dendulur",
+            "theirs": "Denduluru"
+          },
+          {
+            "seat_no": 71,
+            "kind": "spelling_variant",
+            "ours": "Gopalpuram",
+            "theirs": "Gopalapuram"
+          },
+          {
+            "seat_no": 73,
+            "kind": "spelling_variant",
+            "ours": "Pblavaram",
+            "theirs": "Polavaram"
+          },
+          {
+            "seat_no": 75,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Nandigama",
+            "theirs": "Jaggayyapeta"
+          },
+          {
+            "seat_no": 76,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Vijayawada West",
+            "theirs": "Nandigama"
+          },
+          {
+            "seat_no": 77,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Vijayawada East",
+            "theirs": "Vijayawada West"
+          },
+          {
+            "seat_no": 78,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kankipadu",
+            "theirs": "Vijayawada East"
+          },
+          {
+            "seat_no": 86,
+            "kind": "spelling_variant",
+            "ours": "Mudincpalli",
+            "theirs": "Mudinepalli"
+          },
+          {
+            "seat_no": 94,
+            "kind": "spelling_variant",
+            "ours": "Vemur",
+            "theirs": "Vemuru"
+          },
+          {
+            "seat_no": 95,
+            "kind": "disagreement",
+            "ours": "Dugf'* 1I1",
+            "theirs": "Duggirala"
+          },
+          {
+            "seat_no": 98,
+            "kind": "disagreement",
+            "ours": "BipitU",
+            "theirs": "Bapatla"
+          },
+          {
+            "seat_no": 105,
+            "kind": "spelling_variant",
+            "ours": "Peddakurapadu",
+            "theirs": "Pedakurapadu"
+          },
+          {
+            "seat_no": 106,
+            "kind": "spelling_variant",
+            "ours": "Gurzala",
+            "theirs": "Gurazala"
+          },
+          {
+            "seat_no": 110,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Chirala",
+            "theirs": "Chilakaluripet"
+          },
+          {
+            "seat_no": 115,
+            "kind": "disagreement",
+            "ours": "Qngolc",
+            "theirs": "Ongole"
+          },
+          {
+            "seat_no": 119,
+            "kind": "spelling_variant",
+            "ours": "Kondepi",
+            "theirs": "Kondapi"
+          },
+          {
+            "seat_no": 122,
+            "kind": "spelling_variant",
+            "ours": "Markapur",
+            "theirs": "Markapuram"
+          },
+          {
+            "seat_no": 126,
+            "kind": "spelling_variant",
+            "ours": "Allur",
+            "theirs": "Alur"
+          },
+          {
+            "seat_no": 133,
+            "kind": "spelling_variant",
+            "ours": "Sullurpet",
+            "theirs": "Sullurpeta"
+          },
+          {
+            "seat_no": 141,
+            "kind": "spelling_variant",
+            "ours": "Palmaner",
+            "theirs": "Palamaner"
+          },
+          {
+            "seat_no": 143,
+            "kind": "disagreement",
+            "ours": "Pimgamir",
+            "theirs": "Punganur"
+          },
+          {
+            "seat_no": 149,
+            "kind": "spelling_variant",
+            "ours": "Tirupathi",
+            "theirs": "Tirupati"
+          },
+          {
+            "seat_no": 152,
+            "kind": "spelling_variant",
+            "ours": "Rayachoty",
+            "theirs": "Rayachoti"
+          },
+          {
+            "seat_no": 167,
+            "kind": "disagreement",
+            "ours": "Kalyandrug . -Kalyandrug taluk",
+            "theirs": "Kalyandurg"
+          },
+          {
+            "seat_no": 168,
+            "kind": "spelling_variant",
+            "ours": "Rayadrug",
+            "theirs": "Rayadurg"
+          },
+          {
+            "seat_no": 173,
+            "kind": "spelling_variant",
+            "ours": "Dhamavaram",
+            "theirs": "Dharmavaram"
+          },
+          {
+            "seat_no": 182,
+            "kind": "spelling_variant",
+            "ours": "Koilkuatla",
+            "theirs": "Koilkuntla"
+          },
+          {
+            "seat_no": 185,
+            "kind": "spelling_variant",
+            "ours": "Natidikotkur",
+            "theirs": "Nandikotkur"
+          },
+          {
+            "seat_no": 190,
+            "kind": "spelling_variant",
+            "ours": "Kalwakurthi",
+            "theirs": "Kalwakurthy"
+          },
+          {
+            "seat_no": 202,
+            "kind": "spelling_variant",
+            "ours": "Vicarabad",
+            "theirs": "Vikarabad"
+          },
+          {
+            "seat_no": 223,
+            "kind": "spelling_variant",
+            "ours": "Narsapnr",
+            "theirs": "Narsapur"
+          },
+          {
+            "seat_no": 231,
+            "kind": "disagreement",
+            "ours": "Armoor",
+            "theirs": "Armur"
+          },
+          {
+            "seat_no": 233,
+            "kind": "disagreement",
+            "ours": "Tfollareddy",
+            "theirs": "Yellareddy"
+          },
+          {
+            "seat_no": 238,
+            "kind": "spelling_variant",
+            "ours": "DichpalH",
+            "theirs": "Dichpalli"
+          },
+          {
+            "seat_no": 241,
+            "kind": "name_holds_extent",
+            "ours": "Boath .~Boath taluk; and Utnoor taluk (excluding Utnoor and Marlawai circles)",
+            "theirs": "Boath"
+          },
+          {
+            "seat_no": 265,
+            "kind": "spelling_variant",
+            "ours": "Mahbubabad",
+            "theirs": "Mahabubabad"
+          },
+          {
+            "seat_no": 293,
+            "kind": "spelling_variant",
+            "ours": "Mungode",
+            "theirs": "Munugode"
+          },
+          {
+            "seat_no": 294,
+            "kind": "spelling_variant",
+            "ours": "Deverkonda",
+            "theirs": "Devarakonda"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 30,
+          "alignment_drift_our_number_too_low": 12,
+          "disagreement": 9,
+          "name_holds_extent": 1
+        },
+        "first_seat_where_the_numbering_drifts": 47,
+        "seats_showing_alignment_drift": 12,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 46,
+          "our_name": "Pithapuram",
+          "their_name": "Pithapuram"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 10,
+            "name": "Salur",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 52,
+            "name": "Alamuru",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 54,
+            "name": "Allavaram",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 73,
+            "name": "Polavaram",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 273,
+            "name": "Mulug",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 294,
+            "name": "Devarakonda",
+            "ours": "GEN",
+            "theirs": "ST"
+          }
+        ],
+        "slugs": [
+          "andhra-pradesh",
+          "telangana"
+        ],
+        "we_are_short_by": 9,
+        "we_hold_seats_they_do_not": 0
+      },
+      "AS": {
+        "ours": 123,
+        "theirs": 126,
+        "matched_on_seat_number": 123,
+        "names_agree": 115,
+        "seats_only_in_their_reading": [
+          15,
+          25,
+          26
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 7,
+            "kind": "spelling_variant",
+            "ours": "Katlichera",
+            "theirs": "Katlicherra"
+          },
+          {
+            "seat_no": 20,
+            "kind": "name_holds_extent",
+            "ours": "Baithalangso .-Baithalangso thana in Hamren sub-division",
+            "theirs": "Baithalangso"
+          },
+          {
+            "seat_no": 23,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Gauripur",
+            "theirs": "Dhubri"
+          },
+          {
+            "seat_no": 24,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Golakganj",
+            "theirs": "Gauripur"
+          },
+          {
+            "seat_no": 45,
+            "kind": "spelling_variant",
+            "ours": "Baghbar",
+            "theirs": "Baghbor"
+          },
+          {
+            "seat_no": 56,
+            "kind": "spelling_variant",
+            "ours": "Xamalpur",
+            "theirs": "Kamalpur"
+          },
+          {
+            "seat_no": 57,
+            "kind": "spelling_variant",
+            "ours": "Rangiya",
+            "theirs": "Rangia"
+          },
+          {
+            "seat_no": 92,
+            "kind": "spelling_variant",
+            "ours": "j[Lumding",
+            "theirs": "Lumding"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 5,
+          "name_holds_extent": 1,
+          "alignment_drift_our_number_too_low": 2
+        },
+        "first_seat_where_the_numbering_drifts": 23,
+        "seats_showing_alignment_drift": 2,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 22,
+          "our_name": "Salmara South",
+          "their_name": "Salmara South"
+        },
+        "reservations_that_differ": [],
+        "slugs": [
+          "assam"
+        ],
+        "we_are_short_by": 3,
+        "we_hold_seats_they_do_not": 0
+      },
+      "GJ": {
+        "ours": 179,
+        "theirs": 182,
+        "matched_on_seat_number": 179,
+        "names_agree": 145,
+        "seats_only_in_their_reading": [
+          49,
+          109,
+          118
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 50,
+            "kind": "spelling_variant",
+            "ours": "Gadbada",
+            "theirs": "Gadhada"
+          },
+          {
+            "seat_no": 59,
+            "kind": "spelling_variant",
+            "ours": "Dbandhuka",
+            "theirs": "Dhandhuka"
+          },
+          {
+            "seat_no": 79,
+            "kind": "disagreement",
+            "ours": "Cantonment and the villages",
+            "theirs": "Gandhinagar"
+          },
+          {
+            "seat_no": 80,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Gandhinagar",
+            "theirs": "Kalol"
+          },
+          {
+            "seat_no": 81,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kalol",
+            "theirs": "Kadi"
+          },
+          {
+            "seat_no": 82,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kadi",
+            "theirs": "Jotana"
+          },
+          {
+            "seat_no": 83,
+            "kind": "disagreement",
+            "ours": "Jotatia",
+            "theirs": "Mehsana"
+          },
+          {
+            "seat_no": 84,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Mehsana",
+            "theirs": "Mansa"
+          },
+          {
+            "seat_no": 85,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Mansa",
+            "theirs": "Vijapur"
+          },
+          {
+            "seat_no": 86,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Vijapur",
+            "theirs": "Visnagar"
+          },
+          {
+            "seat_no": 87,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Visnagar",
+            "theirs": "Kheralu"
+          },
+          {
+            "seat_no": 88,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kheralu",
+            "theirs": "Unjha"
+          },
+          {
+            "seat_no": 89,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Unjha",
+            "theirs": "Sidhpur"
+          },
+          {
+            "seat_no": 90,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Sidhpur",
+            "theirs": "Vagdod"
+          },
+          {
+            "seat_no": 91,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Vagdod",
+            "theirs": "Patan"
+          },
+          {
+            "seat_no": 92,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Patan",
+            "theirs": "Chanasma"
+          },
+          {
+            "seat_no": 93,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Chanasma",
+            "theirs": "Sami"
+          },
+          {
+            "seat_no": 94,
+            "kind": "disagreement",
+            "ours": "Satni",
+            "theirs": "Radhanpur"
+          },
+          {
+            "seat_no": 95,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Radhanpur",
+            "theirs": "Vav"
+          },
+          {
+            "seat_no": 96,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Vav",
+            "theirs": "Deodar"
+          },
+          {
+            "seat_no": 97,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Deodar",
+            "theirs": "Kankrej"
+          },
+          {
+            "seat_no": 98,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kankrej",
+            "theirs": "Deesa"
+          },
+          {
+            "seat_no": 99,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Deesa",
+            "theirs": "Dhanera"
+          },
+          {
+            "seat_no": 100,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Dhanera",
+            "theirs": "Palanpur"
+          },
+          {
+            "seat_no": 101,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Palanpur",
+            "theirs": "Vadgam"
+          },
+          {
+            "seat_no": 102,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Vadgam",
+            "theirs": "Danta"
+          },
+          {
+            "seat_no": 103,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Danta",
+            "theirs": "Khedbrahma"
+          },
+          {
+            "seat_no": 104,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Khedbrahma",
+            "theirs": "Idar"
+          },
+          {
+            "seat_no": 105,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Idar",
+            "theirs": "Bhiloda"
+          },
+          {
+            "seat_no": 106,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Bhiloda",
+            "theirs": "Himatnagar"
+          },
+          {
+            "seat_no": 107,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Himatnagar",
+            "theirs": "Prantij"
+          },
+          {
+            "seat_no": 108,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Prantij",
+            "theirs": "Modasa"
+          },
+          {
+            "seat_no": 150,
+            "kind": "spelling_variant",
+            "ours": "Vagbodia",
+            "theirs": "Vaghodia"
+          },
+          {
+            "seat_no": 180,
+            "kind": "disagreement",
+            "ours": "JViota Pondha",
+            "theirs": "Mota Pondha"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 3,
+          "disagreement": 4,
+          "alignment_drift_our_number_too_high": 27
+        },
+        "first_seat_where_the_numbering_drifts": 80,
+        "seats_showing_alignment_drift": 27,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 79,
+          "our_name": "Cantonment and the villages",
+          "their_name": "Gandhinagar"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 50,
+            "name": "Gadhada",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 82,
+            "name": "Jotana",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 83,
+            "name": "Mehsana",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 101,
+            "name": "Vadgam",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 102,
+            "name": "Danta",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 103,
+            "name": "Khedbrahma",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 104,
+            "name": "Idar",
+            "ours": "ST",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 105,
+            "name": "Bhiloda",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 174,
+            "name": "Navsari",
+            "ours": "GEN",
+            "theirs": "ST"
+          }
+        ],
+        "slugs": [
+          "gujarat"
+        ],
+        "we_are_short_by": 3,
+        "we_hold_seats_they_do_not": 0
+      },
+      "HP": {
+        "ours": 68,
+        "theirs": 68,
+        "matched_on_seat_number": 68,
+        "names_agree": 64,
+        "seats_only_in_their_reading": [],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 20,
+            "kind": "spelling_variant",
+            "ours": "Fotkehloor",
+            "theirs": "Kotkehloor"
+          },
+          {
+            "seat_no": 37,
+            "kind": "disagreement",
+            "ours": "Galer",
+            "theirs": "Guler"
+          },
+          {
+            "seat_no": 42,
+            "kind": "spelling_variant",
+            "ours": "Raigir",
+            "theirs": "Rajgir"
+          },
+          {
+            "seat_no": 62,
+            "kind": "spelling_variant",
+            "ours": "Sundarnagar",
+            "theirs": "Sundernagar"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 3,
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
+        "reservations_that_differ": [
+          {
+            "seat_no": 16,
+            "name": "Rainka",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "slugs": [
+          "himachal-pradesh"
+        ],
+        "we_are_short_by": 0,
+        "we_hold_seats_they_do_not": 0
+      },
+      "HR": {
+        "ours": 90,
+        "theirs": 90,
+        "matched_on_seat_number": 89,
+        "names_agree": 70,
+        "seats_only_in_their_reading": [
+          39
+        ],
+        "seats_only_in_our_reading": [
+          91
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "kind": "spelling_variant",
+            "ours": "Sadhaura (SCj",
+            "theirs": "Sadhaura"
+          },
+          {
+            "seat_no": 6,
+            "kind": "spelling_variant",
+            "ours": "Jagadhri",
+            "theirs": "Jagadhari"
+          },
+          {
+            "seat_no": 16,
+            "kind": "spelling_variant",
+            "ours": "Assandh (SC>",
+            "theirs": "Assandh"
+          },
+          {
+            "seat_no": 21,
+            "kind": "name_holds_extent",
+            "ours": "Radaur .-Radaur K.C. and Babain K.C. (excluding P.Cs. 29",
+            "theirs": "Radaur"
+          },
+          {
+            "seat_no": 25,
+            "kind": "disagreement",
+            "ours": "Ka: that",
+            "theirs": "Kaithal"
+          },
+          {
+            "seat_no": 26,
+            "kind": "spelling_variant",
+            "ours": "Pundrii",
+            "theirs": "Pundri"
+          },
+          {
+            "seat_no": 28,
+            "kind": "spelling_variant",
+            "ours": "Uassangarh",
+            "theirs": "Hassangarh"
+          },
+          {
+            "seat_no": 32,
+            "kind": "disagreement",
+            "ours": "Kaianr.ur",
+            "theirs": "Kalanaur"
+          },
+          {
+            "seat_no": 78,
+            "kind": "spelling_variant",
+            "ours": "Fateb^abad",
+            "theirs": "Fatehabad"
+          },
+          {
+            "seat_no": 81,
+            "kind": "disagreement",
+            "ours": "P.Cs. no",
+            "theirs": "Ellenabad"
+          },
+          {
+            "seat_no": 82,
+            "kind": "disagreement",
+            "ours": "Si. Ellenabad",
+            "theirs": "Sirsa"
+          },
+          {
+            "seat_no": 83,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Sirsa",
+            "theirs": "Rori"
+          },
+          {
+            "seat_no": 84,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Rori",
+            "theirs": "Dabwali"
+          },
+          {
+            "seat_no": 85,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Dabwali",
+            "theirs": "Bawal"
+          },
+          {
+            "seat_no": 86,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Bawal",
+            "theirs": "Rewari"
+          },
+          {
+            "seat_no": 87,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Rewari",
+            "theirs": "Jatusana"
+          },
+          {
+            "seat_no": 88,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Jatusana",
+            "theirs": "Mahendragarh"
+          },
+          {
+            "seat_no": 89,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Mahendragarh",
+            "theirs": "Ateli"
+          },
+          {
+            "seat_no": 90,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Ateli",
+            "theirs": "Narnaul"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 6,
+          "name_holds_extent": 1,
+          "disagreement": 4,
+          "alignment_drift_our_number_too_high": 8
+        },
+        "first_seat_where_the_numbering_drifts": 83,
+        "seats_showing_alignment_drift": 8,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 82,
+          "our_name": "Si. Ellenabad",
+          "their_name": "Sirsa"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 3,
+            "name": "Sadhaura",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 16,
+            "name": "Assandh",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 81,
+            "name": "Ellenabad",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 82,
+            "name": "Sirsa",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 84,
+            "name": "Dabwali",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 86,
+            "name": "Rewari",
+            "ours": "SC",
+            "theirs": "GEN"
+          }
+        ],
+        "slugs": [
+          "haryana"
+        ],
+        "we_are_short_by": 0,
+        "we_hold_seats_they_do_not": 1
+      },
+      "KA": {
+        "ours": 213,
+        "theirs": 224,
+        "matched_on_seat_number": 213,
+        "names_agree": 181,
+        "seats_only_in_their_reading": [
+          15,
+          39,
+          50,
+          104,
+          119,
+          120,
+          130,
+          152,
+          177,
+          178,
+          179
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "kind": "disagreement",
+            "ours": "Hiilsoor",
+            "theirs": "Hulsoor"
+          },
+          {
+            "seat_no": 12,
+            "kind": "spelling_variant",
+            "ours": "Afzalpur.-i",
+            "theirs": "Afzalpur"
+          },
+          {
+            "seat_no": 28,
+            "kind": "disagreement",
+            "ours": "Kanakagtfi",
+            "theirs": "Kanakagiri"
+          },
+          {
+            "seat_no": 31,
+            "kind": "spelling_variant",
+            "ours": "JI. Siruguppa",
+            "theirs": "Siruguppa"
+          },
+          {
+            "seat_no": 38,
+            "kind": "spelling_variant",
+            "ours": "Hadagaili",
+            "theirs": "Hadagalli"
+          },
+          {
+            "seat_no": 43,
+            "kind": "spelling_variant",
+            "ours": "Bharmasagara",
+            "theirs": "Bharamasagara"
+          },
+          {
+            "seat_no": 44,
+            "kind": "spelling_variant",
+            "ours": "CMtradurga",
+            "theirs": "Chitradurga"
+          },
+          {
+            "seat_no": 47,
+            "kind": "name_holds_extent",
+            "ours": "Ghallaksre. ^Challakere taluk (excluding Naikanahatti hobli and 95-Mannekote, 96-Hirehallly, 97-Obannanahallikavalj 98-O",
+            "theirs": "Challakere"
+          },
+          {
+            "seat_no": 48,
+            "kind": "spelling_variant",
+            "ours": "Hiriyur(SG)",
+            "theirs": "Hiriyur"
+          },
+          {
+            "seat_no": 49,
+            "kind": "spelling_variant",
+            "ours": "H alalkere",
+            "theirs": "Holalkere"
+          },
+          {
+            "seat_no": 64,
+            "kind": "spelling_variant",
+            "ours": "GoWribidanOr",
+            "theirs": "Gowribidanur"
+          },
+          {
+            "seat_no": 67,
+            "kind": "spelling_variant",
+            "ours": "Bagspalli",
+            "theirs": "Bagepalli"
+          },
+          {
+            "seat_no": 82,
+            "kind": "spelling_variant",
+            "ours": "Basavaaagudi",
+            "theirs": "Basavanagudi"
+          },
+          {
+            "seat_no": 90,
+            "kind": "spelling_variant",
+            "ours": "Vartbur",
+            "theirs": "Varthur"
+          },
+          {
+            "seat_no": 92,
+            "kind": "spelling_variant",
+            "ours": "Sath'inur",
+            "theirs": "Sathanur"
+          },
+          {
+            "seat_no": 101,
+            "kind": "spelling_variant",
+            "ours": "Nagamangafa",
+            "theirs": "Nagamangala"
+          },
+          {
+            "seat_no": 115,
+            "kind": "spelling_variant",
+            "ours": "Chamaraj",
+            "theirs": "Chamaraja"
+          },
+          {
+            "seat_no": 116,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Chamundeswari",
+            "theirs": "Narasimharaja"
+          },
+          {
+            "seat_no": 117,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Nanjangud",
+            "theirs": "Chamundeswari"
+          },
+          {
+            "seat_no": 118,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Santhemarahalli",
+            "theirs": "Nanjangud"
+          },
+          {
+            "seat_no": 121,
+            "kind": "disagreement",
+            "ours": "Gaaillupet",
+            "theirs": "Gundlupet"
+          },
+          {
+            "seat_no": 122,
+            "kind": "spelling_variant",
+            "ours": "Heggadadevanafcote",
+            "theirs": "Heggadadevanakote"
+          },
+          {
+            "seat_no": 127,
+            "kind": "disagreement",
+            "ours": "Mercara",
+            "theirs": "Madikere"
+          },
+          {
+            "seat_no": 131,
+            "kind": "disagreement",
+            "ours": "Gauds!",
+            "theirs": "Gandsi"
+          },
+          {
+            "seat_no": 146,
+            "kind": "disagreement",
+            "ours": "Udipi",
+            "theirs": "Udupi"
+          },
+          {
+            "seat_no": 148,
+            "kind": "spelling_variant",
+            "ours": "Goondapur",
+            "theirs": "Coondapur"
+          },
+          {
+            "seat_no": 174,
+            "kind": "spelling_variant",
+            "ours": "Dharwar Rural",
+            "theirs": "Dharwad Rural"
+          },
+          {
+            "seat_no": 175,
+            "kind": "spelling_variant",
+            "ours": "Dharwar",
+            "theirs": "Dharwad"
+          },
+          {
+            "seat_no": 204,
+            "kind": "disagreement",
+            "ours": "Nippatii",
+            "theirs": "Nippani"
+          },
+          {
+            "seat_no": 214,
+            "kind": "disagreement",
+            "ours": "Badatni",
+            "theirs": "Badami"
+          },
+          {
+            "seat_no": 216,
+            "kind": "spelling_variant",
+            "ours": "Hunguad",
+            "theirs": "Hungund"
+          },
+          {
+            "seat_no": 218,
+            "kind": "disagreement",
+            "ours": "Huyia-Hipparji",
+            "theirs": "Huvin-Hippargi"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 9,
+          "spelling_variant": 19,
+          "name_holds_extent": 1,
+          "alignment_drift_our_number_too_low": 3
+        },
+        "first_seat_where_the_numbering_drifts": 116,
+        "seats_showing_alignment_drift": 3,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 115,
+          "our_name": "Chamaraj",
+          "their_name": "Chamaraja"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 11,
+            "name": "Shahabad",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 48,
+            "name": "Hiriyur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 84,
+            "name": "Shanthinagar",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 113,
+            "name": "T. Narasipur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 118,
+            "name": "Nanjangud",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 168,
+            "name": "Sirsi",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "slugs": [
+          "karnataka"
+        ],
+        "we_are_short_by": 11,
+        "we_hold_seats_they_do_not": 0
+      },
+      "KL": {
+        "ours": 131,
+        "theirs": 140,
+        "matched_on_seat_number": 131,
+        "names_agree": 120,
+        "seats_only_in_their_reading": [
+          6,
+          7,
+          8,
+          31,
+          79,
+          94,
+          95,
+          111,
+          112
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Hosdrug",
+            "theirs": "Udma"
+          },
+          {
+            "seat_no": 4,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Trikkarpur",
+            "theirs": "Hosdrug"
+          },
+          {
+            "seat_no": 5,
+            "kind": "disagreement",
+            "ours": "Payyatitiur",
+            "theirs": "Trikkarpur"
+          },
+          {
+            "seat_no": 34,
+            "kind": "spelling_variant",
+            "ours": "1W alappuram",
+            "theirs": "Malappuram"
+          },
+          {
+            "seat_no": 57,
+            "kind": "spelling_variant",
+            "ours": "Cberpu",
+            "theirs": "Cherpu"
+          },
+          {
+            "seat_no": 61,
+            "kind": "spelling_variant",
+            "ours": "Chalakudy",
+            "theirs": "Chalakudi"
+          },
+          {
+            "seat_no": 71,
+            "kind": "spelling_variant",
+            "ours": "Narakal (SCI",
+            "theirs": "Narakal"
+          },
+          {
+            "seat_no": 75,
+            "kind": "spelling_variant",
+            "ours": "Trippunithura",
+            "theirs": "Thrippunithura"
+          },
+          {
+            "seat_no": 81,
+            "kind": "spelling_variant",
+            "ours": "Sr. . Kothamangalam",
+            "theirs": "Kothamangalam"
+          },
+          {
+            "seat_no": 93,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Palai",
+            "theirs": "Poonjar"
+          },
+          {
+            "seat_no": 110,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Ranni",
+            "theirs": "Pandalam"
+          }
+        ],
+        "name_difference_kinds": {
+          "alignment_drift_our_number_too_low": 4,
+          "disagreement": 1,
+          "spelling_variant": 6
+        },
+        "first_seat_where_the_numbering_drifts": 3,
+        "seats_showing_alignment_drift": 4,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 2,
+          "our_name": "Kasaragod",
+          "their_name": "Kasaragod"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 3,
+            "name": "Udma",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 4,
+            "name": "Hosdrug",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 30,
+            "name": "Sultan's Battery",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 43,
+            "name": "Thrithala",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 71,
+            "name": "Narakal",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 110,
+            "name": "Pandalam",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "slugs": [
+          "kerala"
+        ],
+        "we_are_short_by": 9,
+        "we_hold_seats_they_do_not": 0
+      },
+      "MH": {
+        "ours": 282,
+        "theirs": 288,
+        "matched_on_seat_number": 280,
+        "names_agree": 228,
+        "seats_only_in_their_reading": [
+          44,
+          95,
+          109,
+          110,
+          182,
+          183,
+          255,
+          256
+        ],
+        "seats_only_in_our_reading": [
+          289,
+          290
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "kind": "spelling_variant",
+            "ours": "Malwan",
+            "theirs": "Malvan"
+          },
+          {
+            "seat_no": 4,
+            "kind": "spelling_variant",
+            "ours": "Deogad",
+            "theirs": "Devgad"
+          },
+          {
+            "seat_no": 20,
+            "kind": "spelling_variant",
+            "ours": "Utnarkhadi",
+            "theirs": "Umarkhadi"
+          },
+          {
+            "seat_no": 25,
+            "kind": "spelling_variant",
+            "ours": "CMnchpokli",
+            "theirs": "Chinchpokli"
+          },
+          {
+            "seat_no": 29,
+            "kind": "spelling_variant",
+            "ours": "Sbivadi",
+            "theirs": "Shivadi"
+          },
+          {
+            "seat_no": 49,
+            "kind": "disagreement",
+            "ours": "Mill",
+            "theirs": "Kurla"
+          },
+          {
+            "seat_no": 50,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kurla",
+            "theirs": "Ghatkopar"
+          },
+          {
+            "seat_no": 51,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Ghatkopar",
+            "theirs": "Bhandup"
+          },
+          {
+            "seat_no": 52,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Bhandup",
+            "theirs": "Mulund"
+          },
+          {
+            "seat_no": 53,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Mulund.-",
+            "theirs": "Thane"
+          },
+          {
+            "seat_no": 54,
+            "kind": "disagreement",
+            "ours": "Colony",
+            "theirs": "Belapur"
+          },
+          {
+            "seat_no": 55,
+            "kind": "disagreement",
+            "ours": "Thana",
+            "theirs": "Ulhasnagar"
+          },
+          {
+            "seat_no": 56,
+            "kind": "disagreement",
+            "ours": "Belapur",
+            "theirs": "Ambernath"
+          },
+          {
+            "seat_no": 57,
+            "kind": "disagreement",
+            "ours": "Ulhasnagar",
+            "theirs": "Kalyan"
+          },
+          {
+            "seat_no": 58,
+            "kind": "disagreement",
+            "ours": "Ambernath",
+            "theirs": "Murbad"
+          },
+          {
+            "seat_no": 59,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Murbad",
+            "theirs": "Wada"
+          },
+          {
+            "seat_no": 61,
+            "kind": "disagreement",
+            "ours": "Bassein",
+            "theirs": "Vasai"
+          },
+          {
+            "seat_no": 64,
+            "kind": "disagreement",
+            "ours": "Javvhar",
+            "theirs": "Jawhar"
+          },
+          {
+            "seat_no": 67,
+            "kind": "spelling_variant",
+            "ours": "Nasik",
+            "theirs": "Nashik"
+          },
+          {
+            "seat_no": 71,
+            "kind": "disagreement",
+            "ours": "Yeola",
+            "theirs": "Yevla"
+          },
+          {
+            "seat_no": 75,
+            "kind": "name_holds_extent",
+            "ours": "Chandor.-Chandor tahsil; and Saundane RIC in Malegaon tahsil",
+            "theirs": "Chandwad"
+          },
+          {
+            "seat_no": 78,
+            "kind": "spelling_variant",
+            "ours": "Kalwan",
+            "theirs": "Kalvan"
+          },
+          {
+            "seat_no": 83,
+            "kind": "spelling_variant",
+            "ours": "Taloda",
+            "theirs": "Talode"
+          },
+          {
+            "seat_no": 85,
+            "kind": "spelling_variant",
+            "ours": "Shahada",
+            "theirs": "Shahade"
+          },
+          {
+            "seat_no": 89,
+            "kind": "disagreement",
+            "ours": "Dhulia",
+            "theirs": "Dhule"
+          },
+          {
+            "seat_no": 106,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Khamgaon",
+            "theirs": "Mehkar"
+          },
+          {
+            "seat_no": 107,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Jalamb",
+            "theirs": "Khamgaon"
+          },
+          {
+            "seat_no": 108,
+            "kind": "disagreement",
+            "ours": "Afcot",
+            "theirs": "Jalamb"
+          },
+          {
+            "seat_no": 116,
+            "kind": "spelling_variant",
+            "ours": "Murtijapur",
+            "theirs": "Murtajapur"
+          },
+          {
+            "seat_no": 131,
+            "kind": "disagreement",
+            "ours": "Umrer",
+            "theirs": "Umred"
+          },
+          {
+            "seat_no": 132,
+            "kind": "spelling_variant",
+            "ours": "Kamptec",
+            "theirs": "Kamptee"
+          },
+          {
+            "seat_no": 139,
+            "kind": "disagreement",
+            "ours": "Rsftol",
+            "theirs": "Katol"
+          },
+          {
+            "seat_no": 140,
+            "kind": "spelling_variant",
+            "ours": "Saoner",
+            "theirs": "Savner"
+          },
+          {
+            "seat_no": 163,
+            "kind": "disagreement",
+            "ours": "Yeotmal",
+            "theirs": "Yavatmal"
+          },
+          {
+            "seat_no": 167,
+            "kind": "spelling_variant",
+            "ours": "limarkhed",
+            "theirs": "Umarkhed"
+          },
+          {
+            "seat_no": 174,
+            "kind": "spelling_variant",
+            "ours": "Mukhcd",
+            "theirs": "Mukhed"
+          },
+          {
+            "seat_no": 198,
+            "kind": "disagreement",
+            "ours": "Bhir",
+            "theirs": "Beed"
+          },
+          {
+            "seat_no": 199,
+            "kind": "disagreement",
+            "ours": "AsWi",
+            "theirs": "Ashti"
+          },
+          {
+            "seat_no": 207,
+            "kind": "spelling_variant",
+            "ours": "Kallam",
+            "theirs": "Kalamb"
+          },
+          {
+            "seat_no": 215,
+            "kind": "spelling_variant",
+            "ours": "South Sholapur",
+            "theirs": "South Solapur"
+          },
+          {
+            "seat_no": 216,
+            "kind": "spelling_variant",
+            "ours": "Sholapur City South",
+            "theirs": "Solapur City South"
+          },
+          {
+            "seat_no": 217,
+            "kind": "spelling_variant",
+            "ours": "Sholapur City North",
+            "theirs": "Solapur City North"
+          },
+          {
+            "seat_no": 218,
+            "kind": "spelling_variant",
+            "ours": "North Sholapur",
+            "theirs": "North Solapur"
+          },
+          {
+            "seat_no": 219,
+            "kind": "disagreement",
+            "ours": "Mangalwedha .'",
+            "theirs": "Mangalvedhe"
+          },
+          {
+            "seat_no": 224,
+            "kind": "spelling_variant",
+            "ours": "Sangola",
+            "theirs": "Sangole"
+          },
+          {
+            "seat_no": 242,
+            "kind": "spelling_variant",
+            "ours": "Khed-AIandi",
+            "theirs": "Khed-Alandi"
+          },
+          {
+            "seat_no": 251,
+            "kind": "spelling_variant",
+            "ours": "Poona Cantonment",
+            "theirs": "Pune Cantonment"
+          },
+          {
+            "seat_no": 252,
+            "kind": "disagreement",
+            "ours": "Dhond",
+            "theirs": "Shirur"
+          },
+          {
+            "seat_no": 253,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Indapur",
+            "theirs": "Daund"
+          },
+          {
+            "seat_no": 254,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Baramati",
+            "theirs": "Indapur"
+          },
+          {
+            "seat_no": 270,
+            "kind": "spelling_variant",
+            "ours": "Bhilawadi-Wangi",
+            "theirs": "Bhilwadi Wangi"
+          },
+          {
+            "seat_no": 276,
+            "kind": "spelling_variant",
+            "ours": "jath",
+            "theirs": "Jat"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 24,
+          "disagreement": 18,
+          "alignment_drift_our_number_too_high": 5,
+          "name_holds_extent": 1,
+          "alignment_drift_our_number_too_low": 4
+        },
+        "first_seat_where_the_numbering_drifts": 50,
+        "seats_showing_alignment_drift": 9,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 49,
+          "our_name": "Mill",
+          "their_name": "Kurla"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 59,
+            "name": "Wada",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 62,
+            "name": "Palghar",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 79,
+            "name": "Baglan",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 82,
+            "name": "Nandurbar",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 152,
+            "name": "Gadchiroli",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 162,
+            "name": "Kelapur",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 207,
+            "name": "Kalamb",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "slugs": [
+          "maharashtra"
+        ],
+        "we_are_short_by": 6,
+        "we_hold_seats_they_do_not": 2
+      },
+      "OR": {
+        "ours": 128,
+        "theirs": 147,
+        "matched_on_seat_number": 128,
+        "names_agree": 109,
+        "seats_only_in_their_reading": [
+          10,
+          11,
+          25,
+          32,
+          63,
+          64,
+          65,
+          66,
+          80,
+          93,
+          94,
+          95,
+          110,
+          111,
+          118,
+          124,
+          140,
+          141,
+          142
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 6,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Baripada",
+            "theirs": "Kuliana"
+          },
+          {
+            "seat_no": 7,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Baisinga",
+            "theirs": "Baripada"
+          },
+          {
+            "seat_no": 8,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Khunta",
+            "theirs": "Baisinga"
+          },
+          {
+            "seat_no": 9,
+            "kind": "disagreement",
+            "ours": "Bhograi",
+            "theirs": "Khunta"
+          },
+          {
+            "seat_no": 62,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Khandapara",
+            "theirs": "Nayagarh"
+          },
+          {
+            "seat_no": 72,
+            "kind": "spelling_variant",
+            "ours": "Chatrspur",
+            "theirs": "Chatrapur"
+          },
+          {
+            "seat_no": 74,
+            "kind": "spelling_variant",
+            "ours": "Gopalpur (SO",
+            "theirs": "Gopalpur"
+          },
+          {
+            "seat_no": 79,
+            "kind": "disagreement",
+            "ours": "So. Gunupur",
+            "theirs": "Parlakhemundi"
+          },
+          {
+            "seat_no": 90,
+            "kind": "spelling_variant",
+            "ours": "Nowrangpar",
+            "theirs": "Nowrangpur"
+          },
+          {
+            "seat_no": 98,
+            "kind": "disagreement",
+            "ours": "Juia;arh",
+            "theirs": "Junagarh"
+          },
+          {
+            "seat_no": 99,
+            "kind": "spelling_variant",
+            "ours": "BLawanipatna",
+            "theirs": "Bhawanipatna"
+          },
+          {
+            "seat_no": 104,
+            "kind": "spelling_variant",
+            "ours": "Phulbani",
+            "theirs": "Phulbari"
+          },
+          {
+            "seat_no": 114,
+            "kind": "name_holds_extent",
+            "ours": "Birmaharajpur.-Birmaharajpur police station in Sonepur sub- division in Bolangir district; and Kishorenagar ar d Hfmdapa",
+            "theirs": "Birmaharajpur"
+          },
+          {
+            "seat_no": 116,
+            "kind": "disagreement",
+            "ours": "Atigul",
+            "theirs": "Angul"
+          },
+          {
+            "seat_no": 117,
+            "kind": "disagreement",
+            "ours": "Hiaiil",
+            "theirs": "Hindol"
+          },
+          {
+            "seat_no": 119,
+            "kind": "spelling_variant",
+            "ours": "Gandia",
+            "theirs": "Gondia"
+          },
+          {
+            "seat_no": 138,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Rourkela",
+            "theirs": "Biramitrapur"
+          },
+          {
+            "seat_no": 139,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Raghunathpali",
+            "theirs": "Rourkela"
+          },
+          {
+            "seat_no": 143,
+            "kind": "disagreement",
+            "ours": "Patna",
+            "theirs": "Patan"
+          }
+        ],
+        "name_difference_kinds": {
+          "alignment_drift_our_number_too_low": 6,
+          "disagreement": 6,
+          "spelling_variant": 6,
+          "name_holds_extent": 1
+        },
+        "first_seat_where_the_numbering_drifts": 6,
+        "seats_showing_alignment_drift": 6,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 5,
+          "our_name": "Bangriposi",
+          "their_name": "Bangriposi"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 6,
+            "name": "Kuliana",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 7,
+            "name": "Baripada",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 9,
+            "name": "Khunta",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 74,
+            "name": "Gopalpur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 79,
+            "name": "Parlakhemundi",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 138,
+            "name": "Biramitrapur",
+            "ours": "GEN",
+            "theirs": "ST"
+          },
+          {
+            "seat_no": 139,
+            "name": "Rourkela",
+            "ours": "ST",
+            "theirs": "GEN"
+          }
+        ],
+        "slugs": [
+          "odisha"
+        ],
+        "we_are_short_by": 19,
+        "we_hold_seats_they_do_not": 0
+      },
+      "PB": {
+        "ours": 114,
+        "theirs": 117,
+        "matched_on_seat_number": 113,
+        "names_agree": 94,
+        "seats_only_in_their_reading": [
+          41,
+          82,
+          83,
+          112
+        ],
+        "seats_only_in_our_reading": [
+          118
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 35,
+            "kind": "name_holds_extent",
+            "ours": "Nakodar.^Nakodar K.C. in Nakodar tahsil; and PCs. 1",
+            "theirs": "Nakodar"
+          },
+          {
+            "seat_no": 48,
+            "kind": "spelling_variant",
+            "ours": "Sham Chaurasi (SO",
+            "theirs": "Sham Chaurasi"
+          },
+          {
+            "seat_no": 51,
+            "kind": "spelling_variant",
+            "ours": "Dasnya",
+            "theirs": "Dasuya"
+          },
+          {
+            "seat_no": 66,
+            "kind": "disagreement",
+            "ours": "Sahib-Ropar",
+            "theirs": "Anandpur Sahib-Ropar"
+          },
+          {
+            "seat_no": 70,
+            "kind": "spelling_variant",
+            "ours": "Banur",
+            "theirs": "Banaur"
+          },
+          {
+            "seat_no": 72,
+            "kind": "disagreement",
+            "ours": "",
+            "theirs": "Ghanaur"
+          },
+          {
+            "seat_no": 73,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Ghanaur",
+            "theirs": "Dakala"
+          },
+          {
+            "seat_no": 77,
+            "kind": "disagreement",
+            "ours": "Nabaa.-",
+            "theirs": "Nabha"
+          },
+          {
+            "seat_no": 81,
+            "kind": "disagreement",
+            "ours": "Milsrkotla",
+            "theirs": "Malerkotla"
+          },
+          {
+            "seat_no": 94,
+            "kind": "name_holds_extent",
+            "ours": "Guru Har Sahai Guru Har Sahai K.C. and Mamdot K.C. (excluding P.Cs. 45",
+            "theirs": "Guru Har Sahai"
+          },
+          {
+            "seat_no": 105,
+            "kind": "disagreement",
+            "ours": "ftluktsar",
+            "theirs": "Muktsar"
+          },
+          {
+            "seat_no": 106,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Malout",
+            "theirs": "Giddar Baha"
+          },
+          {
+            "seat_no": 107,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Lambi",
+            "theirs": "Malout"
+          },
+          {
+            "seat_no": 108,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Talwandi Sabo",
+            "theirs": "Lambi"
+          },
+          {
+            "seat_no": 109,
+            "kind": "disagreement",
+            "ours": "Fakka Kalan",
+            "theirs": "Talwandi Sabo"
+          },
+          {
+            "seat_no": 110,
+            "kind": "disagreement",
+            "ours": "Hi. Bhatinda",
+            "theirs": "Pakka Kalan"
+          },
+          {
+            "seat_no": 111,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Nathana",
+            "theirs": "Bhatinda"
+          },
+          {
+            "seat_no": 116,
+            "kind": "spelling_variant",
+            "ours": "Buihlada",
+            "theirs": "Budhlada"
+          },
+          {
+            "seat_no": 117,
+            "kind": "spelling_variant",
+            "ours": "Sardu'garh",
+            "theirs": "Sardulgarh"
+          }
+        ],
+        "name_difference_kinds": {
+          "name_holds_extent": 2,
+          "spelling_variant": 5,
+          "disagreement": 7,
+          "alignment_drift_our_number_too_high": 1,
+          "alignment_drift_our_number_too_low": 4
+        },
+        "first_seat_where_the_numbering_drifts": 73,
+        "seats_showing_alignment_drift": 5,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 72,
+          "our_name": "",
+          "their_name": "Ghanaur"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 8,
+            "name": "Dina Nagar",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 9,
+            "name": "Narot Mehra",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 48,
+            "name": "Sham Chaurasi",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 106,
+            "name": "Giddar Baha",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 107,
+            "name": "Malout",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 109,
+            "name": "Talwandi Sabo",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 111,
+            "name": "Bhatinda",
+            "ours": "SC",
+            "theirs": "GEN"
+          }
+        ],
+        "slugs": [
+          "punjab"
+        ],
+        "we_are_short_by": 3,
+        "we_hold_seats_they_do_not": 1
+      },
+      "RJ": {
+        "ours": 194,
+        "theirs": 200,
+        "matched_on_seat_number": 194,
+        "names_agree": 183,
+        "seats_only_in_their_reading": [
+          80,
+          97,
+          111,
+          155,
+          156,
+          173
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 5,
+            "kind": "spelling_variant",
+            "ours": "Sang3ria",
+            "theirs": "Sangaria"
+          },
+          {
+            "seat_no": 30,
+            "kind": "spelling_variant",
+            "ours": "Fatehpnr",
+            "theirs": "Fatehpur"
+          },
+          {
+            "seat_no": 82,
+            "kind": "name_holds_extent",
+            "ours": "Khandar .-Khandar tahsil; and Phalodi RIC, P.Cs. 11",
+            "theirs": "Khandar"
+          },
+          {
+            "seat_no": 93,
+            "kind": "spelling_variant",
+            "ours": "Mai pur a",
+            "theirs": "Malpura"
+          },
+          {
+            "seat_no": 96,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Pushkar",
+            "theirs": "Ajmer West"
+          },
+          {
+            "seat_no": 110,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Bar an",
+            "theirs": "Pipalda"
+          },
+          {
+            "seat_no": 127,
+            "kind": "spelling_variant",
+            "ours": "Partapgarh",
+            "theirs": "Pratapgarh"
+          },
+          {
+            "seat_no": 148,
+            "kind": "spelling_variant",
+            "ours": "Gogunda",
+            "theirs": "Gongunda"
+          },
+          {
+            "seat_no": 150,
+            "kind": "disagreement",
+            "ours": "Blum",
+            "theirs": "Bhim"
+          },
+          {
+            "seat_no": 154,
+            "kind": "spelling_variant",
+            "ours": "Mandalgarlr",
+            "theirs": "Mandalgarh"
+          },
+          {
+            "seat_no": 187,
+            "kind": "spelling_variant",
+            "ours": "Bilara",
+            "theirs": "BIiara"
+          }
+        ],
+        "name_difference_kinds": {
+          "spelling_variant": 7,
+          "name_holds_extent": 1,
+          "alignment_drift_our_number_too_low": 2,
+          "disagreement": 1
+        },
+        "first_seat_where_the_numbering_drifts": 96,
+        "seats_showing_alignment_drift": 2,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 95,
+          "our_name": "Ajmer East",
+          "their_name": "Ajmer East"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 110,
+            "name": "Pipalda",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 169,
+            "name": "Reodar",
+            "ours": "GEN",
+            "theirs": "SC"
+          }
+        ],
+        "slugs": [
+          "rajasthan"
+        ],
+        "we_are_short_by": 6,
+        "we_hold_seats_they_do_not": 0
+      },
+      "TN": {
+        "ours": 212,
+        "theirs": 234,
+        "matched_on_seat_number": 212,
+        "names_agree": 176,
+        "seats_only_in_their_reading": [
+          2,
+          30,
+          31,
+          67,
+          68,
+          79,
+          91,
+          92,
+          93,
+          110,
+          111,
+          112,
+          120,
+          126,
+          168,
+          192,
+          206,
+          211,
+          216,
+          232,
+          233,
+          234
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 10,
+            "kind": "disagreement",
+            "ours": "",
+            "theirs": "Thousand Lights"
+          },
+          {
+            "seat_no": 11,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Thousand Lights",
+            "theirs": "Chepauk"
+          },
+          {
+            "seat_no": 12,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Chepauk",
+            "theirs": "Triplicane"
+          },
+          {
+            "seat_no": 13,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Triplicane",
+            "theirs": "Mylapore"
+          },
+          {
+            "seat_no": 14,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Mylapore",
+            "theirs": "Saidapet"
+          },
+          {
+            "seat_no": 15,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Saidapet",
+            "theirs": "Gummidipundi"
+          },
+          {
+            "seat_no": 16,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Gummidipundi",
+            "theirs": "Ponneri"
+          },
+          {
+            "seat_no": 17,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Ponneri",
+            "theirs": "Thiruvottiyur"
+          },
+          {
+            "seat_no": 18,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Thiruvottiyur",
+            "theirs": "Villivakkam"
+          },
+          {
+            "seat_no": 19,
+            "kind": "disagreement",
+            "ours": "ViUivakkam",
+            "theirs": "Alandur"
+          },
+          {
+            "seat_no": 20,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Alandur",
+            "theirs": "Tambaram"
+          },
+          {
+            "seat_no": 21,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Tambaram",
+            "theirs": "Tirupporur"
+          },
+          {
+            "seat_no": 22,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Tirupporur",
+            "theirs": "Chengalpattu"
+          },
+          {
+            "seat_no": 23,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Chengalpattu",
+            "theirs": "Maduranthakam"
+          },
+          {
+            "seat_no": 24,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Maduranthakam",
+            "theirs": "Acharapakkam"
+          },
+          {
+            "seat_no": 25,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Acharapakkam",
+            "theirs": "Uthiramerur"
+          },
+          {
+            "seat_no": 26,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Uthiramerur",
+            "theirs": "Kancheepuram"
+          },
+          {
+            "seat_no": 27,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Kancheepuram",
+            "theirs": "Sriperumbudur"
+          },
+          {
+            "seat_no": 28,
+            "kind": "alignment_drift_our_number_too_high",
+            "ours": "Sriperumbudur",
+            "theirs": "Poonamallee"
+          },
+          {
+            "seat_no": 39,
+            "kind": "spelling_variant",
+            "ours": "Vaniyambadi",
+            "theirs": "Vaniayambadi"
+          },
+          {
+            "seat_no": 51,
+            "kind": "disagreement",
+            "ours": "Wandiwash",
+            "theirs": "Vandavasi"
+          },
+          {
+            "seat_no": 83,
+            "kind": "disagreement",
+            "ours": "PeTitia^aram",
+            "theirs": "Pennagaram"
+          },
+          {
+            "seat_no": 86,
+            "kind": "spelling_variant",
+            "ours": "Oaulur",
+            "theirs": "Omalur"
+          },
+          {
+            "seat_no": 130,
+            "kind": "spelling_variant",
+            "ours": "Gddanchatram",
+            "theirs": "Oddanchatram"
+          },
+          {
+            "seat_no": 134,
+            "kind": "disagreement",
+            "ours": "Cumbutn",
+            "theirs": "Cumbum"
+          },
+          {
+            "seat_no": 139,
+            "kind": "spelling_variant",
+            "ours": "Nilakottai fSC)",
+            "theirs": "Nilakottai"
+          },
+          {
+            "seat_no": 141,
+            "kind": "spelling_variant",
+            "ours": "Tirupparankondram",
+            "theirs": "Tirupparankundram"
+          },
+          {
+            "seat_no": 146,
+            "kind": "disagreement",
+            "ours": "Meiur",
+            "theirs": "Melur"
+          },
+          {
+            "seat_no": 166,
+            "kind": "spelling_variant",
+            "ours": "Tiruchirappalli-I",
+            "theirs": "Tiruchirapalli-I"
+          },
+          {
+            "seat_no": 167,
+            "kind": "spelling_variant",
+            "ours": "Tiruchirappalli-II",
+            "theirs": "Tiruchirapalli-II"
+          },
+          {
+            "seat_no": 180,
+            "kind": "spelling_variant",
+            "ours": "Perayurani",
+            "theirs": "Peravurani"
+          },
+          {
+            "seat_no": 227,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kanniyakumari",
+            "theirs": "Tuticorin"
+          },
+          {
+            "seat_no": 228,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Nagercoil",
+            "theirs": "Kanniyakumari"
+          },
+          {
+            "seat_no": 229,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Colachel",
+            "theirs": "Nagercoil"
+          },
+          {
+            "seat_no": 230,
+            "kind": "disagreement",
+            "ours": "Vilavancode",
+            "theirs": "Colachel"
+          },
+          {
+            "seat_no": 231,
+            "kind": "disagreement",
+            "ours": "Killiyoor",
+            "theirs": "Padmanabhapuram"
+          }
+        ],
+        "name_difference_kinds": {
+          "disagreement": 8,
+          "alignment_drift_our_number_too_high": 17,
+          "spelling_variant": 8,
+          "alignment_drift_our_number_too_low": 3
+        },
+        "first_seat_where_the_numbering_drifts": 11,
+        "seats_showing_alignment_drift": 20,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 10,
+          "our_name": "",
+          "their_name": "Thousand Lights"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 16,
+            "name": "Ponneri",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 17,
+            "name": "Thiruvottiyur",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 21,
+            "name": "Tirupporur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 22,
+            "name": "Chengalpattu",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 24,
+            "name": "Acharapakkam",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 25,
+            "name": "Uthiramerur",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 27,
+            "name": "Sriperumbudur",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 28,
+            "name": "Poonamallee",
+            "ours": "SC",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 139,
+            "name": "Nilakottai",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 157,
+            "name": "Uppiliapuram",
+            "ours": "GEN",
+            "theirs": "ST"
+          }
+        ],
+        "slugs": [
+          "tamil-nadu"
+        ],
+        "we_are_short_by": 22,
+        "we_hold_seats_they_do_not": 0
+      },
+      "WB": {
+        "ours": 281,
+        "theirs": 294,
+        "matched_on_seat_number": 281,
+        "names_agree": 255,
+        "seats_only_in_their_reading": [
+          8,
+          15,
+          16,
+          17,
+          29,
+          63,
+          101,
+          119,
+          120,
+          121,
+          199,
+          242,
+          294
+        ],
+        "seats_only_in_our_reading": [],
+        "names_that_differ": [
+          {
+            "seat_no": 6,
+            "kind": "name_holds_extent",
+            "ours": "Sitai.--Sitai police station and Gosanimari I, Gosanimari IT Petla, Bara Soulmari, Matalhat, Bhetaguri I, Bhetaguri II *",
+            "theirs": "Sitai"
+          },
+          {
+            "seat_no": 9,
+            "kind": "spelling_variant",
+            "ours": "Tufanganj (SC",
+            "theirs": "Tufanganj"
+          },
+          {
+            "seat_no": 14,
+            "kind": "disagreement",
+            "ours": "Nagrakata",
+            "theirs": "Madarihat"
+          },
+          {
+            "seat_no": 18,
+            "kind": "disagreement",
+            "ours": "Mai",
+            "theirs": "Mal"
+          },
+          {
+            "seat_no": 24,
+            "kind": "spelling_variant",
+            "ours": "Kurseoag",
+            "theirs": "Kurseong"
+          },
+          {
+            "seat_no": 61,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Hariharpara",
+            "theirs": "Naoda"
+          },
+          {
+            "seat_no": 62,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Berhampore",
+            "theirs": "Hariharpara"
+          },
+          {
+            "seat_no": 82,
+            "kind": "spelling_variant",
+            "ours": "Cbakdaha",
+            "theirs": "Chakdaha"
+          },
+          {
+            "seat_no": 83,
+            "kind": "spelling_variant",
+            "ours": "Haringfoata",
+            "theirs": "Haringhata"
+          },
+          {
+            "seat_no": 110,
+            "kind": "spelling_variant",
+            "ours": "HO. Bishnupur East",
+            "theirs": "Bishnupur East"
+          },
+          {
+            "seat_no": 115,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Budge Budge",
+            "theirs": "Maheshtala"
+          },
+          {
+            "seat_no": 116,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Satgachia",
+            "theirs": "Budge Budge"
+          },
+          {
+            "seat_no": 117,
+            "kind": "disagreement",
+            "ours": "Diamond Harbour",
+            "theirs": "Satgachia"
+          },
+          {
+            "seat_no": 118,
+            "kind": "disagreement",
+            "ours": "Magrahat West",
+            "theirs": "Falta"
+          },
+          {
+            "seat_no": 136,
+            "kind": "spelling_variant",
+            "ours": "Kanxarhati",
+            "theirs": "Kamarhati"
+          },
+          {
+            "seat_no": 139,
+            "kind": "spelling_variant",
+            "ours": "Belgacbia East",
+            "theirs": "Belgachia East"
+          },
+          {
+            "seat_no": 149,
+            "kind": "spelling_variant",
+            "ours": "Rashbeliari Avenue",
+            "theirs": "Rashbehari Avenue"
+          },
+          {
+            "seat_no": 189,
+            "kind": "disagreement",
+            "ours": "Paadaa",
+            "theirs": "Pandua"
+          },
+          {
+            "seat_no": 193,
+            "kind": "spelling_variant",
+            "ours": "Khanakul (SG)",
+            "theirs": "Khanakul"
+          },
+          {
+            "seat_no": 225,
+            "kind": "spelling_variant",
+            "ours": "Klharagpur Rural",
+            "theirs": "Kharagpur Rural"
+          },
+          {
+            "seat_no": 226,
+            "kind": "spelling_variant",
+            "ours": "K'jshiari",
+            "theirs": "Keshiari"
+          },
+          {
+            "seat_no": 235,
+            "kind": "spelling_variant",
+            "ours": "Balarampur",
+            "theirs": "Balrampur"
+          },
+          {
+            "seat_no": 241,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kashipur",
+            "theirs": "Raghunathpur"
+          },
+          {
+            "seat_no": 252,
+            "kind": "disagreement",
+            "ours": "Gnda",
+            "theirs": "Onda"
+          },
+          {
+            "seat_no": 255,
+            "kind": "disagreement",
+            "ours": "Imdas",
+            "theirs": "Indas"
+          },
+          {
+            "seat_no": 293,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Murarai",
+            "theirs": "Nalhati"
+          }
+        ],
+        "name_difference_kinds": {
+          "name_holds_extent": 1,
+          "spelling_variant": 12,
+          "disagreement": 7,
+          "alignment_drift_our_number_too_low": 6
+        },
+        "first_seat_where_the_numbering_drifts": 61,
+        "seats_showing_alignment_drift": 6,
+        "the_row_where_the_drift_begins": {
+          "seat_no": 60,
+          "our_name": "Domkal",
+          "their_name": "Domkal"
+        },
+        "reservations_that_differ": [
+          {
+            "seat_no": 9,
+            "name": "Tufanganj",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 10,
+            "name": "Kumargram",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 11,
+            "name": "Kalchini",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 14,
+            "name": "Madarihat",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 18,
+            "name": "Mal",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 26,
+            "name": "Phansidewa",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 36,
+            "name": "Tapan",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 39,
+            "name": "Habibpur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 40,
+            "name": "Gajol",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 193,
+            "name": "Khanakul",
+            "ours": "GEN",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 226,
+            "name": "Keshiari",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 229,
+            "name": "Nayagram",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 232,
+            "name": "Binpur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 233,
+            "name": "Banduan",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 235,
+            "name": "Balrampur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 241,
+            "name": "Raghunathpur",
+            "ours": "ST",
+            "theirs": "SC"
+          },
+          {
+            "seat_no": 245,
+            "name": "Raipur",
+            "ours": "ST",
+            "theirs": "GEN"
+          },
+          {
+            "seat_no": 246,
+            "name": "Ranibandh",
+            "ours": "ST",
+            "theirs": "GEN"
+          }
+        ],
+        "slugs": [
+          "west-bengal"
+        ],
+        "we_are_short_by": 13,
+        "we_hold_seats_they_do_not": 0
+      }
+    }
+  },
+  "where_our_1976_parse_is_short": {
+    "AP": 9,
+    "AS": 3,
+    "GJ": 3,
+    "KA": 11,
+    "KL": 9,
+    "MH": 6,
+    "OR": 19,
+    "PB": 3,
+    "RJ": 6,
+    "TN": 22,
+    "WB": 13
+  },
+  "where_our_1976_parse_holds_seats_theirs_does_not": {
+    "HR": 1,
+    "MH": 2,
+    "PB": 1
+  },
+  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,300 seats against 2,404, and the shortfall is not the worst of it: 104 seats carry a name that belongs to the seat before or after them, because this archive's 1976 parser mistakes a fragment of extent text for a constituency name and everything after that row is displaced. Gujarat drifts from seat 80, where our name reads 'Cantonment and the villages'; Haryana from 83, where it reads 'P.Cs. no'. Haryana's total is 90, exactly right, which is the point: a correct seat count is no evidence of a correct register.",
+  "what_this_does_not_settle": "Which reading is wrong at any given seat. The outside reading's perfect agreement with the 2008 referee is strong evidence for it, and the displaced rows here hold text no constituency is named after, so the fault is almost certainly on this side - but this pipeline locates questions and does not close them. The 9 rows whose name field swallowed the extent are the exception: those are plainly faults here, and need no outside witness."
+}
