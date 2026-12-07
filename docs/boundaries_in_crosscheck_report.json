@@ -3824,9 +3824,9 @@
   "pre_2008": {
     "what_this_is": "Two witnesses only. The 1976 register has never had a seat-count referee: the order's own Schedules I and II were left unparsed because the OCR destroyed them. This is its first outside check.",
     "comparable_states": 13,
-    "our_seats": 2314,
+    "our_seats": 2312,
     "their_seats": 2404,
-    "we_are_short_by": 90,
+    "we_are_short_by": 92,
     "not_comparable": {
       "bihar": "Bihar was divided in 2000, before the 2008 order, and the successor was renumbered 1 to 243; the 1976 order numbers undivided Bihar's 324 seats.",
       "jharkhand": "Constituted in 2000 and numbered 1 to 81 afresh; those numbers do not appear in the 1976 order.",
@@ -5546,12 +5546,13 @@
         "we_hold_seats_they_do_not": 0
       },
       "PB": {
-        "ours": 113,
+        "ours": 112,
         "theirs": 117,
-        "matched_on_seat_number": 113,
-        "names_agree": 94,
+        "matched_on_seat_number": 112,
+        "names_agree": 95,
         "seats_only_in_their_reading": [
           41,
+          73,
           82,
           83,
           112
@@ -5587,18 +5588,6 @@
             "kind": "spelling_variant",
             "ours": "Banur",
             "theirs": "Banaur"
-          },
-          {
-            "seat_no": 72,
-            "kind": "disagreement",
-            "ours": "",
-            "theirs": "Ghanaur"
-          },
-          {
-            "seat_no": 73,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Ghanaur",
-            "theirs": "Dakala"
           },
           {
             "seat_no": 77,
@@ -5676,16 +5665,15 @@
         "name_difference_kinds": {
           "name_holds_extent": 2,
           "spelling_variant": 5,
-          "disagreement": 7,
-          "alignment_drift_our_number_too_high": 1,
+          "disagreement": 6,
           "alignment_drift_our_number_too_low": 4
         },
-        "first_seat_where_the_numbering_drifts": 73,
-        "seats_showing_alignment_drift": 5,
+        "first_seat_where_the_numbering_drifts": 106,
+        "seats_showing_alignment_drift": 4,
         "the_row_where_the_drift_begins": {
-          "seat_no": 72,
-          "our_name": "",
-          "their_name": "Ghanaur"
+          "seat_no": 105,
+          "our_name": "ftluktsar",
+          "their_name": "Muktsar"
         },
         "reservations_that_differ": [
           {
@@ -5734,7 +5722,7 @@
         "slugs": [
           "punjab"
         ],
-        "we_are_short_by": 4,
+        "we_are_short_by": 5,
         "we_hold_seats_they_do_not": 0
       },
       "RJ": {
@@ -5853,12 +5841,13 @@
         "we_hold_seats_they_do_not": 0
       },
       "TN": {
-        "ours": 221,
+        "ours": 220,
         "theirs": 234,
-        "matched_on_seat_number": 221,
-        "names_agree": 186,
+        "matched_on_seat_number": 220,
+        "names_agree": 202,
         "seats_only_in_their_reading": [
           2,
+          29,
           30,
           31,
           110,
@@ -5875,117 +5864,15 @@
         "seats_only_in_our_reading": [],
         "names_that_differ": [
           {
-            "seat_no": 10,
-            "kind": "disagreement",
-            "ours": "",
-            "theirs": "Thousand Lights"
-          },
-          {
-            "seat_no": 11,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Thousand Lights",
-            "theirs": "Chepauk"
-          },
-          {
-            "seat_no": 12,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Chepauk",
-            "theirs": "Triplicane"
-          },
-          {
-            "seat_no": 13,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Triplicane",
-            "theirs": "Mylapore"
-          },
-          {
-            "seat_no": 14,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Mylapore",
-            "theirs": "Saidapet"
-          },
-          {
-            "seat_no": 15,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Saidapet",
-            "theirs": "Gummidipundi"
-          },
-          {
-            "seat_no": 16,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Gummidipundi",
-            "theirs": "Ponneri"
-          },
-          {
-            "seat_no": 17,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Ponneri",
-            "theirs": "Thiruvottiyur"
-          },
-          {
             "seat_no": 18,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Thiruvottiyur",
+            "kind": "spelling_variant",
+            "ours": "ViUivakkam",
             "theirs": "Villivakkam"
           },
           {
-            "seat_no": 19,
-            "kind": "disagreement",
-            "ours": "ViUivakkam",
-            "theirs": "Alandur"
-          },
-          {
-            "seat_no": 20,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Alandur",
-            "theirs": "Tambaram"
-          },
-          {
-            "seat_no": 21,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Tambaram",
-            "theirs": "Tirupporur"
-          },
-          {
-            "seat_no": 22,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Tirupporur",
-            "theirs": "Chengalpattu"
-          },
-          {
-            "seat_no": 23,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Chengalpattu",
-            "theirs": "Maduranthakam"
-          },
-          {
-            "seat_no": 24,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Maduranthakam",
-            "theirs": "Acharapakkam"
-          },
-          {
-            "seat_no": 25,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Acharapakkam",
-            "theirs": "Uthiramerur"
-          },
-          {
-            "seat_no": 26,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Uthiramerur",
-            "theirs": "Kancheepuram"
-          },
-          {
-            "seat_no": 27,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Kancheepuram",
-            "theirs": "Sriperumbudur"
-          },
-          {
             "seat_no": 28,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Sriperumbudur",
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Tiruvallur",
             "theirs": "Poonamallee"
           },
           {
@@ -6086,66 +5973,18 @@
           }
         ],
         "name_difference_kinds": {
-          "disagreement": 8,
-          "alignment_drift_our_number_too_high": 17,
-          "spelling_variant": 10
+          "spelling_variant": 11,
+          "alignment_drift_our_number_too_low": 1,
+          "disagreement": 6
         },
-        "first_seat_where_the_numbering_drifts": 11,
-        "seats_showing_alignment_drift": 17,
+        "first_seat_where_the_numbering_drifts": 28,
+        "seats_showing_alignment_drift": 1,
         "the_row_where_the_drift_begins": {
-          "seat_no": 10,
-          "our_name": "",
-          "their_name": "Thousand Lights"
+          "seat_no": 27,
+          "our_name": "Sriperumbudur",
+          "their_name": "Sriperumbudur"
         },
         "reservations_that_differ": [
-          {
-            "seat_no": 16,
-            "name": "Ponneri",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 17,
-            "name": "Thiruvottiyur",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
-          {
-            "seat_no": 21,
-            "name": "Tirupporur",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 22,
-            "name": "Chengalpattu",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
-          {
-            "seat_no": 24,
-            "name": "Acharapakkam",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 25,
-            "name": "Uthiramerur",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
-          {
-            "seat_no": 27,
-            "name": "Sriperumbudur",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 28,
-            "name": "Poonamallee",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
           {
             "seat_no": 139,
             "name": "Nilakottai",
@@ -6162,7 +6001,7 @@
         "slugs": [
           "tamil-nadu"
         ],
-        "we_are_short_by": 13,
+        "we_are_short_by": 14,
         "we_hold_seats_they_do_not": 0
       },
       "WB": {
@@ -6482,16 +6321,16 @@
     "KL": 7,
     "MH": 6,
     "OR": 16,
-    "PB": 4,
+    "PB": 5,
     "RJ": 6,
-    "TN": 13,
+    "TN": 14,
     "WB": 11
   },
   "where_our_1976_parse_holds_seats_theirs_does_not": {
     "MH": 2
   },
-  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,314 seats against 2,404, and the shortfall is not the worst of it: 67 seats still carry a name that belongs to the seat before or after them, because the 1976 parser can mistake a fragment of extent text for a constituency name and everything after such a row is displaced. That was 104 seats before this cross-check found the fault. Four spurious rows - Gujarat's 'Cantonment and the villages', Haryana's 'P.Cs. no', Punjab's 'Muradpur and no' and a stray 'Note.-' - were each the tail of a wrapped extent read as a new entry, and removing them took Gujarat's drift from 27 seats to none and Haryana's from eight to none, while the seat shortfall ROSE from 104 to 107, which is the honest direction: those rows were being counted as seats and were never seats. A second pass then taught the opener to ignore the stray marks the scanner sets before a serial - the bullet in '*67. Kattumannarkoil', the caret in '>66. Bhanjanagar' - which recovered 17 seats here and 26 in the 1967 order, and brought the shortfall to 90.",
-  "what_has_been_tried_against_the_90_missing_seats_and_rejected": "Three changes, each measured here and each reverted, so the next attempt starts from what is known rather than from the same ideas. ONE, widening the opener to admit serials the scan turned into letters ('iO.' for 10, 'So.' for 80) and serials separated from the name by a space alone (':2 Harbour.-'): it recovered 49 seats and drove rows correct on number and name from 2,027 down to 1,927, doubled the reservation disagreements and made one state read more seats than exist. TWO, the obvious diagnosis of that failure - that the recovered entries were landing on wrong serials because a lost serial was filled from document order alone, never from the serials that follow - was implemented and did not rescue it: 1,923, no better. The recovered entries are not merely misnumbered. THREE, that same serial anchoring on its own was neutral on 1976 (2,027 unchanged, three fewer reservation disagreements) and cost the 1967 order 58 entries outright, because an inferred serial can collide with its neighbour's and the colliding row is then lost. FOUR, dropping the 14 rows that hold a seat number with no name at all left the correct count exactly unchanged at 2,027 while discarding 17 rows of real extent text. The remaining 90 seats are not a regex problem.",
+  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,312 seats against 2,404, and the shortfall is not the worst of it: 50 seats still carry a name that belongs to the seat before or after them, because the 1976 parser can mistake a fragment of extent text for a constituency name and everything after such a row is displaced. That was 104 seats before this cross-check found the fault. Four spurious rows - Gujarat's 'Cantonment and the villages', Haryana's 'P.Cs. no', Punjab's 'Muradpur and no' and a stray 'Note.-' - were each the tail of a wrapped extent read as a new entry, and removing them took Gujarat's drift from 27 seats to none and Haryana's from eight to none, while the seat shortfall ROSE from 104 to 107, which is the honest direction: those rows were being counted as seats and were never seats. A second pass then taught the opener to ignore the stray marks the scanner sets before a serial - the bullet in '*67. Kattumannarkoil', the caret in '>66. Bhanjanagar' - which recovered 17 seats here and 26 in the 1967 order, and brought the shortfall to 90.",
+  "what_has_been_tried_against_the_90_missing_seats_and_rejected": "Three changes, each measured here and each reverted, so the next attempt starts from what is known rather than from the same ideas. ONE, widening the opener to admit serials the scan turned into letters ('iO.' for 10, 'So.' for 80) and serials separated from the name by a space alone (':2 Harbour.-'): it recovered 49 seats and drove rows correct on number and name from 2,027 down to 1,927, doubled the reservation disagreements and made one state read more seats than exist. TWO, the obvious diagnosis of that failure - that the recovered entries were landing on wrong serials because a lost serial was filled from document order alone, never from the serials that follow - was implemented and did not rescue it: 1,923, no better. The recovered entries are not merely misnumbered. THREE, that same serial anchoring on its own was neutral on 1976 (2,027 unchanged, three fewer reservation disagreements) and cost the 1967 order 58 entries outright, because an inferred serial can collide with its neighbour's and the colliding row is then lost. FOUR, dropping the 14 rows that hold a seat number with no name at all left the correct count exactly unchanged at 2,027 while discarding 17 rows of real extent text. FIVE, the one that worked, after the four above had each been measured and undone: the fragments are identified by the shape of their last item rather than by anything about their numbering. An extent is a list of \"NN-Placename\" pairs, so its tail ends mid-list - \"Hulka, 44\", \"Sadanpur, 7\", \"Navalar Nedunchezhian Nagar, 115\" - and nine such rows were dropped before the serials were repaired. Testing merely for a digit in the name was tried first and must not be: it also catches real seats the scanner damaged, \"Sang3ria\" for Sangaria and \"1W alappuram\" for Malappuram, and real seats whose name never separated from their extent because the dash came through as a hyphen. That looser rule dropped eleven real constituencies while showing a better total, which is exactly the trade this report exists to expose.",
   "how_this_pipeline_is_used_to_judge_a_parser_change": "By seats correct on BOTH number and name, never by the seat count, which can be improved while the register gets worse. A third pass widened the opener further, to admit serials the scanner had turned into letters and separated by a space. It lifted the count from 2,314 to 2,363 and was REVERTED, because the same change drove rows correct on number and name DOWN from 2,027 to 1,927, doubled the reservation disagreements and made one state read more seats than exist. Recovering an entry is worth nothing if it lands on the wrong serial.",
   "what_this_does_not_settle": "Which reading is wrong at any given seat. The outside reading's perfect agreement with the 2008 referee is strong evidence for it, and the displaced rows here hold text no constituency is named after, so the fault is almost certainly on this side - but this pipeline locates questions and does not close them. The 9 rows whose name field swallowed the extent are the exception: those are plainly faults here, and need no outside witness."
 }

@@ -17,7 +17,7 @@ in this archive, nor in any open dataset this project has found, at any vintage.
 Between 5 and 16 per cent are defined purely as whole sub-districts, which is
 the only description a village dissolve could even approximate, and even that
 would be an anachronism: 2011 village footprints standing in for a historical
-tahsil. Of all 14,651 constituencies read, 484 could be drawn with nothing
+tahsil. Of all 14,634 constituencies read, 484 could be drawn with nothing
 approximated, and every one of them is parliamentary - 482 from the 2008
 assembly map this archive already holds, and 2 from West Bengal's 1951
 districts. No assembly map of any edition is exactly reachable at all.

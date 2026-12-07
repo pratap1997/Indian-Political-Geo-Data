@@ -3,14 +3,14 @@
   "pdf": "data/raw/eci_delimitation/dpaco_1976.pdf",
   "pages": 666,
   "summary": {
-    "ac_seats": 3700,
-    "pc_seats": 527,
+    "ac_seats": 3690,
+    "pc_seats": 520,
     "ac_states": 24,
     "pc_states": 23,
-    "ac_names_ocr_suspect": 65,
-    "pc_names_ocr_suspect": 13,
-    "ac_name_suspect_rate": 0.0176,
-    "pc_name_suspect_rate": 0.0247,
+    "ac_names_ocr_suspect": 52,
+    "pc_names_ocr_suspect": 6,
+    "ac_name_suspect_rate": 0.0141,
+    "pc_name_suspect_rate": 0.0115,
     "ac_missing_serials": {
       "AP": [
         56,
@@ -130,6 +130,7 @@
       ],
       "PB": [
         41,
+        73,
         82,
         83,
         112
@@ -144,6 +145,7 @@
       ],
       "TN": [
         2,
+        29,
         30,
         31,
         110,
@@ -162,6 +164,14 @@
         51
       ],
       "UP": [
+        196,
+        197,
+        198,
+        199,
+        251,
+        281,
+        282,
+        283,
         284,
         285,
         286,
@@ -204,11 +214,17 @@
         12,
         17
       ],
+      "MH": [
+        40
+      ],
       "RJ": [
         1
       ],
       "TN": [
         30
+      ],
+      "UP": [
+        68
       ],
       "WB": [
         10,
@@ -219,15 +235,15 @@
     "ac_repeated_serials": {},
     "pc_repeated_serials": {},
     "ac_states_contiguous": 4,
-    "pc_states_contiguous": 15,
-    "pc_ac_references": 3592,
+    "pc_states_contiguous": 13,
+    "pc_ac_references": 3584,
     "pc_ac_references_unreadable": 24,
     "partition": {
-      "assembly_seats_assigned": 3407,
-      "assembly_seats_total": 3582,
-      "assigned_share": 0.9511,
+      "assembly_seats_assigned": 3390,
+      "assembly_seats_total": 3572,
+      "assigned_share": 0.949,
       "claimed_by_two_parliamentary_seats": 8,
-      "references_not_a_seat_of_the_state": 177,
+      "references_not_a_seat_of_the_state": 186,
       "states_complete_and_non_overlapping": 1,
       "per_state": {
         "AP": {
@@ -294,7 +310,7 @@
         },
         "MH": {
           "assembly_seats": 282,
-          "assigned_to_a_parliamentary_seat": 263,
+          "assigned_to_a_parliamentary_seat": 261,
           "claimed_by_two": [
             27,
             28,
@@ -321,10 +337,10 @@
           "references_not_a_seat_of_the_state": 13
         },
         "PB": {
-          "assembly_seats": 113,
-          "assigned_to_a_parliamentary_seat": 105,
+          "assembly_seats": 112,
+          "assigned_to_a_parliamentary_seat": 104,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 3
+          "references_not_a_seat_of_the_state": 4
         },
         "RJ": {
           "assembly_seats": 194,
@@ -333,10 +349,10 @@
           "references_not_a_seat_of_the_state": 5
         },
         "TN": {
-          "assembly_seats": 221,
-          "assigned_to_a_parliamentary_seat": 216,
+          "assembly_seats": 220,
+          "assigned_to_a_parliamentary_seat": 215,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 11
+          "references_not_a_seat_of_the_state": 12
         },
         "TR": {
           "assembly_seats": 56,
@@ -345,13 +361,13 @@
           "references_not_a_seat_of_the_state": 4
         },
         "UP": {
-          "assembly_seats": 419,
-          "assigned_to_a_parliamentary_seat": 389,
+          "assembly_seats": 411,
+          "assigned_to_a_parliamentary_seat": 376,
           "claimed_by_two": [
             6,
             96
           ],
-          "references_not_a_seat_of_the_state": 4
+          "references_not_a_seat_of_the_state": 11
         },
         "WB": {
           "assembly_seats": 283,
@@ -384,12 +400,12 @@
     },
     "reservation_counts": {
       "ac": {
-        "GEN": 2948,
-        "ST": 271,
+        "GEN": 2937,
+        "ST": 272,
         "SC": 481
       },
       "pc": {
-        "GEN": 420,
+        "GEN": 413,
         "ST": 34,
         "SC": 73
       }
@@ -709,11 +725,13 @@
     },
     "MH": {
       "pc": {
-        "seats": 48,
+        "seats": 47,
         "highest": 48,
-        "missing": [],
+        "missing": [
+          40
+        ],
         "repeated": [],
-        "contiguous": true,
+        "contiguous": false,
         "pages": [
           267,
           270
@@ -862,10 +880,11 @@
         ]
       },
       "ac": {
-        "seats": 113,
+        "seats": 112,
         "highest": 117,
         "missing": [
           41,
+          73,
           82,
           83,
           112
@@ -926,10 +945,11 @@
         ]
       },
       "ac": {
-        "seats": 221,
+        "seats": 220,
         "highest": 232,
         "missing": [
           2,
+          29,
           30,
           31,
           110,
@@ -980,20 +1000,30 @@
     },
     "UP": {
       "pc": {
-        "seats": 90,
-        "highest": 90,
-        "missing": [],
+        "seats": 84,
+        "highest": 85,
+        "missing": [
+          68
+        ],
         "repeated": [],
-        "contiguous": true,
+        "contiguous": false,
         "pages": [
           475,
           481
         ]
       },
       "ac": {
-        "seats": 419,
+        "seats": 411,
         "highest": 425,
         "missing": [
+          196,
+          197,
+          198,
+          199,
+          251,
+          281,
+          282,
+          283,
           284,
           285,
           286,

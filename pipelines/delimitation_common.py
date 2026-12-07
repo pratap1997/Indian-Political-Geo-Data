@@ -445,8 +445,18 @@ def split_entries(lines: Iterable[str], kind: str = "ac",
     return kept, orphans
 
 
+# Marks that can stand in front of an entry's name without being part of it.
+# A LEADING EM DASH is the one that matters: Tripura's Birganj reaches here as
+# "-Birganj.-Birganj and Chelagang tahsils", and splitting on the first em
+# dash then cuts at position nought and hands the register a seat with no name
+# and its whole text as the extent. Fourteen entries across the 1976 order
+# arrive this way.
+NAME_LEADER = " 	.,;:*>‘’'—–-•·�"
+
+
 def split_name_and_extent(text: str) -> tuple[str, str]:
     """An entry reads "Name.<em dash>extent". Split on the first em dash."""
+    text = text.lstrip(NAME_LEADER)
     cut = text.find(EM)
     if cut == -1:
         # OCR occasionally loses the dash; fall back to the first full stop that

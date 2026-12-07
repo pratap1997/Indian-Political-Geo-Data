@@ -4,12 +4,12 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1976",
-  "note": "Part A of each schedule states a parliamentary constituency's extent as an explicit list of assembly constituencies, which is the one place in the order where a constituency is defined in terms this archive already holds. assembly_constituencies holds the numbers that could be read; a token that looks like a reference but whose number the OCR destroyed is kept in assembly_constituencies_unreadable rather than dropped. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 15 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 65 assembly and 13 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
+  "note": "Part A of each schedule states a parliamentary constituency's extent as an explicit list of assembly constituencies, which is the one place in the order where a constituency is defined in terms this archive already holds. assembly_constituencies holds the numbers that could be read; a token that looks like a reference but whose number the OCR destroyed is kept in assembly_constituencies_unreadable rather than dropped. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 13 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 52 assembly and 6 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
   "verification": "Schedules I and II of the order carry the seat totals that would be the natural cross-check, but the OCR has collapsed their columns into unusable rubble ('IC' for 10, 'I I .' for 11, counts interleaved with the SC and ST columns). They are deliberately NOT parsed, and nothing here is validated against them. The check applied instead is the document's own arithmetic: serial numbers must run 1..N within a state and part. Every seat not accounted for is listed by number in docs/dpaco_1976_parse_report.json rather than summarised away.",
-  "ac_to_pc_coverage": "3407 of 3582 assembly seats are assigned to a parliamentary one, 95.1%. This is the one real cross-check the document affords and the strongest evidence here that the parse is sound: Part A and Part B are separate passages of OCR'd text that were never compared when the scan was made, and a state's assembly seats must partition its parliamentary ones. Only 8 seats in the whole country are claimed by two parliamentary constituencies. 177 references point at a number that is not a seat of the state; 55 of those are Delhi's, whose assembly seats are in Annexure III and are not parsed, and the rest are numbers the OCR damaged. Per-state figures are in docs/dpaco_1976_parse_report.json.",
-  "reference_integrity": "3592 assembly-constituency references were read; 24 tokens looked like a reference but could not be resolved to a number and are listed per seat.",
+  "ac_to_pc_coverage": "3390 of 3572 assembly seats are assigned to a parliamentary one, 94.9%. This is the one real cross-check the document affords and the strongest evidence here that the parse is sound: Part A and Part B are separate passages of OCR'd text that were never compared when the scan was made, and a state's assembly seats must partition its parliamentary ones. Only 8 seats in the whole country are claimed by two parliamentary constituencies. 186 references point at a number that is not a seat of the state; 55 of those are Delhi's, whose assembly seats are in Annexure III and are not parsed, and the rest are numbers the OCR damaged. Per-state figures are in docs/dpaco_1976_parse_report.json.",
+  "reference_integrity": "3584 assembly-constituency references were read; 24 tokens looked like a reference but could not be resolved to a number and are listed per seat.",
   "states": 23,
-  "parliamentary_constituencies": 527,
+  "parliamentary_constituencies": 520,
   "schedules": {
     "AP": {
       "schedule": "III",
@@ -5745,21 +5745,6 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 40,
-        "pc_no_as_printed": 40,
-        "serial_ocr_repaired": false,
-        "name_en": "Kopargam -233 -Shrirampur. 234 -Shirdi, 235",
-        "name_raw": "Kopargam -233 -Shrirampur. 234 -Shirdi, 235",
-        "reservation": "GEN",
-        "assembly_constituencies": [
-          237,
-          238
-        ],
-        "assembly_constituencies_unreadable": [],
-        "extent": "Kopargaon, 236 Rahuri, 237 -Parner and 238—Sangarrner.",
-        "name_ocr_suspect": true
-      },
-      {
         "pc_no": 41,
         "pc_no_as_printed": 41,
         "serial_ocr_repaired": false,
@@ -8588,22 +8573,8 @@
       },
       {
         "pc_no": 29,
-        "pc_no_as_printed": 137,
-        "serial_ocr_repaired": true,
-        "name_en": "",
-        "name_raw": "",
-        "reservation": "GEN",
-        "assembly_constituencies": [
-          138
-        ],
-        "assembly_constituencies_unreadable": [],
-        "extent": "Sohawal (SC) and 138—Rudauli.",
-        "name_ocr_suspect": true
-      },
-      {
-        "pc_no": 30,
         "pc_no_as_printed": 29,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Bara Banki",
         "name_raw": "Bara Banki (SC)",
         "reservation": "SC",
@@ -8619,9 +8590,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 31,
+        "pc_no": 30,
         "pc_no_as_printed": 30,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Kaiserganj",
         "name_raw": "Kaiserganj",
         "reservation": "GEN",
@@ -8634,9 +8605,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 32,
+        "pc_no": 31,
         "pc_no_as_printed": 31,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Bahraich",
         "name_raw": "Bahraich",
         "reservation": "GEN",
@@ -8650,21 +8621,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 33,
-        "pc_no_as_printed": 152,
-        "serial_ocr_repaired": true,
-        "name_en": "",
-        "name_raw": "",
-        "reservation": "GEN",
-        "assembly_constituencies": [
-          153
-        ],
-        "assembly_constituencies_unreadable": [],
-        "extent": "Bahraich and 153—Ikauna (SC). 32.",
-        "name_ocr_suspect": true
-      },
-      {
-        "pc_no": 34,
+        "pc_no": 32,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Balrampur",
@@ -8680,23 +8637,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 35,
-        "pc_no_as_printed": 157,
-        "serial_ocr_repaired": true,
-        "name_en": "",
-        "name_raw": "",
-        "reservation": "GEN",
-        "assembly_constituencies": [
-          158
-        ],
-        "assembly_constituencies_unreadable": [],
-        "extent": "Utraula and 158—Sadullanagar.",
-        "name_ocr_suspect": true
-      },
-      {
-        "pc_no": 36,
+        "pc_no": 33,
         "pc_no_as_printed": 33,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Gonda",
         "name_raw": "Gonda",
         "reservation": "GEN",
@@ -8712,7 +8655,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 37,
+        "pc_no": 34,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Basti",
@@ -8730,9 +8673,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 38,
+        "pc_no": 35,
         "pc_no_as_printed": 35,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Domariaganj",
         "name_raw": "Domariaganj",
         "reservation": "GEN",
@@ -8744,24 +8687,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 39,
-        "pc_no_as_printed": 172,
-        "serial_ocr_repaired": true,
-        "name_en": "",
-        "name_raw": "",
-        "reservation": "GEN",
-        "assembly_constituencies": [
-          173,
-          174
-        ],
-        "assembly_constituencies_unreadable": [],
-        "extent": "Shorat- garh, 173—Naugarh and 174—Bansi.",
-        "name_ocr_suspect": true
-      },
-      {
-        "pc_no": 40,
+        "pc_no": 36,
         "pc_no_as_printed": 36,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Khalilabad",
         "name_raw": "Khalilabad",
         "reservation": "GEN",
@@ -8776,9 +8704,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 41,
+        "pc_no": 37,
         "pc_no_as_printed": 37,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Bansgaon",
         "name_raw": "Bansgaon (SC)",
         "reservation": "SC",
@@ -8792,7 +8720,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 42,
+        "pc_no": 38,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Gorakhpur",
@@ -8808,9 +8736,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 43,
+        "pc_no": 39,
         "pc_no_as_printed": 39,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Maharajganj",
         "name_raw": "Maharajganj",
         "reservation": "GEN",
@@ -8825,9 +8753,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 44,
+        "pc_no": 40,
         "pc_no_as_printed": 40,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Padrauna",
         "name_raw": "Padrauna",
         "reservation": "GEN",
@@ -8845,9 +8773,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 45,
+        "pc_no": 41,
         "pc_no_as_printed": 41,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Deoria",
         "name_raw": "Deoria",
         "reservation": "GEN",
@@ -8863,9 +8791,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 46,
+        "pc_no": 42,
         "pc_no_as_printed": 42,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Salempur",
         "name_raw": "Salempur",
         "reservation": "GEN",
@@ -8881,9 +8809,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 47,
+        "pc_no": 43,
         "pc_no_as_printed": 43,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Ballia",
         "name_raw": "Ballia",
         "reservation": "GEN",
@@ -8899,7 +8827,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 48,
+        "pc_no": 44,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Ghosi",
@@ -8917,9 +8845,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 49,
+        "pc_no": 45,
         "pc_no_as_printed": 45,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Azamgarh",
         "name_raw": "Azamgarh",
         "reservation": "GEN",
@@ -8935,9 +8863,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 50,
+        "pc_no": 46,
         "pc_no_as_printed": 46,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Lalganj",
         "name_raw": "Lalganj (SC)",
         "reservation": "SC",
@@ -8953,9 +8881,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 51,
+        "pc_no": 47,
         "pc_no_as_printed": 47,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Machhlishahr",
         "name_raw": "Machhlishahr",
         "reservation": "GEN",
@@ -8971,9 +8899,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 52,
+        "pc_no": 48,
         "pc_no_as_printed": 48,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Jaunpur",
         "name_raw": "Jaunpur",
         "reservation": "GEN",
@@ -8989,9 +8917,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 53,
+        "pc_no": 49,
         "pc_no_as_printed": 49,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Saidpur",
         "name_raw": "Saidpur (SC)",
         "reservation": "SC",
@@ -9006,7 +8934,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 54,
+        "pc_no": 50,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Ghazipur",
@@ -9024,7 +8952,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 55,
+        "pc_no": 51,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Chandauli",
@@ -9042,9 +8970,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 56,
+        "pc_no": 52,
         "pc_no_as_printed": 52,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Varanasi",
         "name_raw": "Varanasi",
         "reservation": "GEN",
@@ -9059,9 +8987,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 57,
+        "pc_no": 53,
         "pc_no_as_printed": 53,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Robertsganj",
         "name_raw": "Robertsganj (SC)",
         "reservation": "SC",
@@ -9076,9 +9004,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 58,
+        "pc_no": 54,
         "pc_no_as_printed": 54,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Mbzapur",
         "name_raw": "Mbzapur",
         "reservation": "GEN",
@@ -9093,7 +9021,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 59,
+        "pc_no": 55,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Phulpur",
@@ -9111,7 +9039,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 60,
+        "pc_no": 56,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Allahabad",
@@ -9127,19 +9055,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 61,
-        "pc_no_as_printed": 275,
-        "serial_ocr_repaired": true,
-        "name_en": "",
-        "name_raw": "",
-        "reservation": "GEN",
-        "assembly_constituencies": [],
-        "assembly_constituencies_unreadable": [],
-        "extent": "Allahabad North and 276-—Allahabad South. 57.",
-        "name_ocr_suspect": true
-      },
-      {
-        "pc_no": 62,
+        "pc_no": 57,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Chail",
@@ -9157,7 +9073,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 63,
+        "pc_no": 58,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Fatehpur",
@@ -9173,21 +9089,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 64,
-        "pc_no_as_printed": 286,
-        "serial_ocr_repaired": true,
-        "name_en": "",
-        "name_raw": "",
-        "reservation": "GEN",
-        "assembly_constituencies": [
-          318
-        ],
-        "assembly_constituencies_unreadable": [],
-        "extent": "-Bindki and 318—Tindwari. 59.",
-        "name_ocr_suspect": true
-      },
-      {
-        "pc_no": 65,
+        "pc_no": 59,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Banda",
@@ -9205,7 +9107,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 66,
+        "pc_no": 60,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Hamirpur",
@@ -9223,7 +9125,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 67,
+        "pc_no": 61,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Jhansi",
@@ -9241,7 +9143,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 68,
+        "pc_no": 62,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Jalaun",
@@ -9262,7 +9164,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 69,
+        "pc_no": 63,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Bilhaur",
@@ -9280,7 +9182,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 70,
+        "pc_no": 64,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Kanpur",
@@ -9298,7 +9200,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 71,
+        "pc_no": 65,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Etawah",
@@ -9315,7 +9217,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 72,
+        "pc_no": 66,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Kannauj",
@@ -9333,7 +9235,7 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 73,
+        "pc_no": 67,
         "pc_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Farrukhabad",
@@ -9351,9 +9253,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 74,
+        "pc_no": 69,
         "pc_no_as_printed": 69,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Mainpuri",
         "name_raw": "Mainpuri",
         "reservation": "GEN",
@@ -9369,9 +9271,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 75,
+        "pc_no": 70,
         "pc_no_as_printed": 70,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Jalesar",
         "name_raw": "Jalesar",
         "reservation": "GEN",
@@ -9387,9 +9289,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 76,
+        "pc_no": 71,
         "pc_no_as_printed": 71,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Etah",
         "name_raw": "Etah",
         "reservation": "GEN",
@@ -9405,9 +9307,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 77,
+        "pc_no": 72,
         "pc_no_as_printed": 72,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Firozabad",
         "name_raw": "Firozabad (SC)",
         "reservation": "SC",
@@ -9423,9 +9325,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 78,
+        "pc_no": 73,
         "pc_no_as_printed": 73,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Agra",
         "name_raw": "Agra",
         "reservation": "GEN",
@@ -9441,9 +9343,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 79,
+        "pc_no": 74,
         "pc_no_as_printed": 74,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Mathura",
         "name_raw": "Mathura",
         "reservation": "GEN",
@@ -9459,9 +9361,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 80,
+        "pc_no": 75,
         "pc_no_as_printed": 75,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Hathras",
         "name_raw": "Hathras (SC)",
         "reservation": "SC",
@@ -9475,9 +9377,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 81,
+        "pc_no": 76,
         "pc_no_as_printed": 76,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Aligarh",
         "name_raw": "Aligarh",
         "reservation": "GEN",
@@ -9493,9 +9395,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 82,
+        "pc_no": 77,
         "pc_no_as_printed": 77,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Khurja",
         "name_raw": "Khurja (SC)",
         "reservation": "SC",
@@ -9511,9 +9413,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 83,
+        "pc_no": 78,
         "pc_no_as_printed": 78,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Bulandshahr",
         "name_raw": "Bulandshahr",
         "reservation": "GEN",
@@ -9529,9 +9431,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 84,
+        "pc_no": 79,
         "pc_no_as_printed": 79,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Hapur",
         "name_raw": "Hapur",
         "reservation": "GEN",
@@ -9546,9 +9448,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 85,
+        "pc_no": 80,
         "pc_no_as_printed": 80,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Meerut",
         "name_raw": "Meerut",
         "reservation": "GEN",
@@ -9564,9 +9466,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 86,
+        "pc_no": 81,
         "pc_no_as_printed": 81,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Baghpat",
         "name_raw": "Baghpat",
         "reservation": "GEN",
@@ -9582,9 +9484,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 87,
+        "pc_no": 82,
         "pc_no_as_printed": 82,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Muzaffarnagar",
         "name_raw": "Muzaffarnagar",
         "reservation": "GEN",
@@ -9600,9 +9502,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 88,
+        "pc_no": 83,
         "pc_no_as_printed": 83,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Kairana",
         "name_raw": "Kairana",
         "reservation": "GEN",
@@ -9618,9 +9520,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 89,
+        "pc_no": 84,
         "pc_no_as_printed": 84,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Saharanpur",
         "name_raw": "Saharanpur",
         "reservation": "GEN",
@@ -9636,9 +9538,9 @@
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 90,
+        "pc_no": 85,
         "pc_no_as_printed": 85,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Hardwar",
         "name_raw": "Hardwar (SC)",
         "reservation": "SC",

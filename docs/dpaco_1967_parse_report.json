@@ -44,8 +44,8 @@
     "pc_seats": 437,
     "ac_states": 16,
     "pc_states": 15,
-    "ac_names_ocr_suspect": 75,
-    "pc_names_ocr_suspect": 27,
+    "ac_names_ocr_suspect": 72,
+    "pc_names_ocr_suspect": 25,
     "serials_repaired": 400,
     "ac_states_contiguous": 1,
     "pc_states_contiguous": 6,
@@ -432,14 +432,14 @@
     ],
     "reservation_counts": {
       "ac": {
-        "GEN": 2228,
-        "SC": 395,
+        "GEN": 2226,
+        "SC": 397,
         "ST": 208
       },
       "pc": {
-        "GEN": 347,
+        "GEN": 346,
         "ST": 29,
-        "SC": 61
+        "SC": 62
       }
     }
   },

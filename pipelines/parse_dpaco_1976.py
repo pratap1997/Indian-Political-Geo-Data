@@ -352,6 +352,31 @@ def clean_lines(pages: list[str], part: Part) -> tuple[list[str], int | None]:
 
 
 
+# The tail of a wrapped extent, caught by the shape of its last item rather
+# than by merely holding a digit. An extent is a list of "NN-Placename" pairs,
+# so its tail ends mid-list: "Hulka, 44", "Sadanpur, 7", "Navalar
+# Nedunchezhian Nagar, 115", "Chak Mohammad Nagar and 32^". Testing for a
+# digit alone is what must NOT be done - it also matches real seats whose name
+# the scanner damaged ("Sang3ria" for Sangaria, "1W alappuram" for
+# Malappuram), and real seats whose name never got split from their extent
+# because the dash came through as a hyphen ("Radaur (SC).-Radaur K.C. and
+# Babain K.C."). Eleven real constituencies were dropped by that looser rule.
+_EXTENT_TAIL = __import__("re").compile(r"""(?:,|\s+and)\s*\W{0,2}\d+\W{0,2}$""")
+
+
+def _is_continuation_fragment(entry: dict[str, Any]) -> bool:
+    """A row that is the tail of somebody's extent, not a constituency.
+
+    Such a row is worse than useless: it consumes a serial, and repair_serials
+    will not step back over it, so every real seat after it is numbered one
+    too high until a genuine gap absorbs the offset. Tamil Nadu loses the
+    numbering of six seats to one of these.
+    """
+    name_raw, _ = split_name_and_extent(entry.get("text") or "")
+    name = reservation_of(name_raw)[1].strip()
+    return bool(_EXTENT_TAIL.search(name))
+
+
 def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:
     pages = read_pages(pdf)
     parts, problems = find_parts(pages)
@@ -380,6 +405,7 @@ def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:
 
         lines, appendix_page = clean_lines(pages, part)
         entries, orphans = split_entries(lines, part.kind)
+        entries = [e for e in entries if not _is_continuation_fragment(e)]
         entries = repair_serials(entries)
         if appendix_page is not None:
             meta[key]["appendix_page"] = appendix_page
