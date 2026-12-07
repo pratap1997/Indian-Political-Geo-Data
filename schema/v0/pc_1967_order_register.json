@@ -4,13 +4,13 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table A of each State's order. Unlike the 1961 order and like the 2008 one, this edition states a parliamentary constituency's extent as a list of the assembly constituencies it comprises, so assembly_constituencies is populated for most seats and is the basis of the cross-check described under verification. Two reference forms appear, '(1) Ichapuram' and '1-Dhanaha', sometimes both in one order, and both are read. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 74 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table A of each State's order. Unlike the 1961 order and like the 2008 one, this edition states a parliamentary constituency's extent as a list of the assembly constituencies it comprises, so assembly_constituencies is populated for most seats and is the basis of the cross-check described under verification. Two reference forms appear, '(1) Ichapuram' and '1-Dhanaha', sometimes both in one order, and both are read. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 75 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
-  "coverage": "PARTIAL, AND DELIBERATELY SO. 2805 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
+  "coverage": "PARTIAL, AND DELIBERATELY SO. 2831 assembly seats in 16 states and 437 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
   "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
   "geometry": "None. This is the legal text of the Delimitation Commission's orders of 1963 to 1967. No boundary geometry exists in this archive for this edition. The extents cannot be resolved to units from the text alone: of its 2,806 assembly constituencies, 82 per cent are defined wholly or partly by revenue micro-units - patwari, revenue inspector and kanungo circles, parganas, firkas, gram panchayats, police stations - for which this archive holds no boundary at any vintage, and 1,332 subtract one of them from a larger area. All but six of its 435 parliamentary seats are lists of assembly constituencies, so a 1967 parliamentary map is an exact dissolve of a 1967 assembly map, and waits only on that. Measured by pipelines/audit_extent_resolvability.py; see docs/extent_resolvability_report.json.",
   "states": 15,
-  "parliamentary_constituencies": 435,
+  "parliamentary_constituencies": 437,
   "completeness": {
     "AP": {
       "seats_published": 40,
@@ -29,8 +29,8 @@
       "complete": false
     },
     "BR": {
-      "seats_published": 45,
-      "highest_serial_in_order": 51,
+      "seats_published": 46,
+      "highest_serial_in_order": 52,
       "serials_not_recovered": [
         1,
         7,
@@ -42,10 +42,9 @@
       "complete": false
     },
     "GJ": {
-      "seats_published": 21,
+      "seats_published": 22,
       "highest_serial_in_order": 24,
       "serials_not_recovered": [
-        5,
         6,
         18
       ],
@@ -145,9 +144,9 @@
   },
   "partition": {
     "AP": {
-      "assembly_seats_read": 274,
+      "assembly_seats_read": 275,
       "highest_assembly_serial": 287,
-      "cited_exactly_once": 227,
+      "cited_exactly_once": 228,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         11,
@@ -200,8 +199,7 @@
       ],
       "confirms_a_seat_table_b_lost": [
         8,
-        97,
-        98,
+        96,
         109,
         118,
         136,
@@ -211,7 +209,7 @@
         252
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8285
+      "agreement": 0.8291
     },
     "AS": {
       "assembly_seats_read": 104,
@@ -261,9 +259,9 @@
       "agreement": 0.8365
     },
     "BR": {
-      "assembly_seats_read": 291,
+      "assembly_seats_read": 298,
       "highest_assembly_serial": 318,
-      "cited_exactly_once": 272,
+      "cited_exactly_once": 279,
       "claimed_by_two_or_more": [
         6
       ],
@@ -288,27 +286,20 @@
         316
       ],
       "confirms_a_seat_table_b_lost": [
-        41,
         52,
-        64,
         65,
         66,
         76,
-        86,
-        87,
-        88,
-        89,
+        83,
+        84,
         90,
-        91,
         97,
         137,
         138,
         154,
         159,
-        176,
         177,
         183,
-        200,
         209,
         223,
         260,
@@ -316,12 +307,12 @@
         305
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9381
+      "agreement": 0.9396
     },
     "GJ": {
-      "assembly_seats_read": 152,
+      "assembly_seats_read": 154,
       "highest_assembly_serial": 168,
-      "cited_exactly_once": 138,
+      "cited_exactly_once": 140,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         18,
@@ -342,9 +333,7 @@
       "confirms_a_seat_table_b_lost": [
         3,
         29,
-        62,
-        63,
-        68,
+        59,
         76,
         84,
         85,
@@ -358,7 +347,7 @@
         163
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9079
+      "agreement": 0.9091
     },
     "KL": {
       "assembly_seats_read": 129,
@@ -464,9 +453,9 @@
       "agreement": 0.9436
     },
     "TN": {
-      "assembly_seats_read": 209,
+      "assembly_seats_read": 210,
       "highest_assembly_serial": 235,
-      "cited_exactly_once": 185,
+      "cited_exactly_once": 186,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         1,
@@ -517,12 +506,11 @@
         188,
         194,
         202,
-        209,
         220,
         227
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8852
+      "agreement": 0.8857
     },
     "MH": {
       "assembly_seats_read": 248,
@@ -604,9 +592,9 @@
       "agreement": 0.942
     },
     "OR": {
-      "assembly_seats_read": 109,
+      "assembly_seats_read": 111,
       "highest_assembly_serial": 140,
-      "cited_exactly_once": 101,
+      "cited_exactly_once": 103,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         54,
@@ -635,7 +623,6 @@
         27,
         49,
         50,
-        61,
         62,
         69,
         90,
@@ -647,17 +634,16 @@
         101,
         106,
         113,
-        119,
         120,
         121
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9266
+      "agreement": 0.9279
     },
     "PB": {
-      "assembly_seats_read": 96,
+      "assembly_seats_read": 98,
       "highest_assembly_serial": 103,
-      "cited_exactly_once": 89,
+      "cited_exactly_once": 91,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         11,
@@ -672,15 +658,13 @@
         14,
         19,
         56,
-        63,
         64,
-        65,
-        87
+        65
       ],
       "beyond_the_highest_serial": [
         104
       ],
-      "agreement": 0.9271
+      "agreement": 0.9286
     },
     "RJ": {
       "assembly_seats_read": 172,
@@ -720,9 +704,9 @@
       "agreement": 0.9186
     },
     "UP": {
-      "assembly_seats_read": 396,
+      "assembly_seats_read": 399,
       "highest_assembly_serial": 425,
-      "cited_exactly_once": 366,
+      "cited_exactly_once": 369,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         2,
@@ -760,7 +744,6 @@
         16,
         38,
         39,
-        61,
         62,
         63,
         64,
@@ -768,13 +751,11 @@
         86,
         87,
         88,
-        96,
         128,
         140,
         230,
         260,
         261,
-        301,
         302,
         344,
         345,
@@ -782,12 +763,12 @@
         403
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9242
+      "agreement": 0.9248
     },
     "WB": {
-      "assembly_seats_read": 248,
+      "assembly_seats_read": 252,
       "highest_assembly_serial": 280,
-      "cited_exactly_once": 219,
+      "cited_exactly_once": 223,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         15,
@@ -821,17 +802,13 @@
         266
       ],
       "confirms_a_seat_table_b_lost": [
-        18,
         19,
         55,
         56,
         68,
         79,
         80,
-        89,
-        90,
-        97,
-        98,
+        88,
         99,
         100,
         101,
@@ -852,7 +829,7 @@
         256
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8831
+      "agreement": 0.8849
     },
     "GDD": {
       "assembly_seats_read": 15,
@@ -924,29 +901,23 @@
       "agreement": 1.0
     },
     "HR": {
-      "assembly_seats_read": 69,
+      "assembly_seats_read": 75,
       "highest_assembly_serial": 81,
-      "cited_exactly_once": 67,
+      "cited_exactly_once": 73,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         44,
         48
       ],
       "confirms_a_seat_table_b_lost": [
-        36,
-        37,
         38,
-        62,
-        63,
         64,
         65,
         66,
-        67,
-        68,
-        69
+        67
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.971
+      "agreement": 0.9733
     }
   },
   "orders": {
@@ -3101,7 +3072,20 @@
           291,
           292,
           293,
-          295,
+          295
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "289-Chaibasa, 290-Majhgaon, 291-Manoharpuri 292-Jagannathpur, 293-Chakradharpur and 295-Kharsawan.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 51,
+        "pc_no_as_printed": 51,
+        "serial_ocr_repaired": false,
+        "name_en": "Khunti",
+        "name_raw": "Khunti (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
           296,
           297,
           298,
@@ -3110,13 +3094,13 @@
           306
         ],
         "assembly_constituencies_unreadable": [],
-        "extent": "289-Chaibasa, 290-Majhgaon, 291-Manoharpuri 292-Jagannathpur, 293-Chakradharpur and 295-Kharsawan. •51. Khunti (ST).—296-Tamar, 297-Torpa, 298-Khunti, 303-Kolebifa, 304-Simdega and 306-Gumla.",
+        "extent": "296-Tamar, 297-Torpa, 298-Khunti, 303-Kolebifa, 304-Simdega and 306-Gumla.",
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 51,
+        "pc_no": 52,
         "pc_no_as_printed": 52,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Lohardaga",
         "name_raw": "Lohardaga (ST)",
         "reservation": "ST",
@@ -3213,7 +3197,20 @@
           25,
           26,
           27,
-          28,
+          28
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "(22) Jodia, (23) Jamnagar, (24) Alia, (25) Kalawad, (26) Jamjodhpur, (27) Khambhalia and (28) Dwarka.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 5,
+        "pc_no_as_printed": 5,
+        "serial_ocr_repaired": false,
+        "name_en": "Junagadh",
+        "name_raw": "Junagadh",
+        "reservation": "GEN",
+        "assembly_constituencies": [
           29,
           30,
           31,
@@ -3230,7 +3227,7 @@
           42
         ],
         "assembly_constituencies_unreadable": [],
-        "extent": "(22) Jodia, (23) Jamnagar, (24) Alia, (25) Kalawad, (26) Jamjodhpur, (27) Khambhalia and (28) Dwarka. •5. Junagadh.—(29) Porbandar, (30) Kutiyana, (31) Mangrol, (34) Keshod, (35) Manavadar, (36) Junagadh and (37) Visavadar. <6. Amreli.—(32) Somnath, (33) Malia, (38) Una, (39) Babra, (40) Lathi (41) Amreli and (42) Dhari Kodinar.",
+        "extent": "(29) Porbandar, (30) Kutiyana, (31) Mangrol, (34) Keshod, (35) Manavadar, (36) Junagadh and (37) Visavadar. <6. Amreli.—(32) Somnath, (33) Malia, (38) Una, (39) Babra, (40) Lathi (41) Amreli and (42) Dhari Kodinar.",
         "name_ocr_suspect": false
       },
       {

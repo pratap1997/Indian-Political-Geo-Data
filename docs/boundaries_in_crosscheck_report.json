@@ -3824,9 +3824,9 @@
   "pre_2008": {
     "what_this_is": "Two witnesses only. The 1976 register has never had a seat-count referee: the order's own Schedules I and II were left unparsed because the OCR destroyed them. This is its first outside check.",
     "comparable_states": 13,
-    "our_seats": 2297,
+    "our_seats": 2314,
     "their_seats": 2404,
-    "we_are_short_by": 107,
+    "we_are_short_by": 90,
     "not_comparable": {
       "bihar": "Bihar was divided in 2000, before the 2008 order, and the successor was renumbered 1 to 243; the 1976 order numbers undivided Bihar's 324 seats.",
       "jharkhand": "Constituted in 2000 and numbered 1 to 81 afresh; those numbers do not appear in the 1976 order.",
@@ -4538,9 +4538,9 @@
         "we_hold_seats_they_do_not": 0
       },
       "KA": {
-        "ours": 213,
+        "ours": 214,
         "theirs": 224,
-        "matched_on_seat_number": 213,
+        "matched_on_seat_number": 214,
         "names_agree": 181,
         "seats_only_in_their_reading": [
           15,
@@ -4551,7 +4551,6 @@
           120,
           130,
           152,
-          177,
           178,
           179
         ],
@@ -4726,6 +4725,12 @@
             "theirs": "Dharwad"
           },
           {
+            "seat_no": 177,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Kalghatgi",
+            "theirs": "Hubli Rural"
+          },
+          {
             "seat_no": 204,
             "kind": "disagreement",
             "ours": "Nippatii",
@@ -4754,10 +4759,10 @@
           "disagreement": 9,
           "spelling_variant": 19,
           "name_holds_extent": 1,
-          "alignment_drift_our_number_too_low": 3
+          "alignment_drift_our_number_too_low": 4
         },
         "first_seat_where_the_numbering_drifts": 116,
-        "seats_showing_alignment_drift": 3,
+        "seats_showing_alignment_drift": 4,
         "the_row_where_the_drift_begins": {
           "seat_no": 115,
           "our_name": "Chamaraj",
@@ -4804,21 +4809,19 @@
         "slugs": [
           "karnataka"
         ],
-        "we_are_short_by": 11,
+        "we_are_short_by": 10,
         "we_hold_seats_they_do_not": 0
       },
       "KL": {
-        "ours": 131,
+        "ours": 133,
         "theirs": 140,
-        "matched_on_seat_number": 131,
-        "names_agree": 120,
+        "matched_on_seat_number": 133,
+        "names_agree": 123,
         "seats_only_in_their_reading": [
           6,
           7,
           8,
-          31,
           79,
-          94,
           95,
           111,
           112
@@ -4880,12 +4883,6 @@
             "theirs": "Kothamangalam"
           },
           {
-            "seat_no": 93,
-            "kind": "alignment_drift_our_number_too_low",
-            "ours": "Palai",
-            "theirs": "Poonjar"
-          },
-          {
             "seat_no": 110,
             "kind": "alignment_drift_our_number_too_low",
             "ours": "Ranni",
@@ -4893,12 +4890,12 @@
           }
         ],
         "name_difference_kinds": {
-          "alignment_drift_our_number_too_low": 4,
+          "alignment_drift_our_number_too_low": 3,
           "disagreement": 1,
           "spelling_variant": 6
         },
         "first_seat_where_the_numbering_drifts": 3,
-        "seats_showing_alignment_drift": 4,
+        "seats_showing_alignment_drift": 3,
         "the_row_where_the_drift_begins": {
           "seat_no": 2,
           "our_name": "Kasaragod",
@@ -4945,7 +4942,7 @@
         "slugs": [
           "kerala"
         ],
-        "we_are_short_by": 9,
+        "we_are_short_by": 7,
         "we_hold_seats_they_do_not": 0
       },
       "MH": {
@@ -5346,20 +5343,17 @@
         "we_hold_seats_they_do_not": 2
       },
       "OR": {
-        "ours": 128,
+        "ours": 131,
         "theirs": 147,
-        "matched_on_seat_number": 128,
-        "names_agree": 109,
+        "matched_on_seat_number": 131,
+        "names_agree": 111,
         "seats_only_in_their_reading": [
           10,
           11,
           25,
           32,
-          63,
           64,
           65,
-          66,
-          80,
           93,
           94,
           95,
@@ -5404,6 +5398,12 @@
             "theirs": "Nayagarh"
           },
           {
+            "seat_no": 63,
+            "kind": "alignment_drift_our_number_too_low",
+            "ours": "Daspalla",
+            "theirs": "Khandapara"
+          },
+          {
             "seat_no": 72,
             "kind": "spelling_variant",
             "ours": "Chatrspur",
@@ -5416,10 +5416,10 @@
             "theirs": "Gopalpur"
           },
           {
-            "seat_no": 79,
-            "kind": "disagreement",
+            "seat_no": 80,
+            "kind": "spelling_variant",
             "ours": "So. Gunupur",
-            "theirs": "Parlakhemundi"
+            "theirs": "Gunupur"
           },
           {
             "seat_no": 90,
@@ -5489,13 +5489,13 @@
           }
         ],
         "name_difference_kinds": {
-          "alignment_drift_our_number_too_low": 6,
-          "disagreement": 6,
-          "spelling_variant": 6,
+          "alignment_drift_our_number_too_low": 7,
+          "disagreement": 5,
+          "spelling_variant": 7,
           "name_holds_extent": 1
         },
         "first_seat_where_the_numbering_drifts": 6,
-        "seats_showing_alignment_drift": 6,
+        "seats_showing_alignment_drift": 7,
         "the_row_where_the_drift_begins": {
           "seat_no": 5,
           "our_name": "Bangriposi",
@@ -5527,12 +5527,6 @@
             "theirs": "SC"
           },
           {
-            "seat_no": 79,
-            "name": "Parlakhemundi",
-            "ours": "ST",
-            "theirs": "GEN"
-          },
-          {
             "seat_no": 138,
             "name": "Biramitrapur",
             "ours": "GEN",
@@ -5548,7 +5542,7 @@
         "slugs": [
           "odisha"
         ],
-        "we_are_short_by": 19,
+        "we_are_short_by": 16,
         "we_hold_seats_they_do_not": 0
       },
       "PB": {
@@ -5859,31 +5853,22 @@
         "we_hold_seats_they_do_not": 0
       },
       "TN": {
-        "ours": 212,
+        "ours": 221,
         "theirs": 234,
-        "matched_on_seat_number": 212,
-        "names_agree": 176,
+        "matched_on_seat_number": 221,
+        "names_agree": 186,
         "seats_only_in_their_reading": [
           2,
           30,
           31,
-          67,
-          68,
-          79,
-          91,
-          92,
-          93,
           110,
           111,
           112,
           120,
-          126,
-          168,
           192,
           206,
           211,
           216,
-          232,
           233,
           234
         ],
@@ -6016,6 +6001,12 @@
             "theirs": "Vandavasi"
           },
           {
+            "seat_no": 67,
+            "kind": "spelling_variant",
+            "ours": "Kattumanaarkoil",
+            "theirs": "Kattumannarkoil"
+          },
+          {
             "seat_no": 83,
             "kind": "disagreement",
             "ours": "PeTitia^aram",
@@ -6026,6 +6017,12 @@
             "kind": "spelling_variant",
             "ours": "Oaulur",
             "theirs": "Omalur"
+          },
+          {
+            "seat_no": 126,
+            "kind": "spelling_variant",
+            "ours": "Coonocr",
+            "theirs": "Coonoor"
           },
           {
             "seat_no": 130,
@@ -6076,44 +6073,25 @@
             "theirs": "Peravurani"
           },
           {
-            "seat_no": 227,
-            "kind": "alignment_drift_our_number_too_low",
-            "ours": "Kanniyakumari",
-            "theirs": "Tuticorin"
-          },
-          {
-            "seat_no": 228,
-            "kind": "alignment_drift_our_number_too_low",
-            "ours": "Nagercoil",
-            "theirs": "Kanniyakumari"
-          },
-          {
-            "seat_no": 229,
-            "kind": "alignment_drift_our_number_too_low",
-            "ours": "Colachel",
-            "theirs": "Nagercoil"
-          },
-          {
-            "seat_no": 230,
-            "kind": "disagreement",
-            "ours": "Vilavancode",
-            "theirs": "Colachel"
-          },
-          {
             "seat_no": 231,
             "kind": "disagreement",
-            "ours": "Killiyoor",
+            "ours": "Vilavancode",
             "theirs": "Padmanabhapuram"
+          },
+          {
+            "seat_no": 232,
+            "kind": "disagreement",
+            "ours": "Killiyoor",
+            "theirs": "Thiruvattar"
           }
         ],
         "name_difference_kinds": {
           "disagreement": 8,
           "alignment_drift_our_number_too_high": 17,
-          "spelling_variant": 8,
-          "alignment_drift_our_number_too_low": 3
+          "spelling_variant": 10
         },
         "first_seat_where_the_numbering_drifts": 11,
-        "seats_showing_alignment_drift": 20,
+        "seats_showing_alignment_drift": 17,
         "the_row_where_the_drift_begins": {
           "seat_no": 10,
           "our_name": "",
@@ -6184,17 +6162,16 @@
         "slugs": [
           "tamil-nadu"
         ],
-        "we_are_short_by": 22,
+        "we_are_short_by": 13,
         "we_hold_seats_they_do_not": 0
       },
       "WB": {
-        "ours": 281,
+        "ours": 283,
         "theirs": 294,
-        "matched_on_seat_number": 281,
-        "names_agree": 255,
+        "matched_on_seat_number": 283,
+        "names_agree": 258,
         "seats_only_in_their_reading": [
           8,
-          15,
           16,
           17,
           29,
@@ -6204,8 +6181,7 @@
           120,
           121,
           199,
-          242,
-          294
+          242
         ],
         "seats_only_in_our_reading": [],
         "names_that_differ": [
@@ -6222,10 +6198,10 @@
             "theirs": "Tufanganj"
           },
           {
-            "seat_no": 14,
-            "kind": "disagreement",
+            "seat_no": 15,
+            "kind": "alignment_drift_our_number_too_low",
             "ours": "Nagrakata",
-            "theirs": "Madarihat"
+            "theirs": "Dhupguri"
           },
           {
             "seat_no": 18,
@@ -6358,26 +6334,20 @@
             "kind": "disagreement",
             "ours": "Imdas",
             "theirs": "Indas"
-          },
-          {
-            "seat_no": 293,
-            "kind": "alignment_drift_our_number_too_low",
-            "ours": "Murarai",
-            "theirs": "Nalhati"
           }
         ],
         "name_difference_kinds": {
           "name_holds_extent": 1,
           "spelling_variant": 12,
-          "disagreement": 7,
-          "alignment_drift_our_number_too_low": 6
+          "alignment_drift_our_number_too_low": 6,
+          "disagreement": 6
         },
-        "first_seat_where_the_numbering_drifts": 61,
+        "first_seat_where_the_numbering_drifts": 15,
         "seats_showing_alignment_drift": 6,
         "the_row_where_the_drift_begins": {
-          "seat_no": 60,
-          "our_name": "Domkal",
-          "their_name": "Domkal"
+          "seat_no": 14,
+          "our_name": "Madarihat",
+          "their_name": "Madarihat"
         },
         "reservations_that_differ": [
           {
@@ -6403,6 +6373,12 @@
             "name": "Madarihat",
             "ours": "ST",
             "theirs": "GEN"
+          },
+          {
+            "seat_no": 15,
+            "name": "Dhupguri",
+            "ours": "ST",
+            "theirs": "SC"
           },
           {
             "seat_no": 18,
@@ -6492,7 +6468,7 @@
         "slugs": [
           "west-bengal"
         ],
-        "we_are_short_by": 13,
+        "we_are_short_by": 11,
         "we_hold_seats_they_do_not": 0
       }
     }
@@ -6502,18 +6478,19 @@
     "AS": 3,
     "GJ": 4,
     "HR": 1,
-    "KA": 11,
-    "KL": 9,
+    "KA": 10,
+    "KL": 7,
     "MH": 6,
-    "OR": 19,
+    "OR": 16,
     "PB": 4,
     "RJ": 6,
-    "TN": 22,
-    "WB": 13
+    "TN": 13,
+    "WB": 11
   },
   "where_our_1976_parse_holds_seats_theirs_does_not": {
     "MH": 2
   },
-  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,297 seats against 2,404, and the shortfall is not the worst of it: 69 seats still carry a name that belongs to the seat before or after them, because the 1976 parser can mistake a fragment of extent text for a constituency name and everything after such a row is displaced. That was 104 seats before this cross-check found the fault. Four spurious rows - Gujarat's 'Cantonment and the villages', Haryana's 'P.Cs. no', Punjab's 'Muradpur and no' and a stray 'Note.-' - were each the tail of a wrapped extent read as a new entry, and removing them took Gujarat's drift from 27 seats to none and Haryana's from eight to none. The seat shortfall ROSE from 104 to 107 in doing so, which is the honest direction: those rows were being counted as seats and were never seats. Haryana now reads 89 against 90 rather than 90 against 90, and a count that matched proved nothing while a junk row stood in a real seat's place.",
+  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,314 seats against 2,404, and the shortfall is not the worst of it: 67 seats still carry a name that belongs to the seat before or after them, because the 1976 parser can mistake a fragment of extent text for a constituency name and everything after such a row is displaced. That was 104 seats before this cross-check found the fault. Four spurious rows - Gujarat's 'Cantonment and the villages', Haryana's 'P.Cs. no', Punjab's 'Muradpur and no' and a stray 'Note.-' - were each the tail of a wrapped extent read as a new entry, and removing them took Gujarat's drift from 27 seats to none and Haryana's from eight to none, while the seat shortfall ROSE from 104 to 107, which is the honest direction: those rows were being counted as seats and were never seats. A second pass then taught the opener to ignore the stray marks the scanner sets before a serial - the bullet in '*67. Kattumannarkoil', the caret in '>66. Bhanjanagar' - which recovered 17 seats here and 26 in the 1967 order, and brought the shortfall to 90.",
+  "how_this_pipeline_is_used_to_judge_a_parser_change": "By seats correct on BOTH number and name, never by the seat count, which can be improved while the register gets worse. A third pass widened the opener further, to admit serials the scanner had turned into letters and separated by a space. It lifted the count from 2,314 to 2,363 and was REVERTED, because the same change drove rows correct on number and name DOWN from 2,027 to 1,927, doubled the reservation disagreements and made one state read more seats than exist. Recovering an entry is worth nothing if it lands on the wrong serial.",
   "what_this_does_not_settle": "Which reading is wrong at any given seat. The outside reading's perfect agreement with the 2008 referee is strong evidence for it, and the displaced rows here hold text no constituency is named after, so the fault is almost certainly on this side - but this pipeline locates questions and does not close them. The 9 rows whose name field swallowed the extent are the exception: those are plainly faults here, and need no outside witness."
 }

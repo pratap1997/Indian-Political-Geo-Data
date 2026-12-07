@@ -245,7 +245,7 @@ PAGE_NUMBER = re.compile(r"^[\(\[]?\s*[0-9ioIlO]{1,4}\s*[0-9ioIlO]{0,3}\s*[\)\]]
 # not follow the full stop: that is how an extent's "45-Lingampalli" is kept
 # from opening a new entry, and a bare number in a table from opening an empty
 # one.
-ENTRY_START = re.compile(r"^[.,;:'‘’\s]*(\d{1,3})\s*\.\s*(?=[^\d])")
+ENTRY_START = re.compile(r"^[.,;:'‘’•*>°·~�\s]*(\d{1,3})\s*\.\s*(?=[^\d])")
 
 # Part A is not uniform across the schedules. Himachal Pradesh and Manipur
 # number their parliamentary seats in ROMAN numerals ("I. Simla (SC)",
@@ -280,7 +280,7 @@ ROMAN_START = re.compile(r"^\s*([IVXL]{1,6})\s*\.\s*(?=[A-Z])")
 # ("5. Chopal—Chopal tahsil."). So the closer is optional here and
 # _opener_is_credible weighs it. See docs/boundaries_in_crosscheck_report.json.
 ENTRY_LINE = re.compile(
-    r"""^[.,;:'‘’\s]*
+    r"""^[.,;:'‘’•*>°·~�\s]*
         (?:(?P<serial>\d{1,3}|[IVXLivxl]{1,6}|[a-zA-Z])\s*[.)]\s+)?
         (?P<name>[A-Z][A-Za-z .'()\-&/]{2,45}?)
         \s*(?P<closer>[.,)])?\s*—""",
@@ -325,7 +325,7 @@ AC_REF = re.compile(r"(\d{1,3})\s*[-–—]\s*([A-Za-z][A-Za-z .'\-]*)")
 # The serial with no full stop after it, used by some of the 1967 orders. The
 # em dash is required, and is the whole guard: see _entry_opening.
 ENTRY_DOTLESS = re.compile(
-    r"""^[.,;:'‘’\s]*
+    r"""^[.,;:'‘’•*>°·~�\s]*
         (?P<serial>\d{1,3})\s+
         (?P<name>[A-Z][A-Za-z .'()\-&/]{2,45}?)
         \s*[.,]?\s*—""",
@@ -375,7 +375,8 @@ def _entry_opening(line: str, kind: str,
         name = m.group("name").strip()
         if name.split()[0].lower().strip(".,-") in NOT_A_NAME:
             return None
-        if not _opener_is_credible(m.group("serial"), name, m.group("closer")):
+        if not _opener_is_credible(m.group("serial"), name,
+                                   m.group("closer")):
             return None
         token = m.group("serial")
         serial: int | None = None

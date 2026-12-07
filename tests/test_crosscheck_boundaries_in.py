@@ -188,6 +188,21 @@ class TestTheFindingHolds(unittest.TestCase):
                 self.assertEqual(record["seats_showing_alignment_drift"], 0)
                 self.assertIsNone(record["the_row_where_the_drift_begins"])
 
+    def test_rows_correct_on_both_number_and_name_do_not_regress(self):
+        """The metric a parser change must be judged by, pinned.
+
+        Not the seat count. A change that widened the 1976 opener to admit
+        serials the scanner had turned into letters lifted the count from
+        2,314 to 2,363 and was reverted, because this number fell from 2,027
+        to 1,927: it was finding real entries and giving them wrong serials.
+        A seat recovered onto the wrong number is worse than one still
+        missing, because it also displaces its neighbours.
+        """
+        correct = sum(record["names_agree"]
+                      for record in self.report["pre_2008"]["states"].values())
+        self.assertGreaterEqual(correct, 2027, "a parser change has reduced "
+                                "the rows that agree on number AND name")
+
     def test_the_report_on_disk_matches_a_fresh_run(self):
         path = ROOT / "docs" / "boundaries_in_crosscheck_report.json"
         self.assertTrue(path.exists(),

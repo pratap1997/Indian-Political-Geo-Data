@@ -4,12 +4,12 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1976",
-  "note": "Part A of each schedule states a parliamentary constituency's extent as an explicit list of assembly constituencies, which is the one place in the order where a constituency is defined in terms this archive already holds. assembly_constituencies holds the numbers that could be read; a token that looks like a reference but whose number the OCR destroyed is kept in assembly_constituencies_unreadable rather than dropped. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 14 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 65 assembly and 13 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
+  "note": "Part A of each schedule states a parliamentary constituency's extent as an explicit list of assembly constituencies, which is the one place in the order where a constituency is defined in terms this archive already holds. assembly_constituencies holds the numbers that could be read; a token that looks like a reference but whose number the OCR destroyed is kept in assembly_constituencies_unreadable rather than dropped. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 15 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 65 assembly and 13 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
   "verification": "Schedules I and II of the order carry the seat totals that would be the natural cross-check, but the OCR has collapsed their columns into unusable rubble ('IC' for 10, 'I I .' for 11, counts interleaved with the SC and ST columns). They are deliberately NOT parsed, and nothing here is validated against them. The check applied instead is the document's own arithmetic: serial numbers must run 1..N within a state and part. Every seat not accounted for is listed by number in docs/dpaco_1976_parse_report.json rather than summarised away.",
-  "ac_to_pc_coverage": "3386 of 3561 assembly seats are assigned to a parliamentary one, 95.1%. This is the one real cross-check the document affords and the strongest evidence here that the parse is sound: Part A and Part B are separate passages of OCR'd text that were never compared when the scan was made, and a state's assembly seats must partition its parliamentary ones. Only 8 seats in the whole country are claimed by two parliamentary constituencies. 198 references point at a number that is not a seat of the state; 55 of those are Delhi's, whose assembly seats are in Annexure III and are not parsed, and the rest are numbers the OCR damaged. Per-state figures are in docs/dpaco_1976_parse_report.json.",
+  "ac_to_pc_coverage": "3407 of 3582 assembly seats are assigned to a parliamentary one, 95.1%. This is the one real cross-check the document affords and the strongest evidence here that the parse is sound: Part A and Part B are separate passages of OCR'd text that were never compared when the scan was made, and a state's assembly seats must partition its parliamentary ones. Only 8 seats in the whole country are claimed by two parliamentary constituencies. 177 references point at a number that is not a seat of the state; 55 of those are Delhi's, whose assembly seats are in Annexure III and are not parsed, and the rest are numbers the OCR damaged. Per-state figures are in docs/dpaco_1976_parse_report.json.",
   "reference_integrity": "3592 assembly-constituency references were read; 24 tokens looked like a reference but could not be resolved to a number and are listed per seat.",
   "states": 23,
-  "parliamentary_constituencies": 523,
+  "parliamentary_constituencies": 527,
   "schedules": {
     "AP": {
       "schedule": "III",
@@ -1712,7 +1712,20 @@
           127,
           128,
           129,
-          130,
+          130
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "113—Tribeniganj, 114—Chhatapur (SC)' 127—Raniganj (SC), 128—Narpatganj, 129—Forbesganj and 130—Araria.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 23,
+        "pc_no_as_printed": 23,
+        "serial_ocr_repaired": false,
+        "name_en": "Kishanganj",
+        "name_raw": "Kishanganj",
+        "reservation": "GEN",
+        "assembly_constituencies": [
           131,
           132,
           133,
@@ -1721,7 +1734,7 @@
           136
         ],
         "assembly_constituencies_unreadable": [],
-        "extent": "113—Tribeniganj, 114—Chhatapur (SC)' 127—Raniganj (SC), 128—Narpatganj, 129—Forbesganj and 130—Araria. * 23. Kishanganj.—131—Sikti, 132—Jokihat, 133—Bahadurganj* 134—Thakurganj, 135—Kishanganj and 136—Amour.",
+        "extent": "131—Sikti, 132—Jokihat, 133—Bahadurganj* 134—Thakurganj, 135—Kishanganj and 136—Amour.",
         "name_ocr_suspect": false
       },
       {
@@ -2437,9 +2450,22 @@
           46,
           47,
           48,
+          53
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "43—Babra, 44—Lathi, 45—Amreli, 46—Dhari, 47—Kodinar, 48—Rajula and 53—Kundla.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 7,
+        "pc_no_as_printed": 8,
+        "serial_ocr_repaired": true,
+        "name_en": "Bhavnagar",
+        "name_raw": "Bhavnagar",
+        "reservation": "GEN",
+        "assembly_constituencies": [
           51,
           52,
-          53,
           54,
           55,
           56,
@@ -2447,11 +2473,11 @@
           58
         ],
         "assembly_constituencies_unreadable": [],
-        "extent": "43—Babra, 44—Lathi, 45—Amreli, 46—Dhari, 47—Kodinar, 48—Rajula and 53—Kundla. •8. Bhavnagar.—51—Palitana, 52—Sihor, 54—Mahuva, 55—Talaja, 56—Ghogho, 57—Bhavnagar North and 58—Bhavnagar South.",
+        "extent": "51—Palitana, 52—Sihor, 54—Mahuva, 55—Talaja, 56—Ghogho, 57—Bhavnagar North and 58—Bhavnagar South.",
         "name_ocr_suspect": false
       },
       {
-        "pc_no": 7,
+        "pc_no": 8,
         "pc_no_as_printed": 9,
         "serial_ocr_repaired": true,
         "name_en": "Dhandhuka",
@@ -6158,7 +6184,20 @@
           33,
           34,
           39,
-          40,
+          40
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "30—Aul, 31—Patamundai (SC), 32—Rajnagar, 33—Kendrapara, 34—Patkura, 39—Kissannagar and 40—Mahanga.",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 6,
+        "pc_no_as_printed": 6,
+        "serial_ocr_repaired": false,
+        "name_en": "Cuttack",
+        "name_raw": "Cuttack",
+        "reservation": "GEN",
+        "assembly_constituencies": [
           41,
           43,
           44,
@@ -6168,7 +6207,7 @@
           48
         ],
         "assembly_constituencies_unreadable": [],
-        "extent": "30—Aul, 31—Patamundai (SC), 32—Rajnagar, 33—Kendrapara, 34—Patkura, 39—Kissannagar and 40—Mahanga. •6. Cuttack.—41—Salepur (SC), 43—Cuttack Sadar, 44—Cuttack City, 45—Choudwar, 46—Banki, 47—Athgarh and 48—Baramba.",
+        "extent": "41—Salepur (SC), 43—Cuttack Sadar, 44—Cuttack City, 45—Choudwar, 46—Banki, 47—Athgarh and 48—Baramba.",
         "name_ocr_suspect": false
       },
       {
@@ -7036,7 +7075,6 @@
         "name_raw": "Banswara (ST)",
         "reservation": "ST",
         "assembly_constituencies": [
-          127,
           128,
           129,
           130,
@@ -7044,7 +7082,21 @@
           132,
           133,
           134,
-          135,
+          135
+        ],
+        "assembly_constituencies_unreadable": [],
+        "extent": "128—Kushalgarh (ST), 129-Danpur (ST) 130—Ghatol (ST), 131—Banswara, 132—Bagidora(ST), 133—Sagwara (ST). 134—Chorasi (ST) and 135—Dungarpur (ST).",
+        "name_ocr_suspect": false
+      },
+      {
+        "pc_no": 17,
+        "pc_no_as_printed": 7,
+        "serial_ocr_repaired": true,
+        "name_en": "Salumber",
+        "name_raw": "Salumber (ST)",
+        "reservation": "ST",
+        "assembly_constituencies": [
+          127,
           136,
           137,
           144,
@@ -7054,7 +7106,7 @@
           148
         ],
         "assembly_constituencies_unreadable": [],
-        "extent": "128—Kushalgarh (ST), 129-Danpur (ST) 130—Ghatol (ST), 131—Banswara, 132—Bagidora(ST), 133—Sagwara (ST). 134—Chorasi (ST) and 135—Dungarpur (ST). *7. Salumber (ST).—127—Pratapgarh (ST), 136—Aspur (ST), 137—Lasadia (ST), 144—Salumber (ST), 145—Sarada (ST), 146—Kherwada (ST), 147—Phalasia (ST) and 148—Gogunda (ST).",
+        "extent": "127—Pratapgarh (ST), 136—Aspur (ST), 137—Lasadia (ST), 144—Salumber (ST), 145—Sarada (ST), 146—Kherwada (ST), 147—Phalasia (ST) and 148—Gogunda (ST).",
         "name_ocr_suspect": false
       },
       {

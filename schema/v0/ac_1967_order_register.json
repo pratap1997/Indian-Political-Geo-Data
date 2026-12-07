@@ -4,22 +4,21 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 74 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 75 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
-  "coverage": "PARTIAL, AND DELIBERATELY SO. 2805 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
+  "coverage": "PARTIAL, AND DELIBERATELY SO. 2831 assembly seats in 16 states and 437 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
   "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
   "reservation_caveat": "Reservation is what the order marks against an individual seat, as '(SC)' or '(ST)' after its name, exactly as clause (3) of each order provides.",
   "geometry": "None. This is the legal text of the Delimitation Commission's orders of 1963 to 1967. No boundary geometry exists in this archive for this edition. The extents cannot be resolved to units from the text alone: of its 2,806 assembly constituencies, 82 per cent are defined wholly or partly by revenue micro-units - patwari, revenue inspector and kanungo circles, parganas, firkas, gram panchayats, police stations - for which this archive holds no boundary at any vintage, and 1,332 subtract one of them from a larger area. All but six of its 435 parliamentary seats are lists of assembly constituencies, so a 1967 parliamentary map is an exact dissolve of a 1967 assembly map, and waits only on that. Measured by pipelines/audit_extent_resolvability.py; see docs/extent_resolvability_report.json.",
   "states": 16,
-  "constituencies": 2805,
+  "constituencies": 2831,
   "completeness": {
     "AP": {
-      "seats_published": 274,
+      "seats_published": 275,
       "highest_serial_in_order": 287,
       "serials_not_recovered": [
         8,
-        97,
-        98,
+        96,
         109,
         110,
         111,
@@ -62,31 +61,24 @@
       "complete": false
     },
     "BR": {
-      "seats_published": 291,
+      "seats_published": 298,
       "highest_serial_in_order": 318,
       "serials_not_recovered": [
-        41,
         52,
-        64,
         65,
         66,
         76,
-        86,
-        87,
-        88,
-        89,
+        83,
+        84,
         90,
-        91,
         97,
         137,
         138,
         154,
         159,
-        176,
         177,
         183,
         188,
-        200,
         209,
         223,
         260,
@@ -134,7 +126,7 @@
       "complete": false
     },
     "TN": {
-      "seats_published": 209,
+      "seats_published": 210,
       "highest_serial_in_order": 235,
       "serials_not_recovered": [
         5,
@@ -160,7 +152,6 @@
         188,
         194,
         202,
-        209,
         220,
         227
       ],
@@ -208,7 +199,7 @@
       "complete": false
     },
     "OR": {
-      "seats_published": 109,
+      "seats_published": 111,
       "highest_serial_in_order": 140,
       "serials_not_recovered": [
         4,
@@ -227,7 +218,6 @@
         27,
         49,
         50,
-        61,
         62,
         69,
         90,
@@ -239,23 +229,20 @@
         101,
         106,
         113,
-        119,
         120,
         121
       ],
       "complete": false
     },
     "PB": {
-      "seats_published": 96,
+      "seats_published": 98,
       "highest_serial_in_order": 103,
       "serials_not_recovered": [
         14,
         19,
         56,
-        63,
         64,
-        65,
-        87
+        65
       ],
       "complete": false
     },
@@ -279,13 +266,12 @@
       "complete": false
     },
     "UP": {
-      "seats_published": 396,
+      "seats_published": 399,
       "highest_serial_in_order": 425,
       "serials_not_recovered": [
         16,
         38,
         39,
-        61,
         62,
         63,
         64,
@@ -293,7 +279,6 @@
         86,
         87,
         88,
-        96,
         97,
         110,
         111,
@@ -305,7 +290,6 @@
         230,
         260,
         261,
-        301,
         302,
         344,
         345,
@@ -315,20 +299,16 @@
       "complete": false
     },
     "WB": {
-      "seats_published": 248,
+      "seats_published": 252,
       "highest_serial_in_order": 280,
       "serials_not_recovered": [
-        18,
         19,
         55,
         56,
         68,
         79,
         80,
-        89,
-        90,
-        97,
-        98,
+        88,
         99,
         100,
         101,
@@ -378,30 +358,24 @@
       "complete": false
     },
     "HR": {
-      "seats_published": 69,
+      "seats_published": 75,
       "highest_serial_in_order": 81,
       "serials_not_recovered": [
         10,
-        36,
-        37,
         38,
-        62,
-        63,
         64,
         65,
         66,
-        67,
-        68,
-        69
+        67
       ],
       "complete": false
     }
   },
   "partition": {
     "AP": {
-      "assembly_seats_read": 274,
+      "assembly_seats_read": 275,
       "highest_assembly_serial": 287,
-      "cited_exactly_once": 227,
+      "cited_exactly_once": 228,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         11,
@@ -454,8 +428,7 @@
       ],
       "confirms_a_seat_table_b_lost": [
         8,
-        97,
-        98,
+        96,
         109,
         118,
         136,
@@ -465,7 +438,7 @@
         252
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8285
+      "agreement": 0.8291
     },
     "AS": {
       "assembly_seats_read": 104,
@@ -515,9 +488,9 @@
       "agreement": 0.8365
     },
     "BR": {
-      "assembly_seats_read": 291,
+      "assembly_seats_read": 298,
       "highest_assembly_serial": 318,
-      "cited_exactly_once": 272,
+      "cited_exactly_once": 279,
       "claimed_by_two_or_more": [
         6
       ],
@@ -542,27 +515,20 @@
         316
       ],
       "confirms_a_seat_table_b_lost": [
-        41,
         52,
-        64,
         65,
         66,
         76,
-        86,
-        87,
-        88,
-        89,
+        83,
+        84,
         90,
-        91,
         97,
         137,
         138,
         154,
         159,
-        176,
         177,
         183,
-        200,
         209,
         223,
         260,
@@ -570,12 +536,12 @@
         305
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9381
+      "agreement": 0.9396
     },
     "GJ": {
-      "assembly_seats_read": 152,
+      "assembly_seats_read": 154,
       "highest_assembly_serial": 168,
-      "cited_exactly_once": 138,
+      "cited_exactly_once": 140,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         18,
@@ -596,9 +562,7 @@
       "confirms_a_seat_table_b_lost": [
         3,
         29,
-        62,
-        63,
-        68,
+        59,
         76,
         84,
         85,
@@ -612,7 +576,7 @@
         163
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9079
+      "agreement": 0.9091
     },
     "KL": {
       "assembly_seats_read": 129,
@@ -718,9 +682,9 @@
       "agreement": 0.9436
     },
     "TN": {
-      "assembly_seats_read": 209,
+      "assembly_seats_read": 210,
       "highest_assembly_serial": 235,
-      "cited_exactly_once": 185,
+      "cited_exactly_once": 186,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         1,
@@ -771,12 +735,11 @@
         188,
         194,
         202,
-        209,
         220,
         227
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8852
+      "agreement": 0.8857
     },
     "MH": {
       "assembly_seats_read": 248,
@@ -858,9 +821,9 @@
       "agreement": 0.942
     },
     "OR": {
-      "assembly_seats_read": 109,
+      "assembly_seats_read": 111,
       "highest_assembly_serial": 140,
-      "cited_exactly_once": 101,
+      "cited_exactly_once": 103,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         54,
@@ -889,7 +852,6 @@
         27,
         49,
         50,
-        61,
         62,
         69,
         90,
@@ -901,17 +863,16 @@
         101,
         106,
         113,
-        119,
         120,
         121
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9266
+      "agreement": 0.9279
     },
     "PB": {
-      "assembly_seats_read": 96,
+      "assembly_seats_read": 98,
       "highest_assembly_serial": 103,
-      "cited_exactly_once": 89,
+      "cited_exactly_once": 91,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         11,
@@ -926,15 +887,13 @@
         14,
         19,
         56,
-        63,
         64,
-        65,
-        87
+        65
       ],
       "beyond_the_highest_serial": [
         104
       ],
-      "agreement": 0.9271
+      "agreement": 0.9286
     },
     "RJ": {
       "assembly_seats_read": 172,
@@ -974,9 +933,9 @@
       "agreement": 0.9186
     },
     "UP": {
-      "assembly_seats_read": 396,
+      "assembly_seats_read": 399,
       "highest_assembly_serial": 425,
-      "cited_exactly_once": 366,
+      "cited_exactly_once": 369,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         2,
@@ -1014,7 +973,6 @@
         16,
         38,
         39,
-        61,
         62,
         63,
         64,
@@ -1022,13 +980,11 @@
         86,
         87,
         88,
-        96,
         128,
         140,
         230,
         260,
         261,
-        301,
         302,
         344,
         345,
@@ -1036,12 +992,12 @@
         403
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.9242
+      "agreement": 0.9248
     },
     "WB": {
-      "assembly_seats_read": 248,
+      "assembly_seats_read": 252,
       "highest_assembly_serial": 280,
-      "cited_exactly_once": 219,
+      "cited_exactly_once": 223,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         15,
@@ -1075,17 +1031,13 @@
         266
       ],
       "confirms_a_seat_table_b_lost": [
-        18,
         19,
         55,
         56,
         68,
         79,
         80,
-        89,
-        90,
-        97,
-        98,
+        88,
         99,
         100,
         101,
@@ -1106,7 +1058,7 @@
         256
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8831
+      "agreement": 0.8849
     },
     "GDD": {
       "assembly_seats_read": 15,
@@ -1178,29 +1130,23 @@
       "agreement": 1.0
     },
     "HR": {
-      "assembly_seats_read": 69,
+      "assembly_seats_read": 75,
       "highest_assembly_serial": 81,
-      "cited_exactly_once": 67,
+      "cited_exactly_once": 73,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         44,
         48
       ],
       "confirms_a_seat_table_b_lost": [
-        36,
-        37,
         38,
-        62,
-        63,
         64,
         65,
         66,
-        67,
-        68,
-        69
+        67
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.971
+      "agreement": 0.9733
     }
   },
   "orders": {
@@ -2505,14 +2451,25 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 96,
+        "seat_no": 97,
         "seat_no_as_printed": 97,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Ponnur",
         "name_raw": "Ponnur",
         "reservation": "GEN",
         "district": "KRISHNA DISTRICT",
-        "extent": "Ponnur sub-taluk. •98. Bapatla.—Bapatla and Yazali firkas in Bapatla taluk.",
+        "extent": "Ponnur sub-taluk.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 98,
+        "seat_no_as_printed": 98,
+        "serial_ocr_repaired": false,
+        "name_en": "Bapatla",
+        "name_raw": "Bapatla",
+        "reservation": "GEN",
+        "district": "KRISHNA DISTRICT",
+        "extent": "Bapatla and Yazali firkas in Bapatla taluk.",
         "name_ocr_suspect": false
       },
       {
@@ -6069,7 +6026,18 @@
         "name_raw": "Taraiya",
         "reservation": "GEN",
         "district": "SARAN DISTRICT",
-        "extent": "Taraiya police station and G. Ps. Parsurampur, Madhubani Amnauf Harnarayan, Paharpur, Ketuka Lachhi, Dhorlahi Abhiman Apher Dharahara and Jhakhara Baldiha in Amnaur police station in Sadar sub-division. •41. Marhaura.—Marhaura police station and Amnaur police station (excluding G. Ps. Parsurampur, Madhubani, Amnaur Harnarayan, Paharpur, Ketuka Lachhi, Dhorlahi Abhiman, Apher Dharahara and Jakhara Baldiha) in Sadar sub-division.",
+        "extent": "Taraiya police station and G. Ps. Parsurampur, Madhubani Amnauf Harnarayan, Paharpur, Ketuka Lachhi, Dhorlahi Abhiman Apher Dharahara and Jhakhara Baldiha in Amnaur police station in Sadar sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 41,
+        "seat_no_as_printed": 41,
+        "serial_ocr_repaired": false,
+        "name_en": "Marhaura",
+        "name_raw": "Marhaura",
+        "reservation": "GEN",
+        "district": "SARAN DISTRICT",
+        "extent": "Marhaura police station and Amnaur police station (excluding G. Ps. Parsurampur, Madhubani, Amnaur Harnarayan, Paharpur, Ketuka Lachhi, Dhorlahi Abhiman, Apher Dharahara and Jakhara Baldiha) in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -6300,7 +6268,18 @@
         "name_raw": "Gaighatti",
         "reservation": "GEN",
         "district": "MUZAFFART-UR DISTRICT",
-        "extent": "Katra police station (excluding G.Ps. Halimpur, Rampur Azrabke, Chahuta, Ratwara Bindwara Deoria, Nayagaon, Amnaur, Brahmajiwar, Sahila Balli, Sarhachia, Aurai, Rajkhand, Benipur, Bedaul, Ghanshyampur, Dharharwa, Bhadai, Dakrama, Minapur, Ratanpur, Atrarh, Mathana, Upharauli, Jajuar, Lakhanpur, Nagwara, Bishunpur, Laxmipur Khangura,Tehwara and Basant and the villages Bara Buzurg 59, Bahuara 61 and Tejaul 126) in Sadar sub-division. (64. Aurai—G.P.s Halimpur, Rampur Azrakbe, Chahuta, Ratwara Bindwara Deoria, Nayagaon, Amnaur, Brahmajiwar, Sahila Balli, Sarhachia, Aurai, Rajkhand, Benipur, Bedaul, Ghanshyampur, Dharharwa,Bhadai,Dakrama, Minapur, Ratanpur, Atrarh, Mathana, Upharauli, Jajuar, Lakhanpur, Nagwara, Bishunpur. Laxmipur, Khangura, Tehwara and Basant and the villages Bara Buzurg 59, Bahuara 61 and Tejaul 126 in Katra police station in Sadar sub-division. •65. Minapur—Minapur police station in Sadar sub-division; and G.Ps. Mahind wara, Punarwara, Bishunpur Basudeo, Balua, Sirikhinria, Wolipu, Korlahia Mansingh, Madhaul Manpur, Mahesha Farrukapur and Pojj5^ in Runisaidpur police station in Sitamarhi sub-division. J £&. Runisaidpur—Runisaidpur police station (excluding G.Ps. Mahindwara, Punarwara, Bishunpur Basudeo, Balua, Sirikhinria, Wolipur, Korlahia Mansingh, Madhaul Manpur, Mahesha Farrukapur andPota) and G. Ps..' Madhurapur, Bangaon Gote, Bangaon Bazar, Bajidpur, Siwalipatti, Harpurwa Belhia, Barharwa Bhasepur, Humayupur, Madaripur, Moraul, Bajpatti Narha, Pochra Nimahi, Baburban, Awapur, Saura Madhopur and Ratwara Basdeopur in Pupri police station in Sitamarhi sub-division.",
+        "extent": "Katra police station (excluding G.Ps. Halimpur, Rampur Azrabke, Chahuta, Ratwara Bindwara Deoria, Nayagaon, Amnaur, Brahmajiwar, Sahila Balli, Sarhachia, Aurai, Rajkhand, Benipur, Bedaul, Ghanshyampur, Dharharwa, Bhadai, Dakrama, Minapur, Ratanpur, Atrarh, Mathana, Upharauli, Jajuar, Lakhanpur, Nagwara, Bishunpur, Laxmipur Khangura,Tehwara and Basant and the villages Bara Buzurg 59, Bahuara 61 and Tejaul 126) in Sadar sub-division. (64. Aurai—G.P.s Halimpur, Rampur Azrakbe, Chahuta, Ratwara Bindwara Deoria, Nayagaon, Amnaur, Brahmajiwar, Sahila Balli, Sarhachia, Aurai, Rajkhand, Benipur, Bedaul, Ghanshyampur, Dharharwa,Bhadai,Dakrama, Minapur, Ratanpur, Atrarh, Mathana, Upharauli, Jajuar, Lakhanpur, Nagwara, Bishunpur. Laxmipur, Khangura, Tehwara and Basant and the villages Bara Buzurg 59, Bahuara 61 and Tejaul 126 in Katra police station in Sadar sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 64,
+        "seat_no_as_printed": 65,
+        "serial_ocr_repaired": true,
+        "name_en": "Minapur",
+        "name_raw": "Minapur",
+        "reservation": "GEN",
+        "district": "MUZAFFART-UR DISTRICT",
+        "extent": "Minapur police station in Sadar sub-division; and G.Ps. Mahind wara, Punarwara, Bishunpur Basudeo, Balua, Sirikhinria, Wolipu, Korlahia Mansingh, Madhaul Manpur, Mahesha Farrukapur and Pojj5^ in Runisaidpur police station in Sitamarhi sub-division. J £&. Runisaidpur—Runisaidpur police station (excluding G.Ps. Mahindwara, Punarwara, Bishunpur Basudeo, Balua, Sirikhinria, Wolipur, Korlahia Mansingh, Madhaul Manpur, Mahesha Farrukapur andPota) and G. Ps..' Madhurapur, Bangaon Gote, Bangaon Bazar, Bajidpur, Siwalipatti, Harpurwa Belhia, Barharwa Bhasepur, Humayupur, Madaripur, Moraul, Bajpatti Narha, Pochra Nimahi, Baburban, Awapur, Saura Madhopur and Ratwara Basdeopur in Pupri police station in Sitamarhi sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -6465,11 +6444,22 @@
         "name_raw": "Rajnagar(SC)",
         "reservation": "SC",
         "district": "DARBHANGA DISTRICT",
-        "extent": "Madhubani police station (excluding Madhubani municipality and G.Ps. Rahika, Satlakha, Jitwarpur, Saurath, Jagatpur, Sapta, Bhachhi, Kakraul, Gajwa Basauli, Ijara, Malangia, Baliabelam, Sundarpur Bhithi, Birsair, Semuara, Gandhwar, Maksuda, Gangasagar, Pandaul Bazar, Sagarpur, Mohunbariam, Mokrampur, Sakri, Meghaul, Bhawanipur, Bhour, Sankortah, Nabtol Gangauli and Sarso and the villages Iraji Basauli 18, Khajuri 67, Kajkana 69, Ganeshpur 70, Fatehpur 71, Salempur 129, Saidpur 73, Kesopur 72, Ale 130 and Maharajganj 32) in Madhubani sub-division. S3. Phulparas—Phulparas police station (excluding G.Ps. Laukahi, Kariout, Ladania, Bikramsher, Dakahi, Neur, Mahadeomath, Baruar, Dhanchiha, Bhutaha, Auraha, Belhi Bhawanipur, Tharhi Piprahi, Mansapur, Chhajana and Bharphori), in Madhubani sub-division. \"84. Laukaha—Laukaha police station and G.Ps. Laukahi, Kariout, ^ Bikramsher, Dakahi, Neur, Mahadeomath, Baruar, Dhanchiha,' Bhutaha, Auraha, Belhi Bhawanipur, Tharhi Piprahi, Mansapur, Chhajana and Bharphori in Phulparas police station in Madhubani sub-division. •85. Madhepur—Madhepur police station in Madhubani sub-division.",
+        "extent": "Madhubani police station (excluding Madhubani municipality and G.Ps. Rahika, Satlakha, Jitwarpur, Saurath, Jagatpur, Sapta, Bhachhi, Kakraul, Gajwa Basauli, Ijara, Malangia, Baliabelam, Sundarpur Bhithi, Birsair, Semuara, Gandhwar, Maksuda, Gangasagar, Pandaul Bazar, Sagarpur, Mohunbariam, Mokrampur, Sakri, Meghaul, Bhawanipur, Bhour, Sankortah, Nabtol Gangauli and Sarso and the villages Iraji Basauli 18, Khajuri 67, Kajkana 69, Ganeshpur 70, Fatehpur 71, Salempur 129, Saidpur 73, Kesopur 72, Ale 130 and Maharajganj 32) in Madhubani sub-division. S3. Phulparas—Phulparas police station (excluding G.Ps. Laukahi, Kariout, Ladania, Bikramsher, Dakahi, Neur, Mahadeomath, Baruar, Dhanchiha, Bhutaha, Auraha, Belhi Bhawanipur, Tharhi Piprahi, Mansapur, Chhajana and Bharphori), in Madhubani sub-division. \"84. Laukaha—Laukaha police station and G.Ps. Laukahi, Kariout, ^ Bikramsher, Dakahi, Neur, Mahadeomath, Baruar, Dhanchiha,' Bhutaha, Auraha, Belhi Bhawanipur, Tharhi Piprahi, Mansapur, Chhajana and Bharphori in Phulparas police station in Madhubani sub-division.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 83,
+        "seat_no": 85,
+        "seat_no_as_printed": 85,
+        "serial_ocr_repaired": false,
+        "name_en": "Madhepur",
+        "name_raw": "Madhepur",
+        "reservation": "GEN",
+        "district": "DARBHANGA DISTRICT",
+        "extent": "Madhepur police station in Madhubani sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 86,
         "seat_no_as_printed": 156,
         "serial_ocr_repaired": true,
         "name_en": "Biraul",
@@ -6480,25 +6470,47 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 84,
+        "seat_no": 87,
         "seat_no_as_printed": 87,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Baheri",
         "name_raw": "Baheri",
         "reservation": "GEN",
         "district": "DARBHANGA DISTRICT",
-        "extent": "Bahsri police station and G. Ps. Tikapatti Deokuli, Baruara, Blunt, Dirhar, Dekuli, Premjiwar, Sendhaur Gopal, Jogiara Phakila, Basatpur, Rambhadrapur, Ughara, Khaira and Pirari and the villages Abdullahpur 479, Gobindpur 490, Asgaon 541, Chintamanpur 235, Mathia 240 and Kamlapatti 591 in Darbhanga Sadar police station, in Sadar sub-division. •88. Manigachhi—Alanigachhi police station and G.Ps. Hanumannagar, Dhamsayan, Dhamwara, Gadaul, Alinagar, Narma, Andauli, Rashidpur, Udai and the villages Haritha 231 and Bhakura 235 in Bahera police station in Sadar sub-division.",
+        "extent": "Bahsri police station and G. Ps. Tikapatti Deokuli, Baruara, Blunt, Dirhar, Dekuli, Premjiwar, Sendhaur Gopal, Jogiara Phakila, Basatpur, Rambhadrapur, Ughara, Khaira and Pirari and the villages Abdullahpur 479, Gobindpur 490, Asgaon 541, Chintamanpur 235, Mathia 240 and Kamlapatti 591 in Darbhanga Sadar police station, in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 85,
+        "seat_no": 88,
+        "seat_no_as_printed": 88,
+        "serial_ocr_repaired": false,
+        "name_en": "Manigachhi",
+        "name_raw": "Manigachhi",
+        "reservation": "GEN",
+        "district": "DARBHANGA DISTRICT",
+        "extent": "Alanigachhi police station and G.Ps. Hanumannagar, Dhamsayan, Dhamwara, Gadaul, Alinagar, Narma, Andauli, Rashidpur, Udai and the villages Haritha 231 and Bhakura 235 in Bahera police station in Sadar sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 89,
         "seat_no_as_printed": 89,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Benipur",
         "name_raw": "Benipur",
         "reservation": "GEN",
         "district": "DARBHANGA DISTRICT",
-        "extent": "Bahera police station (excluding G.Ps. Hanumannagar, Dhamsayan, Dhamwara, Gadaul, Alinagar, Narma, Andauli, Rashidpur, Udai and the villages Haritha 231 and Bhakura 235) and G.Ps. Deokali Jagarnathpur, Manor Bhoram, Bairampur, Shivnagar, Padri, Sahasram, Ramnagar, Pokhram, Kamar Kalan and Saho in Biraul police station in Sadar sub-division. <90. Darbhanga.—Darbhanga municipality and G.Ps. Kabirchak, Ranipur, Sahbazpur, Siso, Manihaskansi, Makhnahi, Bajidpur, Kabilpur, Tarauni, Sobhan, Chataria, Balia Jagdishpur, Taralahi, Barheta-Kherajpur and Ojhaul and the villages Bishunpur 542/2, Sobhan 119/4, Abdullahpur 472/9, Rosanchak 531, Dalaur3oo/2 and Bishunpur Manora 533/2 in Darbhanga Sadar police station, in Sadar sub-division. No? and name •91. Keotiranway.—Keotiranway police station and G.Ps. Chotaipatti, Dularpur Bhalpati i. Muria, Leama, Bijuli, Atihar, Kharua, Dhoi Diwari, Ami Basudeopur, Sonki and Adalpur and the village Tektar 339/3 m Darbhanga Sadar police station in Sadar sub-division.",
+        "extent": "Bahera police station (excluding G.Ps. Hanumannagar, Dhamsayan, Dhamwara, Gadaul, Alinagar, Narma, Andauli, Rashidpur, Udai and the villages Haritha 231 and Bhakura 235) and G.Ps. Deokali Jagarnathpur, Manor Bhoram, Bairampur, Shivnagar, Padri, Sahasram, Ramnagar, Pokhram, Kamar Kalan and Saho in Biraul police station in Sadar sub-division. <90. Darbhanga.—Darbhanga municipality and G.Ps. Kabirchak, Ranipur, Sahbazpur, Siso, Manihaskansi, Makhnahi, Bajidpur, Kabilpur, Tarauni, Sobhan, Chataria, Balia Jagdishpur, Taralahi, Barheta-Kherajpur and Ojhaul and the villages Bishunpur 542/2, Sobhan 119/4, Abdullahpur 472/9, Rosanchak 531, Dalaur3oo/2 and Bishunpur Manora 533/2 in Darbhanga Sadar police station, in Sadar sub-division. No? and name",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 91,
+        "seat_no_as_printed": 91,
+        "serial_ocr_repaired": false,
+        "name_en": "Keotiranway",
+        "name_raw": "Keotiranway",
+        "reservation": "GEN",
+        "district": "DARBHANGA DISTRICT",
+        "extent": "Keotiranway police station and G.Ps. Chotaipatti, Dularpur Bhalpati i. Muria, Leama, Bijuli, Atihar, Kharua, Dhoi Diwari, Ami Basudeopur, Sonki and Adalpur and the village Tektar 339/3 m Darbhanga Sadar police station in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -7367,7 +7379,18 @@
         "name_raw": "Barahiya",
         "reservation": "GEN",
         "district": "MONGHYR DISTRICT",
-        "extent": "Barahiya police station and Lakhisarai police station (excluding G. Ps. Raota, Rampur, Mananpur, Sangrampur, Titai Chak, Aure, Bihraura, Khairi, Sharma, Mahsura and Kachiana), in Sadar sub-division. Surajgarha:—'Surajgarha police station and G. Ps. Bang'alwa, Leheta, Kathour, Mahgirna, Mingar-h Maharna, Dharhara, Mohanpur Orabagicha, Shibkund, Hemzapur Lagma arid Baha Chauki in Monghyr Muffasil police station in Sadar sub-division. •7. Jamalpur.—Jamalpur police station and G. Ps. Barmasia, Matadih, Sarobagh, Pachrukhi and Adalpur Amari and the villages Ramchandrapur 219 in Monghyr Muffasil police station in Sadar sub-division.",
+        "extent": "Barahiya police station and Lakhisarai police station (excluding G. Ps. Raota, Rampur, Mananpur, Sangrampur, Titai Chak, Aure, Bihraura, Khairi, Sharma, Mahsura and Kachiana), in Sadar sub-division. Surajgarha:—'Surajgarha police station and G. Ps. Bang'alwa, Leheta, Kathour, Mahgirna, Mingar-h Maharna, Dharhara, Mohanpur Orabagicha, Shibkund, Hemzapur Lagma arid Baha Chauki in Monghyr Muffasil police station in Sadar sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 176,
+        "seat_no_as_printed": 7,
+        "serial_ocr_repaired": true,
+        "name_en": "Jamalpur",
+        "name_raw": "Jamalpur",
+        "reservation": "GEN",
+        "district": "MONGHYR DISTRICT",
+        "extent": "Jamalpur police station and G. Ps. Barmasia, Matadih, Sarobagh, Pachrukhi and Adalpur Amari and the villages Ramchandrapur 219 in Monghyr Muffasil police station in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -7587,7 +7610,18 @@
         "name_raw": "Islampur",
         "reservation": "GEN",
         "district": "PATNA DISTRICT",
-        "extent": "Islampur police station and Silao police station (excluding Rajgir N.A. and G.Ps. Nalanda, Mahuri, Nepura Gorawan, Dharhara, Nanand, Kul Fatehpur, Sithaura, Kariama Bindidih, Ghustawan, Siwan, Chandimau, Naipokhar and Silao), in Bihar sub-division, *Jo. Chandi.—Chandi police station and G.Ps. Charuipur, Chandasi, Ganpura, Kothauli and Nanaura in Noor Sarai police station in Bihar sub-division.",
+        "extent": "Islampur police station and Silao police station (excluding Rajgir N.A. and G.Ps. Nalanda, Mahuri, Nepura Gorawan, Dharhara, Nanand, Kul Fatehpur, Sithaura, Kariama Bindidih, Ghustawan, Siwan, Chandimau, Naipokhar and Silao), in Bihar sub-division,",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 200,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Jo. Chandi",
+        "name_raw": "Jo. Chandi",
+        "reservation": "GEN",
+        "district": "PATNA DISTRICT",
+        "extent": "Chandi police station and G.Ps. Charuipur, Chandasi, Ganpura, Kothauli and Nanaura in Noor Sarai police station in Bihar sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -13799,6 +13833,17 @@
         "name_ocr_suspect": false
       },
       {
+        "seat_no": 209,
+        "seat_no_as_printed": 209,
+        "serial_ocr_repaired": false,
+        "name_en": "VILATHIKULAM",
+        "name_raw": "VILATHIKULAM",
+        "reservation": "GEN",
+        "district": "TIRUNELVELI DISTRICT",
+        "extent": "Vihthikulam and Pudur unions in Koilpatti taluk.",
+        "name_ocr_suspect": false
+      },
+      {
         "seat_no": 210,
         "seat_no_as_printed": 210,
         "serial_ocr_repaired": false,
@@ -19543,13 +19588,24 @@
         "name_raw": "Nayagarh",
         "reservation": "GEN",
         "district": "PURI DISTRICT",
-        "extent": "Nayagarh police station, Gdagaon, Komanda, Goudaput, part Nandighor and part Saradhapur grama panchayats in Odagaon police station and part Gotisahi, part Saradhapur and part Nandighor grama panchayats in Sarankul police station in Nayagarh sub-division. •60. Ranpur.—Ranpur police station and Sarankul police station (excluding part Gotisahi, part Saradhapur and part Nandighor grama panchayats) in Nayagarh sub-division.",
+        "extent": "Nayagarh police station, Gdagaon, Komanda, Goudaput, part Nandighor and part Saradhapur grama panchayats in Odagaon police station and part Gotisahi, part Saradhapur and part Nandighor grama panchayats in Sarankul police station in Nayagarh sub-division.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 60,
+        "seat_no_as_printed": 60,
+        "serial_ocr_repaired": false,
+        "name_en": "Ranpur",
+        "name_raw": "Ranpur",
+        "reservation": "GEN",
+        "district": "PURI DISTRICT",
+        "extent": "Ranpur police station and Sarankul police station (excluding part Gotisahi, part Saradhapur and part Nandighor grama panchayats) in Nayagarh sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 61,
         "seat_no_as_printed": 61,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Jaganathprasad",
         "name_raw": "Jaganathprasad (SC)",
         "reservation": "SC",
@@ -20060,7 +20116,18 @@
         "name_raw": "Kichinda (ST)",
         "reservation": "ST",
         "district": "SAMBALPUR DISTRICT",
-        "extent": "Kuchinda sub-division (excluding Govindpir and Mahulpali police stations and Satkama and Paruavadi grama panchayats in Kuchinda police stations) and Sason police station and Dangarpada and Jhankarpali grama panchayats in Jujomura police station in Sadar sub-division. 1319. Rairakhol(SC).—Rairakhol sub-division; and Dhama police station, Jujomura police station (excluding Dangarpada and Jhankarpali grama panchayats) and Sambalpur police station (excluding Sambalpur town and Remed grama panchayat) in Sadar sub-division. •120. Deogarh.—Deogarh sub-division.",
+        "extent": "Kuchinda sub-division (excluding Govindpir and Mahulpali police stations and Satkama and Paruavadi grama panchayats in Kuchinda police stations) and Sason police station and Dangarpada and Jhankarpali grama panchayats in Jujomura police station in Sadar sub-division. 1319. Rairakhol(SC).—Rairakhol sub-division; and Dhama police station, Jujomura police station (excluding Dangarpada and Jhankarpali grama panchayats) and Sambalpur police station (excluding Sambalpur town and Remed grama panchayat) in Sadar sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 119,
+        "seat_no_as_printed": 120,
+        "serial_ocr_repaired": true,
+        "name_en": "Deogarh",
+        "name_raw": "Deogarh",
+        "reservation": "GEN",
+        "district": "SAMBALPUR DISTRICT",
+        "extent": "Deogarh sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -20898,13 +20965,24 @@
         "name_raw": "Nawan Shahr",
         "reservation": "GEN",
         "district": "JULLUNDUR DISTRICT",
-        "extent": "Rahon k.c. and Nawan Shahr k.c. (excluding p.cs. Dosanjh Khurd and Khamachon), in Nawan Shahr tahsil. •61. Phillaur.—Phillaur k.c. in Phillaur tahsil and Aur k.c. in Nawan Shahr tahsil'",
+        "extent": "Rahon k.c. and Nawan Shahr k.c. (excluding p.cs. Dosanjh Khurd and Khamachon), in Nawan Shahr tahsil.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 61,
+        "seat_no_as_printed": 61,
+        "serial_ocr_repaired": false,
+        "name_en": "Phillaur",
+        "name_raw": "Phillaur",
+        "reservation": "GEN",
+        "district": "JULLUNDUR DISTRICT",
+        "extent": "Phillaur k.c. in Phillaur tahsil and Aur k.c. in Nawan Shahr tahsil'",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 62,
         "seat_no_as_printed": 62,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Jagraon",
         "name_raw": "Jagraon",
         "reservation": "GEN",
@@ -20913,9 +20991,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 62,
+        "seat_no": 63,
         "seat_no_as_printed": 63,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Raikot",
         "name_raw": "Raikot",
         "reservation": "GEN",
@@ -21129,11 +21207,22 @@
         "name_raw": "Amloh (SC)",
         "reservation": "SC",
         "district": "PATIALA DISTRICT",
-        "extent": "Atnloh k.c. and Bhadson k.c. (excluding p.cs. Sahauli, Sakrali, Raisal, Chahal, Raimal Majri, Bhadson and Symbro) in Nabha tahsil; and Chanarthalk.c. inSirhind tahsil. •85. Sirhiad.—Sirhand and Kalaur k.cs. in Sirhind tahsil.",
+        "extent": "Atnloh k.c. and Bhadson k.c. (excluding p.cs. Sahauli, Sakrali, Raisal, Chahal, Raimal Majri, Bhadson and Symbro) in Nabha tahsil; and Chanarthalk.c. inSirhind tahsil.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 85,
+        "seat_no_as_printed": 85,
+        "serial_ocr_repaired": false,
+        "name_en": "Sirhiad",
+        "name_raw": "Sirhiad",
+        "reservation": "GEN",
+        "district": "PATIALA DISTRICT",
+        "extent": "Sirhand and Kalaur k.cs. in Sirhind tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 86,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Dhuri",
@@ -21144,7 +21233,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 86,
+        "seat_no": 87,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Malerkotla",
@@ -23844,6 +23933,17 @@
       },
       {
         "seat_no": 60,
+        "seat_no_as_printed": 62,
+        "serial_ocr_repaired": true,
+        "name_en": "Nigohi.-Nigohi block, Katra TA and Katra block, and Tilhar block (excluding circles 2-Lakhoha, 4-Rajanpur, 6-Chanwar Khas and 7-Kakraua) in Tilhar tahsil",
+        "name_raw": "Nigohi.-Nigohi block, Katra TA and Katra block, and Tilhar block (excluding circles 2-Lakhoha, 4-Rajanpur, 6-Chanwar Khas and 7-Kakraua) in Tilhar tahsil.",
+        "reservation": "GEN",
+        "district": "SHAHJAHANPUR DISTRICT",
+        "extent": "",
+        "name_ocr_suspect": true
+      },
+      {
+        "seat_no": 61,
         "seat_no_as_printed": 63,
         "serial_ocr_repaired": true,
         "name_en": "Tilhar",
@@ -24114,13 +24214,24 @@
         "name_raw": "Baagarmau",
         "reservation": "GEN",
         "district": "UNNAO DISTRICT",
-        "extent": "Bangarmau TA and Bangarmau block (excluding circle i-Pindna) Ganj Muradabad block and Fatehpur Chaurasi block (excluding circle 8-Barithana) in Safipur tahsil. *93. Unnao.—Unnao municipality and Sikandarpur Sarosi block in Unnao tahsil; and Safipur TA ani Safipur block in Safipur tahsil.",
+        "extent": "Bangarmau TA and Bangarmau block (excluding circle i-Pindna) Ganj Muradabad block and Fatehpur Chaurasi block (excluding circle 8-Barithana) in Safipur tahsil.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 93,
+        "seat_no_as_printed": 93,
+        "serial_ocr_repaired": false,
+        "name_en": "Unnao",
+        "name_raw": "Unnao",
+        "reservation": "GEN",
+        "district": "UNNAO DISTRICT",
+        "extent": "Unnao municipality and Sikandarpur Sarosi block in Unnao tahsil; and Safipur TA ani Safipur block in Safipur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 94,
         "seat_no_as_printed": 94,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Bichhia",
         "name_raw": "Bichhia",
         "reservation": "GEN",
@@ -24129,9 +24240,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 94,
+        "seat_no": 95,
         "seat_no_as_printed": 95,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Bhagwantnagar",
         "name_raw": "Bhagwantnagar",
         "reservation": "GEN",
@@ -24140,9 +24251,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 95,
+        "seat_no": 96,
         "seat_no_as_printed": 96,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Purwa",
         "name_raw": "Purwa (SC)",
         "reservation": "SC",
@@ -26270,7 +26381,18 @@
         "name_raw": "Bhoganipur (SG)",
         "reservation": "GEN",
         "district": "KANPUR DISTRICT",
-        "extent": "Pukhrayan TA and Amraudha block and circles 1-Malasa, 2-Sanaya Khera, 3-Gurha and 4-Labarsi in Malasa block in Bhoganipur tahsil; Patara block (excluding circles 2-Patara, 6-Padari Lalpur and 7-Itarra) and circles 2-Benda, 3 Kutra, 10-Reona and 11-Ghughua in Ghatampur block in Ghatampur tahsil. •301. Rajpur.—-Raj pur block and Malasa block (excluding circles 1-Malasa 2-Sanaya Khera, 3-Gurha and 4-Labarsi) in Bhoganipur tahsil; an'' Sandalpur block (excluding circles 4-Khanpur Dilwal and 6-Bhandemau) in Derapur tahsil. 30a. Sarvankbera.—Sarvankhera block, Akbarpur TA and Akbarpur block and circles 3-Armal Niyai, 6-Lalpur Sheorajpur and 8-Raipalpur in Maitha block in Akbarpur tahsil. r--",
+        "extent": "Pukhrayan TA and Amraudha block and circles 1-Malasa, 2-Sanaya Khera, 3-Gurha and 4-Labarsi in Malasa block in Bhoganipur tahsil; Patara block (excluding circles 2-Patara, 6-Padari Lalpur and 7-Itarra) and circles 2-Benda, 3 Kutra, 10-Reona and 11-Ghughua in Ghatampur block in Ghatampur tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 301,
+        "seat_no_as_printed": 301,
+        "serial_ocr_repaired": false,
+        "name_en": "Rajpur",
+        "name_raw": "Rajpur",
+        "reservation": "GEN",
+        "district": "KANPUR DISTRICT",
+        "extent": "-Raj pur block and Malasa block (excluding circles 1-Malasa 2-Sanaya Khera, 3-Gurha and 4-Labarsi) in Bhoganipur tahsil; an'' Sandalpur block (excluding circles 4-Khanpur Dilwal and 6-Bhandemau) in Derapur tahsil. 30a. Sarvankbera.—Sarvankhera block, Akbarpur TA and Akbarpur block and circles 3-Armal Niyai, 6-Lalpur Sheorajpur and 8-Raipalpur in Maitha block in Akbarpur tahsil. r--",
         "name_ocr_suspect": false
       },
       {
@@ -27724,11 +27846,22 @@
         "name_raw": "Madarihat (ST)",
         "reservation": "ST",
         "district": "JALPAIGURI DISTRICT",
-        "extent": "Madarihat p.s. and Kalchini. p.s. (excluding J.L. Nos. 6, 12, 25, to 34,35 to 41, 234/37, 235/37 a n d 236/37 and Raimatang and Chinchula Tea Estates) in Alipore Duars sub-division. ,*. 14. Dhupguri.—Dhupguri p.s, (excluding Baraghoria, Gadang and Sakojhara a.p.) in Sadar sub-division. 15. Nagrakata (ST).~Nagrakata. and Matiali p.s. and J.L. Nos. 85 and 89 in Mainaguri p.s., in Sadar sub-division. 16.",
+        "extent": "Madarihat p.s. and Kalchini. p.s. (excluding J.L. Nos. 6, 12, 25, to 34,35 to 41, 234/37, 235/37 a n d 236/37 and Raimatang and Chinchula Tea Estates) in Alipore Duars sub-division.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 14,
+        "seat_no_as_printed": 14,
+        "serial_ocr_repaired": false,
+        "name_en": "Dhupguri",
+        "name_raw": "Dhupguri",
+        "reservation": "GEN",
+        "district": "JALPAIGURI DISTRICT",
+        "extent": "Dhupguri p.s, (excluding Baraghoria, Gadang and Sakojhara a.p.) in Sadar sub-division. 15. Nagrakata (ST).~Nagrakata. and Matiali p.s. and J.L. Nos. 85 and 89 in Mainaguri p.s., in Sadar sub-division. 16.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 15,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Mainaguri",
@@ -27739,7 +27872,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 15,
+        "seat_no": 16,
         "seat_no_as_printed": 17,
         "serial_ocr_repaired": true,
         "name_en": "Mai",
@@ -27750,7 +27883,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 16,
+        "seat_no": 17,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Jalpaiguri",
@@ -27761,7 +27894,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 17,
+        "seat_no": 18,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Rajgaraj",
@@ -28465,14 +28598,25 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 88,
+        "seat_no": 89,
         "seat_no_as_printed": 89,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Hasaabad",
         "name_raw": "Hasaabad",
         "reservation": "GEN",
         "district": "NADIA DISTRICT",
-        "extent": "Champali and Chaital a.p. in Minakhan p.s., Gotra, Pifa, and Rajendrapur a.p. in Basirhat p.s. and Hasnabad p.s.(excluding Hasnabad, Barunhat-Rameswarpur, Patlikhanpur, Bishpur, Rupamari and part Dalduli a.p.), in Basirhat sub-division. •90. Htngalganj (SC).—Hingalganj p.s. and Hasnabad, Barunhat-Rameswarpur, Patlikhanpur, Rupamari and part Dulduli a.p. in Hasnabad p.s. and Khulna a.p. in Sandeshkhali p.s., in Basirhat sub-division.",
+        "extent": "Champali and Chaital a.p. in Minakhan p.s., Gotra, Pifa, and Rajendrapur a.p. in Basirhat p.s. and Hasnabad p.s.(excluding Hasnabad, Barunhat-Rameswarpur, Patlikhanpur, Bishpur, Rupamari and part Dalduli a.p.), in Basirhat sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 90,
+        "seat_no_as_printed": 90,
+        "serial_ocr_repaired": false,
+        "name_en": "Htngalganj",
+        "name_raw": "Htngalganj (SC)",
+        "reservation": "SC",
+        "district": "NADIA DISTRICT",
+        "extent": "Hingalganj p.s. and Hasnabad, Barunhat-Rameswarpur, Patlikhanpur, Rupamari and part Dulduli a.p. in Hasnabad p.s. and Khulna a.p. in Sandeshkhali p.s., in Basirhat sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -28527,11 +28671,33 @@
         "name_raw": "Canning (SC)",
         "reservation": "SC",
         "district": "NADIA DISTRICT",
-        "extent": "Canning p.s. (excluding Atharabanki, Mather Dighi, Kalikatola and Deuli a.p.) and Hardaha union and Belgachi a.p. in Baruipftr p.s., in Sadar sub-division. *95. Kultali (SC).—Kultali p.s. and Manirtat, Baishata, Beledurganagar, Part Rajapur Karabeg and Dhosa Chandaneswar a.p. in Joynagar p.s., in Sadar sub-division. \"97- Joynagar.—Joynagar p.s. (excluding Manirtat, Baishata, Beledurganagar Part-Rajapur Karabeg and Dhosa Chandaneswar a.p.) in Sadar sub-division; and such area of Joynagar-Majilpur municipality as is included in Mandir Bazar p.s. in Diamond-Harbour sub-division. •98. Baruipur (SC).—Baruipur p.s. (excluding Hardaha union and Belegachi a.p.) in Sadar sub-division.",
+        "extent": "Canning p.s. (excluding Atharabanki, Mather Dighi, Kalikatola and Deuli a.p.) and Hardaha union and Belgachi a.p. in Baruipftr p.s., in Sadar sub-division.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 96,
+        "seat_no_as_printed": 95,
+        "serial_ocr_repaired": true,
+        "name_en": "Kultali",
+        "name_raw": "Kultali (SC)",
+        "reservation": "SC",
+        "district": "NADIA DISTRICT",
+        "extent": "Kultali p.s. and Manirtat, Baishata, Beledurganagar, Part Rajapur Karabeg and Dhosa Chandaneswar a.p. in Joynagar p.s., in Sadar sub-division. \"97- Joynagar.—Joynagar p.s. (excluding Manirtat, Baishata, Beledurganagar Part-Rajapur Karabeg and Dhosa Chandaneswar a.p.) in Sadar sub-division; and such area of Joynagar-Majilpur municipality as is included in Mandir Bazar p.s. in Diamond-Harbour sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 97,
+        "seat_no_as_printed": 98,
+        "serial_ocr_repaired": true,
+        "name_en": "Baruipur",
+        "name_raw": "Baruipur (SC)",
+        "reservation": "SC",
+        "district": "NADIA DISTRICT",
+        "extent": "Baruipur p.s. (excluding Hardaha union and Belegachi a.p.) in Sadar sub-division.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 98,
         "seat_no_as_printed": 99,
         "serial_ocr_repaired": true,
         "name_en": "Sonarpur",
@@ -31934,13 +32100,35 @@
         "name_raw": "Baroda (SC)",
         "reservation": "SC",
         "district": "ROHTAK DISTRICT",
-        "extent": "Barod,a k.c. and Mandlana k.c. (excluding p.cs. Ganwri, Khanpur Kalan (Nos. 1 and 2), Sargthal, Kasandbi, Samri (Nos. 1 and 2), and Cbirana in Gohana tahsil. •33. Gohana.—Gohana k.c. and .p.cs. Ganwari, Khanpur Kalan (Nos; 1 and 2), Sargthal!, Kasandhi, Samri (Nos. 1 and 2) and Chirana in Mandlana k.c. in Gohana tahsil. •34. Kailana.—Kailara k.c. and Morthal k. c. (excluding p.cs. Ibrahimpur, Morthal Khas, Morthal Sani, Nand Naur and Deoru) in Sonepat tahsil.",
+        "extent": "Barod,a k.c. and Mandlana k.c. (excluding p.cs. Ganwri, Khanpur Kalan (Nos. 1 and 2), Sargthal, Kasandbi, Samri (Nos. 1 and 2), and Cbirana in Gohana tahsil.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 33,
+        "seat_no_as_printed": 33,
+        "serial_ocr_repaired": false,
+        "name_en": "Gohana",
+        "name_raw": "Gohana",
+        "reservation": "GEN",
+        "district": "ROHTAK DISTRICT",
+        "extent": "Gohana k.c. and .p.cs. Ganwari, Khanpur Kalan (Nos; 1 and 2), Sargthal!, Kasandhi, Samri (Nos. 1 and 2) and Chirana in Mandlana k.c. in Gohana tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 34,
+        "seat_no_as_printed": 34,
+        "serial_ocr_repaired": false,
+        "name_en": "Kailana",
+        "name_raw": "Kailana",
+        "reservation": "GEN",
+        "district": "ROHTAK DISTRICT",
+        "extent": "Kailara k.c. and Morthal k. c. (excluding p.cs. Ibrahimpur, Morthal Khas, Morthal Sani, Nand Naur and Deoru) in Sonepat tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 35,
         "seat_no_as_printed": 35,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Soaspat.^Sonapat k.c . (excluding p.cs",
         "name_raw": "Soaspat.^Sonapat k.c . (excluding p.cs",
         "reservation": "GEN",
@@ -31949,9 +32137,9 @@
         "name_ocr_suspect": true
       },
       {
-        "seat_no": 34,
+        "seat_no": 36,
         "seat_no_as_printed": 36,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Rai",
         "name_raw": "Rai",
         "reservation": "GEN",
@@ -31960,9 +32148,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 35,
+        "seat_no": 37,
         "seat_no_as_printed": 37,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "",
         "name_raw": "",
         "reservation": "GEN",
@@ -32198,22 +32386,66 @@
         "name_raw": "Ateli",
         "reservation": "GEN",
         "district": "MAHENDRAGARH DISTRICT",
-        "extent": "Ateli k.c. and p.cs. Kodinja and Shahpiir I in Narnaul k.c. and p.cs. Kanwan, Bhojewas, Katnaniya, Nangal Kaliya, Nangal Chaudhri and Sirohi Bahali in Nangal Chaudhri k.c, in Narnaul tahsil. <6o. Narnaul.—Narnaul k.c. (excluding p.cs. Khurma, Kodinja, Nawaj Nagar, Shahpa: I, Chinalya, Sultanpur and Hudina) and Nangal Chaudhri k.c. (excluding p.cs. Kanwan, Bhojewas, Kamaniya, Nangal Kaliya, Thanwas and Sirohi Bahali) in Narnaul tahsil. €1. Mahendragarh.—Mahendragarh k.c. in Mahendragarh tahsil ; and p.cs. Khurma, Nawaj Nagar, Chinalya, Sultanpur- and Hudina in Narnaul k.c. in Narnaul- tahsil. •62. Kanina.—Kanina k.c. in Mahendragarh tahsil ; and p.c. Changrod in Bhadra k.c. in Dadri tahsil. •63. Badhra.—Badhra k.c. (excluding p.c. Changrod) and p.cs. Charkhi Kalyana and Kitlana in Dadri tahsil. •64. Dadri (SC).—Dadri k.c. (excluding p.cs. Charkhi, Kalyana and Kitlana) in Dadri tahsil.",
+        "extent": "Ateli k.c. and p.cs. Kodinja and Shahpiir I in Narnaul k.c. and p.cs. Kanwan, Bhojewas, Katnaniya, Nangal Kaliya, Nangal Chaudhri and Sirohi Bahali in Nangal Chaudhri k.c, in Narnaul tahsil. <6o. Narnaul.—Narnaul k.c. (excluding p.cs. Khurma, Kodinja, Nawaj Nagar, Shahpa: I, Chinalya, Sultanpur and Hudina) and Nangal Chaudhri k.c. (excluding p.cs. Kanwan, Bhojewas, Kamaniya, Nangal Kaliya, Thanwas and Sirohi Bahali) in Narnaul tahsil. €1. Mahendragarh.—Mahendragarh k.c. in Mahendragarh tahsil ; and p.cs. Khurma, Nawaj Nagar, Chinalya, Sultanpur- and Hudina in Narnaul k.c. in Narnaul- tahsil.",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 60,
+        "seat_no_as_printed": 62,
+        "serial_ocr_repaired": true,
+        "name_en": "Kanina",
+        "name_raw": "Kanina",
+        "reservation": "GEN",
+        "district": "MAHENDRAGARH DISTRICT",
+        "extent": "Kanina k.c. in Mahendragarh tahsil ; and p.c. Changrod in Bhadra k.c. in Dadri tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 61,
+        "seat_no_as_printed": 63,
+        "serial_ocr_repaired": true,
+        "name_en": "Badhra",
+        "name_raw": "Badhra",
+        "reservation": "GEN",
+        "district": "MAHENDRAGARH DISTRICT",
+        "extent": "Badhra k.c. (excluding p.c. Changrod) and p.cs. Charkhi Kalyana and Kitlana in Dadri tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 62,
+        "seat_no_as_printed": 64,
+        "serial_ocr_repaired": true,
+        "name_en": "Dadri",
+        "name_raw": "Dadri (SC)",
+        "reservation": "SC",
+        "district": "MAHENDRAGARH DISTRICT",
+        "extent": "Dadri k.c. (excluding p.cs. Charkhi, Kalyana and Kitlana) in Dadri tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 63,
         "seat_no_as_printed": 46,
         "serial_ocr_repaired": true,
         "name_en": "Tosham",
         "name_raw": "Tosham,",
         "reservation": "GEN",
         "district": "HISSAR DISTRICT",
-        "extent": "Tqsham k.c Kairii k.c. (excluding p.cs. Deorala, Sandeva, Kural, IshwarlWal and Rodhan) and p.cs. Prem Nagar, Bapora (Nos. 1 and 2), ' Dinod (Nos. 1 and 2), Deosar and Tigrana in Bhiwani k.c, in Bhiwani. fahsil. ' ! S7. Bhiwani.—^Bhiwani k.c. [excluding p.cs. Premnagar, Bapora (Nos. 1 and 2) Dinod (Nos. 1 ani 2), D2osar and Tigrana] in Bhiwani tahsil. •68. Mundhal Khurd.—Mundhal Khurd k.c. and p.cs.Ugalan, Kani Kheri, Petwar < (Nos. r and 2), Thurana, Bhatol Jatan, Khar Khara and Khanda Kheri w^ in Narnaund k.c. in Hansi tahsil. .;",
+        "extent": "Tqsham k.c Kairii k.c. (excluding p.cs. Deorala, Sandeva, Kural, IshwarlWal and Rodhan) and p.cs. Prem Nagar, Bapora (Nos. 1 and 2), ' Dinod (Nos. 1 and 2), Deosar and Tigrana in Bhiwani k.c, in Bhiwani. fahsil. ' ! S7. Bhiwani.—^Bhiwani k.c. [excluding p.cs. Premnagar, Bapora (Nos. 1 and 2) Dinod (Nos. 1 ani 2), D2osar and Tigrana] in Bhiwani tahsil.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 61,
+        "seat_no": 68,
+        "seat_no_as_printed": 68,
+        "serial_ocr_repaired": false,
+        "name_en": "Mundhal Khurd",
+        "name_raw": "Mundhal Khurd",
+        "reservation": "GEN",
+        "district": "HISSAR DISTRICT",
+        "extent": "Mundhal Khurd k.c. and p.cs.Ugalan, Kani Kheri, Petwar < (Nos. r and 2), Thurana, Bhatol Jatan, Khar Khara and Khanda Kheri w^ in Narnaund k.c. in Hansi tahsil. .;",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 69,
         "seat_no_as_printed": 9,
         "serial_ocr_repaired": true,
         "name_en": "Narnaund",
