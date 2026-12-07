@@ -52,3 +52,8 @@ viewer/districts/
 boundaries/in/in_ac_pre2008.parquet
 boundaries/in/in_pc_pre2008.parquet
 boundaries/in/in_ac_pre2008_boundariesin.parquet
+
+# The viewer's per-edition constituency files, built by
+#   python -m pipelines.build_viewer_data --epochs
+# from committed layers and docs/register.json.
+viewer/seats/

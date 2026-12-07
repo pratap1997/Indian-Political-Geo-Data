@@ -62,6 +62,11 @@
      Hatched rather than tinted, so they read as "no district here" instead of
      as one more district. */
   .spare { stroke: none; cursor: default; }
+  /* The country under the constituencies: territory an edition does not draw
+     still has to be visible as territory. Not clickable, not countable. */
+  .back { fill: color-mix(in srgb, var(--ink) 7%, transparent);
+          stroke: color-mix(in srgb, var(--ink) 16%, transparent);
+          stroke-width: .004; pointer-events: none; }
 
   /* The year slider: shown only in district mode, and only when per-year files
      are being served. Years are a decade apart and unevenly informative, so
@@ -131,17 +136,29 @@
   footer p { margin: .4rem 0; }
   code { font-size: .92em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: .04rem .25rem; border-radius: 2px; }
   .loading { padding: 3rem 1rem; text-align: center; color: var(--ink-soft); font-size: .9rem; }
+  /* What the edition cannot draw. Deliberately not styled as a warning: it
+     is the archive's own measured record, and reads as part of the register. */
+  .gap { border-top: 1px solid var(--rule); margin-top: .9rem; padding-top: .8rem; }
+  .gap h3 { margin: 0 0 .3rem; font-size: .9rem; font-weight: 600; }
+  .gap .hint { margin: 0 0 .7rem; }
+  .gaprow { padding: .5rem 0; border-bottom: 1px dotted var(--rule); font-size: .82rem; }
+  .gaprow:last-child { border-bottom: 0; }
+  .gaprow ul { margin: .3rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); }
+  .gaprow li { margin: .22rem 0; line-height: 1.45; }
+  .gaprow .src { display: block; font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 
 <div class="sheet">
   <header>
-    <p class="eyebrow">India Political Geography Commons &middot; Delimitation Order, 2008</p>
+    <p class="eyebrow" id="eyebrow">India Political Geography Commons</p>
     <h1>India Constituency Atlas</h1>
-    <p class="standfirst">Every assembly and parliamentary constituency of the 2008 delimitation,
-      with the seats each parliamentary constituency is composed of &mdash; as the order itself
-      states them &mdash; and the number of villages inside each assembly seat.</p>
+    <p class="standfirst">The constituencies of each delimitation edition this archive can draw
+      under an open licence, and &mdash; for every state it cannot &mdash; the measured reason
+      why. Move the axis to change the edition. At 2008 each assembly seat also carries the
+      district the order places it in, the parliamentary seat it composes, and the number of
+      villages inside it.</p>
     <dl class="counts" id="counts"></dl>
   </header>
 
@@ -213,7 +230,35 @@
   var districtIndex = null, districtYears = [], year = 2011,
       districtCache = {}, districtLoading = null;
 
+  // Constituency editions. The slider has always been a year axis over
+  // districts; it now runs over delimitation editions when the map is showing
+  // constituencies, which is the point of an atlas whose first principle is
+  // that time is part of the data. Moving to 1976 empties most of the map,
+  // and that emptiness is the finding, not a failure to load: what cannot be
+  // drawn under an open licence is listed with the reason instead.
+  var epochIndex = null, epochEditions = { ac: [], pc: [] },
+      edition = { ac: "2008", pc: "2008" }, epochCache = {}, epochLoading = null;
+  // The edition india.json carries. Its features hold the district, the
+  // parliamentary seat and the village count, which the per-edition files do
+  // not, so when the axis sits here the richer features are used.
+  var NATIVE = "2008";
+
   function yearPayload() { return districtCache[year] || null; }
+
+  function epochKey(m, ed) { return m + "-" + (ed || edition[m]); }
+
+  function epochMeta() {
+    if (mode === "district" || !epochIndex) return null;
+    return epochIndex[epochKey(mode)] || null;
+  }
+
+  function nativeEdition() { return mode !== "district" && edition[mode] === NATIVE; }
+
+  function seatFeatures() {
+    if (nativeEdition()) return DATA[mode];
+    var p = epochCache[epochKey(mode)];
+    return p ? p.features : [];
+  }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
@@ -236,17 +281,32 @@
   }
 
   function featuresFor(withSpare) {
-    var all = mode === "district" ? districtFeatures() : DATA[mode];
+    var all = mode === "district" ? districtFeatures() : seatFeatures();
     if (mode === "district" && !withSpare)
       all = all.filter(function (f) { return !f.u; });
     return state === "ALL" ? all : all.filter(function (f) { return f.s === state; });
   }
 
+  // The country, drawn faintly under the constituencies so that a state this
+  // edition cannot draw reads as a blank space inside India rather than as
+  // absent from the map. Without it the plate zooms to whatever is drawn, and
+  // 1976 - three states of twenty-eight - looks like a map of the north-east
+  // instead of a map with a hole in it, which is the opposite of the finding.
+  function backdrop() {
+    if (mode === "district" || !DATA || !DATA.district.length) return null;
+    return state === "ALL"
+      ? DATA.district
+      : DATA.district.filter(function (f) { return f.s === state; });
+  }
+
   function draw() {
     var feats = featuresFor(true);
-    if (!feats.length) { svg.innerHTML = ""; return; }
+    var under = backdrop();
+    if (!feats.length && !(under && under.length)) { svg.innerHTML = ""; return; }
     var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-    feats.forEach(function (f) {
+    // The frame is the backdrop where there is one, so the view does not jump
+    // about as the axis moves between editions of different coverage.
+    (under && under.length ? under : feats).forEach(function (f) {
       f.pts = f.pts || f.g.map(unpack);
       f.pts.forEach(function (r) {
         for (var i = 0; i < r.length; i++) {
@@ -255,11 +315,25 @@
         }
       });
     });
+    feats.forEach(function (f) { f.pts = f.pts || f.g.map(unpack); });
     var k = Math.cos((minY + maxY) / 2 * Math.PI / 180);
     var W = (maxX - minX) * k, H = maxY - minY, pad = H * 0.02;
     svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (W + pad * 2) + " " + (H + pad * 2));
 
     var parts = [];
+
+    if (under) {
+      under.forEach(function (f) {
+        f.pts = f.pts || f.g.map(unpack);
+        var d = "";
+        f.pts.forEach(function (r) {
+          for (var i = 0; i < r.length; i++)
+            d += (i ? "L" : "M") + ((r[i][0] - minX) * k).toFixed(3) + " " + (maxY - r[i][1]).toFixed(3);
+          d += "Z";
+        });
+        parts.push('<path class="back" d="' + d + '"></path>');
+      });
+    }
 
     // Villages first so constituency outlines sit on top of them.
     if (showVillages && villages && villagesFor === state) {
@@ -364,10 +438,18 @@
       return mode === "district" ? (a.m < b.m ? -1 : a.m > b.m ? 1 : 0) : a.n - b.n;
     });
     var p = yearPayload();
-    regTitle.textContent = mode === "ac" ? "Assembly constituencies"
-      : mode === "pc" ? "Parliamentary constituencies"
+    regTitle.textContent = mode === "ac" ? "Assembly constituencies, " + edition.ac
+      : mode === "pc" ? "Parliamentary constituencies, " + edition.pc
       : p ? "Districts, " + p.year : "Districts";
-    regHint.textContent = mode === "ac"
+    // The village crosswalk and the order's parliamentary composition are
+    // built against the 2008 order alone, so on any other edition the page
+    // must not offer them. Saying "no villages mapped" for a 1976 seat would
+    // report the absence of a crosswalk as a fact about the seat.
+    regHint.textContent = !nativeEdition() && mode !== "district"
+      ? "Seat numbers and names are this edition's own. Village counts and " +
+        "parliamentary composition are built against the 2008 order and are " +
+        "not shown here."
+      : mode === "ac"
       ? "Village counts show coverage, not size: none means urban or unmapped."
       : mode === "pc"
         ? "Which assembly seats compose each is the order's own; counts are coverage."
@@ -403,6 +485,10 @@
           sub = f.a ? "assembly seats in the 2008 order" : "no seat of that name in the order";
           right = f.a ? f.a + " seats" : '<span class="none">unlinked</span>';
         }
+      } else if (!nativeEdition()) {
+        sub = "seat " + f.n + " of this edition";
+        right = f.r && f.r !== "GEN" && f.r !== "NA"
+          ? esc(f.r) : '<span class="none">general</span>';
       } else if (mode === "ac") {
         sub = f.d ? esc(String(f.d).toLowerCase()) + " district" : "district not recorded";
         // Zero is a finding, not a blank: it means the seat is urban, or its
@@ -424,7 +510,46 @@
         '<span class="nm">' + esc(f.m) + "<small>" + sub + "</small></span>" +
         '<span class="ct">' + right + "</span></button>";
     }).join("");
-    listEl.innerHTML = html || '<div class="loading">No seats for this selection.</div>';
+    listEl.innerHTML = (html || "") + notDrawnHtml();
+    if (!html && !notDrawnHtml())
+      listEl.innerHTML = '<div class="loading">No seats for this selection.</div>';
+  }
+
+  // The states this edition cannot draw, each with the reason the register
+  // holds for it. This is the part of the atlas that is not a map: a reader
+  // who moves to 1976 and sees three states coloured is owed the other
+  // twenty-eight, and owed them as evidence rather than as an apology.
+  function notDrawnHtml() {
+    var m = epochMeta();
+    if (!m || !m.not_drawn.length) return "";
+    var rows = m.not_drawn.filter(function (nd) {
+      return state === "ALL" || nd.state === state;
+    });
+    if (!rows.length) return "";
+    return '<div class="gap"><h3>Not drawn at ' + esc(m.edition) + "</h3>" +
+      '<p class="hint">' + esc(m.what_the_blank_means) + "</p>" +
+      rows.map(function (nd) {
+        var why = nd.why.map(function (w) {
+          return '<li>' + esc(w.reason) + " &mdash; " + esc(w.evidence) +
+            ' <span class="src">' + esc(w.from) + "</span></li>";
+        }).join("");
+        var held = nd.held_but_not_publishable.map(function (h) {
+          return '<li>held as <code>' + esc(h.layer_id) + "</code> but not " +
+            "redistributable &mdash; " + esc(h.licence) +
+            (h.rebuild ? '. Rebuild: <code>' + esc(h.rebuild) + "</code>" : "") + "</li>";
+        }).join("") + (nd.declared_gaps || []).map(function (g) {
+          // Not a holding: a layer that exists to record the hole.
+          return '<li><code>' + esc(g.layer_id) + "</code> records the gap itself: " +
+            g.seats_the_gap_covers + " seats with no geometry anywhere in this archive</li>";
+        }).join("");
+        return '<div class="gaprow"><b>' + esc(nd.state) + "</b> " +
+          '<span class="none">' + esc(nd.status.replace(/_/g, " ")) + "</span>" +
+          (nd.seats_named_by_the_order
+            ? " &middot; " + nd.seats_named_by_the_order + " seats named by the order"
+            : "") +
+          (why || held ? "<ul>" + why + held + "</ul>"
+                       : '<ul><li>no reason recorded</li></ul>') + "</div>";
+      }).join("") + "</div>";
   }
 
   function acsOf(pcFeat) {
@@ -451,7 +576,15 @@
       readout.innerHTML = "<span>Point at the map, or choose a seat from the list.</span>";
       return;
     }
-    if (mode === "ac") {
+    if (mode !== "district" && !nativeEdition()) {
+      // Only what this edition's own layer carries. The district, the
+      // parliamentary seat and the village count belong to the 2008 order.
+      var m = epochMeta();
+      readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
+        (f.r && f.r !== "GEN" && f.r !== "NA" ? "reserved " + esc(f.r) + " &middot; " : "") +
+        "in force from " + esc(m && m.valid_from ? m.valid_from : edition[mode]) +
+        (m && m.valid_to ? " to " + esc(m.valid_to) : "") + "</span>";
+    } else if (mode === "ac") {
       readout.innerHTML = "<b>" + esc(f.s) + " " + f.n + " " + esc(f.m) + "</b><span>" +
         (f.r && f.r !== "GEN" ? "reserved " + esc(f.r) + " &middot; " : "") +
         (f.d ? esc(String(f.d).toLowerCase()) + " district &middot; " : "") +
@@ -493,16 +626,108 @@
     if (b) select(b.dataset.k);
   });
 
-  function renderYearChrome() {
+  // The headline figures belong to the edition on screen. Leaving the 2008
+  // totals up while the map shows 1976 would have the page assert, in its
+  // largest type, a number that is not true of what is drawn.
+  function renderCounts() {
+    if (!DATA) return;
+    var m = epochMeta();
+    if (!m) {
+      countsEl.innerHTML =
+        '<div><dt>Assembly seats</dt><dd>' + DATA.ac.length.toLocaleString("en-IN") + "</dd></div>" +
+        '<div><dt>Parliamentary seats</dt><dd>' + DATA.pc.length.toLocaleString("en-IN") + "</dd></div>" +
+        '<div><dt>States &amp; UTs</dt><dd>' + DATA.meta.states.length + "</dd></div>" +
+        '<div><dt>Villages matched</dt><dd>' + DATA.meta.villages.toLocaleString("en-IN") + "</dd></div>";
+      return;
+    }
+    var label = m.house === "ac" ? "Assembly seats drawn" : "Parliamentary seats drawn";
+    countsEl.innerHTML =
+      '<div><dt>' + label + '</dt><dd>' + m.seats.toLocaleString("en-IN") + "</dd></div>" +
+      '<div><dt>States drawn</dt><dd>' + m.states_drawn + "</dd></div>" +
+      '<div><dt>States not drawn</dt><dd>' + m.states_not_drawn + "</dd></div>" +
+      '<div><dt>Edition</dt><dd>' + esc(m.edition) + "</dd></div>";
+  }
+
+  // --- the axis, which is census years for districts and delimitation
+  // --- editions for constituencies ------------------------------------
+  function axisValues() {
+    return mode === "district" ? districtYears
+      : (epochEditions[mode] || []).map(Number);
+  }
+
+  function axisCurrent() {
+    return mode === "district" ? year : Number(edition[mode]);
+  }
+
+  function setAxis(v) {
+    if (mode === "district") setYear(v); else setEdition(String(v));
+  }
+
+  function buildAxisControl() {
+    var vals = axisValues(), cur = axisCurrent();
+    yearsEl.classList.toggle("on", vals.length > 0);
+    if (!vals.length) return;
+    yrRange.min = 0; yrRange.max = vals.length - 1;
+    yrRange.value = Math.max(0, vals.indexOf(cur));
+    yrRange.setAttribute("aria-label",
+      mode === "district" ? "Census year" : "Delimitation edition");
+    yrTicks.innerHTML = vals.map(function (y) {
+      return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + "</button>";
+    }).join("");
+  }
+
+  function editionCredit(m) {
+    var bits = [];
+    if (m.states_not_drawn)
+      bits.push("<b>" + m.states_not_drawn + " state" +
+        (m.states_not_drawn === 1 ? " is" : "s are") + " not drawn at this edition.</b> " +
+        esc(m.what_the_blank_means));
+    if (m.drawn_but_incomplete.length)
+      bits.push("<b>Drawn but incomplete.</b> " + m.drawn_but_incomplete.map(function (s) {
+        return esc(s.state) + " holds " + s.seats_drawn + " of the " +
+          s.seats_named_by_the_order + " seats the order names, so " + s.missing +
+          " are missing from the map rather than from the order";
+      }).join("; ") + ".");
+    if (m.also_held.length)
+      bits.push("<b>A second witness exists</b> for " +
+        m.also_held.map(function (a) { return esc(a.state); }).join(", ") +
+        ": an independent digitisation of the same seats, held but not drawn here, " +
+        "because drawing both would stack two readings on one seat.");
+    if (m.licences.length)
+      bits.push("<b>Licence.</b> " + m.licences.map(function (l) {
+        return esc(l.licence) + " (<code>" + esc(l.layer_id) + "</code>)";
+      }).join("; ") + ".");
+    return bits.join(" ");
+  }
+
+  function renderAxisChrome() {
+    yrTicks.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.y) === axisCurrent()));
+    });
+    var eyebrow = document.getElementById("eyebrow");
+    renderCounts();
+    if (mode !== "district") {
+      var m = epochMeta();
+      yrLabel.textContent = edition[mode];
+      eyebrow.textContent = "India Political Geography Commons · " +
+        (m && m.valid_from
+          ? "constituencies in force from " + m.valid_from +
+            (m.valid_to ? " to " + m.valid_to : "")
+          : "Delimitation Order, " + edition[mode]);
+      if (!m) { yrCount.textContent = ""; yrCredit.style.display = "none"; return; }
+      yrCount.textContent = m.seats.toLocaleString("en-IN") + " seats in " +
+        m.states_drawn + (m.states_drawn === 1 ? " state" : " states");
+      yrCredit.innerHTML = editionCredit(m);
+      yrCredit.style.display = "";
+      return;
+    }
     var p = yearPayload(), entry = districtIndex ? districtIndex[String(year)] : null;
     yrLabel.textContent = year;
+    eyebrow.textContent = "India Political Geography Commons · districts, census " + year;
     yrCount.textContent = entry
       ? entry.districts.toLocaleString("en-IN") + " districts" +
         (entry.unassigned ? " + " + entry.unassigned + " unassigned" : "")
       : "";
-    yrTicks.querySelectorAll("button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(Number(b.dataset.y) === year));
-    });
     if (p && p.restricted) {
       yrCredit.innerHTML = "<b>" + esc(p.publisher) + ".</b> " + esc(p.caveat) +
         " Attribution is a condition of use; this year may not be redistributed.";
@@ -538,32 +763,58 @@
   function setYear(y) {
     selected = null;
     loadYear(y, function () {
-      renderYearChrome();
+      renderAxisChrome();
       draw(); renderList(); setReadout(null);
     });
   }
 
-  function buildYearControl() {
-    if (!districtYears.length) { yearsEl.classList.remove("on"); return; }
-    yrRange.min = 0; yrRange.max = districtYears.length - 1;
-    yrRange.value = districtYears.indexOf(year);
-    yrTicks.innerHTML = districtYears.map(function (y) {
-      return '<button type="button" data-y="' + y + '" aria-pressed="false">' + y + "</button>";
-    }).join("");
+  // The native edition needs no fetch: india.json already holds it.
+  function loadEpoch(m, ed, then) {
+    var key = m + "-" + ed;
+    if (ed === NATIVE || epochCache[key]) { then(); return; }
+    epochLoading = key;
+    yrLabel.textContent = ed;
+    yrCount.textContent = "loading…";
+    fetch("seats/" + key + ".json").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (d) {
+      epochCache[key] = d;
+      if (epochLoading !== key) return;   // the slider moved on while fetching
+      then();
+    }).catch(function () {
+      if (epochLoading !== key) return;
+      yrCount.textContent = "";
+      readout.innerHTML = "<span>The " + esc(ed) + " constituencies did not load. " +
+        "They are built on demand: see <code>viewer/seats</code> in the repository.</span>";
+    });
+  }
+
+  function setEdition(ed) {
+    selected = null;
+    loadEpoch(mode, ed, function () {
+      edition[mode] = ed;
+      renderAxisChrome();
+      draw(); renderList(); setReadout(null);
+    });
+  }
+
+  function bindAxisControl() {
     yrTicks.addEventListener("click", function (e) {
       var b = e.target.closest("button");
       if (!b) return;
-      yrRange.value = districtYears.indexOf(Number(b.dataset.y));
-      setYear(Number(b.dataset.y));
+      var v = Number(b.dataset.y), vals = axisValues();
+      yrRange.value = Math.max(0, vals.indexOf(v));
+      setAxis(v);
     });
     yrRange.addEventListener("input", function () {
-      setYear(districtYears[Number(yrRange.value)]);
+      var vals = axisValues();
+      if (vals.length) setAxis(vals[Number(yrRange.value)]);
     });
   }
 
   function setMode(m) {
     mode = m; selected = null;
-    yearsEl.classList.toggle("on", m === "district" && districtYears.length > 0);
     bAc.setAttribute("aria-pressed", String(m === "ac"));
     bPc.setAttribute("aria-pressed", String(m === "pc"));
     bDt.setAttribute("aria-pressed", String(m === "district"));
@@ -573,7 +824,10 @@
         '<span><i style="background:var(--st)"></i>ST</span>' +
         '<span><i style="background:var(--bl)"></i>Bhutia-Lepcha</span>'
       : "";
+    buildAxisControl();
     if (m === "district" && districtYears.length) { setYear(year); return; }
+    if (m !== "district" && epochIndex) { setEdition(edition[m]); return; }
+    renderAxisChrome();
     draw(); renderList(); setReadout(null);
   }
   bAc.addEventListener("click", function () { setMode("ac"); });
@@ -585,6 +839,8 @@
     updateVillageButton();
     draw(); renderList(); setReadout(null);
   });
+
+  bindAxisControl();
 
   fetch("india.json").then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
@@ -598,6 +854,30 @@
       '<div><dt>States &amp; UTs</dt><dd>' + d.meta.states.length + "</dd></div>" +
       '<div><dt>Villages matched</dt><dd>' + d.meta.villages.toLocaleString("en-IN") + "</dd></div>";
     setMode("ac");
+    // Constituency editions. Without this index the page behaves exactly as
+    // it did before the axis existed: the 2008 order, carried in india.json.
+    fetch("seats/index.json").then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (idx) {
+      epochIndex = idx;
+      epochEditions = { ac: [], pc: [] };
+      Object.keys(idx).forEach(function (k) {
+        var e = idx[k];
+        if (epochEditions[e.house]) epochEditions[e.house].push(e.edition);
+      });
+      ["ac", "pc"].forEach(function (h) {
+        epochEditions[h].sort(function (a, b) { return Number(a) - Number(b); });
+        // Open on the edition india.json carries, so the first view is
+        // unchanged; fall back to the latest if that edition is not served.
+        if (epochEditions[h].indexOf(NATIVE) === -1 && epochEditions[h].length)
+          edition[h] = epochEditions[h][epochEditions[h].length - 1];
+      });
+      if (mode !== "district") setMode(mode);
+    }).catch(function () {
+      epochIndex = null; epochEditions = { ac: [], pc: [] };
+      if (mode !== "district") yearsEl.classList.remove("on");
+    });
     fetch("villages/index.json").then(function (r) { return r.json(); })
       .then(function (idx) { villageIndex = idx; updateVillageButton(); })
       .catch(function () { villageIndex = null; updateVillageButton(); });
@@ -610,7 +890,11 @@
       // Open on the latest year, which is what the viewer showed before the
       // slider existed.
       if (districtYears.length) year = districtYears[districtYears.length - 1];
-      buildYearControl();
+      // This resolves after the first render, and rebuilding the ticks
+      // discards which one is marked current, so the chrome is re-rendered
+      // rather than left showing an axis with nothing selected.
+      buildAxisControl();
+      renderAxisChrome();
       var old = districtYears.filter(function (y) { return idx[String(y)].restricted; });
       if (old.length) {
         var note = document.getElementById("histNote");

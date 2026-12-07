@@ -32,6 +32,8 @@ PC_REGISTER = ROOT / "schema" / "v0" / "pc_2008_order_register.json"
 OUT = ROOT / "viewer" / "india.json"
 VILLAGE_DIR = ROOT / "viewer" / "villages"
 DISTRICT_DIR = ROOT / "viewer" / "districts"
+SEAT_DIR = ROOT / "viewer" / "seats"
+REGISTER = ROOT / "docs" / "register.json"
 
 # Every census the archive holds districts for. 1941-1991 come from the
 # historical snapshots, which are rebuild-on-demand and may simply be absent;
@@ -68,10 +70,32 @@ class ViewerBuildError(RuntimeError):
     """Raised when an input the viewer needs is missing."""
 
 
+def polygons_in(geom: Any) -> list[Any]:
+    """Every polygon inside a geometry of any type, however nested.
+
+    Simplifying a sliver can collapse it to a line, and shapely then returns
+    a MultiLineString or a GeometryCollection rather than a polygon. One seat
+    in the 2024 parliamentary layer does exactly this. The caller wants rings
+    to draw, so anything with no area is dropped here rather than crashing
+    the build or being silently counted as a seat with a shape.
+    """
+    if geom is None or geom.is_empty:
+        return []
+    if geom.geom_type == "Polygon":
+        return [geom]
+    parts = getattr(geom, "geoms", None)
+    if parts is None:
+        return []
+    out: list[Any] = []
+    for part in parts:
+        out.extend(polygons_in(part))
+    return out
+
+
 def rings(geom: Any, tolerance: float) -> list[list[tuple[float, float]]]:
     """Exterior rings of a simplified geometry, holes dropped."""
     simplified = geom.simplify(tolerance, preserve_topology=True)
-    polys = [simplified] if simplified.geom_type == "Polygon" else list(simplified.geoms)
+    polys = polygons_in(simplified)
     out = []
     for poly in polys:
         if poly.is_empty:
@@ -317,6 +341,202 @@ def build_villages(tolerance: float = VILLAGE_TOLERANCE) -> list[dict[str, Any]]
     return built
 
 
+def build_seat_epochs(tolerance: float = TOLERANCE) -> list[dict[str, Any]]:
+    """One file per house and delimitation edition, so the year axis can run
+    over constituencies and not only over districts.
+
+    What may be drawn is decided by docs/register.json, not here: a sheet the
+    register calls open_geometry is drawn, and every other sheet at that
+    edition is written into the file as something NOT drawn, with the reason
+    the register holds for it. That is the point of the page. At 1976 the map
+    is nearly empty, and a reader who moves the axis there must be told that
+    this is a gap in what can be drawn and not a country with three states in
+    it.
+
+    Where two independent layers cover one state at one edition -- Uttar
+    Pradesh and Uttarakhand have both a national and a state digitisation of
+    the 2008 order -- one is drawn and the other is named, because drawing
+    both would stack two witnesses on one seat and look like a single map.
+    """
+    from shapely import from_wkb
+
+    if not REGISTER.exists():
+        raise ViewerBuildError("missing docs/register.json; run pipelines/build_register.py")
+    register = json.loads(REGISTER.read_text(encoding="utf-8"))
+
+    # Group the register's sheets by edition, keeping the drawable ones apart
+    # from the rest.
+    chosen: dict[tuple[str, str], dict[str, dict[str, Any]]] = collections.defaultdict(dict)
+    also_held: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    absent: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    short: dict[tuple[str, str], list[dict[str, Any]]] = {}
+
+    for sheet in register["register"]:
+        key = (sheet["house"], sheet["edition"])
+        drawable = [
+            g
+            for g in sheet["geometry"]
+            if g["sheet_status"] == "open_geometry" and g.get("file")
+        ]
+        if not drawable:
+            absent[key].append(
+                {
+                    "state": sheet["state_key"],
+                    "status": sheet["status"],
+                    "seats_named_by_the_order": max(
+                        (t["constituencies"] for t in sheet["text"]), default=None
+                    ),
+                    "why": sheet["why_no_geometry"],
+                    # A layer that is held but may not be published is a
+                    # different thing from a layer that asserts a hole. Both
+                    # leave the state blank; only the first can be rebuilt.
+                    "held_but_not_publishable": [
+                        {
+                            "layer_id": g["layer_id"],
+                            "status": g["sheet_status"],
+                            "licence": g["licence"],
+                            "rebuild": g["rebuild"],
+                        }
+                        for g in sheet["geometry"]
+                        if g["sheet_status"] in ("restricted_geometry", "draft_geometry")
+                    ],
+                    "declared_gaps": [
+                        {
+                            "layer_id": g["layer_id"],
+                            "seats_the_gap_covers": g["seats_the_gap_covers"],
+                        }
+                        for g in sheet["geometry"]
+                        if g["sheet_status"] == "declared_gap"
+                    ],
+                }
+            )
+            continue
+        # Prefer the national layer: it is the one the order register was
+        # checked against, so its names and numbers are the audited ones.
+        drawable.sort(key=lambda g: (0 if g["layer_id"].startswith("in-") else 1, g["layer_id"]))
+        chosen[key][sheet["state_key"]] = drawable[0]
+        # A drawn state can still be incomplete. Gujarat's 2008 assembly map
+        # is 20 seats short, and a page that colours it like any other state
+        # is telling the reader it is whole.
+        differ = sheet.get("counts_differ")
+        if differ and differ["delta"] < 0 and not sheet["why_no_geometry"]:
+            short.setdefault(key, []).append(
+                {
+                    "state": sheet["state_key"],
+                    "seats_named_by_the_order": differ["named_by_the_order"],
+                    "seats_drawn": differ["held_as_geometry"],
+                    "missing": -differ["delta"],
+                }
+            )
+        for spare in drawable[1:]:
+            also_held[key].append(
+                {
+                    "state": sheet["state_key"],
+                    "layer_id": spare["layer_id"],
+                    "features": spare["features"],
+                    "why_not_drawn": (
+                        "an independent digitisation of the same seats; drawing both "
+                        "would stack two witnesses on one seat"
+                    ),
+                }
+            )
+
+    built: list[dict[str, Any]] = []
+    SEAT_DIR.mkdir(parents=True, exist_ok=True)
+
+    for (house, edition), by_state in sorted(chosen.items()):
+        # Read each layer once, not once per state.
+        wanted: dict[str, list[str]] = collections.defaultdict(list)
+        for state_key, layer in by_state.items():
+            wanted[layer["file"]].append(state_key)
+
+        feats: list[dict[str, Any]] = []
+        seen: set[tuple[str, int]] = set()
+        licences: list[dict[str, Any]] = []
+        for path_str, states in sorted(wanted.items()):
+            path = ROOT / path_str
+            if not path.exists():
+                raise ViewerBuildError(f"missing {path_str}")
+            names = set(pq.read_schema(path).names)
+            cols = [c for c in ("state_code", "seat_no", "name_en", "reservation") if c in names]
+            rows = pq.read_table(path, columns=cols + ["geometry"]).to_pylist()
+            keep = set(states)
+            for row in rows:
+                code = (row.get("state_code") or "").strip().upper()
+                if code not in keep:
+                    continue
+                dedupe = (code, row.get("seat_no"))
+                if dedupe in seen:
+                    continue
+                rr = rings(from_wkb(row["geometry"]), tolerance)
+                if not rr:
+                    continue
+                seen.add(dedupe)
+                f: dict[str, Any] = {
+                    "s": code,
+                    "n": row.get("seat_no"),
+                    "m": row.get("name_en"),
+                    "g": [pack(c) for c in rr],
+                }
+                if row.get("reservation"):
+                    f["r"] = row["reservation"]
+                feats.append(f)
+            sample = by_state[states[0]]
+            licences.append(
+                {
+                    "layer_id": sample["layer_id"],
+                    "licence": sample["licence"],
+                    "states": sorted(states),
+                }
+            )
+
+        froms = sorted({g["valid_from"] for g in by_state.values() if g.get("valid_from")})
+        tos = {g["valid_to"] for g in by_state.values()}
+        payload = {
+            "house": house,
+            "edition": edition,
+            "valid_from": froms[0] if froms else None,
+            "valid_to": None if None in tos else sorted(v for v in tos if v)[-1],
+            "drawn": {
+                "states": sorted(by_state),
+                "seats": len(feats),
+            },
+            "not_drawn": sorted(absent.get((house, edition), []), key=lambda a: a["state"]),
+            "drawn_but_incomplete": sorted(
+                short.get((house, edition), []), key=lambda a: a["state"]
+            ),
+            "also_held": sorted(also_held.get((house, edition), []), key=lambda a: a["state"]),
+            "licences": licences,
+            "every_layer_here_is_redistributable": True,
+            "what_the_blank_means": (
+                "A state with no colour at this edition is a state this archive cannot "
+                "draw under an open licence, not a state with no constituencies. Each one "
+                "is listed in not_drawn with the reason, and every reason names the report "
+                "it was measured in."
+            ),
+            "features": feats,
+        }
+        out = SEAT_DIR / f"{house}-{edition}.json"
+        out.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+        # The index carries everything except the geometry, so the page can
+        # say what an edition does not cover, and why, without downloading a
+        # map it may not even draw.
+        built.append(
+            {
+                **{k: v for k, v in payload.items() if k != "features"},
+                "states_drawn": len(by_state),
+                "seats": len(feats),
+                "states_not_drawn": len(payload["not_drawn"]),
+                "mb": round(out.stat().st_size / 1e6, 2),
+            }
+        )
+        print(
+            f"  {house} {edition}: {len(feats):>4} seats in {len(by_state):>2} states, "
+            f"{len(payload['not_drawn']):>2} states not drawn  {built[-1]['mb']:>5} MB"
+        )
+    return built
+
+
 def build_district_years(
     seats_by_district: dict[str, int] | None = None,
     tolerance: float = TOLERANCE,
@@ -439,6 +659,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--villages", action="store_true",
                     help="also write one village file per state (about 40 MB in all)")
+    ap.add_argument("--epochs", action="store_true",
+                    help="also write one file per house and delimitation edition, for "
+                         "the year axis over constituencies")
     ap.add_argument("--districts", action="store_true",
                     help="also write one district file per census year, 1941-2011, "
                          "for the viewer's year slider")
@@ -456,6 +679,17 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"  {linked} assembly seats linked to a district by name")
     print(f"wrote {out.relative_to(ROOT)} ({size / 1e6:.2f} MB)")
+
+    if args.epochs:
+        print("constituency editions:")
+        epochs = build_seat_epochs(args.tolerance)
+        index = {f"{e['house']}-{e['edition']}": e for e in epochs}
+        (SEAT_DIR / "index.json").write_text(
+            json.dumps(index, separators=(",", ":")), encoding="utf-8")
+        print(
+            f"wrote {len(epochs)} edition files and an index "
+            f"({sum(e['mb'] for e in epochs):.1f} MB in all)"
+        )
 
     if args.districts:
         print("district years:")

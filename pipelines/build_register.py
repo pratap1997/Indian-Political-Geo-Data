@@ -415,6 +415,11 @@ def build() -> dict[str, Any]:
             entry["geometry"].append(
                 {
                     "layer_id": layer["layer_id"],
+                    # The path is here so a consumer -- the atlas page's data
+                    # builder is the first -- can find the layer without
+                    # re-reading every manifest, and so that what it draws is
+                    # exactly what the register says is drawable.
+                    "file": layer["file"],
                     "features": None if asserts_a_gap else count,
                     "seats_the_gap_covers": count if asserts_a_gap else None,
                     "status": layer["status"],

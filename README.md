@@ -46,3 +46,10 @@ See [docs/blueprint.md](docs/blueprint.md) for the full architecture and [docs/L
 delimitation edition and state, saying what the archive holds of it and, where it
 holds nothing, why not. Every reason there names the report it was measured in.
 Rebuild it with `python -m pipelines.build_register`.
+
+The atlas in `viewer/` draws it. Its axis runs over delimitation editions, not
+only census years: at 2008 the assembly map is complete, at 1976 three states
+of thirty-one are drawn and the other twenty-eight are listed with the measured
+reason each cannot be. What may be drawn is decided by the register, so no
+layer this archive may not redistribute can reach the page. Build its data with
+`python -m pipelines.build_viewer_data --epochs --districts` and serve `viewer/`.
