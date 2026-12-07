@@ -796,6 +796,70 @@ sources:
       AC_ID and Dist_LGD columns, and the historical release, which this audit did
       not cover.
 
+  - source_id: boundaries-in-pre2008
+    publisher: Boundaries (boundaries.in), Deepesh Gulgulia
+    title: Pre-2008 delimitation record of India's state assemblies
+    url: https://boundaries.in/
+    retrieved_at: "2026-12-07"
+    checksum_sha256: 2ca0ad577ab009458950b278adc12af1722c5b06f25e02caae392ede6b9e378e
+    licence: >-
+      Site terms grant reading, quoting, citing, teaching from and building on
+      the archive, with attribution asked for rather than demanded, and ask
+      that bulk automated downloading not degrade the site: "If you want the
+      underlying data in bulk, write and ask; it will usually be given." Bulk
+      access for this archive was given directly by the author to this
+      project's maintainer. THE SCOPE OF THAT PERMISSION FOR REDISTRIBUTION IS
+      NOT YET RECORDED HERE, so redistributable stays false until the grant is
+      written down: derived cross-checks may be published, verbatim files may
+      not.
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [ac]
+    edition: "pre-2008"
+    expected_grade: C
+    status: indexed_only
+    notes: >-
+      Fetched 7 December 2026: 67 files, 22.3 MB, held outside git under
+      data/raw/boundaries_in (sequential, one request a second, as the terms
+      ask). 22 of 31 states are published upstream; 9 are marked coming soon.
+
+      WHAT IT IS AND IS NOT. It carries 3,674 pre-2008 assembly seats and 3,681
+      post-2008 ones, with 3,396 carrying the order's extent text, every seat's
+      lineage to its 2008 successors, measured areal shares, and winners from
+      1980 to 2007. IT DOES NOT CARRY GEOMETRY. Each state serves a data.json
+      with no coordinates in it and two SVG maps, and those SVGs are
+      cartography, not vector boundaries: every one of the 22 is drawn on an
+      arbitrary viewBox with no CRS, projection or coordinate reference of any
+      kind, none mentions EPSG, proj4, latitude or longitude, six carry
+      rescaled city insets clipped and moved elsewhere on the canvas (Uttar
+      Pradesh has three), and the path counts exceed the seat counts in eight
+      states, so paths do not map one to one onto constituencies. Georeferencing
+      them would mean warping by control points and unpicking the insets, to
+      arrive at an approximation of someone else's reconstruction. The author's
+      own projected vectors exist - areal shares are computed by intersecting
+      both orders' boundaries on one projection - but are not served.
+
+      WHY IT IS WORTH HOLDING ANYWAY. It is an independent transcription of the
+      same orders this archive parses from scan, so it is a referee for the
+      1976 and 2008 registers. Its extent text shows the same damage and the
+      same revenue-circle numbering this archive measured in
+      docs/extent_resolvability_report.json, and its own method note reports
+      that for 89 of Uttar Pradesh's 403 seats "the order text cannot resolve
+      the question" - a second party reaching the same wall from the same
+      direction. Its lineage_basis field says how each link was established:
+      1,495 from the order text, 518 inferred from geometry, 1,661 unstated.
+
+      ITS STATES ARE MODERN STATES, NOT THE ORDER'S. The record is the map in
+      force immediately BEFORE 2008, after the 2000 reorganisations, so
+      Jharkhand, Chhattisgarh, Telangana and Uttarakhand are separate from
+      Bihar, Madhya Pradesh, Andhra Pradesh and Uttar Pradesh, and the totals do
+      not reconcile seat for seat with this archive's 1976 registers, which hold
+      the order as made. Uttar Pradesh is the clearest case: 403 plus
+      Uttarakhand's 70 is 473, against the undivided 425 of 1976, because
+      Uttarakhand's seats were newly delimited rather than carved from the old
+      list. That difference is the point of the source, not a fault in it: this
+      archive holds nothing else for the map as it actually stood in 2007.
+
   - source_id: ramseraph-historical-districts
     publisher: ramSeraph (indian_admin_boundaries, historical release)
     title: Historical state and district boundaries 1941-2001 and district time series

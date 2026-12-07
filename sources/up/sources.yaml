@@ -104,17 +104,22 @@ sources:
     status: pending_licence_review
     notes: >-
       Cross-check 1976 pre-split (425 ACs) and post-2000 split (403 ACs)
-      counts. This is the only route to pre-2008 assembly geometry this
-      project has found, and it is blocked on permission, not on
-      technique: deriving those boundaries from the orders' own extent
-      descriptions was tested and fails, because 91 per cent of the 1976
-      assembly constituencies are defined by revenue micro-units no open
-      dataset maps, and Uttar Pradesh numbers its lekhpal circles rather
-      than naming them. So up-ac-1976-undivided and up-ac-2000-post-split
-      stay missing_geometry until this licence is confirmed or
-      revenue-circle boundaries become available decade by decade. See
-      docs/extent_resolvability_report.json and
-      pipelines/audit_extent_resolvability.py.
+      counts. SUPERSEDED IN PART by source boundaries-in-pre2008: bulk access
+      to boundaries.in was given directly by its author, and the record was
+      fetched on 7 December 2026. It does not close this gap. What the site
+      serves is a seat table with no coordinates and two SVG maps per state,
+      and the SVGs are cartography rather than vector boundaries - no CRS, no
+      projection, arbitrary viewBox, and three rescaled insets on the Uttar
+      Pradesh sheet alone. So up-ac-1976-undivided and up-ac-2000-post-split
+      stay missing_geometry. What was gained is a referee: 403 pre-2008 and 403
+      post-2008 Uttar Pradesh seats with names, districts, reservation,
+      lineage and extents, transcribed independently of this archive's own
+      reading of the same order. Deriving the boundaries from the order text
+      remains impossible for the reason measured in
+      docs/extent_resolvability_report.json - 91 per cent of 1976 assembly
+      constituencies rest on revenue micro-units no open dataset maps, and
+      Uttar Pradesh numbers its lekhpal circles rather than naming them. The
+      author's own projected vectors would close it; they are not served.
 
   - source_id: susewind-2014-up
     publisher: Raphael Susewind (Bielefeld University)
