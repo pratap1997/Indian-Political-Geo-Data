@@ -3,13 +3,13 @@
   "pdf": "data/raw/eci_delimitation/dpaco_1976.pdf",
   "pages": 666,
   "summary": {
-    "ac_seats": 3683,
+    "ac_seats": 3679,
     "pc_seats": 523,
     "ac_states": 24,
     "pc_states": 23,
     "ac_names_ocr_suspect": 65,
     "pc_names_ocr_suspect": 13,
-    "ac_name_suspect_rate": 0.0176,
+    "ac_name_suspect_rate": 0.0177,
     "pc_name_suspect_rate": 0.0249,
     "ac_missing_serials": {
       "AP": [
@@ -46,6 +46,7 @@
       ],
       "GJ": [
         49,
+        108,
         109,
         118
       ],
@@ -176,6 +177,7 @@
         51
       ],
       "UP": [
+        283,
         284,
         285,
         286,
@@ -245,11 +247,11 @@
     "pc_ac_references": 3592,
     "pc_ac_references_unreadable": 24,
     "partition": {
-      "assembly_seats_assigned": 3388,
-      "assembly_seats_total": 3565,
-      "assigned_share": 0.9504,
+      "assembly_seats_assigned": 3386,
+      "assembly_seats_total": 3561,
+      "assigned_share": 0.9509,
       "claimed_by_two_parliamentary_seats": 8,
-      "references_not_a_seat_of_the_state": 196,
+      "references_not_a_seat_of_the_state": 198,
       "states_complete_and_non_overlapping": 1,
       "per_state": {
         "AP": {
@@ -271,13 +273,13 @@
           "references_not_a_seat_of_the_state": 14
         },
         "GJ": {
-          "assembly_seats": 179,
-          "assigned_to_a_parliamentary_seat": 174,
+          "assembly_seats": 178,
+          "assigned_to_a_parliamentary_seat": 173,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 3
+          "references_not_a_seat_of_the_state": 4
         },
         "HR": {
-          "assembly_seats": 90,
+          "assembly_seats": 89,
           "assigned_to_a_parliamentary_seat": 87,
           "claimed_by_two": [],
           "references_not_a_seat_of_the_state": 1
@@ -343,7 +345,7 @@
           "references_not_a_seat_of_the_state": 16
         },
         "PB": {
-          "assembly_seats": 114,
+          "assembly_seats": 113,
           "assigned_to_a_parliamentary_seat": 105,
           "claimed_by_two": [],
           "references_not_a_seat_of_the_state": 3
@@ -367,13 +369,13 @@
           "references_not_a_seat_of_the_state": 4
         },
         "UP": {
-          "assembly_seats": 418,
-          "assigned_to_a_parliamentary_seat": 388,
+          "assembly_seats": 417,
+          "assigned_to_a_parliamentary_seat": 387,
           "claimed_by_two": [
             6,
             96
           ],
-          "references_not_a_seat_of_the_state": 5
+          "references_not_a_seat_of_the_state": 6
         },
         "WB": {
           "assembly_seats": 281,
@@ -406,7 +408,7 @@
     },
     "reservation_counts": {
       "ac": {
-        "GEN": 2937,
+        "GEN": 2933,
         "ST": 270,
         "SC": 476
       },
@@ -541,10 +543,11 @@
         ]
       },
       "ac": {
-        "seats": 179,
+        "seats": 178,
         "highest": 182,
         "missing": [
           49,
+          108,
           109,
           118
         ],
@@ -569,8 +572,8 @@
         ]
       },
       "ac": {
-        "seats": 90,
-        "highest": 91,
+        "seats": 89,
+        "highest": 90,
         "missing": [
           39
         ],
@@ -894,8 +897,8 @@
         ]
       },
       "ac": {
-        "seats": 114,
-        "highest": 118,
+        "seats": 113,
+        "highest": 117,
         "missing": [
           41,
           82,
@@ -1032,9 +1035,10 @@
         ]
       },
       "ac": {
-        "seats": 418,
+        "seats": 417,
         "highest": 424,
         "missing": [
+          283,
           284,
           285,
           286,

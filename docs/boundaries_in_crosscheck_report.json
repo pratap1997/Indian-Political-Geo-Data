@@ -3824,9 +3824,9 @@
   "pre_2008": {
     "what_this_is": "Two witnesses only. The 1976 register has never had a seat-count referee: the order's own Schedules I and II were left unparsed because the OCR destroyed them. This is its first outside check.",
     "comparable_states": 13,
-    "our_seats": 2300,
+    "our_seats": 2297,
     "their_seats": 2404,
-    "we_are_short_by": 104,
+    "we_are_short_by": 107,
     "not_comparable": {
       "bihar": "Bihar was divided in 2000, before the 2008 order, and the successor was renumbered 1 to 243; the 1976 order numbers undivided Bihar's 324 seats.",
       "jharkhand": "Constituted in 2000 and numbered 1 to 81 afresh; those numbers do not appear in the 1976 order.",
@@ -4308,12 +4308,13 @@
         "we_hold_seats_they_do_not": 0
       },
       "GJ": {
-        "ours": 179,
+        "ours": 178,
         "theirs": 182,
-        "matched_on_seat_number": 179,
-        "names_agree": 145,
+        "matched_on_seat_number": 178,
+        "names_agree": 172,
         "seats_only_in_their_reading": [
           49,
+          108,
           109,
           118
         ],
@@ -4332,184 +4333,16 @@
             "theirs": "Dhandhuka"
           },
           {
-            "seat_no": 79,
-            "kind": "disagreement",
-            "ours": "Cantonment and the villages",
-            "theirs": "Gandhinagar"
-          },
-          {
-            "seat_no": 80,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Gandhinagar",
-            "theirs": "Kalol"
-          },
-          {
-            "seat_no": 81,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Kalol",
-            "theirs": "Kadi"
-          },
-          {
             "seat_no": 82,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Kadi",
+            "kind": "disagreement",
+            "ours": "Jotatia",
             "theirs": "Jotana"
           },
           {
-            "seat_no": 83,
-            "kind": "disagreement",
-            "ours": "Jotatia",
-            "theirs": "Mehsana"
-          },
-          {
-            "seat_no": 84,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Mehsana",
-            "theirs": "Mansa"
-          },
-          {
-            "seat_no": 85,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Mansa",
-            "theirs": "Vijapur"
-          },
-          {
-            "seat_no": 86,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Vijapur",
-            "theirs": "Visnagar"
-          },
-          {
-            "seat_no": 87,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Visnagar",
-            "theirs": "Kheralu"
-          },
-          {
-            "seat_no": 88,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Kheralu",
-            "theirs": "Unjha"
-          },
-          {
-            "seat_no": 89,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Unjha",
-            "theirs": "Sidhpur"
-          },
-          {
-            "seat_no": 90,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Sidhpur",
-            "theirs": "Vagdod"
-          },
-          {
-            "seat_no": 91,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Vagdod",
-            "theirs": "Patan"
-          },
-          {
-            "seat_no": 92,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Patan",
-            "theirs": "Chanasma"
-          },
-          {
             "seat_no": 93,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Chanasma",
-            "theirs": "Sami"
-          },
-          {
-            "seat_no": 94,
             "kind": "disagreement",
             "ours": "Satni",
-            "theirs": "Radhanpur"
-          },
-          {
-            "seat_no": 95,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Radhanpur",
-            "theirs": "Vav"
-          },
-          {
-            "seat_no": 96,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Vav",
-            "theirs": "Deodar"
-          },
-          {
-            "seat_no": 97,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Deodar",
-            "theirs": "Kankrej"
-          },
-          {
-            "seat_no": 98,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Kankrej",
-            "theirs": "Deesa"
-          },
-          {
-            "seat_no": 99,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Deesa",
-            "theirs": "Dhanera"
-          },
-          {
-            "seat_no": 100,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Dhanera",
-            "theirs": "Palanpur"
-          },
-          {
-            "seat_no": 101,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Palanpur",
-            "theirs": "Vadgam"
-          },
-          {
-            "seat_no": 102,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Vadgam",
-            "theirs": "Danta"
-          },
-          {
-            "seat_no": 103,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Danta",
-            "theirs": "Khedbrahma"
-          },
-          {
-            "seat_no": 104,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Khedbrahma",
-            "theirs": "Idar"
-          },
-          {
-            "seat_no": 105,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Idar",
-            "theirs": "Bhiloda"
-          },
-          {
-            "seat_no": 106,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Bhiloda",
-            "theirs": "Himatnagar"
-          },
-          {
-            "seat_no": 107,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Himatnagar",
-            "theirs": "Prantij"
-          },
-          {
-            "seat_no": 108,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Prantij",
-            "theirs": "Modasa"
+            "theirs": "Sami"
           },
           {
             "seat_no": 150,
@@ -4526,64 +4359,17 @@
         ],
         "name_difference_kinds": {
           "spelling_variant": 3,
-          "disagreement": 4,
-          "alignment_drift_our_number_too_high": 27
+          "disagreement": 3
         },
-        "first_seat_where_the_numbering_drifts": 80,
-        "seats_showing_alignment_drift": 27,
-        "the_row_where_the_drift_begins": {
-          "seat_no": 79,
-          "our_name": "Cantonment and the villages",
-          "their_name": "Gandhinagar"
-        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
         "reservations_that_differ": [
           {
             "seat_no": 50,
             "name": "Gadhada",
             "ours": "GEN",
             "theirs": "SC"
-          },
-          {
-            "seat_no": 82,
-            "name": "Jotana",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 83,
-            "name": "Mehsana",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
-          {
-            "seat_no": 101,
-            "name": "Vadgam",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 102,
-            "name": "Danta",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
-          {
-            "seat_no": 103,
-            "name": "Khedbrahma",
-            "ours": "GEN",
-            "theirs": "ST"
-          },
-          {
-            "seat_no": 104,
-            "name": "Idar",
-            "ours": "ST",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 105,
-            "name": "Bhiloda",
-            "ours": "SC",
-            "theirs": "GEN"
           },
           {
             "seat_no": 174,
@@ -4595,7 +4381,7 @@
         "slugs": [
           "gujarat"
         ],
-        "we_are_short_by": 3,
+        "we_are_short_by": 4,
         "we_hold_seats_they_do_not": 0
       },
       "HP": {
@@ -4653,16 +4439,14 @@
         "we_hold_seats_they_do_not": 0
       },
       "HR": {
-        "ours": 90,
+        "ours": 89,
         "theirs": 90,
         "matched_on_seat_number": 89,
-        "names_agree": 70,
+        "names_agree": 79,
         "seats_only_in_their_reading": [
           39
         ],
-        "seats_only_in_our_reading": [
-          91
-        ],
+        "seats_only_in_our_reading": [],
         "names_that_differ": [
           {
             "seat_no": 3,
@@ -4720,78 +4504,19 @@
           },
           {
             "seat_no": 81,
-            "kind": "disagreement",
-            "ours": "P.Cs. no",
-            "theirs": "Ellenabad"
-          },
-          {
-            "seat_no": 82,
-            "kind": "disagreement",
+            "kind": "spelling_variant",
             "ours": "Si. Ellenabad",
-            "theirs": "Sirsa"
-          },
-          {
-            "seat_no": 83,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Sirsa",
-            "theirs": "Rori"
-          },
-          {
-            "seat_no": 84,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Rori",
-            "theirs": "Dabwali"
-          },
-          {
-            "seat_no": 85,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Dabwali",
-            "theirs": "Bawal"
-          },
-          {
-            "seat_no": 86,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Bawal",
-            "theirs": "Rewari"
-          },
-          {
-            "seat_no": 87,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Rewari",
-            "theirs": "Jatusana"
-          },
-          {
-            "seat_no": 88,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Jatusana",
-            "theirs": "Mahendragarh"
-          },
-          {
-            "seat_no": 89,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Mahendragarh",
-            "theirs": "Ateli"
-          },
-          {
-            "seat_no": 90,
-            "kind": "alignment_drift_our_number_too_high",
-            "ours": "Ateli",
-            "theirs": "Narnaul"
+            "theirs": "Ellenabad"
           }
         ],
         "name_difference_kinds": {
-          "spelling_variant": 6,
+          "spelling_variant": 7,
           "name_holds_extent": 1,
-          "disagreement": 4,
-          "alignment_drift_our_number_too_high": 8
+          "disagreement": 2
         },
-        "first_seat_where_the_numbering_drifts": 83,
-        "seats_showing_alignment_drift": 8,
-        "the_row_where_the_drift_begins": {
-          "seat_no": 82,
-          "our_name": "Si. Ellenabad",
-          "their_name": "Sirsa"
-        },
+        "first_seat_where_the_numbering_drifts": null,
+        "seats_showing_alignment_drift": 0,
+        "the_row_where_the_drift_begins": null,
         "reservations_that_differ": [
           {
             "seat_no": 3,
@@ -4804,37 +4529,13 @@
             "name": "Assandh",
             "ours": "GEN",
             "theirs": "SC"
-          },
-          {
-            "seat_no": 81,
-            "name": "Ellenabad",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 82,
-            "name": "Sirsa",
-            "ours": "SC",
-            "theirs": "GEN"
-          },
-          {
-            "seat_no": 84,
-            "name": "Dabwali",
-            "ours": "GEN",
-            "theirs": "SC"
-          },
-          {
-            "seat_no": 86,
-            "name": "Rewari",
-            "ours": "SC",
-            "theirs": "GEN"
           }
         ],
         "slugs": [
           "haryana"
         ],
-        "we_are_short_by": 0,
-        "we_hold_seats_they_do_not": 1
+        "we_are_short_by": 1,
+        "we_hold_seats_they_do_not": 0
       },
       "KA": {
         "ours": 213,
@@ -5851,7 +5552,7 @@
         "we_hold_seats_they_do_not": 0
       },
       "PB": {
-        "ours": 114,
+        "ours": 113,
         "theirs": 117,
         "matched_on_seat_number": 113,
         "names_agree": 94,
@@ -5861,9 +5562,7 @@
           83,
           112
         ],
-        "seats_only_in_our_reading": [
-          118
-        ],
+        "seats_only_in_our_reading": [],
         "names_that_differ": [
           {
             "seat_no": 35,
@@ -6041,8 +5740,8 @@
         "slugs": [
           "punjab"
         ],
-        "we_are_short_by": 3,
-        "we_hold_seats_they_do_not": 1
+        "we_are_short_by": 4,
+        "we_hold_seats_they_do_not": 0
       },
       "RJ": {
         "ours": 194,
@@ -6801,21 +6500,20 @@
   "where_our_1976_parse_is_short": {
     "AP": 9,
     "AS": 3,
-    "GJ": 3,
+    "GJ": 4,
+    "HR": 1,
     "KA": 11,
     "KL": 9,
     "MH": 6,
     "OR": 19,
-    "PB": 3,
+    "PB": 4,
     "RJ": 6,
     "TN": 22,
     "WB": 13
   },
   "where_our_1976_parse_holds_seats_theirs_does_not": {
-    "HR": 1,
-    "MH": 2,
-    "PB": 1
+    "MH": 2
   },
-  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,300 seats against 2,404, and the shortfall is not the worst of it: 104 seats carry a name that belongs to the seat before or after them, because this archive's 1976 parser mistakes a fragment of extent text for a constituency name and everything after that row is displaced. Gujarat drifts from seat 80, where our name reads 'Cantonment and the villages'; Haryana from 83, where it reads 'P.Cs. no'. Haryana's total is 90, exactly right, which is the point: a correct seat count is no evidence of a correct register.",
+  "the_finding": "Both readings of the 2008 order match the verified referee in all 20 states that referee covers, which is what gives the 1976 comparison its weight. There, across 13 comparable states, this archive reads 2,297 seats against 2,404, and the shortfall is not the worst of it: 69 seats still carry a name that belongs to the seat before or after them, because the 1976 parser can mistake a fragment of extent text for a constituency name and everything after such a row is displaced. That was 104 seats before this cross-check found the fault. Four spurious rows - Gujarat's 'Cantonment and the villages', Haryana's 'P.Cs. no', Punjab's 'Muradpur and no' and a stray 'Note.-' - were each the tail of a wrapped extent read as a new entry, and removing them took Gujarat's drift from 27 seats to none and Haryana's from eight to none. The seat shortfall ROSE from 104 to 107 in doing so, which is the honest direction: those rows were being counted as seats and were never seats. Haryana now reads 89 against 90 rather than 90 against 90, and a count that matched proved nothing while a junk row stood in a real seat's place.",
   "what_this_does_not_settle": "Which reading is wrong at any given seat. The outside reading's perfect agreement with the 2008 referee is strong evidence for it, and the displaced rows here hold text no constituency is named after, so the fault is almost certainly on this side - but this pipeline locates questions and does not close them. The 9 rows whose name field swallowed the extent are the exception: those are plainly faults here, and need no outside witness."
 }

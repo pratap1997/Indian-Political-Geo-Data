@@ -4,14 +4,14 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1967",
-  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 75 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
+  "note": "Table B of each State's order under the Delimitation Commission Act, 1962, and so the map of the 1967 and 1971 general elections. The extent text is captured verbatim and is NOT a village list: the units are taluks, tahsils, unions, panchayats, circles and municipal wards, and the village lists that qualify them are in a per-State Appendix which is not parsed. Parsed from a SCAN of a bound gazette compilation with an OCR text layer. The type is better than the 1961 order's and the structure is the 1976 order's - running prose, one entry a seat - but the scan hyphenates across line ends constantly, so the text is de-hyphenated before it is read: a line ending in a hyphen is joined to a next line beginning in lower case. Without that step 'Srika-kulam' and 'Harischand-rapuram' are two words each and the seats carrying them are lost. Characters are still not reliable. 74 assembly and 27 parliamentary names are flagged name_ocr_suspect, and THAT IS A FLOOR, NOT THE DAMAGE RATE: the flag catches only mechanical tells - a digit inside a name, a glyph no name is set in, a name beginning in lower case because its first letter is gone, a capital standing inside a word where a letter was misread - so a misreading that is still a plausible word passes it. An unflagged name is not a verified one. Nothing is auto-corrected; name_raw keeps the original for a reader to judge.",
   "as_originally_made": "WHAT THIS HOLDS IS EACH ORDER AS ORIGINALLY MADE. The volume also contains the amending orders - 3A, 5B, 5C, 6A, 6B, 8A, 9A to 9E, 10A, 11A, 12A, 13A, 14A, 15A, 16A to 16E, 17A, 19A, 22A - which alter an order already published, and NONE OF THEM IS APPLIED HERE. They are listed with their pages in docs/dpaco_1967_parse_report.json under orders_not_read. For any state that has one, the text in this register is the order as first made and not the law as it stood at the 1967 election.",
-  "coverage": "PARTIAL, AND DELIBERATELY SO. 2806 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
+  "coverage": "PARTIAL, AND DELIBERATELY SO. 2805 assembly seats in 16 states and 435 parliamentary seats in 15 states are published here. 7 state parts were parsed and then WITHHELD because the parse did not pass its own integrity bars, and each is named with its measurements in docs/dpaco_1967_parse_report.json. Madhya Pradesh and Kerala set their tables in two columns where the rest of the volume sets them as prose, which this parser reads as prose and therefore reads wrongly; they are withheld rather than published mangled. 3 orders in the volume DO delimit constituencies and were not read at all, because no table heading in them was recognised: UNRESOLVED:Pondicherrv at pages 486-491, JK at pages 509-519, JK at pages 524-543. A STATE ABSENT FROM THIS REGISTER IS NOT A STATE WITH NO SEATS. Nor is a state PRESENT a complete one: each state's 'completeness' entry gives the seats published, the highest serial the order prints and the serial numbers not recovered, and marks a state complete only when none are missing.",
   "verification": "Stronger than for any other edition in this archive, and it needs no outside authority. Table A states a parliamentary constituency's extent as a list of assembly constituency numbers, so the assembly seats cited across a state's parliamentary seats must account for that state's assembly seats exactly once. The two tables are separately OCR'd passages, often tens of pages apart, so their agreement is evidence. It is measured for 18 states and published per state under 'partition'. What the mismatches mean is not one thing, so they are kept apart there. A seat the extents never cite is a reference Table A lost. A number Table A cites for which Table B yielded no entry is the opposite, and is the useful case: Andhra Pradesh's Table B loses the entries numbered 8, 97, 98, 109, 118, 136, 216, 229, 230 and 252, and Table A cites every one of them, so forty pages away the other table confirms that those seats exist and that this parse, not the order, is what is missing them. Only a citation ABOVE the assembly table's highest serial is a real contradiction, and there is not one in 14 of the 18 measured states. The second test is the document's own arithmetic: serials must run 1..N within a state and part. 1 states' assembly serials and 6 states' parliamentary serials do so with no gap or repeat, and every seat not accounted for is listed by number.",
   "reservation_caveat": "Reservation is what the order marks against an individual seat, as '(SC)' or '(ST)' after its name, exactly as clause (3) of each order provides.",
   "geometry": "None. This is the legal text of the Delimitation Commission's orders of 1963 to 1967. No boundary geometry exists in this archive for this edition. The extents cannot be resolved to units from the text alone: of its 2,806 assembly constituencies, 82 per cent are defined wholly or partly by revenue micro-units - patwari, revenue inspector and kanungo circles, parganas, firkas, gram panchayats, police stations - for which this archive holds no boundary at any vintage, and 1,332 subtract one of them from a larger area. All but six of its 435 parliamentary seats are lists of assembly constituencies, so a 1967 parliamentary map is an exact dissolve of a 1967 assembly map, and waits only on that. Measured by pipelines/audit_extent_resolvability.py; see docs/extent_resolvability_report.json.",
   "states": 16,
-  "constituencies": 2806,
+  "constituencies": 2805,
   "completeness": {
     "AP": {
       "seats_published": 274,
@@ -134,11 +134,12 @@
       "complete": false
     },
     "TN": {
-      "seats_published": 210,
+      "seats_published": 209,
       "highest_serial_in_order": 235,
       "serials_not_recovered": [
         5,
         32,
+        75,
         76,
         77,
         78,
@@ -717,9 +718,9 @@
       "agreement": 0.9436
     },
     "TN": {
-      "assembly_seats_read": 210,
+      "assembly_seats_read": 209,
       "highest_assembly_serial": 235,
-      "cited_exactly_once": 186,
+      "cited_exactly_once": 185,
       "claimed_by_two_or_more": [],
       "claimed_by_none": [
         1,
@@ -750,6 +751,7 @@
       "confirms_a_seat_table_b_lost": [
         5,
         32,
+        75,
         76,
         77,
         78,
@@ -774,7 +776,7 @@
         227
       ],
       "beyond_the_highest_serial": [],
-      "agreement": 0.8857
+      "agreement": 0.8852
     },
     "MH": {
       "assembly_seats_read": 248,
@@ -12462,22 +12464,11 @@
         "name_raw": "MUGAIYUR",
         "reservation": "GEN",
         "district": "SOUTH ARCOT DISTRICT",
-        "extent": "Mugaiyur union in Tirukkoilur taluk; and Kanai union [excluding the panchayats specified in item (32J of the Appendix}, and the panchayats in Vikravandi union specified in item (39) of the Appendix, in Villupuram taluk. [PART IIsenal No. and name 68~ RISHIVANDIYAM (SC).—Rishivandiyam and Thyagadurgam unions in Kallakuruchi taluk. e.n SANKARAPURAM.—Sankarapuram union and Kalrayan Hills Development Block and the panchayats in Kallakurichi union specified in item (40) of the Appendix-, in Kallakurichi taluk. [ l d item (40) of the pp",
+        "extent": "Mugaiyur union in Tirukkoilur taluk; and Kanai union [excluding the panchayats specified in item (32J of the Appendix}, and the panchayats in Vikravandi union specified in item (39) of the Appendix, in Villupuram taluk. [PART IIsenal No. and name 68~ RISHIVANDIYAM (SC).—Rishivandiyam and Thyagadurgam unions in Kallakuruchi taluk. e.n SANKARAPURAM.—Sankarapuram union and Kalrayan Hills Development Block and the panchayats in Kallakurichi union specified in item (40) of the Appendix-, in Kallakurichi taluk. [ l d item (40) of the pp TC A rLAKURICHL—Kallakurichi union [excluding the panchayats specified in item (40) of the Appendix], and Chinna Salem union in U k r i h i t l U k specified in ( K a U a k U r i C h i t a l U k-SALEM DISTRICT SALEM",
         "name_ocr_suspect": false
       },
       {
         "seat_no": 67,
-        "seat_no_as_printed": null,
-        "serial_ocr_repaired": true,
-        "name_en": "TC A rLAKURICHL",
-        "name_raw": "TC A rLAKURICHL",
-        "reservation": "GEN",
-        "district": "SOUTH ARCOT DISTRICT",
-        "extent": "Kallakurichi union [excluding the panchayats specified in item (40) of the Appendix], and Chinna Salem union in U k r i h i t l U k specified in ( K a U a k U r i C h i t a l U k-SALEM DISTRICT SALEM",
-        "name_ocr_suspect": true
-      },
-      {
-        "seat_no": 68,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "HOSUR",
@@ -12488,7 +12479,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 69,
+        "seat_no": 68,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "TTDDANAPALLE",
@@ -12499,7 +12490,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 70,
+        "seat_no": 69,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "KRISHNAGIRI",
@@ -12510,7 +12501,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 71,
+        "seat_no": 70,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "HARUR",
@@ -12521,7 +12512,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 72,
+        "seat_no": 71,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "DHARMAPURL",
@@ -12532,7 +12523,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 73,
+        "seat_no": 72,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "PPXTNAGARAM",
@@ -12543,7 +12534,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 74,
+        "seat_no": 73,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "METTUR",
@@ -12554,7 +12545,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 75,
+        "seat_no": 74,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "T A R A M A N G A L A M",

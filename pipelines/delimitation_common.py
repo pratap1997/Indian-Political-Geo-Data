@@ -266,13 +266,55 @@ ROMAN_START = re.compile(r"^\s*([IVXL]{1,6})\s*\.\s*(?=[A-Z])")
 # The guards against matching a line of extent prose are that the name may not
 # contain a comma or a digit (which excludes "Mediguda, 87-Nemmikal" and
 # "45-Lingampalli"), and that the em dash must follow within one short name.
+#
+# WHETHER THE NAME IS CLOSED before the dash - by a full stop, a comma or the
+# bracket of a reservation marker - is the strongest signal this pattern has,
+# and it is captured rather than required. Without any such test the pattern
+# fires on the CONTINUATION of a wrapped extent, because an extent is full of
+# "NN—Placename" pairs and a line breaking just before one of those dashes
+# leaves a capitalised phrase in front of it. Every spurious entry the 1976
+# cross-check exposed was one of these: Gujarat's "Cantonment and the
+# villages—", the second half of Naroda's extent, and Haryana's "P.Cs. no—", a
+# duplicated fragment of Sirsa's. But requiring the closer outright loses real
+# seats, because Himachal Pradesh's schedule does not print one at all
+# ("5. Chopal—Chopal tahsil."). So the closer is optional here and
+# _opener_is_credible weighs it. See docs/boundaries_in_crosscheck_report.json.
 ENTRY_LINE = re.compile(
     r"""^[.,;:'‘’\s]*
         (?:(?P<serial>\d{1,3}|[IVXLivxl]{1,6}|[a-zA-Z])\s*[.)]\s+)?
         (?P<name>[A-Z][A-Za-z .'()\-&/]{2,45}?)
-        \s*[.,]?\s*—""",
+        \s*(?P<closer>[.,)])?\s*—""",
     re.X,
 )
+
+# How many words a name may run to when it is the ONLY evidence that a line
+# opens an entry. "Jubbal-Kotkhai" and "Paonta Doon" are real; "Cantonment and
+# the villages" is the tail of somebody's extent.
+LONGEST_UNSUPPORTED_NAME = 2
+
+
+def _opener_is_credible(serial: str | None, name: str,
+                        closer: str | None) -> bool:
+    """Decide whether a bare "Name—" line really opens a constituency entry.
+
+    Three tiers, weakest last. A closed name is good evidence on its own, and
+    so is a serial. With neither, the name itself is all there is, so it must
+    look like a name and nothing else: at most two words, and no word carrying
+    an internal full stop. That is what separates Himachal Pradesh's real
+    "Doon—Doon K.C. in Nalagarh tahsil" from Haryana's "P.Cs. no—Bhaudin" and
+    Gujarat's "Cantonment and the villages—".
+    """
+    if closer or serial:
+        return True
+    words = name.split()
+    if len(words) > LONGEST_UNSUPPORTED_NAME:
+        return False
+    # An abbreviation carries a full stop with a LETTER after it ("P.Cs.").
+    # A trailing stop, or the ".-—" the scanner leaves on "Katoria.-—Katoria
+    # police station", is not an abbreviation and must not disqualify a real
+    # seat: that test deleted Katoria and Kakdwip before it was written this
+    # way.
+    return not any(re.search(r"\.\w", word) for word in words)
 
 # Words that open a heading rather than a constituency, and so must never be
 # read as a seat name even when a dash follows them.
@@ -319,7 +361,7 @@ def _entry_opening(line: str, kind: str,
         m = ENTRY_DOTLESS.match(line)
         if m:
             name = m.group("name").strip()
-            if name.split()[0].lower().strip(".,") in NOT_A_NAME:
+            if name.split()[0].lower().strip(".,-") in NOT_A_NAME:
                 return None
             return int(m.group("serial")), m.start("name")
     if kind == "pc":
@@ -331,7 +373,9 @@ def _entry_opening(line: str, kind: str,
     m = ENTRY_LINE.match(line)
     if m:
         name = m.group("name").strip()
-        if name.split()[0].lower().strip(".,") in NOT_A_NAME:
+        if name.split()[0].lower().strip(".,-") in NOT_A_NAME:
+            return None
+        if not _opener_is_credible(m.group("serial"), name, m.group("closer")):
             return None
         token = m.group("serial")
         serial: int | None = None

@@ -101,6 +101,16 @@ class TestTheComparison(unittest.TestCase):
         self.assertEqual(result["first_seat_where_the_numbering_drifts"], 3)
         self.assertEqual(result["the_row_where_the_drift_begins"]["seat_no"], 2)
 
+    def test_a_matching_seat_count_does_not_mean_a_matching_register(self):
+        # The case Haryana used to demonstrate before it was fixed: the same
+        # number of seats on both sides, every one of them misnumbered.
+        theirs = seats([(1, "A"), (2, "B"), (3, "C")])
+        mine = ours([(1, "junk"), (2, "A"), (3, "B")])
+        result = compare(mine, theirs)
+        self.assertEqual(result["ours"], result["theirs"])
+        self.assertEqual(result["seats_only_in_their_reading"], [])
+        self.assertEqual(result["seats_showing_alignment_drift"], 2)
+
     def test_a_blank_reservation_reads_as_general(self):
         for value in (None, "", "   ", "gen", "GEN"):
             with self.subTest(value=value):
@@ -168,11 +178,15 @@ class TestTheFindingHolds(unittest.TestCase):
         self.assertEqual(pre["we_are_short_by"],
                          pre["their_seats"] - pre["our_seats"])
 
-    def test_a_matching_seat_count_does_not_mean_a_matching_register(self):
-        # Haryana reads 90 of 90 and still drifts: the case the prose makes.
-        haryana = self.report["pre_2008"]["states"]["HR"]
-        self.assertEqual(haryana["ours"], haryana["theirs"])
-        self.assertGreater(haryana["seats_showing_alignment_drift"], 0)
+    def test_the_states_whose_drift_was_fixed_stay_fixed(self):
+        # Gujarat, Haryana and Himachal Pradesh drifted by 27, 8 and 0 seats
+        # before the 1976 parser stopped reading wrapped extent lines as new
+        # entries. All three must now read straight through.
+        for code in ("GJ", "HR", "HP"):
+            with self.subTest(code=code):
+                record = self.report["pre_2008"]["states"][code]
+                self.assertEqual(record["seats_showing_alignment_drift"], 0)
+                self.assertIsNone(record["the_row_where_the_drift_begins"])
 
     def test_the_report_on_disk_matches_a_fresh_run(self):
         path = ROOT / "docs" / "boundaries_in_crosscheck_report.json"

@@ -40,13 +40,13 @@
         "delimits_constituencies": true
       }
     ],
-    "ac_seats": 2806,
+    "ac_seats": 2805,
     "pc_seats": 435,
     "ac_states": 16,
     "pc_states": 15,
-    "ac_names_ocr_suspect": 75,
+    "ac_names_ocr_suspect": 74,
     "pc_names_ocr_suspect": 27,
-    "serials_repaired": 405,
+    "serials_repaired": 404,
     "ac_states_contiguous": 1,
     "pc_states_contiguous": 6,
     "partition_agreement_lowest": 0.3333,
@@ -184,6 +184,7 @@
       "TN": [
         5,
         32,
+        75,
         76,
         77,
         78,
@@ -459,7 +460,7 @@
     ],
     "reservation_counts": {
       "ac": {
-        "GEN": 2207,
+        "GEN": 2206,
         "SC": 391,
         "ST": 208
       },
@@ -1103,9 +1104,9 @@
     },
     "TN": {
       "partition": {
-        "assembly_seats_read": 210,
+        "assembly_seats_read": 209,
         "highest_assembly_serial": 235,
-        "cited_exactly_once": 186,
+        "cited_exactly_once": 185,
         "claimed_by_two_or_more": [],
         "claimed_by_none": [
           1,
@@ -1136,6 +1137,7 @@
         "confirms_a_seat_table_b_lost": [
           5,
           32,
+          75,
           76,
           77,
           78,
@@ -1160,7 +1162,7 @@
           227
         ],
         "beyond_the_highest_serial": [],
-        "agreement": 0.8857
+        "agreement": 0.8852
       },
       "tables_in_the_order": [
         "ac",
@@ -1181,11 +1183,12 @@
         "withheld_because": []
       },
       "ac": {
-        "seats": 210,
+        "seats": 209,
         "highest": 235,
         "missing": [
           5,
           32,
+          75,
           76,
           77,
           78,
