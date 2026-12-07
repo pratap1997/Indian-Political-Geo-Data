@@ -1,0 +1,179 @@
+{
+  "reference": "Constituency geometry carried back to 1976 in the states where the 2002-Act delimitation was deferred",
+  "generated_by": "pipelines/extend_deferred_delimitation.py",
+  "the_claim": "In Assam, Manipur and Nagaland the Delimitation Act, 2002 exercise was deferred and the constituencies delimited by the 1976 order stayed in force. The geometry this archive publishes as the 2008 edition was therefore never redrawn in these states: it is the 1976 map. These layers are that same geometry, dated from when it actually applied.",
+  "no_new_data_is_used": "Every polygon here is a copy of one already in boundaries/in/in_ac_2008.parquet or in_pc_2008.parquet. What is new is the date, and the evidence for it.",
+  "how_it_is_checked": "By reading this archive's own 1976 and 2008 registers against each other, seat by seat. A seat that both orders name the same at the same number did not move. Every disagreement is listed in full below so the claim can be judged rather than trusted.",
+  "the_disagreements_are_reading_faults_not_boundary_changes": "They are of three kinds: the 1976 scan damaging a name (\"Xamalpur\" for Kamalpur, \"Naksen\" for Noksen); a name field that swallowed extent text on one side or the other; and this archive's own two-seat drift in the Assam 1976 parse at seats 23 and 24, already recorded in docs/boundaries_in_crosscheck_report.json.",
+  "least_agreement_required": 0.9,
+  "deferred_but_not_the_1976_map": {
+    "AR": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood in 1987, so the map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number.",
+    "MZ": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, on the same ground, and matches none of its 30."
+  },
+  "layers_written": [
+    {
+      "layer_id": "as-ac-1976",
+      "file": "boundaries/as/as_ac_1976.parquet",
+      "features": 126,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "seats_in_the_1976_register": 123,
+        "seats_in_the_2008_register": 126,
+        "comparable": 123,
+        "agree_on_name_and_number": 117,
+        "share_agreeing": 0.9512,
+        "absent_from_the_1976_parse": [
+          15,
+          25,
+          26
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 20,
+            "name_1976": "Baithalangso .-Baithalangso thana in Hamren sub-division",
+            "name_2008": "Baithalangso"
+          },
+          {
+            "seat_no": 23,
+            "name_1976": "Gauripur",
+            "name_2008": "Dhubri"
+          },
+          {
+            "seat_no": 24,
+            "name_1976": "Golakganj",
+            "name_2008": "Gauripur"
+          },
+          {
+            "seat_no": 56,
+            "name_1976": "Xamalpur",
+            "name_2008": "Kamalpur"
+          },
+          {
+            "seat_no": 92,
+            "name_1976": "j[Lumding",
+            "name_2008": "Lumding"
+          },
+          {
+            "seat_no": 126,
+            "name_1976": "Sadiya",
+            "name_2008": "Sadiya. Villages in Ratabari 1. Amdahar"
+          }
+        ]
+      },
+      "state_code": "AS",
+      "house": "ac"
+    },
+    {
+      "layer_id": "mn-ac-1976",
+      "file": "boundaries/mn/mn_ac_1976.parquet",
+      "features": 60,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "seats_in_the_1976_register": 60,
+        "seats_in_the_2008_register": 60,
+        "comparable": 60,
+        "agree_on_name_and_number": 58,
+        "share_agreeing": 0.9667,
+        "absent_from_the_1976_parse": [],
+        "names_that_differ": [
+          {
+            "seat_no": 9,
+            "name_1976": "Thangmciband",
+            "name_2008": "Thangmeiband"
+          },
+          {
+            "seat_no": 60,
+            "name_1976": "Singhat",
+            "name_2008": "Singhat MANIPUR Villages in Ukhrul Central sub-division"
+          }
+        ]
+      },
+      "state_code": "MN",
+      "house": "ac"
+    },
+    {
+      "layer_id": "nl-ac-1976",
+      "file": "boundaries/nl/nl_ac_1976.parquet",
+      "features": 60,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "seats_in_the_1976_register": 58,
+        "seats_in_the_2008_register": 60,
+        "comparable": 58,
+        "agree_on_name_and_number": 54,
+        "share_agreeing": 0.931,
+        "absent_from_the_1976_parse": [
+          21,
+          40
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "name_1976": "Dimapu.r-IH",
+            "name_2008": "Dimapur-III"
+          },
+          {
+            "seat_no": 51,
+            "name_1976": "Naksen",
+            "name_2008": "Noksen"
+          },
+          {
+            "seat_no": 52,
+            "name_1976": "Loa^liim Cure",
+            "name_2008": "Longkhim Chare"
+          },
+          {
+            "seat_no": 53,
+            "name_1976": "Tuensang Sadar-L",
+            "name_2008": "Tuensang Sadar-I"
+          }
+        ]
+      },
+      "state_code": "NL",
+      "house": "ac"
+    },
+    {
+      "layer_id": "as-pc-1976",
+      "file": "boundaries/as/as_pc_1976.parquet",
+      "features": 14,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "seats_in_the_1976_register": 13,
+        "seats_in_the_2008_register": 14,
+        "comparable": 13,
+        "agree_on_name_and_number": 12,
+        "share_agreeing": 0.9231,
+        "absent_from_the_1976_parse": [
+          10
+        ],
+        "names_that_differ": [
+          {
+            "seat_no": 3,
+            "name_1976": "Autonomous District",
+            "name_2008": "Autonomous District (ST"
+          }
+        ]
+      },
+      "state_code": "AS",
+      "house": "pc"
+    },
+    {
+      "layer_id": "mn-pc-1976",
+      "file": "boundaries/mn/mn_pc_1976.parquet",
+      "features": 2,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "seats_in_the_1976_register": 2,
+        "seats_in_the_2008_register": 2,
+        "comparable": 2,
+        "agree_on_name_and_number": 2,
+        "share_agreeing": 1.0,
+        "absent_from_the_1976_parse": [],
+        "names_that_differ": []
+      },
+      "state_code": "MN",
+      "house": "pc"
+    }
+  ],
+  "refused": []
+}

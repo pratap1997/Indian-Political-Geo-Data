@@ -55,9 +55,13 @@ def generate_report() -> str:
         data = yaml.safe_load(spath.read_text(encoding="utf-8")) or {}
         st = data.get("state_code", "?")
         for src in data.get("sources", []):
-            notes = (src.get("notes") or "").replace("|", "/")
+            # A note may run to several paragraphs. A newline inside a table
+            # cell ends the row, so twelve of these notes were silently
+            # breaking the source table: fold the whole note onto one line.
+            notes = " ".join((src.get("notes") or "").split()).replace("|", "/")
+            licence = " ".join(str(src.get("licence", "")).split())
             lines.append(
-                f"| {st} | `{src['source_id']}` | {src.get('licence', '')} | "
+                f"| {st} | `{src['source_id']}` | {licence.replace('|', '/')} | "
                 f"`{src.get('licence_category', '')}` | {src.get('redistributable', False)} | "
                 f"`{src.get('status', '')}` | {notes} |"
             )

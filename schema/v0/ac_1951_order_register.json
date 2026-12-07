@@ -1,0 +1,13 @@
+{
+  "register": "ac_1951_order",
+  "edition": "1951",
+  "source_id": "eci-dpaco-1951",
+  "quality_grade": "D",
+  "licence_category": "public_domain",
+  "house": "Legislative Assembly",
+  "rows": [],
+  "parts_withheld": 22,
+  "coverage": "This register publishes nothing. All 22 of the Legislative Assembly tables in the 1951 Order are withheld, each with its measurements in docs/dpaco_1951_parse_report.json. The seat figures are checkable - the Election Commission's own totals for the first general election are in schema/v0/first_general_election_seats_1951.json - and they do not check out, because the scan lost column 3 of the tables on most pages. That column is also the only thing marking where one constituency ends and the next begins, since this Order has no serial numbers, so its loss leaves no way to cut the pages into entries. What this pipeline does publish is the volume's structure: the twenty-five state orders and the page ranges of their tables.",
+  "what_would_unblock_this": "The Gazette of India Extraordinary issues these orders were first published in, which this survey locates: it reads the S.R.O. number of each order, and an issue is addressed by its date and confirmed by that number. Not a referee: this archive now holds one and it is what established that the scan is the problem. Both copies in the ECI archive are equally affected, so another copy of the same compilation will not help.",
+  "the_gazette_route_is_proven": "Ajmer, the one state whose table here yields its own seat total, has been read from its Gazette issue (No. 182 of 18 November 1951, S.R.O. 1787) and is published in schema/v0/ac_1951_gazette_register.json: 24 constituencies holding 30 seats. This register still withholds it, because this volume's copy of that order gives 67 rows carrying name-column text and no way to cut them into 24 constituencies. The two registers disagree about nothing: one has the order and the other does not. The Gazette route now publishes a second table that is not in this volume's reach at all, West Bengal's parliamentary order, 26 constituencies holding 34 seats."
+}

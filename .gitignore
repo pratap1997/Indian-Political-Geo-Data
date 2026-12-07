@@ -44,3 +44,10 @@ lineage/
 # 1941-1991 come from a source with no redistribution right, so these must not
 # be published with the atlas either.
 viewer/districts/
+
+# The pre-2008 assembly map is research-use with credit to Sandip Sukhtankar
+# and Manasa Patnam, and is NOT redistributable. It is rebuilt from the
+# author's own download, whose checksum the manifest pins:
+#   python -m pipelines.ingest_pre2008_ac
+boundaries/in/in_ac_pre2008.parquet
+boundaries/in/in_pc_pre2008.parquet

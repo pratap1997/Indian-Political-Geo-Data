@@ -1,0 +1,1381 @@
+{
+  "source_id": "eci-dpaco-1961",
+  "pdf": "data/raw/eci_delimitation/dpaco_1961.pdf",
+  "pages": 653,
+  "summary": {
+    "ac_seats": 2053,
+    "pc_seats": 306,
+    "ac_states": 9,
+    "pc_states": 8,
+    "ac_names_ocr_suspect": 35,
+    "pc_names_ocr_suspect": 19,
+    "ac_name_suspect_rate": 0.017,
+    "ac_seats_with_no_extent": 32,
+    "ac_extent_recovery_rate": 0.9844,
+    "serials_repaired": 179,
+    "ac_states_contiguous": 2,
+    "pc_states_contiguous": 3,
+    "ac_missing_serials": {
+      "AP": [
+        54,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        124,
+        141,
+        160,
+        161,
+        162,
+        215,
+        216,
+        271,
+        290
+      ],
+      "AS": [
+        6,
+        7,
+        8,
+        13,
+        14,
+        15,
+        16,
+        21,
+        55,
+        56,
+        57,
+        58,
+        65,
+        66,
+        67,
+        68,
+        75,
+        97
+      ],
+      "MP": [
+        144,
+        145,
+        146,
+        168,
+        169,
+        170,
+        171,
+        198,
+        222,
+        223,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        266,
+        267,
+        268,
+        269
+      ],
+      "BR": [
+        36,
+        89,
+        90,
+        115,
+        133,
+        158,
+        183,
+        184,
+        202,
+        215,
+        235,
+        236,
+        237,
+        252,
+        260,
+        261,
+        281,
+        282,
+        283,
+        284,
+        292
+      ],
+      "GJ": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        29,
+        39,
+        40,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        71,
+        89,
+        90,
+        100,
+        105,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        146,
+        147
+      ],
+      "KL": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        25,
+        26,
+        27,
+        28,
+        29,
+        34,
+        35,
+        36,
+        37,
+        38,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        64,
+        65,
+        73,
+        74,
+        75,
+        86,
+        87,
+        88,
+        89,
+        94,
+        95,
+        100,
+        105
+      ],
+      "TN": [
+        85,
+        105,
+        118,
+        168,
+        178,
+        200
+      ],
+      "MH": [
+        45,
+        46,
+        58,
+        93,
+        94,
+        95,
+        156,
+        208,
+        209,
+        222,
+        223,
+        229,
+        245,
+        257
+      ],
+      "KA": [
+        40,
+        69,
+        78,
+        79,
+        80,
+        81,
+        82,
+        85,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        104,
+        109,
+        114,
+        126,
+        127,
+        128,
+        129,
+        132,
+        133,
+        147,
+        148,
+        149,
+        150,
+        151,
+        165,
+        166,
+        167,
+        168,
+        169,
+        175,
+        176,
+        177,
+        182
+      ],
+      "PB": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        18,
+        19,
+        20,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        81,
+        82,
+        83,
+        84,
+        85,
+        99,
+        136,
+        137
+      ],
+      "UP": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        20,
+        36,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        67,
+        80,
+        89,
+        90,
+        107,
+        192,
+        193,
+        244,
+        245,
+        319,
+        415
+      ],
+      "WB": [
+        6,
+        28,
+        116,
+        117,
+        118,
+        143,
+        144,
+        180,
+        189,
+        212,
+        239,
+        240,
+        241
+      ]
+    },
+    "pc_missing_serials": {
+      "AP": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "BR": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "GJ": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "KL": [
+        8,
+        9,
+        10
+      ],
+      "MH": [
+        10
+      ],
+      "KA": [
+        19,
+        20,
+        21
+      ],
+      "WB": [
+        4,
+        9
+      ]
+    },
+    "states_withheld": 8,
+    "withheld": [
+      {
+        "state": "MP",
+        "part": "ac",
+        "seats_found": 254,
+        "highest_serial": 281,
+        "pages": 91,
+        "reasons": [
+          "61% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "KL",
+        "part": "pc",
+        "seats_found": 15,
+        "highest_serial": 18,
+        "pages": 2,
+        "reasons": [
+          "27% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "KL",
+        "part": "ac",
+        "seats_found": 104,
+        "highest_serial": 144,
+        "pages": 23,
+        "reasons": [
+          "55% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "OR",
+        "part": "ac",
+        "seats_found": 146,
+        "highest_serial": 146,
+        "pages": 19,
+        "reasons": [
+          "88% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "PB",
+        "part": "pc",
+        "seats_found": 44,
+        "highest_serial": 44,
+        "pages": 4,
+        "reasons": [
+          "50% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "PB",
+        "part": "ac",
+        "seats_found": 172,
+        "highest_serial": 215,
+        "pages": 23,
+        "reasons": [
+          "40% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "RJ",
+        "part": "ac",
+        "seats_found": 89,
+        "highest_serial": 89,
+        "pages": 53,
+        "reasons": [
+          "100% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      {
+        "state": "DL",
+        "part": "ac",
+        "seats_found": 0,
+        "highest_serial": 0,
+        "pages": 2,
+        "reasons": [
+          "no constituencies were recognised on its pages"
+        ]
+      }
+    ],
+    "reservation_counts": {
+      "ac": {
+        "GEN": 1845,
+        "SC": 153,
+        "ST": 55
+      },
+      "pc": {
+        "GEN": 261,
+        "SC": 39,
+        "ST": 6
+      }
+    }
+  },
+  "per_state_checks": {
+    "AP": {
+      "pc": {
+        "seats": 34,
+        "highest": 43,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          3,
+          5
+        ],
+        "page_count": 3,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 274,
+        "highest": 300,
+        "missing": [
+          54,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          124,
+          141,
+          160,
+          161,
+          162,
+          215,
+          216,
+          271,
+          290
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          6,
+          52
+        ],
+        "page_count": 47,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "AS": {
+      "ac": {
+        "seats": 87,
+        "highest": 105,
+        "missing": [
+          6,
+          7,
+          8,
+          13,
+          14,
+          15,
+          16,
+          21,
+          55,
+          56,
+          57,
+          58,
+          65,
+          66,
+          67,
+          68,
+          75,
+          97
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          53,
+          65
+        ],
+        "page_count": 10,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "MP": {
+      "ac": {
+        "seats": 254,
+        "highest": 281,
+        "missing": [
+          144,
+          145,
+          146,
+          168,
+          169,
+          170,
+          171,
+          198,
+          222,
+          223,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          266,
+          267,
+          268,
+          269
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          54,
+          259
+        ],
+        "page_count": 91,
+        "published": false,
+        "withheld_because": [
+          "61% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "BR": {
+      "pc": {
+        "seats": 40,
+        "highest": 53,
+        "missing": [
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          66,
+          70
+        ],
+        "page_count": 5,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 286,
+        "highest": 307,
+        "missing": [
+          36,
+          89,
+          90,
+          115,
+          133,
+          158,
+          183,
+          184,
+          202,
+          215,
+          235,
+          236,
+          237,
+          252,
+          260,
+          261,
+          281,
+          282,
+          283,
+          284,
+          292
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          71,
+          100
+        ],
+        "page_count": 30,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "GJ": {
+      "ac": {
+        "seats": 116,
+        "highest": 153,
+        "missing": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          29,
+          39,
+          40,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          71,
+          89,
+          90,
+          100,
+          105,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          146,
+          147
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          101,
+          146
+        ],
+        "page_count": 45,
+        "published": true,
+        "withheld_because": []
+      },
+      "pc": {
+        "seats": 10,
+        "highest": 21,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          102,
+          102
+        ],
+        "page_count": 1,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "KL": {
+      "pc": {
+        "seats": 15,
+        "highest": 18,
+        "missing": [
+          8,
+          9,
+          10
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          147,
+          148
+        ],
+        "page_count": 2,
+        "published": false,
+        "withheld_because": [
+          "27% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      "ac": {
+        "seats": 104,
+        "highest": 144,
+        "missing": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          25,
+          26,
+          27,
+          28,
+          29,
+          34,
+          35,
+          36,
+          37,
+          38,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          64,
+          65,
+          73,
+          74,
+          75,
+          86,
+          87,
+          88,
+          89,
+          94,
+          95,
+          100,
+          105
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          149,
+          171
+        ],
+        "page_count": 23,
+        "published": false,
+        "withheld_because": [
+          "55% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "TN": {
+      "pc": {
+        "seats": 41,
+        "highest": 41,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          260,
+          262
+        ],
+        "page_count": 3,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 200,
+        "highest": 206,
+        "missing": [
+          85,
+          105,
+          118,
+          168,
+          178,
+          200
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          263,
+          299
+        ],
+        "page_count": 37,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "MH": {
+      "pc": {
+        "seats": 43,
+        "highest": 44,
+        "missing": [
+          10
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          300,
+          303
+        ],
+        "page_count": 4,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 267,
+        "highest": 281,
+        "missing": [
+          45,
+          46,
+          58,
+          93,
+          94,
+          95,
+          156,
+          208,
+          209,
+          222,
+          223,
+          229,
+          245,
+          257
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          304,
+          365
+        ],
+        "page_count": 62,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "KA": {
+      "pc": {
+        "seats": 22,
+        "highest": 25,
+        "missing": [
+          19,
+          20,
+          21
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          366,
+          367
+        ],
+        "page_count": 2,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 169,
+        "highest": 207,
+        "missing": [
+          40,
+          69,
+          78,
+          79,
+          80,
+          81,
+          82,
+          85,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          104,
+          109,
+          114,
+          126,
+          127,
+          128,
+          129,
+          132,
+          133,
+          147,
+          148,
+          149,
+          150,
+          151,
+          165,
+          166,
+          167,
+          168,
+          169,
+          175,
+          176,
+          177,
+          182
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          368,
+          403
+        ],
+        "page_count": 36,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "OR": {
+      "ac": {
+        "seats": 146,
+        "highest": 146,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          404,
+          422
+        ],
+        "page_count": 19,
+        "published": false,
+        "withheld_because": [
+          "88% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "PB": {
+      "pc": {
+        "seats": 44,
+        "highest": 44,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          423,
+          444
+        ],
+        "page_count": 4,
+        "published": false,
+        "withheld_because": [
+          "50% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      },
+      "ac": {
+        "seats": 172,
+        "highest": 215,
+        "missing": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          18,
+          19,
+          20,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          81,
+          82,
+          83,
+          84,
+          85,
+          99,
+          136,
+          137
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          425,
+          449
+        ],
+        "page_count": 23,
+        "published": false,
+        "withheld_because": [
+          "40% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "RJ": {
+      "ac": {
+        "seats": 89,
+        "highest": 89,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          450,
+          502
+        ],
+        "page_count": 53,
+        "published": false,
+        "withheld_because": [
+          "100% of serials had to be inferred from document order, above the 25% bar"
+        ]
+      }
+    },
+    "UP": {
+      "pc": {
+        "seats": 82,
+        "highest": 82,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          503,
+          508
+        ],
+        "page_count": 6,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 405,
+        "highest": 430,
+        "missing": [
+          1,
+          7,
+          8,
+          9,
+          10,
+          20,
+          36,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          67,
+          80,
+          89,
+          90,
+          107,
+          192,
+          193,
+          244,
+          245,
+          319,
+          415
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          509,
+          603
+        ],
+        "page_count": 95,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "WB": {
+      "pc": {
+        "seats": 34,
+        "highest": 36,
+        "missing": [
+          4,
+          9
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          604,
+          606
+        ],
+        "page_count": 3,
+        "published": true,
+        "withheld_because": []
+      },
+      "ac": {
+        "seats": 249,
+        "highest": 262,
+        "missing": [
+          6,
+          28,
+          116,
+          117,
+          118,
+          143,
+          144,
+          180,
+          189,
+          212,
+          239,
+          240,
+          241
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          607,
+          651
+        ],
+        "page_count": 45,
+        "published": true,
+        "withheld_because": []
+      }
+    },
+    "DL": {
+      "ac": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          652,
+          653
+        ],
+        "page_count": 2,
+        "published": false,
+        "withheld_because": [
+          "no constituencies were recognised on its pages"
+        ]
+      }
+    }
+  },
+  "structure_problems": [],
+  "unattached_extent_lines": [
+    {
+      "state": "AP",
+      "part": "pc",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "AP",
+      "part": "ac",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "AS",
+      "part": "ac",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "MP",
+      "part": "ac",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "BR",
+      "part": "pc",
+      "extent_lines_before_any_seat": 3
+    },
+    {
+      "state": "BR",
+      "part": "ac",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "GJ",
+      "part": "ac",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "GJ",
+      "part": "pc",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "KL",
+      "part": "pc",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "TN",
+      "part": "pc",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "TN",
+      "part": "ac",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "MH",
+      "part": "pc",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "MH",
+      "part": "ac",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "KA",
+      "part": "pc",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "OR",
+      "part": "ac",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "PB",
+      "part": "pc",
+      "extent_lines_before_any_seat": 2
+    },
+    {
+      "state": "PB",
+      "part": "ac",
+      "extent_lines_before_any_seat": 22
+    },
+    {
+      "state": "RJ",
+      "part": "ac",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "UP",
+      "part": "pc",
+      "extent_lines_before_any_seat": 3
+    },
+    {
+      "state": "UP",
+      "part": "ac",
+      "extent_lines_before_any_seat": 1
+    },
+    {
+      "state": "WB",
+      "part": "pc",
+      "extent_lines_before_any_seat": 2
+    }
+  ]
+}

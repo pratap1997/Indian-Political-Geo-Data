@@ -1,0 +1,235 @@
+{
+  "source_id": "eci-first-general-elections-1951-52-vol-ii",
+  "document": "first_ge_vol2_statistical.pdf",
+  "tables": {
+    "pc": {
+      "kind": "pc",
+      "page": 9,
+      "title": "Table 1 - House of the People, Seats and Constituencies",
+      "anchors_printed_as": {
+        "seats": {
+          "A": "374",
+          "grand": "489"
+        }
+      },
+      "anchors_that_do_not_reconcile": {},
+      "columns": {
+        "seats": {
+          "A": {
+            "figures": [
+              12,
+              55,
+              45,
+              29,
+              75,
+              20,
+              18,
+              86,
+              34
+            ],
+            "subtotal": 374,
+            "sum": 374,
+            "verified_by": "the last figure between each state's own name and the next state's, the whole adding to the subtotal printed for this part"
+          },
+          "B": {
+            "withheld": "the subtotal for this part is not legible on the scan, so a read of it could not be checked."
+          },
+          "C": {
+            "withheld": "the subtotal for this part is not legible on the scan, so a read of it could not be checked."
+          }
+        }
+      },
+      "columns_withheld": {
+        "seats_reserved_sc": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed.",
+        "seats_reserved_st": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed.",
+        "constituencies_single": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed.",
+        "constituencies_double": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed.",
+        "constituencies_triple": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed."
+      }
+    },
+    "ac": {
+      "kind": "ac",
+      "page": 190,
+      "title": "Table 10 - Legislative Assemblies, Seats and Constituencies",
+      "anchors_printed_as": {
+        "seats": {
+          "A": "2,294",
+          "grand": "3.283"
+        },
+        "seats_reserved_sc": {
+          "A": "335",
+          "grand": "477 ^"
+        },
+        "constituencies_single": {
+          "B": "525",
+          "grand": "2.124"
+        },
+        "constituencies_double": {
+          "B": "118",
+          "grand": "578"
+        }
+      },
+      "anchors_that_do_not_reconcile": {},
+      "columns": {
+        "seats": {
+          "A": {
+            "figures": [
+              108,
+              330,
+              315,
+              232,
+              375,
+              140,
+              126,
+              430,
+              238
+            ],
+            "subtotal": 2294,
+            "sum": 2294,
+            "verified_by": "a run of adjacent figures in reading order adding to the subtotal printed for this part"
+          },
+          "B": {
+            "figures": [
+              175,
+              99,
+              99,
+              60,
+              160,
+              60,
+              108
+            ],
+            "subtotal": 761,
+            "sum": 761,
+            "verified_by": "a run of adjacent figures in reading order adding to the subtotal printed for this part"
+          },
+          "C": {
+            "figures": [
+              30,
+              30,
+              24,
+              48,
+              36,
+              60
+            ],
+            "subtotal": 228,
+            "sum": 228,
+            "verified_by": "a run of adjacent figures in reading order adding to the subtotal printed for this part"
+          }
+        },
+        "seats_reserved_sc": {
+          "A": {
+            "figures": [
+              5,
+              44,
+              27,
+              32,
+              62,
+              21,
+              21,
+              83,
+              40
+            ],
+            "subtotal": 335,
+            "sum": 335,
+            "verified_by": "a run of adjacent figures in reading order adding to the subtotal printed for this part"
+          },
+          "B": {
+            "figures": [
+              31,
+              17,
+              19,
+              10,
+              16,
+              4,
+              11
+            ],
+            "subtotal": 108,
+            "sum": 108,
+            "verified_by": "a run of adjacent figures in reading order adding to the subtotal printed for this part"
+          },
+          "C": {
+            "withheld": "no reading of this part adds to the subtotal 34 printed for it, so its figures are not published."
+          }
+        },
+        "constituencies_single": {
+          "A": {
+            "withheld": "the subtotal for this part is not legible on the scan, so a read of it could not be checked."
+          },
+          "B": {
+            "figures": [
+              109,
+              59,
+              61,
+              40,
+              120,
+              50,
+              86
+            ],
+            "subtotal": 525,
+            "sum": 525,
+            "verified_by": "a run of adjacent figures in reading order adding to the subtotal printed for this part"
+          },
+          "C": {
+            "withheld": "the subtotal for this part is not legible on the scan, so a read of it could not be checked."
+          }
+        },
+        "constituencies_double": {
+          "A": {
+            "withheld": "the subtotal for this part is not legible on the scan, so a read of it could not be checked."
+          },
+          "B": {
+            "withheld": "no reading of this part adds to the subtotal 118 printed for it, so its figures are not published."
+          },
+          "C": {
+            "withheld": "the subtotal for this part is not legible on the scan, so a read of it could not be checked."
+          }
+        }
+      },
+      "columns_withheld": {
+        "seats_reserved_st": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed.",
+        "constituencies_triple": "no subtotal for this column is legible on the scan, so there is nothing to check a read against and nothing is claimed."
+      }
+    }
+  },
+  "checks": {
+    "pc": {
+      "seats": {
+        "total_read": null,
+        "grand_total_printed": 489,
+        "agrees": false,
+        "all_parts_read": false,
+        "note": "Every part of this column was separately checked against the subtotal printed for it. This is the further check that those subtotals then add to the figure the table prints for the Union as a whole."
+      }
+    },
+    "ac": {
+      "seats": {
+        "total_read": 3283,
+        "grand_total_printed": 3283,
+        "agrees": true,
+        "all_parts_read": true,
+        "note": "Every part of this column was separately checked against the subtotal printed for it. This is the further check that those subtotals then add to the figure the table prints for the Union as a whole."
+      },
+      "seats_reserved_sc": {
+        "total_read": null,
+        "grand_total_printed": 477,
+        "agrees": false,
+        "all_parts_read": false,
+        "note": "Every part of this column was separately checked against the subtotal printed for it. This is the further check that those subtotals then add to the figure the table prints for the Union as a whole."
+      },
+      "constituencies_single": {
+        "total_read": null,
+        "grand_total_printed": 2124,
+        "agrees": false,
+        "all_parts_read": false,
+        "note": "Every part of this column was separately checked against the subtotal printed for it. This is the further check that those subtotals then add to the figure the table prints for the Union as a whole."
+      },
+      "constituencies_double": {
+        "total_read": null,
+        "grand_total_printed": 578,
+        "agrees": false,
+        "all_parts_read": false,
+        "note": "Every part of this column was separately checked against the subtotal printed for it. This is the further check that those subtotals then add to the figure the table prints for the Union as a whole."
+      }
+    }
+  }
+}

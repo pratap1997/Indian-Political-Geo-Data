@@ -1,0 +1,1372 @@
+{
+  "source_id": "eci-dpaco-1976",
+  "pdf": "data/raw/eci_delimitation/dpaco_1976.pdf",
+  "pages": 666,
+  "summary": {
+    "ac_seats": 3706,
+    "pc_seats": 523,
+    "ac_states": 24,
+    "pc_states": 23,
+    "ac_names_ocr_suspect": 52,
+    "pc_names_ocr_suspect": 6,
+    "ac_name_suspect_rate": 0.014,
+    "pc_name_suspect_rate": 0.0115,
+    "ac_missing_serials": {
+      "AP": [
+        56,
+        57,
+        79,
+        80,
+        111,
+        136,
+        171,
+        222
+      ],
+      "AS": [
+        15,
+        25,
+        26
+      ],
+      "BR": [
+        55,
+        61,
+        112,
+        121,
+        122,
+        149,
+        161,
+        162,
+        163,
+        180,
+        181,
+        191
+      ],
+      "GJ": [
+        49,
+        109
+      ],
+      "HR": [
+        39
+      ],
+      "KA": [
+        15,
+        39,
+        50,
+        104,
+        119,
+        120,
+        130,
+        152,
+        178,
+        179
+      ],
+      "KL": [
+        6,
+        7,
+        8,
+        79,
+        95,
+        111,
+        112
+      ],
+      "MP": [
+        7,
+        20,
+        21,
+        22,
+        23,
+        24,
+        44,
+        45,
+        68,
+        94,
+        199,
+        211,
+        268
+      ],
+      "MH": [
+        44,
+        95,
+        109,
+        110,
+        182,
+        183,
+        255,
+        256
+      ],
+      "ML": [
+        53
+      ],
+      "NL": [
+        21,
+        40
+      ],
+      "OR": [
+        6,
+        25,
+        64,
+        65,
+        93,
+        94,
+        95,
+        110,
+        111,
+        118,
+        140,
+        141,
+        142
+      ],
+      "PB": [
+        41,
+        73,
+        112
+      ],
+      "RJ": [
+        80,
+        97,
+        111,
+        155,
+        156,
+        173
+      ],
+      "TN": [
+        2,
+        29,
+        30,
+        31,
+        110,
+        111,
+        112,
+        120,
+        192,
+        206,
+        211,
+        216
+      ],
+      "TR": [
+        12,
+        33,
+        46,
+        51
+      ],
+      "UP": [
+        251,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        297,
+        305,
+        366
+      ],
+      "WB": [
+        8,
+        16,
+        17,
+        29,
+        63,
+        101,
+        119,
+        120,
+        121,
+        199,
+        242
+      ],
+      "AR": [
+        3
+      ]
+    },
+    "pc_missing_serials": {
+      "AS": [
+        10
+      ],
+      "BR": [
+        19
+      ],
+      "GJ": [
+        6
+      ],
+      "KA": [
+        21
+      ],
+      "MP": [
+        17
+      ],
+      "MH": [
+        40
+      ],
+      "RJ": [
+        1
+      ],
+      "TN": [
+        30
+      ],
+      "UP": [
+        68
+      ],
+      "WB": [
+        8,
+        33
+      ]
+    },
+    "ac_repeated_serials": {},
+    "pc_repeated_serials": {},
+    "ac_states_contiguous": 5,
+    "pc_states_contiguous": 13,
+    "pc_ac_references": 3584,
+    "pc_ac_references_unreadable": 24,
+    "partition": {
+      "assembly_seats_assigned": 3404,
+      "assembly_seats_total": 3588,
+      "assigned_share": 0.9487,
+      "claimed_by_two_parliamentary_seats": 8,
+      "references_not_a_seat_of_the_state": 172,
+      "states_complete_and_non_overlapping": 1,
+      "per_state": {
+        "AP": {
+          "assembly_seats": 286,
+          "assigned_to_a_parliamentary_seat": 276,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 7
+        },
+        "AS": {
+          "assembly_seats": 123,
+          "assigned_to_a_parliamentary_seat": 118,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 3
+        },
+        "BR": {
+          "assembly_seats": 312,
+          "assigned_to_a_parliamentary_seat": 307,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 12
+        },
+        "GJ": {
+          "assembly_seats": 180,
+          "assigned_to_a_parliamentary_seat": 175,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 2
+        },
+        "HR": {
+          "assembly_seats": 89,
+          "assigned_to_a_parliamentary_seat": 87,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 1
+        },
+        "HP": {
+          "assembly_seats": 68,
+          "assigned_to_a_parliamentary_seat": 65,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 0
+        },
+        "JK": {
+          "assembly_seats": 0,
+          "assigned_to_a_parliamentary_seat": 0,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 0
+        },
+        "KA": {
+          "assembly_seats": 214,
+          "assigned_to_a_parliamentary_seat": 199,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 10
+        },
+        "KL": {
+          "assembly_seats": 133,
+          "assigned_to_a_parliamentary_seat": 123,
+          "claimed_by_two": [
+            21
+          ],
+          "references_not_a_seat_of_the_state": 7
+        },
+        "MP": {
+          "assembly_seats": 306,
+          "assigned_to_a_parliamentary_seat": 298,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 14
+        },
+        "MH": {
+          "assembly_seats": 282,
+          "assigned_to_a_parliamentary_seat": 261,
+          "claimed_by_two": [
+            27,
+            28,
+            89
+          ],
+          "references_not_a_seat_of_the_state": 7
+        },
+        "MN": {
+          "assembly_seats": 60,
+          "assigned_to_a_parliamentary_seat": 58,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 0
+        },
+        "ML": {
+          "assembly_seats": 60,
+          "assigned_to_a_parliamentary_seat": 58,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 1
+        },
+        "OR": {
+          "assembly_seats": 134,
+          "assigned_to_a_parliamentary_seat": 121,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 10
+        },
+        "PB": {
+          "assembly_seats": 114,
+          "assigned_to_a_parliamentary_seat": 105,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 3
+        },
+        "RJ": {
+          "assembly_seats": 194,
+          "assigned_to_a_parliamentary_seat": 178,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 5
+        },
+        "TN": {
+          "assembly_seats": 220,
+          "assigned_to_a_parliamentary_seat": 215,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 12
+        },
+        "TR": {
+          "assembly_seats": 56,
+          "assigned_to_a_parliamentary_seat": 48,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 4
+        },
+        "UP": {
+          "assembly_seats": 415,
+          "assigned_to_a_parliamentary_seat": 379,
+          "claimed_by_two": [
+            6,
+            96
+          ],
+          "references_not_a_seat_of_the_state": 8
+        },
+        "WB": {
+          "assembly_seats": 283,
+          "assigned_to_a_parliamentary_seat": 275,
+          "claimed_by_two": [
+            19,
+            80
+          ],
+          "references_not_a_seat_of_the_state": 10
+        },
+        "AR": {
+          "assembly_seats": 29,
+          "assigned_to_a_parliamentary_seat": 28,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 1
+        },
+        "DL": {
+          "assembly_seats": 0,
+          "assigned_to_a_parliamentary_seat": 0,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 55
+        },
+        "GDD": {
+          "assembly_seats": 30,
+          "assigned_to_a_parliamentary_seat": 30,
+          "claimed_by_two": [],
+          "references_not_a_seat_of_the_state": 0
+        }
+      }
+    },
+    "reservation_counts": {
+      "ac": {
+        "GEN": 2950,
+        "ST": 273,
+        "SC": 483
+      },
+      "pc": {
+        "GEN": 415,
+        "ST": 35,
+        "SC": 73
+      }
+    }
+  },
+  "per_state_checks": {
+    "AP": {
+      "pc": {
+        "seats": 42,
+        "highest": 42,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          9,
+          12
+        ]
+      },
+      "ac": {
+        "seats": 286,
+        "highest": 294,
+        "missing": [
+          56,
+          57,
+          79,
+          80,
+          111,
+          136,
+          171,
+          222
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          13,
+          42
+        ]
+      }
+    },
+    "AS": {
+      "pc": {
+        "seats": 13,
+        "highest": 14,
+        "missing": [
+          10
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          43,
+          44
+        ]
+      },
+      "ac": {
+        "seats": 123,
+        "highest": 126,
+        "missing": [
+          15,
+          25,
+          26
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          45,
+          79
+        ]
+      }
+    },
+    "BR": {
+      "pc": {
+        "seats": 53,
+        "highest": 54,
+        "missing": [
+          19
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          80,
+          84
+        ]
+      },
+      "ac": {
+        "seats": 312,
+        "highest": 324,
+        "missing": [
+          55,
+          61,
+          112,
+          121,
+          122,
+          149,
+          161,
+          162,
+          163,
+          180,
+          181,
+          191
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          85,
+          126
+        ]
+      }
+    },
+    "GJ": {
+      "pc": {
+        "seats": 25,
+        "highest": 26,
+        "missing": [
+          6
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          127,
+          129
+        ]
+      },
+      "ac": {
+        "seats": 180,
+        "highest": 182,
+        "missing": [
+          49,
+          109
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          130,
+          165
+        ]
+      }
+    },
+    "HR": {
+      "pc": {
+        "seats": 10,
+        "highest": 10,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          166,
+          166
+        ]
+      },
+      "ac": {
+        "seats": 89,
+        "highest": 90,
+        "missing": [
+          39
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          167,
+          176
+        ]
+      }
+    },
+    "HP": {
+      "pc": {
+        "seats": 4,
+        "highest": 4,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          177,
+          177
+        ]
+      },
+      "ac": {
+        "seats": 68,
+        "highest": 68,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          178,
+          184
+        ]
+      }
+    },
+    "JK": {
+      "pc": {
+        "seats": 6,
+        "highest": 6,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          185,
+          185
+        ]
+      }
+    },
+    "KA": {
+      "pc": {
+        "seats": 27,
+        "highest": 28,
+        "missing": [
+          21
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          186,
+          188
+        ]
+      },
+      "ac": {
+        "seats": 214,
+        "highest": 224,
+        "missing": [
+          15,
+          39,
+          50,
+          104,
+          119,
+          120,
+          130,
+          152,
+          178,
+          179
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          189,
+          216
+        ]
+      }
+    },
+    "KL": {
+      "pc": {
+        "seats": 20,
+        "highest": 20,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          217,
+          218
+        ]
+      },
+      "ac": {
+        "seats": 133,
+        "highest": 140,
+        "missing": [
+          6,
+          7,
+          8,
+          79,
+          95,
+          111,
+          112
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          219,
+          233
+        ]
+      }
+    },
+    "MP": {
+      "pc": {
+        "seats": 39,
+        "highest": 40,
+        "missing": [
+          17
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          234,
+          237
+        ]
+      },
+      "ac": {
+        "seats": 306,
+        "highest": 319,
+        "missing": [
+          7,
+          20,
+          21,
+          22,
+          23,
+          24,
+          44,
+          45,
+          68,
+          94,
+          199,
+          211,
+          268
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          238,
+          266
+        ]
+      }
+    },
+    "MH": {
+      "pc": {
+        "seats": 47,
+        "highest": 48,
+        "missing": [
+          40
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          267,
+          270
+        ]
+      },
+      "ac": {
+        "seats": 282,
+        "highest": 290,
+        "missing": [
+          44,
+          95,
+          109,
+          110,
+          182,
+          183,
+          255,
+          256
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          271,
+          310
+        ]
+      }
+    },
+    "MN": {
+      "pc": {
+        "seats": 2,
+        "highest": 2,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          311,
+          311
+        ]
+      },
+      "ac": {
+        "seats": 60,
+        "highest": 60,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          312,
+          326
+        ]
+      }
+    },
+    "ML": {
+      "pc": {
+        "seats": 2,
+        "highest": 2,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          327,
+          327
+        ]
+      },
+      "ac": {
+        "seats": 60,
+        "highest": 61,
+        "missing": [
+          53
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          328,
+          347
+        ]
+      }
+    },
+    "NL": {
+      "ac": {
+        "seats": 58,
+        "highest": 60,
+        "missing": [
+          21,
+          40
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          348,
+          357
+        ]
+      }
+    },
+    "OR": {
+      "pc": {
+        "seats": 21,
+        "highest": 21,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          358,
+          359
+        ]
+      },
+      "ac": {
+        "seats": 134,
+        "highest": 147,
+        "missing": [
+          6,
+          25,
+          64,
+          65,
+          93,
+          94,
+          95,
+          110,
+          111,
+          118,
+          140,
+          141,
+          142
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          360,
+          379
+        ]
+      }
+    },
+    "PB": {
+      "pc": {
+        "seats": 13,
+        "highest": 13,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          380,
+          381
+        ]
+      },
+      "ac": {
+        "seats": 114,
+        "highest": 117,
+        "missing": [
+          41,
+          73,
+          112
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          382,
+          397
+        ]
+      }
+    },
+    "RJ": {
+      "pc": {
+        "seats": 24,
+        "highest": 25,
+        "missing": [
+          1
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          398,
+          400
+        ]
+      },
+      "ac": {
+        "seats": 194,
+        "highest": 200,
+        "missing": [
+          80,
+          97,
+          111,
+          155,
+          156,
+          173
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          401,
+          419
+        ]
+      }
+    },
+    "TN": {
+      "pc": {
+        "seats": 38,
+        "highest": 39,
+        "missing": [
+          30
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          420,
+          423
+        ]
+      },
+      "ac": {
+        "seats": 220,
+        "highest": 232,
+        "missing": [
+          2,
+          29,
+          30,
+          31,
+          110,
+          111,
+          112,
+          120,
+          192,
+          206,
+          211,
+          216
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          424,
+          467
+        ]
+      }
+    },
+    "TR": {
+      "pc": {
+        "seats": 2,
+        "highest": 2,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          468,
+          468
+        ]
+      },
+      "ac": {
+        "seats": 56,
+        "highest": 60,
+        "missing": [
+          12,
+          33,
+          46,
+          51
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          469,
+          474
+        ]
+      }
+    },
+    "UP": {
+      "pc": {
+        "seats": 84,
+        "highest": 85,
+        "missing": [
+          68
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          475,
+          481
+        ]
+      },
+      "ac": {
+        "seats": 415,
+        "highest": 425,
+        "missing": [
+          251,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          297,
+          305,
+          366
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          482,
+          567
+        ]
+      }
+    },
+    "WB": {
+      "pc": {
+        "seats": 40,
+        "highest": 42,
+        "missing": [
+          8,
+          33
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          568,
+          572
+        ]
+      },
+      "ac": {
+        "seats": 283,
+        "highest": 294,
+        "missing": [
+          8,
+          16,
+          17,
+          29,
+          63,
+          101,
+          119,
+          120,
+          121,
+          199,
+          242
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          573,
+          606
+        ]
+      }
+    },
+    "AR": {
+      "pc": {
+        "seats": 2,
+        "highest": 2,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          607,
+          607
+        ]
+      },
+      "ac": {
+        "seats": 29,
+        "highest": 30,
+        "missing": [
+          3
+        ],
+        "repeated": [],
+        "contiguous": false,
+        "pages": [
+          608,
+          611
+        ]
+      }
+    },
+    "DL": {
+      "pc": {
+        "seats": 7,
+        "highest": 7,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          612,
+          612
+        ]
+      }
+    },
+    "GDD": {
+      "pc": {
+        "seats": 2,
+        "highest": 2,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          613,
+          613
+        ]
+      },
+      "ac": {
+        "seats": 30,
+        "highest": 30,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          614,
+          617
+        ]
+      }
+    },
+    "MZ": {
+      "ac": {
+        "seats": 30,
+        "highest": 30,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          618,
+          621
+        ]
+      }
+    },
+    "PY": {
+      "ac": {
+        "seats": 30,
+        "highest": 30,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true,
+        "pages": [
+          622,
+          626
+        ]
+      }
+    }
+  },
+  "structure_problems": [],
+  "unattached_lines": [
+    {
+      "state": "AP",
+      "part": "ac",
+      "unattached_lines": 9,
+      "sample": [
+        "SRIKAKULAM",
+        "DISTRICT",
+        "75* Jaggayyapet.—Jaggayyapet sub-taluk; and Penuganchiprolu firka",
+        "and 15—Sanagapadu, 38—Somavaram, 39—Rudravaram, 40—",
+        "Gollamudi, 41—Pallagiri, 44.—Munagacharla, 45—Thotacherla>"
+      ]
+    },
+    {
+      "state": "BR",
+      "part": "ac",
+      "unattached_lines": 3,
+      "sample": [
+        "no.",
+        "177.",
+        "214."
+      ]
+    },
+    {
+      "state": "GJ",
+      "part": "ac",
+      "unattached_lines": 2,
+      "sample": [
+        "80.",
+        "i n ."
+      ]
+    },
+    {
+      "state": "HR",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "85."
+      ]
+    },
+    {
+      "state": "HP",
+      "part": "pc",
+      "unattached_lines": 1,
+      "sample": [
+        "Slerial no., name and extent in terms of assembly constituencies"
+      ]
+    },
+    {
+      "state": "KA",
+      "part": "pc",
+      "unattached_lines": 1,
+      "sample": [
+        "name and extent in terms of assembly constituencies"
+      ]
+    },
+    {
+      "state": "KA",
+      "part": "ac",
+      "unattached_lines": 5,
+      "sample": [
+        "no.",
+        "15a. Sringeri.—Sringeri and Koppa taluks in Chikmagalur sub-",
+        "division ; and Narasimharajapua",
+        "taluk in Tarikere sub-",
+        "division."
+      ]
+    },
+    {
+      "state": "KL",
+      "part": "pc",
+      "unattached_lines": 2,
+      "sample": [
+        "SCHEDULE",
+        "XI"
+      ]
+    },
+    {
+      "state": "KL",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "i n ."
+      ]
+    },
+    {
+      "state": "MP",
+      "part": "ac",
+      "unattached_lines": 4,
+      "sample": [
+        "-24. Karera.—Karera tahsil (excluding P.Cs. 22 to 30 in Karera",
+        "RIC).",
+        "a68. Depalpur.—Depalpur tahsil; and P.Cs. 1 to 4 in Indore-I RIC",
+        "and Indore-III RIC in Indore tahsil."
+      ]
+    },
+    {
+      "state": "MH",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "268."
+      ]
+    },
+    {
+      "state": "ML",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "'"
+      ]
+    },
+    {
+      "state": "NL",
+      "part": "ac",
+      "unattached_lines": 5,
+      "sample": [
+        "ASSEMBLY CONSTITUENCIES",
+        "-21. Tuli.—Merangkong Station and Tuli Station and Merangkong,",
+        "Wamaken, Kangtsungtuluba and Anaki villages of Tuli Circle;",
+        "Molungyimsen village of Alongkima circle; and Asangma village",
+        "of Chuchuyimlang circle in Mokokchung Sadar sub-division."
+      ]
+    },
+    {
+      "state": "OR",
+      "part": "ac",
+      "unattached_lines": 35,
+      "sample": [
+        "x.",
+        "n .",
+        "€5. Jaganathprasad (SC),—Buguda Town and",
+        "Gerada, Kheta-",
+        "mandali, Kokolaba, Gayaganda, Kadua, Pratappur, Kudutei,"
+      ]
+    },
+    {
+      "state": "RJ",
+      "part": "pc",
+      "unattached_lines": 8,
+      "sample": [
+        "i. Ganganagar",
+        "(SC).—i—Bhadra,",
+        "2—Nohar,",
+        "3 Tibi (SC)S",
+        "4 — Hanumangarh,"
+      ]
+    },
+    {
+      "state": "RJ",
+      "part": "ac",
+      "unattached_lines": 3,
+      "sample": [
+        "80 Karauli.—Karauli tahsil (excluding Mandrail RIC and P.Cs.",
+        "16—Gayrai 17—Lohara and 18—Atewa in Maholi RIC).",
+        "94."
+      ]
+    },
+    {
+      "state": "TN",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "MADRAS CITY"
+      ]
+    },
+    {
+      "state": "UP",
+      "part": "ac",
+      "unattached_lines": 101,
+      "sample": [
+        "2.",
+        "€1. Powayan (SC).—Khutar pargana (excluding L. Cs. i—Durjan-",
+        "pur Kalan, 2—Kishanpur Haripur, 3—Sultanpur, 4—Kurria",
+        "Khurd Kalan, 5—Haripur T. Chandpur, 6—Tanda,7—Gularia,",
+        "8—PipariaManjhra, 9—Kesarpur Kalan, 10—Gora Dhanega,"
+      ]
+    },
+    {
+      "state": "WB",
+      "part": "pc",
+      "unattached_lines": 1,
+      "sample": [
+        "i."
+      ]
+    },
+    {
+      "state": "WB",
+      "part": "ac",
+      "unattached_lines": 2,
+      "sample": [
+        "361.",
+        "244."
+      ]
+    },
+    {
+      "state": "GDD",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "(SC)"
+      ]
+    },
+    {
+      "state": "MZ",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "ASSEMBLY CONSTITUENCIES"
+      ]
+    },
+    {
+      "state": "PY",
+      "part": "ac",
+      "unattached_lines": 1,
+      "sample": [
+        "ASSEMBLY CONSTITUENCIES"
+      ]
+    }
+  ],
+  "annexures_not_parsed": [
+    {
+      "annexure": "I",
+      "state": "JAMMU AND KASHMIR",
+      "contents": "assembly constituencies",
+      "reason": "printed as a block/elakha table, not as serial-and-extent entries"
+    },
+    {
+      "annexure": "II",
+      "state": "SIKKIM",
+      "contents": "assembly constituencies",
+      "reason": "printed as a block/elakha table, not as serial-and-extent entries"
+    },
+    {
+      "annexure": "III",
+      "state": "DELHI",
+      "contents": "metropolitan council constituencies",
+      "reason": "printed as a block/elakha table, not as serial-and-extent entries"
+    }
+  ]
+}

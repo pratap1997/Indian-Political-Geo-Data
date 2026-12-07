@@ -1,0 +1,308 @@
+{
+  "reference": "India's assembly constituencies as they stood before the 2008 delimitation",
+  "generated_by": "pipelines/ingest_pre2008_ac.py",
+  "source_id": "sukhtankar-patnam-pre2008-ac",
+  "licence": "Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable",
+  "credit_required": "Sandip Sukhtankar and Manasa Patnam. Anything derived from this layer and published must carry that credit.",
+  "not_committed": "The built layer is in .gitignore. It is rebuilt from the author's own download, whose sha256 this pipeline checks before reading a byte of it.",
+  "archive_sha256": "711de3c81f5b824bf225136b65c54da91bbe55fe48cc00e28cd3c9e90b187626",
+  "features": 4108,
+  "dropped": [
+    {
+      "st_code": "S21",
+      "ac_no": 0.0,
+      "ac_name": "",
+      "why": "no seat number"
+    }
+  ],
+  "states": 30,
+  "the_vintage_is_not_one_date": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout.",
+  "does_it_look_like_the_pre_2008_map": "A file claiming this vintage should agree with this archive's 1976 register MORE than with its 2008 register, because 2008 redrew the seats. Both are measured below. Neither register is clean - the 1976 one is OCR off a damaged scan and is itself short of seats - so these are comparisons between two imperfect readings, and what matters is which way they lean.",
+  "agreement_with_the_1976_register": {
+    "register": "ac_1976_order_register.json",
+    "comparable": 3482,
+    "agree_on_name_and_number": 2528,
+    "share": 0.726,
+    "per_state": {
+      "AP": {
+        "comparable": 286,
+        "agree": 251,
+        "share": 0.878
+      },
+      "AR": {
+        "comparable": 29,
+        "agree": 0,
+        "share": 0.0
+      },
+      "AS": {
+        "comparable": 123,
+        "agree": 117,
+        "share": 0.951
+      },
+      "BR": {
+        "comparable": 231,
+        "agree": 135,
+        "share": 0.584
+      },
+      "GJ": {
+        "comparable": 180,
+        "agree": 174,
+        "share": 0.967
+      },
+      "HP": {
+        "comparable": 68,
+        "agree": 63,
+        "share": 0.926
+      },
+      "HR": {
+        "comparable": 89,
+        "agree": 80,
+        "share": 0.899
+      },
+      "KA": {
+        "comparable": 214,
+        "agree": 181,
+        "share": 0.846
+      },
+      "KL": {
+        "comparable": 133,
+        "agree": 123,
+        "share": 0.925
+      },
+      "MH": {
+        "comparable": 280,
+        "agree": 225,
+        "share": 0.804
+      },
+      "ML": {
+        "comparable": 59,
+        "agree": 58,
+        "share": 0.983
+      },
+      "MN": {
+        "comparable": 60,
+        "agree": 59,
+        "share": 0.983
+      },
+      "MP": {
+        "comparable": 218,
+        "agree": 69,
+        "share": 0.317
+      },
+      "MZ": {
+        "comparable": 30,
+        "agree": 1,
+        "share": 0.033
+      },
+      "NL": {
+        "comparable": 58,
+        "agree": 54,
+        "share": 0.931
+      },
+      "OR": {
+        "comparable": 134,
+        "agree": 120,
+        "share": 0.896
+      },
+      "PB": {
+        "comparable": 114,
+        "agree": 95,
+        "share": 0.833
+      },
+      "PY": {
+        "comparable": 30,
+        "agree": 28,
+        "share": 0.933
+      },
+      "RJ": {
+        "comparable": 194,
+        "agree": 183,
+        "share": 0.943
+      },
+      "TN": {
+        "comparable": 220,
+        "agree": 202,
+        "share": 0.918
+      },
+      "TR": {
+        "comparable": 56,
+        "agree": 52,
+        "share": 0.929
+      },
+      "UP": {
+        "comparable": 393,
+        "agree": 0,
+        "share": 0.0
+      },
+      "WB": {
+        "comparable": 283,
+        "agree": 258,
+        "share": 0.912
+      }
+    }
+  },
+  "agreement_with_the_2008_register": {
+    "register": "ac_2008_order_register.json",
+    "comparable": 4108,
+    "agree_on_name_and_number": 588,
+    "share": 0.1431,
+    "per_state": {
+      "AP": {
+        "comparable": 294,
+        "agree": 0,
+        "share": 0.0
+      },
+      "AR": {
+        "comparable": 60,
+        "agree": 56,
+        "share": 0.933
+      },
+      "AS": {
+        "comparable": 126,
+        "agree": 124,
+        "share": 0.984
+      },
+      "BR": {
+        "comparable": 243,
+        "agree": 7,
+        "share": 0.029
+      },
+      "CT": {
+        "comparable": 90,
+        "agree": 11,
+        "share": 0.122
+      },
+      "DL": {
+        "comparable": 70,
+        "agree": 0,
+        "share": 0.0
+      },
+      "GA": {
+        "comparable": 40,
+        "agree": 12,
+        "share": 0.3
+      },
+      "GJ": {
+        "comparable": 182,
+        "agree": 6,
+        "share": 0.033
+      },
+      "HP": {
+        "comparable": 68,
+        "agree": 0,
+        "share": 0.0
+      },
+      "HR": {
+        "comparable": 90,
+        "agree": 1,
+        "share": 0.011
+      },
+      "JH": {
+        "comparable": 81,
+        "agree": 79,
+        "share": 0.975
+      },
+      "JK": {
+        "comparable": 76,
+        "agree": 73,
+        "share": 0.961
+      },
+      "KA": {
+        "comparable": 224,
+        "agree": 0,
+        "share": 0.0
+      },
+      "KL": {
+        "comparable": 140,
+        "agree": 9,
+        "share": 0.064
+      },
+      "MH": {
+        "comparable": 288,
+        "agree": 0,
+        "share": 0.0
+      },
+      "ML": {
+        "comparable": 60,
+        "agree": 1,
+        "share": 0.017
+      },
+      "MN": {
+        "comparable": 60,
+        "agree": 59,
+        "share": 0.983
+      },
+      "MP": {
+        "comparable": 230,
+        "agree": 24,
+        "share": 0.104
+      },
+      "MZ": {
+        "comparable": 40,
+        "agree": 0,
+        "share": 0.0
+      },
+      "NL": {
+        "comparable": 60,
+        "agree": 60,
+        "share": 1.0
+      },
+      "OR": {
+        "comparable": 147,
+        "agree": 0,
+        "share": 0.0
+      },
+      "PB": {
+        "comparable": 117,
+        "agree": 5,
+        "share": 0.043
+      },
+      "PY": {
+        "comparable": 30,
+        "agree": 1,
+        "share": 0.033
+      },
+      "RJ": {
+        "comparable": 200,
+        "agree": 4,
+        "share": 0.02
+      },
+      "SK": {
+        "comparable": 31,
+        "agree": 0,
+        "share": 0.0
+      },
+      "TN": {
+        "comparable": 234,
+        "agree": 4,
+        "share": 0.017
+      },
+      "TR": {
+        "comparable": 60,
+        "agree": 29,
+        "share": 0.483
+      },
+      "UK": {
+        "comparable": 70,
+        "agree": 1,
+        "share": 0.014
+      },
+      "UP": {
+        "comparable": 403,
+        "agree": 1,
+        "share": 0.002
+      },
+      "WB": {
+        "comparable": 294,
+        "agree": 21,
+        "share": 0.071
+      }
+    }
+  },
+  "known_faults_in_the_source": [
+    "Jammu and Kashmir carries 76 records where the assembly has 87 seats.",
+    "The State column disagrees with the modal label for its ST_CODE on 59 rows; the state is taken from ST_CODE throughout.",
+    "The Hindi name field is in a legacy font encoding that is not recoverable text, and is dropped rather than imported as mojibake.",
+    "One row carries no seat number and no name. It is Sikkim's Sangha seat, elected by monasteries rather than by territory: Sikkim's 32 rows are numbered 0 to 31, the 31 numbered seats are all named, no row is named Sangha, and row 0 is the blank one. It is dropped, because a seat with no territory should not carry a polygon."
+  ]
+}

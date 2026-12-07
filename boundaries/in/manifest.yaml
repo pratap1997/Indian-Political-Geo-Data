@@ -415,3 +415,78 @@ layers:
       districts, and kept rather than dropped so that no territory disappears
       between censuses. Same source, licence and accuracy caveats as
       in-district-1991.
+
+  - layer_id: in-ac-pre2008
+    unit_type: ac
+    edition: "pre-2008"
+    valid_from: "1976-12-01"
+    valid_to: "2008-05-19"
+    expected_count: 4108
+    source_id: sukhtankar-patnam-pre2008-ac
+    file: boundaries/in/in_ac_pre2008.parquet
+    tracked: false
+    size_mb: 8.4
+    source_archive: ac_all_final_april_2012.zip
+    source_sha256: 711de3c81f5b824bf225136b65c54da91bbe55fe48cc00e28cd3c9e90b187626
+    build_sha256: 979eda54002dbc3d0e06ab8193b8b536577741bbf9d975ef633f1b4ffbac0810
+    rebuild: python -m pipelines.ingest_pre2008_ac
+    status: verified
+    notes: >-
+      India's assembly constituencies as they stood on the eve of the 2008
+      delimitation: 4,108 of the source's 4,109 across 30 states, the one
+      omission being a row with no seat number and no name. NOT COMMITTED. The
+      author's terms are research use with credit to Sandip Sukhtankar and
+      Manasa Patnam, so the layer is rebuilt from their own download with the
+      command above and the two checksums say which bytes were read. valid_from
+      is per row, not the national date shown here: 1976-12-01 where the 1976
+      order's seats stood untouched, 2000 for Jharkhand, Chhattisgarh and
+      Uttaranchal, and 1987 for Arunachal Pradesh and Mizoram, whose assemblies
+      were enlarged on statehood. The file already reflects the November 2000
+      reorganisations - Uttar Pradesh holds 403 seats here, not the 425 of the
+      1976 order - so it is the map immediately before 2008 and not the 1976
+      order as made. That vintage is tested rather than assumed: the file's
+      names agree with this archive's 1976 register on 72.6 per cent of
+      comparable seats and with its 2008 register on only 14.3 per cent, which
+      is the five-to-one lean a genuine pre-2008 map should show. Grade C: a
+      third-party digitisation whose positional accuracy is not established
+      here, carrying the source's own known faults - Jammu and Kashmir has 76
+      records against an 87-seat assembly, and the State column disagrees with
+      its own ST_CODE on 59 rows, so state is taken from ST_CODE throughout.
+      See docs/pre2008_ac_ingest_report.json.
+
+  - layer_id: in-pc-pre2008
+    unit_type: pc
+    edition: "pre-2008"
+    valid_from: "1977-03-16"
+    valid_to: "2008-05-19"
+    expected_count: 338
+    source_id: sukhtankar-patnam-pre2008-pc
+    file: boundaries/in/in_pc_pre2008.parquet
+    tracked: false
+    size_mb: 2.5
+    source_archive: india-pc-pre2008-reconstructed.parquet
+    source_sha256: baf9c527f0d215cd91ef8fdbab306e92fdd2e6a998e2bb73f755306d45485fad
+    build_sha256: 5a1a18bf4149490aa479ece94a389bf63b770e14d99a8b6b0a7d637cbefa59f9
+    rebuild: python -m pipelines.ingest_pre2008_pc
+    status: verified
+    notes: >-
+      India's parliamentary constituencies from 1977 to 2008, reconstructed by
+      grouping the pre-2008 assembly polygons on the Election Commission's own
+      statements of which assembly seats each parliamentary seat contained.
+      NOT COMMITTED: research use with credit to Sandip Sukhtankar and Manasa
+      Patnam, rebuilt from the published file whose checksum is pinned above.
+      NOT A NATIONAL MAP - 338 seats across 16 states, complete within each,
+      with Uttar Pradesh, Bihar, Madhya Pradesh and the rest absent from the
+      source. A dissolve is the method the law describes rather than an
+      approximation of it: from 1961 a parliamentary extent in these orders is
+      a list of assembly constituencies and not a description of territory,
+      511 of 523 in the 1976 order, measured in
+      docs/extent_resolvability_report.json. Checked twice. Every one of the
+      2,584 assembly numbers this layer cites exists in in-ac-pre2008, which
+      tests the composition rather than the spelling; and its seat names agree
+      with this archive's 1976 parliamentary register on 89.7 per cent of
+      comparable seats against 13.9 per cent for the 2008 register, the
+      six-to-one lean a map of this vintage should show. Grade C: the geometry
+      is only as good as the assembly layer it is built from, and that layer's
+      positional accuracy is not established here. See
+      docs/pre2008_pc_ingest_report.json.

@@ -1,0 +1,2934 @@
+{
+  "source_id": "eci-final-order-delimitation-commission-1953-1955",
+  "edition": "1953-1955",
+  "document": "final_order_dc_1953_1955.pdf",
+  "orders_found": 22,
+  "states_determined": 15,
+  "parts": [
+    {
+      "state_name": "Andhra",
+      "state_code": "AP",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        25,
+        86
+      ],
+      "table_pages": [
+        26,
+        77
+      ],
+      "pages_read": 5,
+      "pages_not_read": [
+        77
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 20,
+      "highest_serial": 23,
+      "sequence": {
+        "seats": 20,
+        "highest": 23,
+        "missing": [
+          17,
+          18,
+          19
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..23 without a gap or a repeat: 3 missing, 0 repeated.",
+        "1 of this part's 6 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 25% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        77
+      ],
+      "appendix_from": null,
+      "serials_repaired": 3,
+      "serials_repaired_share": 0.15,
+      "counts_unread": 5,
+      "counts_unread_share": 0.25,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Andhra",
+      "state_code": "AP",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        25,
+        86
+      ],
+      "table_pages": [
+        31,
+        49
+      ],
+      "pages_read": 19,
+      "pages_not_read": [],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 150,
+      "highest_serial": 167,
+      "sequence": {
+        "seats": 150,
+        "highest": 167,
+        "missing": [
+          9,
+          19,
+          40,
+          41,
+          46,
+          58,
+          63,
+          64,
+          65,
+          91,
+          92,
+          93,
+          103,
+          110,
+          115,
+          122,
+          151
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..167 without a gap or a repeat: 17 missing, 0 repeated."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 21% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [],
+      "appendix_from": null,
+      "serials_repaired": 4,
+      "serials_repaired_share": 0.0267,
+      "counts_unread": 31,
+      "counts_unread_share": 0.2067,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 196,
+        "seats_read": null,
+        "reserved_sc_determined": 26,
+        "reserved_sc_read": 15,
+        "reserved_st_determined": 5,
+        "reserved_st_read": 5
+      }
+    },
+    {
+      "state_name": "Assam",
+      "state_code": "AS",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        87,
+        108
+      ],
+      "table_pages": [
+        88,
+        90
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        88,
+        89,
+        90
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "3 of this part's 3 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        88,
+        89,
+        90
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Assam",
+      "state_code": "AS",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        87,
+        108
+      ],
+      "table_pages": [
+        91,
+        101
+      ],
+      "pages_read": 11,
+      "pages_not_read": [],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 90,
+      "highest_serial": 93,
+      "sequence": {
+        "seats": 90,
+        "highest": 93,
+        "missing": [
+          29,
+          30,
+          31
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..93 without a gap or a repeat: 3 missing, 0 repeated."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 12% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [],
+      "appendix_from": null,
+      "serials_repaired": 6,
+      "serials_repaired_share": 0.0667,
+      "counts_unread": 11,
+      "counts_unread_share": 0.1222,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 108,
+        "seats_read": null,
+        "reserved_sc_determined": 5,
+        "reserved_sc_read": 4,
+        "reserved_st_determined": 9,
+        "reserved_st_read": 20
+      }
+    },
+    {
+      "state_name": "Bihar",
+      "state_code": "BR",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        109,
+        165
+      ],
+      "table_pages": [
+        110,
+        121
+      ],
+      "pages_read": 8,
+      "pages_not_read": [
+        111,
+        112,
+        113,
+        119
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 28,
+      "highest_serial": 45,
+      "sequence": {
+        "seats": 28,
+        "highest": 45,
+        "missing": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          19,
+          31,
+          36,
+          37,
+          38,
+          39
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..45 without a gap or a repeat: 17 missing, 0 repeated.",
+        "4 of this part's 12 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 79% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        111,
+        112,
+        113,
+        119
+      ],
+      "appendix_from": null,
+      "serials_repaired": 4,
+      "serials_repaired_share": 0.1429,
+      "counts_unread": 22,
+      "counts_unread_share": 0.7857,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Bihar",
+      "state_code": "BR",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        109,
+        165
+      ],
+      "table_pages": [
+        122,
+        165
+      ],
+      "pages_read": 33,
+      "pages_not_read": [
+        122,
+        129,
+        130,
+        131,
+        142,
+        145,
+        160,
+        162,
+        163,
+        164,
+        165
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 204,
+      "highest_serial": 215,
+      "sequence": {
+        "seats": 204,
+        "highest": 215,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          14,
+          15,
+          16,
+          17,
+          41
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..215 without a gap or a repeat: 11 missing, 0 repeated.",
+        "83% of the serials had to be corrected by document order, above the 25% bar.",
+        "11 of this part's 44 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 54% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        122,
+        129,
+        130,
+        131,
+        142,
+        145,
+        160,
+        162,
+        163,
+        164,
+        165
+      ],
+      "appendix_from": null,
+      "serials_repaired": 169,
+      "serials_repaired_share": 0.8284,
+      "counts_unread": 111,
+      "counts_unread_share": 0.5441,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 55,
+        "seats_read": null,
+        "reserved_sc_determined": 4,
+        "reserved_sc_read": 15,
+        "reserved_st_determined": 5,
+        "reserved_st_read": 4
+      }
+    },
+    {
+      "state_name": "Bombay",
+      "state_code": "MH",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        166,
+        259
+      ],
+      "table_pages": [
+        167,
+        173
+      ],
+      "pages_read": 4,
+      "pages_not_read": [
+        168,
+        169,
+        171
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 19,
+      "highest_serial": 41,
+      "sequence": {
+        "seats": 19,
+        "highest": 41,
+        "missing": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..41 without a gap or a repeat: 22 missing, 0 repeated.",
+        "3 of this part's 7 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 47% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        168,
+        169,
+        171
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 0.0,
+      "counts_unread": 9,
+      "counts_unread_share": 0.4737,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Bombay",
+      "state_code": "MH",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        166,
+        259
+      ],
+      "table_pages": [
+        174,
+        204
+      ],
+      "pages_read": 30,
+      "pages_not_read": [
+        204
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 246,
+      "highest_serial": 258,
+      "sequence": {
+        "seats": 246,
+        "highest": 258,
+        "missing": [
+          17,
+          31,
+          56,
+          57,
+          58,
+          71,
+          110,
+          115,
+          134,
+          135,
+          143,
+          151
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..258 without a gap or a repeat: 12 missing, 0 repeated.",
+        "35% of the serials had to be corrected by document order, above the 25% bar.",
+        "1 of this part's 31 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 44% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        204
+      ],
+      "appendix_from": null,
+      "serials_repaired": 86,
+      "serials_repaired_share": 0.3496,
+      "counts_unread": 108,
+      "counts_unread_share": 0.439,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Madbya Pradesh",
+      "state_code": "MP",
+      "state_code_note": "the scan prints this state's name as 'Madbya Pradesh'; it is Madhya Pradesh, matched within 2 characters.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        260,
+        292
+      ],
+      "table_pages": [
+        261,
+        265
+      ],
+      "pages_read": 3,
+      "pages_not_read": [
+        262,
+        263
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 17,
+      "highest_serial": 27,
+      "sequence": {
+        "seats": 17,
+        "highest": 27,
+        "missing": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..27 without a gap or a repeat: 10 missing, 0 repeated.",
+        "53% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 5 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 59% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        262,
+        263
+      ],
+      "appendix_from": null,
+      "serials_repaired": 9,
+      "serials_repaired_share": 0.5294,
+      "counts_unread": 10,
+      "counts_unread_share": 0.5882,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Madbya Pradesh",
+      "state_code": "MP",
+      "state_code_note": "the scan prints this state's name as 'Madbya Pradesh'; it is Madhya Pradesh, matched within 2 characters.",
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        260,
+        292
+      ],
+      "table_pages": [
+        266,
+        287
+      ],
+      "pages_read": 21,
+      "pages_not_read": [
+        275
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 160,
+      "highest_serial": 187,
+      "sequence": {
+        "seats": 160,
+        "highest": 187,
+        "missing": [
+          2,
+          26,
+          27,
+          37,
+          38,
+          70,
+          71,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          111,
+          112,
+          113,
+          114,
+          115,
+          129,
+          169,
+          177,
+          178,
+          179,
+          180
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..187 without a gap or a repeat: 27 missing, 0 repeated.",
+        "1 of this part's 22 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 39% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        275
+      ],
+      "appendix_from": null,
+      "serials_repaired": 23,
+      "serials_repaired_share": 0.1437,
+      "counts_unread": 63,
+      "counts_unread_share": 0.3937,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 29,
+        "seats_read": null,
+        "reserved_sc_determined": 4,
+        "reserved_sc_read": 21,
+        "reserved_st_determined": 3,
+        "reserved_st_read": 15
+      }
+    },
+    {
+      "state_name": "Madras",
+      "state_code": "TN",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        293,
+        357
+      ],
+      "table_pages": [
+        294,
+        357
+      ],
+      "pages_read": 6,
+      "pages_not_read": [
+        294,
+        295,
+        296,
+        302,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 24,
+      "highest_serial": 37,
+      "sequence": {
+        "seats": 24,
+        "highest": 37,
+        "missing": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          17
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..37 without a gap or a repeat: 13 missing, 0 repeated.",
+        "10 of this part's 16 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 33% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        294,
+        295,
+        296,
+        302,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357
+      ],
+      "appendix_from": null,
+      "serials_repaired": 4,
+      "serials_repaired_share": 0.1667,
+      "counts_unread": 8,
+      "counts_unread_share": 0.3333,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Madras",
+      "state_code": "TN",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        293,
+        357
+      ],
+      "table_pages": [
+        304,
+        330
+      ],
+      "pages_read": 25,
+      "pages_not_read": [
+        329,
+        330
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 197,
+      "highest_serial": 201,
+      "sequence": {
+        "seats": 197,
+        "highest": 201,
+        "missing": [
+          17,
+          18,
+          19,
+          52
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..201 without a gap or a repeat: 4 missing, 0 repeated.",
+        "53% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 27 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 33% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        329,
+        330
+      ],
+      "appendix_from": null,
+      "serials_repaired": 104,
+      "serials_repaired_share": 0.5279,
+      "counts_unread": 65,
+      "counts_unread_share": 0.3299,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 245,
+        "seats_read": null,
+        "reserved_sc_determined": 32,
+        "reserved_sc_read": 25,
+        "reserved_st_determined": 1,
+        "reserved_st_read": 1
+      }
+    },
+    {
+      "state_name": "Orissa",
+      "state_code": "OR",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        358,
+        381
+      ],
+      "table_pages": [
+        359,
+        362
+      ],
+      "pages_read": 2,
+      "pages_not_read": [
+        359,
+        362
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 8,
+      "highest_serial": 13,
+      "sequence": {
+        "seats": 8,
+        "highest": 13,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..13 without a gap or a repeat: 5 missing, 0 repeated.",
+        "2 of this part's 4 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 50% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        359,
+        362
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 0.0,
+      "counts_unread": 4,
+      "counts_unread_share": 0.5,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Orissa",
+      "state_code": "OR",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        358,
+        381
+      ],
+      "table_pages": [
+        363,
+        381
+      ],
+      "pages_read": 11,
+      "pages_not_read": [
+        363,
+        367,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 65,
+      "highest_serial": 97,
+      "sequence": {
+        "seats": 65,
+        "highest": 97,
+        "missing": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          19,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          57,
+          58,
+          59,
+          60,
+          61,
+          80,
+          81,
+          82
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..97 without a gap or a repeat: 32 missing, 0 repeated.",
+        "8 of this part's 19 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 23% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        363,
+        367,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381
+      ],
+      "appendix_from": null,
+      "serials_repaired": 7,
+      "serials_repaired_share": 0.1077,
+      "counts_unread": 15,
+      "counts_unread_share": 0.2308,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 140,
+        "seats_read": null,
+        "reserved_sc_determined": 25,
+        "reserved_sc_read": 13,
+        "reserved_st_determined": 28,
+        "reserved_st_read": 9
+      }
+    },
+    {
+      "state_name": "Punjab",
+      "state_code": "PB",
+      "kind": "pc",
+      "published": false,
+      "why_withheld": [
+        "no table heading for this part was recognised in this order. That the order has no such table and that the heading was destroyed by the scan cannot be told apart from this text."
+      ],
+      "table_heading_recognised": false,
+      "order_pages": [
+        382,
+        397
+      ]
+    },
+    {
+      "state_name": "Punjab",
+      "state_code": "PB",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        382,
+        397
+      ],
+      "table_pages": [
+        385,
+        397
+      ],
+      "pages_read": 11,
+      "pages_not_read": [
+        385,
+        397
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 88,
+      "highest_serial": 98,
+      "sequence": {
+        "seats": 88,
+        "highest": 98,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          19
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..98 without a gap or a repeat: 10 missing, 0 repeated.",
+        "53% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 13 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 95% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        385,
+        397
+      ],
+      "appendix_from": null,
+      "serials_repaired": 47,
+      "serials_repaired_share": 0.5341,
+      "counts_unread": 84,
+      "counts_unread_share": 0.9545,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 119,
+        "seats_read": null,
+        "reserved_sc_determined": 22,
+        "reserved_sc_read": 0,
+        "reserved_st_determined": 0,
+        "reserved_st_read": 0
+      }
+    },
+    {
+      "state_name": "Uttar Pradesh",
+      "state_code": "UP",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        398,
+        549
+      ],
+      "table_pages": [
+        399,
+        510
+      ],
+      "pages_read": 15,
+      "pages_not_read": [
+        399,
+        400,
+        401,
+        402,
+        403,
+        406,
+        510
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 58,
+      "highest_serial": 58,
+      "sequence": {
+        "seats": 58,
+        "highest": 58,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "98% of the serials had to be corrected by document order, above the 25% bar.",
+        "7 of this part's 22 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 69% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        399,
+        400,
+        401,
+        402,
+        403,
+        406,
+        510
+      ],
+      "appendix_from": null,
+      "serials_repaired": 57,
+      "serials_repaired_share": 0.9828,
+      "counts_unread": 40,
+      "counts_unread_share": 0.6897,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Uttar Pradesh",
+      "state_code": "UP",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        398,
+        549
+      ],
+      "table_pages": [
+        414,
+        535
+      ],
+      "pages_read": 57,
+      "pages_not_read": [
+        416,
+        424,
+        432,
+        434,
+        436,
+        438,
+        441,
+        454,
+        457,
+        460,
+        520,
+        522,
+        523,
+        534,
+        535
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 395,
+      "highest_serial": 458,
+      "sequence": {
+        "seats": 395,
+        "highest": 458,
+        "missing": [
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          111,
+          118,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          328,
+          329,
+          330,
+          331,
+          332,
+          333,
+          334
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..458 without a gap or a repeat: 63 missing, 0 repeated.",
+        "55% of the serials had to be corrected by document order, above the 25% bar.",
+        "15 of this part's 72 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 81% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        416,
+        424,
+        432,
+        434,
+        436,
+        438,
+        441,
+        454,
+        457,
+        460,
+        520,
+        522,
+        523,
+        534,
+        535
+      ],
+      "appendix_from": null,
+      "serials_repaired": 217,
+      "serials_repaired_share": 0.5494,
+      "counts_unread": 320,
+      "counts_unread_share": 0.8101,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 430,
+        "seats_read": null,
+        "reserved_sc_determined": 78,
+        "reserved_sc_read": 22,
+        "reserved_st_determined": 0,
+        "reserved_st_read": 5
+      }
+    },
+    {
+      "state_name": "Hyderabad",
+      "state_code": null,
+      "state_code_note": "Hyderabad was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        550,
+        573
+      ],
+      "table_pages": [
+        551,
+        554
+      ],
+      "pages_read": 2,
+      "pages_not_read": [
+        551,
+        554
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 10,
+      "highest_serial": 15,
+      "sequence": {
+        "seats": 10,
+        "highest": 15,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..15 without a gap or a repeat: 5 missing, 0 repeated.",
+        "30% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 4 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 40% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        551,
+        554
+      ],
+      "appendix_from": null,
+      "serials_repaired": 3,
+      "serials_repaired_share": 0.3,
+      "counts_unread": 4,
+      "counts_unread_share": 0.4,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Hyderabad",
+      "state_code": null,
+      "state_code_note": "Hyderabad was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        550,
+        573
+      ],
+      "table_pages": [
+        555,
+        569
+      ],
+      "pages_read": 14,
+      "pages_not_read": [
+        569
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 139,
+      "highest_serial": 142,
+      "sequence": {
+        "seats": 139,
+        "highest": 142,
+        "missing": [
+          91,
+          92,
+          117
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..142 without a gap or a repeat: 3 missing, 0 repeated.",
+        "1 of this part's 15 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 23% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        569
+      ],
+      "appendix_from": null,
+      "serials_repaired": 16,
+      "serials_repaired_share": 0.1151,
+      "counts_unread": 32,
+      "counts_unread_share": 0.2302,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Madhya Bharat",
+      "state_code": null,
+      "state_code_note": "Madhya Bharat was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        574,
+        588
+      ],
+      "table_pages": [
+        575,
+        576
+      ],
+      "pages_read": 1,
+      "pages_not_read": [
+        576
+      ],
+      "grid_witnesses": [
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 5,
+      "highest_serial": 5,
+      "sequence": {
+        "seats": 5,
+        "highest": 5,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "1 of this part's 2 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [],
+      "table_pages_refused": [
+        576
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 0.0,
+      "counts_unread": 0,
+      "counts_unread_share": 0.0,
+      "seats_read": 7,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": 7
+      }
+    },
+    {
+      "state_name": "Madhya Bharat",
+      "state_code": null,
+      "state_code_note": "Madhya Bharat was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        574,
+        588
+      ],
+      "table_pages": [
+        577,
+        588
+      ],
+      "pages_read": 5,
+      "pages_not_read": [
+        577,
+        582,
+        584,
+        585,
+        586,
+        587,
+        588
+      ],
+      "grid_witnesses": [
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 35,
+      "highest_serial": 57,
+      "sequence": {
+        "seats": 35,
+        "highest": 57,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          16,
+          17,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..57 without a gap or a repeat: 22 missing, 0 repeated.",
+        "7 of this part's 12 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seats read add to 42 against the 11 the Commission determined for this part, a difference of 281.8%, above the 2% bar."
+      ],
+      "table_pages_refused": [
+        577,
+        582,
+        584,
+        585,
+        586,
+        587,
+        588
+      ],
+      "appendix_from": null,
+      "serials_repaired": 2,
+      "serials_repaired_share": 0.0571,
+      "counts_unread": 2,
+      "counts_unread_share": 0.0571,
+      "seats_read": 42,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 11,
+        "seats_read": 42,
+        "drift": 2.8182,
+        "reserved_sc_determined": 2,
+        "reserved_sc_read": 8,
+        "reserved_st_determined": 1,
+        "reserved_st_read": 1
+      }
+    },
+    {
+      "state_name": "Mysore",
+      "state_code": "KA",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        589,
+        618
+      ],
+      "table_pages": [
+        590,
+        610
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        590,
+        591,
+        610
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "3 of this part's 3 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        590,
+        591,
+        610
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Mysore",
+      "state_code": "KA",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        589,
+        618
+      ],
+      "table_pages": [
+        592,
+        618
+      ],
+      "pages_read": 12,
+      "pages_not_read": [
+        595,
+        601,
+        602,
+        611,
+        616,
+        617,
+        618
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 113,
+      "highest_serial": 119,
+      "sequence": {
+        "seats": 113,
+        "highest": 119,
+        "missing": [
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..119 without a gap or a repeat: 6 missing, 0 repeated.",
+        "78% of the serials had to be corrected by document order, above the 25% bar.",
+        "7 of this part's 19 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 97% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        595,
+        601,
+        602,
+        611,
+        616,
+        617,
+        618
+      ],
+      "appendix_from": null,
+      "serials_repaired": 88,
+      "serials_repaired_share": 0.7788,
+      "counts_unread": 110,
+      "counts_unread_share": 0.9735,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 13,
+        "seats_read": null,
+        "reserved_sc_determined": 2,
+        "reserved_sc_read": 2,
+        "reserved_st_determined": 0,
+        "reserved_st_read": 0
+      }
+    },
+    {
+      "state_name": "Rajasthan",
+      "state_code": "RJ",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        619,
+        677
+      ],
+      "table_pages": [
+        620,
+        622
+      ],
+      "pages_read": 1,
+      "pages_not_read": [
+        620,
+        621
+      ],
+      "grid_witnesses": [
+        "content"
+      ],
+      "columns_measured": [
+        5
+      ],
+      "constituencies": 5,
+      "highest_serial": 17,
+      "sequence": {
+        "seats": 5,
+        "highest": 17,
+        "missing": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..17 without a gap or a repeat: 12 missing, 0 repeated.",
+        "40% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 3 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        620,
+        621
+      ],
+      "appendix_from": null,
+      "serials_repaired": 2,
+      "serials_repaired_share": 0.4,
+      "counts_unread": 5,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Rajasthan",
+      "state_code": "RJ",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        619,
+        677
+      ],
+      "table_pages": [
+        623,
+        640
+      ],
+      "pages_read": 15,
+      "pages_not_read": [
+        635,
+        639,
+        640
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 115,
+      "highest_serial": 133,
+      "sequence": {
+        "seats": 115,
+        "highest": 133,
+        "missing": [
+          8,
+          9,
+          13,
+          14,
+          25,
+          72,
+          78,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          111,
+          118
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..133 without a gap or a repeat: 18 missing, 0 repeated.",
+        "3 of this part's 18 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 32% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        635,
+        639,
+        640
+      ],
+      "appendix_from": null,
+      "serials_repaired": 10,
+      "serials_repaired_share": 0.087,
+      "counts_unread": 37,
+      "counts_unread_share": 0.3217,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 168,
+        "seats_read": null,
+        "reserved_sc_determined": 18,
+        "reserved_sc_read": 10,
+        "reserved_st_determined": 3,
+        "reserved_st_read": 9
+      }
+    },
+    {
+      "state_name": "Saurashtra",
+      "state_code": null,
+      "state_code_note": "Saurashtra was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        678,
+        688
+      ],
+      "table_pages": [
+        679,
+        680
+      ],
+      "pages_read": 1,
+      "pages_not_read": [
+        680
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 4,
+      "highest_serial": 4,
+      "sequence": {
+        "seats": 4,
+        "highest": 4,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "1 of this part's 2 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [],
+      "table_pages_refused": [
+        680
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 0.0,
+      "counts_unread": 0,
+      "counts_unread_share": 0.0,
+      "seats_read": 4,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Saurashtra",
+      "state_code": null,
+      "state_code_note": "Saurashtra was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        678,
+        688
+      ],
+      "table_pages": [
+        681,
+        688
+      ],
+      "pages_read": 6,
+      "pages_not_read": [
+        687,
+        688
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5,
+        6
+      ],
+      "constituencies": 56,
+      "highest_serial": 56,
+      "sequence": {
+        "seats": 56,
+        "highest": 56,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "98% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 8 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 21% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        687,
+        688
+      ],
+      "appendix_from": null,
+      "serials_repaired": 55,
+      "serials_repaired_share": 0.9821,
+      "counts_unread": 12,
+      "counts_unread_share": 0.2143,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Travancore-Cochin",
+      "state_code": null,
+      "state_code_note": "Travancore-Cochin was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        689,
+        711
+      ],
+      "table_pages": [
+        690,
+        693
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        690,
+        691,
+        692,
+        693
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "4 of this part's 4 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        690,
+        691,
+        692,
+        693
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": null,
+        "seats_read": null
+      }
+    },
+    {
+      "state_name": "Travancore-Cochin",
+      "state_code": null,
+      "state_code_note": "Travancore-Cochin was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        689,
+        711
+      ],
+      "table_pages": [
+        694,
+        711
+      ],
+      "pages_read": 10,
+      "pages_not_read": [
+        694,
+        695,
+        696,
+        698,
+        704,
+        707,
+        709,
+        711
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5
+      ],
+      "constituencies": 44,
+      "highest_serial": 44,
+      "sequence": {
+        "seats": 44,
+        "highest": 44,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "8 of this part's 18 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        694,
+        695,
+        696,
+        698,
+        704,
+        707,
+        709,
+        711
+      ],
+      "appendix_from": null,
+      "serials_repaired": 44,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 44,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": true,
+        "seats_determined": 13,
+        "seats_read": null,
+        "reserved_sc_determined": 1,
+        "reserved_sc_read": 0,
+        "reserved_st_determined": 0,
+        "reserved_st_read": 0
+      }
+    },
+    {
+      "state_name": "Ajmer",
+      "state_code": null,
+      "kind": "pc",
+      "published": false,
+      "why_withheld": [
+        "no table heading for this part was recognised in this order. That the order has no such table and that the heading was destroyed by the scan cannot be told apart from this text."
+      ],
+      "table_heading_recognised": false,
+      "order_pages": [
+        712,
+        719
+      ]
+    },
+    {
+      "state_name": "Ajmer",
+      "state_code": null,
+      "kind": "ac",
+      "published": false,
+      "why_withheld": [
+        "no table heading for this part was recognised in this order. That the order has no such table and that the heading was destroyed by the scan cannot be told apart from this text."
+      ],
+      "table_heading_recognised": false,
+      "order_pages": [
+        712,
+        719
+      ]
+    },
+    {
+      "state_name": "Bhopal",
+      "state_code": null,
+      "state_code_note": "Bhopal was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        720,
+        724
+      ],
+      "table_pages": [
+        720,
+        720
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        720
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "1 of this part's 1 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        720
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Bhopal",
+      "state_code": null,
+      "state_code_note": "Bhopal was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        720,
+        724
+      ],
+      "table_pages": [
+        721,
+        724
+      ],
+      "pages_read": 2,
+      "pages_not_read": [
+        723,
+        724
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 16,
+      "highest_serial": 16,
+      "sequence": {
+        "seats": 16,
+        "highest": 16,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "2 of this part's 4 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [],
+      "table_pages_refused": [
+        723,
+        724
+      ],
+      "appendix_from": null,
+      "serials_repaired": 1,
+      "serials_repaired_share": 0.0625,
+      "counts_unread": 1,
+      "counts_unread_share": 0.0625,
+      "seats_read": 20,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Coorg",
+      "state_code": null,
+      "kind": "pc",
+      "published": false,
+      "why_withheld": [
+        "no table heading for this part was recognised in this order. That the order has no such table and that the heading was destroyed by the scan cannot be told apart from this text."
+      ],
+      "table_heading_recognised": false,
+      "order_pages": [
+        725,
+        729
+      ]
+    },
+    {
+      "state_name": "Coorg",
+      "state_code": null,
+      "kind": "ac",
+      "published": false,
+      "why_withheld": [
+        "no table heading for this part was recognised in this order. That the order has no such table and that the heading was destroyed by the scan cannot be told apart from this text."
+      ],
+      "table_heading_recognised": false,
+      "order_pages": [
+        725,
+        729
+      ]
+    },
+    {
+      "state_name": "Delhi",
+      "state_code": "DL",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        730,
+        747
+      ],
+      "table_pages": [
+        731,
+        731
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        731
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "1 of this part's 1 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        731
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Delhi",
+      "state_code": "DL",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        730,
+        747
+      ],
+      "table_pages": [
+        732,
+        741
+      ],
+      "pages_read": 7,
+      "pages_not_read": [
+        734,
+        740,
+        741
+      ],
+      "grid_witnesses": [
+        "carried geometry",
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5
+      ],
+      "constituencies": 25,
+      "highest_serial": 32,
+      "sequence": {
+        "seats": 25,
+        "highest": 32,
+        "missing": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          19,
+          25
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..32 without a gap or a repeat: 7 missing, 0 repeated.",
+        "3 of this part's 10 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        734,
+        740,
+        741
+      ],
+      "appendix_from": null,
+      "serials_repaired": 5,
+      "serials_repaired_share": 0.2,
+      "counts_unread": 25,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Himachal Pradesh",
+      "state_code": "HP",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        748,
+        757
+      ],
+      "table_pages": [
+        749,
+        757
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        749,
+        756,
+        757
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "3 of this part's 3 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        749,
+        756,
+        757
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Himachal Pradesh",
+      "state_code": "HP",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        748,
+        757
+      ],
+      "table_pages": [
+        750,
+        755
+      ],
+      "pages_read": 4,
+      "pages_not_read": [
+        750,
+        755
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        5
+      ],
+      "constituencies": 22,
+      "highest_serial": 28,
+      "sequence": {
+        "seats": 22,
+        "highest": 28,
+        "missing": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          17
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..28 without a gap or a repeat: 6 missing, 0 repeated.",
+        "2 of this part's 6 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        750,
+        755
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 0.0,
+      "counts_unread": 22,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Kutch",
+      "state_code": null,
+      "state_code_note": "Kutch was dissolved by the States Reorganisation Act, 1956 or afterwards and has no modern state code; its seats are carried under the name the order gives them.",
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        758,
+        760
+      ],
+      "table_pages": [
+        759,
+        760
+      ],
+      "pages_read": 0,
+      "pages_not_read": [
+        759,
+        760
+      ],
+      "grid_witnesses": [],
+      "columns_measured": [],
+      "constituencies": 0,
+      "highest_serial": 0,
+      "sequence": {
+        "seats": 0,
+        "highest": 0,
+        "missing": [],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "no entries were read from this part at all.",
+        "100% of the serials had to be corrected by document order, above the 25% bar.",
+        "2 of this part's 2 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [
+        "the seat count is unreadable for 100% of this part's constituencies, above the 10% bar."
+      ],
+      "table_pages_refused": [
+        759,
+        760
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 1.0,
+      "counts_unread": 0,
+      "counts_unread_share": 1.0,
+      "seats_read": null,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Kutch",
+      "state_code": null,
+      "kind": "ac",
+      "published": false,
+      "why_withheld": [
+        "no table heading for this part was recognised in this order. That the order has no such table and that the heading was destroyed by the scan cannot be told apart from this text."
+      ],
+      "table_heading_recognised": false,
+      "order_pages": [
+        758,
+        760
+      ]
+    },
+    {
+      "state_name": "Manipur",
+      "state_code": "MN",
+      "state_code_note": null,
+      "kind": "pc",
+      "table_heading_recognised": true,
+      "order_pages": [
+        761,
+        780
+      ],
+      "table_pages": [
+        761,
+        766
+      ],
+      "pages_read": 1,
+      "pages_not_read": [
+        761,
+        762,
+        763,
+        764,
+        765
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 3,
+      "highest_serial": 3,
+      "sequence": {
+        "seats": 3,
+        "highest": 3,
+        "missing": [],
+        "repeated": [],
+        "contiguous": true
+      },
+      "published": false,
+      "why_withheld": [
+        "5 of this part's 6 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [],
+      "table_pages_refused": [
+        761,
+        762,
+        763,
+        764,
+        765
+      ],
+      "appendix_from": null,
+      "serials_repaired": 0,
+      "serials_repaired_share": 0.0,
+      "counts_unread": 0,
+      "counts_unread_share": 0.0,
+      "seats_read": 5,
+      "determination": {
+        "determination_available": false
+      }
+    },
+    {
+      "state_name": "Manipur",
+      "state_code": "MN",
+      "state_code_note": null,
+      "kind": "ac",
+      "table_heading_recognised": true,
+      "order_pages": [
+        761,
+        780
+      ],
+      "table_pages": [
+        767,
+        774
+      ],
+      "pages_read": 5,
+      "pages_not_read": [
+        771,
+        773,
+        774
+      ],
+      "grid_witnesses": [
+        "column numbers",
+        "content"
+      ],
+      "columns_measured": [
+        6
+      ],
+      "constituencies": 35,
+      "highest_serial": 41,
+      "sequence": {
+        "seats": 35,
+        "highest": 41,
+        "missing": [
+          17,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "repeated": [],
+        "contiguous": false
+      },
+      "published": false,
+      "why_withheld": [
+        "the serials do not run 1..41 without a gap or a repeat: 6 missing, 0 repeated.",
+        "3 of this part's 8 table pages yielded no column grid, so entries on them are absent."
+      ],
+      "counts_published": false,
+      "why_counts_withheld": [],
+      "table_pages_refused": [
+        771,
+        773,
+        774
+      ],
+      "appendix_from": null,
+      "serials_repaired": 8,
+      "serials_repaired_share": 0.2286,
+      "counts_unread": 0,
+      "counts_unread_share": 0.0,
+      "seats_read": 43,
+      "determination": {
+        "determination_available": false
+      }
+    }
+  ],
+  "determination": {
+    "BIHAR": {
+      "ac_seats": 55,
+      "ac_reserved_sc": 4,
+      "ac_reserved_st": 5
+    },
+    "MADHYA PRADESH": {
+      "ac_seats": 29,
+      "ac_reserved_sc": 4,
+      "ac_reserved_st": 3
+    },
+    "WEST BENGAL": {
+      "ac_seats": 34,
+      "ac_reserved_sc": 6,
+      "ac_reserved_st": 2
+    },
+    "JAMMU AND KASHMIR": {
+      "ac_seats": 6,
+      "ac_reserved_sc": 0,
+      "ac_reserved_st": 0
+    },
+    "MADHYA BHARAT": {
+      "ac_seats": 11,
+      "ac_reserved_sc": 2,
+      "ac_reserved_st": 1
+    },
+    "MYSORE": {
+      "ac_seats": 13,
+      "ac_reserved_sc": 2,
+      "ac_reserved_st": 0
+    },
+    "TRAVANCORE-COCHIN": {
+      "ac_seats": 13,
+      "ac_reserved_sc": 1,
+      "ac_reserved_st": 0
+    },
+    "ANDHRA": {
+      "ac_seats": 196,
+      "ac_reserved_sc": 26,
+      "ac_reserved_st": 5
+    },
+    "ASSAM": {
+      "ac_seats": 108,
+      "ac_reserved_sc": 5,
+      "ac_reserved_st": 9
+    },
+    "MADRAS": {
+      "ac_seats": 245,
+      "ac_reserved_sc": 32,
+      "ac_reserved_st": 1
+    },
+    "ORISSA": {
+      "ac_seats": 140,
+      "ac_reserved_sc": 25,
+      "ac_reserved_st": 28
+    },
+    "PUNJAB": {
+      "ac_seats": 119,
+      "ac_reserved_sc": 22,
+      "ac_reserved_st": 0
+    },
+    "UTTAR PRADESH": {
+      "ac_seats": 430,
+      "ac_reserved_sc": 78,
+      "ac_reserved_st": 0
+    },
+    "PATIALA AND EAST PUNJAB STATES UNION": {
+      "ac_seats": 60,
+      "ac_reserved_sc": 12,
+      "ac_reserved_st": 0
+    },
+    "RAJASTHAN": {
+      "ac_seats": 168,
+      "ac_reserved_sc": 18,
+      "ac_reserved_st": 3
+    }
+  }
+}

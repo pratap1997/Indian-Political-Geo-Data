@@ -1,0 +1,51 @@
+{
+  "reference": "India's parliamentary constituencies from 1977 to 2008, for the sixteen states the source covers",
+  "generated_by": "pipelines/ingest_pre2008_pc.py",
+  "source_id": "sukhtankar-patnam-pre2008-pc",
+  "licence": "Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable",
+  "credit_required": "Sandip Sukhtankar and Manasa Patnam. Anything derived from this layer and published must carry that credit.",
+  "not_committed": "The built layer is in .gitignore and is rebuilt from the published file, whose sha256 this pipeline checks first.",
+  "source_sha256": "baf9c527f0d215cd91ef8fdbab306e92fdd2e6a998e2bb73f755306d45485fad",
+  "features": 338,
+  "states": 16,
+  "seats_per_state": {
+    "AP": 42,
+    "AS": 14,
+    "GJ": 26,
+    "HP": 4,
+    "HR": 10,
+    "KA": 28,
+    "KL": 20,
+    "MH": 48,
+    "ML": 2,
+    "MN": 2,
+    "OR": 21,
+    "PB": 13,
+    "RJ": 25,
+    "TN": 39,
+    "TR": 2,
+    "WB": 42
+  },
+  "it_is_not_a_national_map": "338 seats across 16 states, complete within each. Uttar Pradesh, Bihar, Madhya Pradesh and the rest are absent from the source, so this is a part of the 543 seats of that era and not all of them.",
+  "a_dissolve_is_what_the_order_says": "From 1961 onwards a parliamentary extent in these orders is a list of assembly constituencies rather than a description of territory - 306 of 306 in 1961, 429 of 435 in 1967, 511 of 523 in 1976, measured in docs/extent_resolvability_report.json. So grouping assembly polygons is the method the law describes, not an approximation of it.",
+  "composition_checked_against_the_assembly_layer": {
+    "what_this_tests": "Every assembly number this layer cites as part of a parliamentary seat should exist in the assembly layer ingested from the same authors. This tests the composition itself rather than the spelling of names.",
+    "assembly_numbers_cited": 2584,
+    "found_in_the_assembly_layer": 2584,
+    "share": 1.0,
+    "seats_citing_an_absent_assembly": []
+  },
+  "agreement_with_the_1976_register": {
+    "register": "pc_1976_order_register.json",
+    "comparable": 330,
+    "agree_on_name_and_number": 296,
+    "share": 0.897
+  },
+  "agreement_with_the_2008_register": {
+    "register": "pc_2008_order_register.json",
+    "comparable": 338,
+    "agree_on_name_and_number": 47,
+    "share": 0.1391
+  },
+  "unresolved_states": []
+}
