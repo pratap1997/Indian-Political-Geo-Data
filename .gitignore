@@ -57,3 +57,9 @@ boundaries/in/in_ac_pre2008_boundariesin.parquet
 #   python -m pipelines.build_viewer_data --epochs
 # from committed layers and docs/register.json.
 viewer/seats/
+
+# The publishable atlas, assembled by
+#   python -m pipelines.build_publishable_site
+# from viewer/ with everything that carries no redistribution right filtered
+# out. Built on each deploy, never committed.
+site/

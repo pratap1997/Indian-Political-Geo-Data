@@ -1,0 +1,68 @@
+# Publish the India Constituency Atlas to GitHub Pages.
+#
+# The site is built here, from the committed layers, and never committed: the
+# archive's rule is that derived data is rebuilt rather than stored, and the
+# viewer's working directory holds district years that carry no redistribution
+# right. pipelines/build_publishable_site.py is the filter that keeps those
+# out, and it raises rather than warns, so a licence fault fails this job
+# instead of publishing.
+name: Publish the atlas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pages needs these; nothing here writes to the repository.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time, and let a run in progress finish rather than
+# cancelling it: a half-published site is worse than a late one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml pyarrow shapely
+
+      # The register decides what the atlas may draw, so it is built first.
+      - name: Build the register
+        run: python -m pipelines.build_register
+
+      # The 2008 file, the per-edition constituency files, and whichever
+      # district years are present. The pre-2001 years are not committed and
+      # are simply absent here, which is the intended state for a public build.
+      - name: Build the viewer data
+        run: python -m pipelines.build_viewer_data --epochs --districts
+
+      - name: Assemble only what may be published
+        run: python -m pipelines.build_publishable_site
+
+      # If anything without a redistribution right reached site/, say so here
+      # rather than leaving it to a reader to notice.
+      - name: Show what was refused
+        run: python -c "import json;d=json.load(open('site/ATTRIBUTION.json'));print(len(d['files']),'files');[print('refused:',r['file'],r['why']) for r in d['refused']]"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

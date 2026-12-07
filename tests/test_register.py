@@ -30,6 +30,45 @@ class TestItIsGenerated(unittest.TestCase):
     def test_the_page_says_it_is_generated(self):
         self.assertIn("Do not edit by hand", PAGE.read_text(encoding="utf-8"))
 
+    def test_it_does_not_depend_on_layers_a_clean_checkout_lacks(self):
+        """The published register must not change shape with what is on disk.
+
+        in-ac-pre2008 is gitignored. When it is absent the per-state counts
+        come from a committed report instead, and they have to be the same
+        counts: a first version of this generator fell back to one lump under
+        the manifest's own code, which collapsed 27 states' sheets into one
+        row and made docs/register.json unreproducible in CI.
+        """
+        from pipelines.build_register import (
+            COUNTS_WHEN_THE_LAYER_IS_ABSENT,
+            per_state_from_report,
+        )
+        import pyarrow.parquet as pq
+        import yaml as _yaml
+
+        checked = 0
+        for layer_id in COUNTS_WHEN_THE_LAYER_IS_ABSENT:
+            from_report = per_state_from_report(layer_id)
+            self.assertTrue(from_report, f"no fallback counts for {layer_id}")
+            path = None
+            for mpath in (ROOT / "boundaries").glob("*/manifest.yaml"):
+                data = _yaml.safe_load(mpath.read_text(encoding="utf-8")) or {}
+                for layer in data.get("layers", []):
+                    if layer["layer_id"] == layer_id and layer.get("file"):
+                        path = ROOT / layer["file"]
+            if path is None or not path.exists():
+                continue   # a clean checkout: nothing to compare against
+            table = pq.read_table(path, columns=["state_code"])
+            actual: dict[str, int] = {}
+            for code in table["state_code"].to_pylist():
+                key = (code or "UNKNOWN").strip().upper()
+                actual[key] = actual.get(key, 0) + 1
+            with self.subTest(layer=layer_id):
+                self.assertEqual(from_report, actual)
+            checked += 1
+        if not checked:
+            self.skipTest("no restricted layers built in this checkout")
+
     def test_the_published_file_matches_a_fresh_build(self):
         fresh = build()
         stored = json.loads(REGISTER.read_text(encoding="utf-8"))

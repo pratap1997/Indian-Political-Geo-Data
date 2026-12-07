@@ -129,6 +129,49 @@ def read_text_registers() -> list[dict[str, Any]]:
 # --------------------------------------------------------------------------
 # the geometry side: boundary manifests
 # --------------------------------------------------------------------------
+# Where to find a layer's per-state counts when the layer itself is not on
+# disk. These reports are committed, so the register comes out the same in a
+# clean checkout as it does on a machine that has built the restricted layers.
+# Without this the counts fell back to one lump under the manifest's own state
+# code, which quietly turned 27 states' worth of sheets into a single "IN" row
+# and made the published register unreproducible -- the archive's own rule,
+# broken by the file that is supposed to describe it.
+COUNTS_WHEN_THE_LAYER_IS_ABSENT: dict[str, tuple[str, list[str], str]] = {
+    "in-ac-pre2008": (
+        "pre2008_ac_ingest_report.json",
+        ["agreement_with_the_2008_register", "per_state"],
+        "comparable",
+    ),
+    "in-pc-pre2008": ("pre2008_pc_ingest_report.json", ["seats_per_state"], ""),
+    "in-ac-pre2008-boundariesin": (
+        "boundaries_in_georeference_report.json",
+        ["per_state"],
+        "seats_drawn",
+    ),
+}
+
+
+def per_state_from_report(layer_id: str) -> dict[str, int] | None:
+    spec = COUNTS_WHEN_THE_LAYER_IS_ABSENT.get(layer_id)
+    if not spec:
+        return None
+    name, path, field = spec
+    report_path = DOCS / name
+    if not report_path.exists():
+        return None
+    block: Any = json.loads(report_path.read_text(encoding="utf-8"))
+    for step in path:
+        block = (block or {}).get(step)
+        if block is None:
+            return None
+    out: dict[str, int] = {}
+    for code, value in block.items():
+        count = value.get(field) if field else value
+        if isinstance(count, int):
+            out[code] = count
+    return out or None
+
+
 def layer_state_counts(layer: dict[str, Any], manifest_state: str) -> dict[str, int] | None:
     """Per-state feature counts, read from the layer if it is on disk.
 
@@ -141,7 +184,7 @@ def layer_state_counts(layer: dict[str, Any], manifest_state: str) -> dict[str, 
         return None
     path = ROOT / layer["file"]
     if not path.exists():
-        return None
+        return per_state_from_report(layer["layer_id"])
     import pyarrow.parquet as pq
 
     names = set(pq.read_schema(path).names)
@@ -188,7 +231,12 @@ def read_geometry_layers(sources: dict[str, dict[str, Any]]) -> list[dict[str, A
                     "licence_category": category,
                     "redistributable": redistributable,
                     "per_state": counts,
-                    "counts_read_from_the_layer": counts is not None,
+                    # Deliberately not recorded: whether the count was read
+                    # from the parquet or from a committed report is a fact
+                    # about the machine that built this file, not about the
+                    # archive, and putting it here made the published
+                    # register differ between a clean checkout and a working
+                    # one. The count itself is the same either way.
                 }
             )
     return layers
@@ -431,7 +479,6 @@ def build() -> dict[str, Any]:
                     "rebuild": layer["rebuild"],
                     "valid_from": layer["valid_from"],
                     "valid_to": layer["valid_to"],
-                    "counts_read_from_the_layer": layer["counts_read_from_the_layer"],
                     "vintage_caveat": (
                         None
                         if not layer["vintage_caveat"]

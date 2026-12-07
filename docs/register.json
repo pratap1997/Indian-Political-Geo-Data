@@ -1361,7 +1361,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1422,7 +1421,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1488,7 +1486,6 @@
           "rebuild": "python -m pipelines.extend_deferred_delimitation",
           "valid_from": "1976-12-01",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/as/manifest.yaml"
         },
@@ -1506,7 +1503,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1527,7 +1523,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1587,7 +1582,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1608,7 +1602,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1672,7 +1665,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1716,7 +1708,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1765,7 +1756,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1837,7 +1827,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1903,7 +1892,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1924,7 +1912,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -1985,7 +1972,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2006,7 +1992,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2065,7 +2050,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2086,7 +2070,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2137,7 +2120,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2194,7 +2176,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2260,7 +2241,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2281,7 +2261,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2348,7 +2327,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2414,7 +2392,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2469,7 +2446,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2490,7 +2466,6 @@
           "rebuild": "python -m pipelines.extend_deferred_delimitation",
           "valid_from": "1976-12-01",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/mn/manifest.yaml"
         }
@@ -2535,7 +2510,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2601,7 +2575,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2667,7 +2640,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2688,7 +2660,6 @@
           "rebuild": "python -m pipelines.extend_deferred_delimitation",
           "valid_from": "1976-12-01",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/nl/manifest.yaml"
         }
@@ -2739,7 +2710,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2760,7 +2730,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2827,7 +2796,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2848,7 +2816,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2915,7 +2882,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2970,7 +2936,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -2991,7 +2956,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3050,7 +3014,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3096,7 +3059,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3157,7 +3119,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3210,7 +3171,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3231,7 +3191,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3290,7 +3249,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3311,7 +3269,6 @@
           "rebuild": null,
           "valid_from": "1976-12-01",
           "valid_to": "2000-11-09",
-          "counts_read_from_the_layer": false,
           "vintage_caveat": null,
           "manifest": "boundaries/up/manifest.yaml"
         }
@@ -3374,7 +3331,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_ac",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3395,7 +3351,6 @@
           "rebuild": "python -m pipelines.georeference_boundaries_in",
           "valid_from": "1976-12-01",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": "The file is the map in force immediately before the 2008 order, and it already reflects the reorganisations of November 2000: Uttar Pradesh holds 403 seats here, not the 425 of the 1976 order. valid_from is therefore per state and valid_to is the 2008 order throughout."
@@ -3462,7 +3417,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3528,7 +3482,6 @@
           "rebuild": "python -m pipelines.extend_deferred_delimitation",
           "valid_from": "1976-12-01",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/as/manifest.yaml"
         },
@@ -3546,7 +3499,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3656,7 +3608,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3709,7 +3660,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3750,7 +3700,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3816,7 +3765,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3869,7 +3817,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3910,7 +3857,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -3963,7 +3909,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4004,7 +3949,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4025,7 +3969,6 @@
           "rebuild": "python -m pipelines.extend_deferred_delimitation",
           "valid_from": "1976-12-01",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/mn/manifest.yaml"
         }
@@ -4082,7 +4025,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4123,7 +4065,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4164,7 +4105,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4211,7 +4151,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4258,7 +4197,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4318,7 +4256,6 @@
           "rebuild": "python -m pipelines.ingest_pre2008_pc",
           "valid_from": "1977-03-16",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": true,
           "vintage_caveat": {
             "layer_edition": "pre-2008",
             "note": ""
@@ -4357,7 +4294,6 @@
           "rebuild": null,
           "valid_from": "2000-11-09",
           "valid_to": "2008-05-19",
-          "counts_read_from_the_layer": false,
           "vintage_caveat": null,
           "manifest": "boundaries/up/manifest.yaml"
         }
@@ -4395,7 +4331,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4433,7 +4368,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4471,7 +4405,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4509,7 +4442,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4547,7 +4479,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4585,7 +4516,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4623,7 +4553,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4661,7 +4590,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4705,7 +4633,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4743,7 +4670,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4781,7 +4707,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4819,7 +4744,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4857,7 +4781,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4895,7 +4818,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4933,7 +4855,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -4971,7 +4892,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5009,7 +4929,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5047,7 +4966,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5091,7 +5009,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5129,7 +5046,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5167,7 +5083,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5205,7 +5120,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5243,7 +5157,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5281,7 +5194,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5319,7 +5231,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5357,7 +5268,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5395,7 +5305,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5433,7 +5342,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         },
@@ -5451,7 +5359,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/uk/manifest.yaml"
         }
@@ -5489,7 +5396,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         },
@@ -5507,7 +5413,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/up/manifest.yaml"
         }
@@ -5545,7 +5450,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5575,7 +5479,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5618,7 +5521,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5662,7 +5564,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5700,7 +5601,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5738,7 +5638,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5768,7 +5667,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5811,7 +5709,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5841,7 +5738,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5884,7 +5780,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5914,7 +5809,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5957,7 +5851,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -5995,7 +5888,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6033,7 +5925,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6071,7 +5962,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6109,7 +5999,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6153,7 +6042,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6191,7 +6079,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6229,7 +6116,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6259,7 +6145,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6302,7 +6187,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6340,7 +6224,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6378,7 +6261,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6416,7 +6298,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6454,7 +6335,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6484,7 +6364,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6527,7 +6406,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6565,7 +6443,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6603,7 +6480,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6641,7 +6517,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6679,7 +6554,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6709,7 +6583,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6752,7 +6625,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6790,7 +6662,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6828,7 +6699,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         },
@@ -6846,7 +6716,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/uk/manifest.yaml"
         }
@@ -6884,7 +6753,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         },
@@ -6902,7 +6770,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/up/manifest.yaml"
         }
@@ -6940,7 +6807,6 @@
           "rebuild": null,
           "valid_from": "2008-05-19",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -6970,7 +6836,6 @@
           "rebuild": null,
           "valid_from": "2022-05-20",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/jk/manifest.yaml"
         }
@@ -7000,7 +6865,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7030,7 +6894,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7060,7 +6923,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7090,7 +6952,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7120,7 +6981,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7150,7 +7010,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7180,7 +7039,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7210,7 +7068,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7240,7 +7097,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7270,7 +7126,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7300,7 +7155,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7330,7 +7184,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7360,7 +7213,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7390,7 +7242,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7420,7 +7271,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7450,7 +7300,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7480,7 +7329,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7510,7 +7358,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7540,7 +7387,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7570,7 +7416,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7600,7 +7445,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7630,7 +7474,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7660,7 +7503,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7690,7 +7532,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7720,7 +7561,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7750,7 +7590,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7780,7 +7619,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7810,7 +7648,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7840,7 +7677,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7870,7 +7706,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7900,7 +7735,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7930,7 +7764,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7960,7 +7793,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -7990,7 +7822,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -8020,7 +7851,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
@@ -8050,7 +7880,6 @@
           "rebuild": null,
           "valid_from": "2023-08-11",
           "valid_to": null,
-          "counts_read_from_the_layer": true,
           "vintage_caveat": null,
           "manifest": "boundaries/in/manifest.yaml"
         }
