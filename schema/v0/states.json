@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "code_system_note": "state_code is a two-letter IPGC canonical code. It follows the familiar LGD/vehicle-registration style (UK = Uttarakhand), NOT ISO 3166-2:IN (which uses IN-UT for Uttarakhand). The ISO code is carried as an attribute. The repository's directory names (boundaries/uk, sources/uk, events/uk) depend on these codes, so they are permanent: a renamed state keeps its code and gains an alias.",
   "census_2011_code_provenance": "census_2011 values were read directly from the ST_CEN_CD field of the ingested DataMeet Census district shapefiles (data/raw/datameet/2001_Dist.shp and 2011_Dist.shp) and the st_code field of india_pc_2019_simplified.geojson. They are verified against the inputs this repository actually ingests.",
-  "unverified_codes_note": "lgd and eci are deliberately null. No verified register for them has been ingested yet, and inventing values would violate the 'source before shape' principle. Candidate source: ramSeraph/indian_admin_boundaries (CC0 1.0), whose LGD_States release is described as 'mapped to LGD codes' \u2014 the field names are not documented and must be confirmed from the file before use. Tracked as source id 'ramseraph-lgd-boundaries' in sources/in/sources.yaml.",
+  "unverified_codes_note": "lgd and eci are deliberately null. No verified register for them has been ingested yet, and inventing values would violate the 'source before shape' principle. Candidate source: ramSeraph/indian_admin_boundaries (CC0 1.0), whose LGD_States release is described as 'mapped to LGD codes' — the field names are not documented and must be confirmed from the file before use. Tracked as source id 'ramseraph-lgd-boundaries' in sources/in/sources.yaml.",
   "date_semantics": "valid_from is inclusive and valid_to exclusive, matching boundary_version. A null valid_from means the unit predates the period this registry covers (1 November 1956, the States Reorganisation Act). A null valid_to means currently in force.",
   "states": [
     {
@@ -565,9 +565,10 @@
       },
       "aliases": [
         "TAMIL NADU",
-        "MADRAS"
+        "MADRAS",
+        "TAMILNADU"
       ],
-      "notes": "Renamed from Madras State on 1969-01-14; the code is unchanged."
+      "notes": "Renamed from Madras State on 1969-01-14; the code is unchanged. The unspaced form 'Tamilnadu' is how the pre-2008 assembly shapefile writes it."
     },
     {
       "state_code": "TG",

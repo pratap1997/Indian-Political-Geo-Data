@@ -796,6 +796,38 @@ sources:
       AC_ID and Dist_LGD columns, and the historical release, which this audit did
       not cover.
 
+  - source_id: sukhtankar-patnam-pre2008-ac
+    publisher: Sandip Sukhtankar and Manasa Patnam
+    title: Pre-2008 assembly constituency boundaries of India (corrected ECI file, April 2012)
+    url: https://uva.theopenscholar.com/sandip-sukhtankar/data
+    retrieved_at: "2026-12-07"
+    checksum_sha256: 711de3c81f5b824bf225136b65c54da91bbe55fe48cc00e28cd3c9e90b187626
+    licence: Research use with credit to Sandip Sukhtankar and Manasa Patnam
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: [ac]
+    edition: "pre-2008"
+    expected_grade: C
+    status: verified
+    notes: >-
+      The whole-country assembly map from before the 2008 delimitation, 4,109
+      constituencies digitised from Election Commission sources and published
+      on the author's university page. This is the layer this archive could not
+      build for itself: docs/extent_resolvability_report.json measures why the
+      orders' own text cannot produce it, 71 to 91 per cent of seats resting on
+      revenue micro-units no open dataset maps. NOT REDISTRIBUTABLE - the terms
+      are research use with credit - so the built layer is gitignored and
+      rebuilt from the author's download, and anything derived from it that
+      this archive publishes must carry the credit. Located through
+      yashveeeeeeer.github.io/india-geodata, which indexes it alongside an
+      earlier ECI edition whose coordinates are displaced beyond repair; this
+      is the corrected file and its projection is plain WGS84. Its vintage is
+      tested, not assumed: its names agree with this archive's 1976 register on
+      72.6 per cent of comparable seats against 14.3 per cent for the 2008
+      register, and a map claiming to predate 2008 should lean exactly that
+      way. Known faults, the author's and this reading's, are listed in
+      docs/pre2008_ac_ingest_report.json.
+
   - source_id: derived-deferred-delimitation
     publisher: India Political Geography Commons (derived)
     title: 2008-edition constituency geometry dated from 1976 where delimitation was deferred
