@@ -4,12 +4,12 @@
   "licence": "Government Order (legal reference)",
   "grade": "C",
   "edition": "1976",
-  "note": "The extent text is captured verbatim and is NOT a village list: the units vary by state and include taluks, tahsils, circles, hoblis, Revenue Inspector Circles, Patwari Circles and municipal wards. It is recorded so the units can be resolved later, not because they have been. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 4 states' assembly serials and 13 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 52 assembly and 6 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
+  "note": "The extent text is captured verbatim and is NOT a village list: the units vary by state and include taluks, tahsils, circles, hoblis, Revenue Inspector Circles, Patwari Circles and municipal wards. It is recorded so the units can be resolved later, not because they have been. Parsed from a SCAN with an OCR text layer, not from digital text. The structure - which schedule, which part, which serial number, which district - is recovered reliably: 5 states' assembly serials and 13 states' parliamentary serials run 1..N with no gap or repeat. Individual CHARACTERS are not reliable. 52 assembly and 6 parliamentary seat names are flagged name_ocr_suspect. READ THAT FIGURE AS A FLOOR, NOT AS THE DAMAGE RATE. The flag catches names carrying a mechanical tell - a digit inside a name, a stray symbol, a name too short to be one, a name beginning in lower case, a capital standing inside a word - and those are only the damage a machine can see. It cannot catch a misreading that is still a plausible word, and this scan produces plenty: Kerala's seat 5 is printed 'Payyatitiur' for Payyannur and its seat 4 'Trikkarpur' for Trikaripur, neither of which trips any rule. An unflagged name is therefore not a verified one. Nothing is auto-corrected either: guessing at the spelling of a legal name would be worse than marking it, so the raw string is kept in name_raw for a reader to judge. If you need the true spelling of a particular seat, check the page.",
   "verification": "Schedules I and II of the order carry the seat totals that would be the natural cross-check, but the OCR has collapsed their columns into unusable rubble ('IC' for 10, 'I I .' for 11, counts interleaved with the SC and ST columns). They are deliberately NOT parsed, and nothing here is validated against them. The check applied instead is the document's own arithmetic: serial numbers must run 1..N within a state and part. Every seat not accounted for is listed by number in docs/dpaco_1976_parse_report.json rather than summarised away.",
   "reservation_caveat": "Reservation here is only what is marked against an individual seat, as '(SC)' or '(ST)' after its name. The order states some states' reservation once for the state rather than per seat, so this column is not a reservation register for those states. Schedule II carries the state-wide allocation and is not parsed, for the reason given under verification.",
   "geometry": "None. This is the legal text of the 1976 order: seat names, reservations and extents. No boundary geometry exists in this archive for the 1976 edition, and the extents cannot be resolved to units from the text alone. Of its 3,683 assembly constituencies, 91 per cent - the worst of any edition - are defined wholly or partly by revenue micro-units, and the order does not even name many of them: Uttar Pradesh numbers its lekhpal circles, and a bare circle number inside a 1976 pargana cannot be matched against anything but that department's own paper of that decade. 1,456 extents subtract such a unit from a larger area. All but twelve of its 523 parliamentary seats are lists of assembly constituencies, so a 1976 parliamentary map is an exact dissolve of a 1976 assembly map, and waits only on that. Measured by pipelines/audit_extent_resolvability.py; see docs/extent_resolvability_report.json.",
   "states": 24,
-  "constituencies": 3690,
+  "constituencies": 3706,
   "schedules": {
     "AP": {
       "schedule": "III",
@@ -2529,7 +2529,18 @@
         "name_raw": "Siddipet",
         "reservation": "GEN",
         "district": "MEDAK DISTRICT!",
-        "extent": "Siddipet municipality and Siddipet and Rajgopalpet circles and 18-Malaipalli, 19-Chellapur, 20-Rajakkapet, 21- Ellapur, 22-Machapur Patti Dubback, 23-Dump alp alii, 25- Habshipur, 48-Timmapur, 49-Dharmaram, 50-Pedda Gun- davelli, 51-Appanpalli, 52-Hasan Mirpoor, 53-Chinta- madka, 54-Ankampet and 55-Sitarampalli villages in Dub- back circle in Siddipet taluk. -221. Dommat.—Siddipet taluk (excluding Siddipet and Rajgopalpet circles and 18-Malaipalli, 19-Chellapur, 20-Rajakkapet, 2i~EUapur, 22-Machapur Patti Dubback, 23-Dump alp alii, 25-Habshipur, 48 -Timmapur, 49-Dharamaram, 50-Pedda Gundavelli, 51-Appanpalli, 52-Hasan Mirpoor, 53-Chinta- madka, 54-Ankampet and 55-Sitarampalli villages in Dub- back circle); and Begampet circle in Gajwel taluk. 2Z2. Gajwel (SC).—Gajwel taluk (excluding Begampet circle).",
+        "extent": "Siddipet municipality and Siddipet and Rajgopalpet circles and 18-Malaipalli, 19-Chellapur, 20-Rajakkapet, 21- Ellapur, 22-Machapur Patti Dubback, 23-Dump alp alii, 25- Habshipur, 48-Timmapur, 49-Dharmaram, 50-Pedda Gun- davelli, 51-Appanpalli, 52-Hasan Mirpoor, 53-Chinta- madka, 54-Ankampet and 55-Sitarampalli villages in Dub- back circle in Siddipet taluk. -221. Dommat.—Siddipet taluk (excluding Siddipet and Rajgopalpet circles and 18-Malaipalli, 19-Chellapur, 20-Rajakkapet, 2i~EUapur, 22-Machapur Patti Dubback, 23-Dump alp alii, 25-Habshipur, 48 -Timmapur, 49-Dharamaram, 50-Pedda Gundavelli, 51-Appanpalli, 52-Hasan Mirpoor, 53-Chinta- madka, 54-Ankampet and 55-Sitarampalli villages in Dub- back circle); and Begampet circle in Gajwel taluk.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 221,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Gajwel",
+        "name_raw": "Gajwel (SC)",
+        "reservation": "SC",
+        "district": "MEDAK DISTRICT!",
+        "extent": "Gajwel taluk (excluding Begampet circle).",
         "name_ocr_suspect": false
       },
       {
@@ -5954,7 +5965,18 @@
         "name_raw": "Madhepura",
         "reservation": "GEN",
         "district": "SAHARSA DISTRICT",
-        "extent": "Madhepura police station in Madhepura sub- division ; and G. Ps. Kanp, Poma, Kisunpur, Bishunpur, Sour Silet, Kapasia, Dhabauli Goth, Sabela-Dhabauli, Pastpur and Sahuria in Saurbazar police station in Saharsa Sadar sub- division. i2r. Sonbarsa.—Senbarsa police station and Saurbazar police station (excluding G. Ps. Kanp, Poma, Kisunpur, Bishunpur, Sour Silet, Kapasia, Dhabauli Goth, Sabela-Dhabauli, Pastpur and Sahuria) in Saharsa Sadar sub-division. 1 E.C.—8 I2Z. Kishanganj.—Kishanganj police station and G. Ps. Tulsia and Tema Bhela in Murliganj police station in Madhepura sub- division.",
+        "extent": "Madhepura police station in Madhepura sub- division ; and G. Ps. Kanp, Poma, Kisunpur, Bishunpur, Sour Silet, Kapasia, Dhabauli Goth, Sabela-Dhabauli, Pastpur and Sahuria in Saurbazar police station in Saharsa Sadar sub- division. i2r. Sonbarsa.—Senbarsa police station and Saurbazar police station (excluding G. Ps. Kanp, Poma, Kisunpur, Bishunpur, Sour Silet, Kapasia, Dhabauli Goth, Sabela-Dhabauli, Pastpur and Sahuria) in Saharsa Sadar sub-division. 1 E.C.—8",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 120,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Kishanganj",
+        "name_raw": "Kishanganj",
+        "reservation": "GEN",
+        "district": "SAHARSA DISTRICT",
+        "extent": "Kishanganj police station and G. Ps. Tulsia and Tema Bhela in Murliganj police station in Madhepura sub- division.",
         "name_ocr_suspect": false
       },
       {
@@ -9267,7 +9289,18 @@
         "name_raw": "Prantij",
         "reservation": "GEN",
         "district": "MEHSANA DISTRICT",
-        "extent": "Prantij taluka [excluding the village 17—Charanvanta in Fatepur circle and the villages in Talod circle specified in item (31) of the Appendix]. 10S. Modasa.—Modasa taluka [excluding 140-Barnoli village in Dhansura circle . X09. Bayad.—Bayad taluka [excluding Gabat circle] and the villages in Talod circle specified in item (31) of the Appendix in Prantij taluka.",
+        "extent": "Prantij taluka [excluding the village 17—Charanvanta in Fatepur circle and the villages in Talod circle specified in item (31) of the Appendix].",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 108,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Modasa",
+        "name_raw": "Modasa",
+        "reservation": "GEN",
+        "district": "MEHSANA DISTRICT",
+        "extent": "Modasa taluka [excluding 140-Barnoli village in Dhansura circle . X09. Bayad.—Bayad taluka [excluding Gabat circle] and the villages in Talod circle specified in item (31) of the Appendix in Prantij taluka.",
         "name_ocr_suspect": false
       },
       {
@@ -9355,7 +9388,18 @@
         "name_raw": "Rajgadh",
         "reservation": "GEN",
         "district": "PANCHMAHALS DISTRICT",
-        "extent": "Rajgadh circle and the villages in Devgadh Baria circle specified in item (33) of the Appendix in Devgadh Baria taluka. 11S. Halol.—Halol taluka and Jambughoda mahal.",
+        "extent": "Rajgadh circle and the villages in Devgadh Baria circle specified in item (33) of the Appendix in Devgadh Baria taluka.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 118,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Halol",
+        "name_raw": "Halol",
+        "reservation": "GEN",
+        "district": "PANCHMAHALS DISTRICT",
+        "extent": "Halol taluka and Jambughoda mahal.",
         "name_ocr_suspect": false
       },
       {
@@ -10937,8 +10981,8 @@
         "seat_no": 81,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
-        "name_en": "Si. Ellenabad",
-        "name_raw": "Si. Ellenabad (SC)",
+        "name_en": "Ellenabad",
+        "name_raw": "Ellenabad (SC)",
         "reservation": "SC",
         "district": "SIRSA DISTRICT",
         "extent": "Rania, Ellenabad and Jiwan Nagar K.Cs. in Sirsa tahsil. 82.",
@@ -15804,6 +15848,17 @@
         "name_ocr_suspect": false
       },
       {
+        "seat_no": 19,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Seondha.'",
+        "name_raw": "Seondha.'",
+        "reservation": "GEN",
+        "district": "ATIA DISTRICT",
+        "extent": "Seondha tahsil ; and Imlia RIC in Datia tahsil. ^23. Datia.—Datia tahsil (excluding Imlia RIC).",
+        "name_ocr_suspect": false
+      },
+      {
         "seat_no": 25,
         "seat_no_as_printed": 25,
         "serial_ocr_repaired": false,
@@ -17241,7 +17296,18 @@
         "name_raw": "Bemetara",
         "reservation": "GEN",
         "district": "DURG DISTRICT",
-        "extent": "Bemetara and Anandgaon RICs and P.Cs. 47 to 50, 53 and 54 in Khandsara RIC in Bemetara tahsil. *6o. Saja.—Saja and Deokar RICs and Khandsara RIC (excluding P.Cs. 46 to 57 ) in Bemetara tahsil.",
+        "extent": "Bemetara and Anandgaon RICs and P.Cs. 47 to 50, 53 and 54 in Khandsara RIC in Bemetara tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 160,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Saja",
+        "name_raw": "Saja",
+        "reservation": "GEN",
+        "district": "DURG DISTRICT",
+        "extent": "Saja and Deokar RICs and Khandsara RIC (excluding P.Cs. 46 to 57 ) in Bemetara tahsil.",
         "name_ocr_suspect": false
       },
       {
@@ -22283,7 +22349,18 @@
         "name_raw": "Langthabal",
         "reservation": "GEN",
         "district": "MANIPUR CENTRAL DISTRICT",
-        "extent": "Part III of Imphal Circle No. II and 140—Chajing Part II, 141—Karam, 142—Chajing Part I and 144—Haoreibi villages in Ahalup Circle No. II in Imphal West sub-division of Manipur Central district; and 212—Langthabal Ching- thak, 213— Langthabal Chingkha and 219—Langthabal K'loubam villages in Siiar Hills East sub-division of Manipur North District. 3i. Naoriya Pakhanglakpa.—Part I of Imphal Circle No. II and Part II of Imphal Circle No. II (excluding 90 —Yarou Bomdier village) in Imphal West sub-division.",
+        "extent": "Part III of Imphal Circle No. II and 140—Chajing Part II, 141—Karam, 142—Chajing Part I and 144—Haoreibi villages in Ahalup Circle No. II in Imphal West sub-division of Manipur Central district; and 212—Langthabal Ching- thak, 213— Langthabal Chingkha and 219—Langthabal K'loubam villages in Siiar Hills East sub-division of Manipur North District.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 21,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Naoriya Pakhanglakpa",
+        "name_raw": "Naoriya Pakhanglakpa",
+        "reservation": "GEN",
+        "district": "MANIPUR CENTRAL DISTRICT",
+        "extent": "Part I of Imphal Circle No. II and Part II of Imphal Circle No. II (excluding 90 —Yarou Bomdier village) in Imphal West sub-division.",
         "name_ocr_suspect": false
       },
       {
@@ -24075,9 +24152,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 6,
+        "seat_no": 7,
         "seat_no_as_printed": 7,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Baripada",
         "name_raw": "Baripada",
         "reservation": "GEN",
@@ -24086,9 +24163,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 7,
+        "seat_no": 8,
         "seat_no_as_printed": 8,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Baisinga",
         "name_raw": "Baisinga (ST)",
         "reservation": "ST",
@@ -24097,18 +24174,29 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 8,
+        "seat_no": 9,
         "seat_no_as_printed": 9,
-        "serial_ocr_repaired": true,
+        "serial_ocr_repaired": false,
         "name_en": "Khunta",
         "name_raw": "Khunta (ST)",
         "reservation": "ST",
         "district": "MAYURBHANJ DISTRICT",
-        "extent": "Badsahi police station (excluding Badsahi, Durga- pur, Patisari, Kendudiha and part Chandanpur grama pancha- yats) and Betnoti, Dahikoti and Purinda grama panchayats in Betnoti police station in Baripada subdivision; and Khunta. police station in Kaptipada subdivision. iO. Udala (ST).—Kaptipada subdivision (excluding Khunta police station).",
+        "extent": "Badsahi police station (excluding Badsahi, Durga- pur, Patisari, Kendudiha and part Chandanpur grama pancha- yats) and Betnoti, Dahikoti and Purinda grama panchayats in Betnoti police station in Baripada subdivision; and Khunta. police station in Kaptipada subdivision.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 9,
+        "seat_no": 10,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Udala",
+        "name_raw": "Udala (ST)",
+        "reservation": "ST",
+        "district": "MAYURBHANJ DISTRICT",
+        "extent": "Kaptipada subdivision (excluding Khunta police station).",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 11,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Bhograi",
@@ -24324,7 +24412,18 @@
         "name_raw": "Patamundai (SC)",
         "reservation": "SC",
         "district": "CUTTACK DISTRICT",
-        "extent": "Patamundai police station in Kendrapara subdivision. 3Z. Rajnagar.—Rajnagar and Mihakalpara police stations in Kendra- para subdivision.",
+        "extent": "Patamundai police station in Kendrapara subdivision.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 32,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Rajnagar",
+        "name_raw": "Rajnagar",
+        "reservation": "GEN",
+        "district": "CUTTACK DISTRICT",
+        "extent": "Rajnagar and Mihakalpara police stations in Kendra- para subdivision.",
         "name_ocr_suspect": false
       },
       {
@@ -24826,8 +24925,8 @@
         "seat_no": 80,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
-        "name_en": "So. Gunupur",
-        "name_raw": "So. Gunupur (ST)",
+        "name_en": "Gunupur",
+        "name_raw": "Gunupur (ST)",
         "reservation": "ST",
         "district": "KORAPUT DISTRICT",
         "extent": "Gunupur, Puttasingi, Padmapur and Gudari police stations in Gunupur subdivision.",
@@ -25237,7 +25336,18 @@
         "name_raw": "Padampur",
         "reservation": "GEN",
         "district": "SAMBALPUR DISTRICT",
-        "extent": "Paikmal and Jagdalpur police stations and Padampur police station (excluding Kansingha, Jamala and Sargibahal grama panchayats) in Padampur subdivision. Z24. Melchhamunda.—Melchhamunda and Gaisilat police stations, Kansingha, Jamala and Sargibahal grama panchayats in Padam- pur police station and Sohela police station (excluding Sarkanda, Sirgida, Kangaon and Garvana grama panchayats) in Padampur subdivision.",
+        "extent": "Paikmal and Jagdalpur police stations and Padampur police station (excluding Kansingha, Jamala and Sargibahal grama panchayats) in Padampur subdivision.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 124,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Melchhamunda",
+        "name_raw": "Melchhamunda",
+        "reservation": "GEN",
+        "district": "SAMBALPUR DISTRICT",
+        "extent": "Melchhamunda and Gaisilat police stations, Kansingha, Jamala and Sargibahal grama panchayats in Padam- pur police station and Sohela police station (excluding Sarkanda, Sirgida, Kangaon and Garvana grama panchayats) in Padampur subdivision.",
         "name_ocr_suspect": false
       },
       {
@@ -26328,7 +26438,29 @@
         "name_raw": "Milsrkotla",
         "reservation": "GEN",
         "district": "SANGRUR DISTRICT",
-        "extent": "Malerkotla K.C. and PCs. 6—Kanganpur, 7—- Dahliz Kalan, 8—.\\hmedgarh, 9—Akbarpura, io^Baurhai, 11—\"B'likampur, 12—Kup and 13-—Balewal in Ahmedgarh K.C. in Malerkotla tahsil. :S2. Sherpur (SC).—Sherpur K.C. (excluding PC. 82—Bamal), Alal K.C. and Ahnaadgarh K.C (excluding PCs. 6—Kangan- pur, 7-^.D2hli Kalan, 8—Ahmsdgarh, 9—Akbarpura, 10— Baurhai, 11—Bhikampur, 12—Kup and 13—Balewal) in Maler- kotla tahsil. S3. Barnala.—BarnalaK.C. and PCs. 11—Manal, 12—Thuliwal and 13—Hamidi in Mahal Kalan K.C. in Barnala tahsil.",
+        "extent": "Malerkotla K.C. and PCs. 6—Kanganpur, 7—- Dahliz Kalan, 8—.\\hmedgarh, 9—Akbarpura, io^Baurhai, 11—\"B'likampur, 12—Kup and 13-—Balewal in Ahmedgarh K.C. in Malerkotla tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 82,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Sherpur",
+        "name_raw": "Sherpur (SC)",
+        "reservation": "SC",
+        "district": "SANGRUR DISTRICT",
+        "extent": "Sherpur K.C. (excluding PC. 82—Bamal), Alal K.C. and Ahnaadgarh K.C (excluding PCs. 6—Kangan- pur, 7-^.D2hli Kalan, 8—Ahmsdgarh, 9—Akbarpura, 10— Baurhai, 11—Bhikampur, 12—Kup and 13—Balewal) in Maler- kotla tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 83,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Barnala",
+        "name_raw": "Barnala",
+        "reservation": "GEN",
+        "district": "SANGRUR DISTRICT",
+        "extent": "BarnalaK.C. and PCs. 11—Manal, 12—Thuliwal and 13—Hamidi in Mahal Kalan K.C. in Barnala tahsil.",
         "name_ocr_suspect": false
       },
       {
@@ -32105,6 +32237,17 @@
       },
       {
         "seat_no": 22,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Almora",
+        "name_raw": "Almora",
+        "reservation": "GEN",
+        "district": "ALMORA DISTRICT",
+        "extent": "Almora Municipality, Almora Cantt. Board, and Baramandal pargana (excluding L. Cs. 1—Bhainsargaon, 2—Baiganiya, 3—Chhani, 4—Dhaunigarh, 5—Someshwar and 6—Sajoli) in Almora tahsil; Dwarahat N.A. and L.Cs. 50—Dwarahat, 51—Chhatena, 52—Paithani, 54—Kuna, 55—Katra, 56—Chhana Gwelu, 57—Kama, 58—Dunagiri, 59—Kunwali, 60—Reoni, 61—Dida and 69—Chaukuni in Pali Pachhaon pargana and L. Cs. 1—Pakhura and 2—Garhasari in Faldakot pargana in Ranikhet tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 23,
         "seat_no_as_printed": 11,
         "serial_ocr_repaired": true,
         "name_en": "Bageshwar",
@@ -32115,7 +32258,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 23,
+        "seat_no": 24,
         "seat_no_as_printed": 12,
         "serial_ocr_repaired": true,
         "name_en": "Ranikhet",
@@ -32126,7 +32269,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 24,
+        "seat_no": 25,
         "seat_no_as_printed": 13,
         "serial_ocr_repaired": true,
         "name_en": "Naini Tal",
@@ -32137,7 +32280,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 25,
+        "seat_no": 26,
         "seat_no_as_printed": 14,
         "serial_ocr_repaired": true,
         "name_en": "Khatima",
@@ -32148,7 +32291,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 26,
+        "seat_no": 27,
         "seat_no_as_printed": 15,
         "serial_ocr_repaired": true,
         "name_en": "Haldwani",
@@ -32159,7 +32302,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 27,
+        "seat_no": 28,
         "seat_no_as_printed": 11,
         "serial_ocr_repaired": true,
         "name_en": "Mota Haldn in Bhabar Chhakhata, pargana in Haldwani tahsil",
@@ -32170,7 +32313,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 28,
+        "seat_no": 29,
         "seat_no_as_printed": 16,
         "serial_ocr_repaired": true,
         "name_en": "Kashipur",
@@ -32181,7 +32324,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 29,
+        "seat_no": 30,
         "seat_no_as_printed": 17,
         "serial_ocr_repaired": true,
         "name_en": "Seohara",
@@ -32192,7 +32335,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 30,
+        "seat_no": 31,
         "seat_no_as_printed": 18,
         "serial_ocr_repaired": true,
         "name_en": "Dhampur",
@@ -32203,7 +32346,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 31,
+        "seat_no": 32,
         "seat_no_as_printed": 19,
         "serial_ocr_repaired": true,
         "name_en": "Afzalgarh",
@@ -32214,7 +32357,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 32,
+        "seat_no": 33,
         "seat_no_as_printed": 20,
         "serial_ocr_repaired": true,
         "name_en": "Nagina",
@@ -32225,7 +32368,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 33,
+        "seat_no": 34,
         "seat_no_as_printed": 22,
         "serial_ocr_repaired": true,
         "name_en": "Bijnor",
@@ -32236,7 +32379,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 34,
+        "seat_no": 35,
         "seat_no_as_printed": 23,
         "serial_ocr_repaired": true,
         "name_en": "Chandpur",
@@ -32247,7 +32390,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 35,
+        "seat_no": 36,
         "seat_no_as_printed": 24,
         "serial_ocr_repaired": true,
         "name_en": "Kanth",
@@ -32258,7 +32401,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 36,
+        "seat_no": 37,
         "seat_no_as_printed": 35,
         "serial_ocr_repaired": true,
         "name_en": "Amroha",
@@ -32269,7 +32412,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 37,
+        "seat_no": 38,
         "seat_no_as_printed": 26,
         "serial_ocr_repaired": true,
         "name_en": "Hasanpur",
@@ -32280,7 +32423,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 38,
+        "seat_no": 39,
         "seat_no_as_printed": 27,
         "serial_ocr_repaired": true,
         "name_en": "Gangeshwari",
@@ -32291,7 +32434,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 39,
+        "seat_no": 40,
         "seat_no_as_printed": 28,
         "serial_ocr_repaired": true,
         "name_en": "Sambhal",
@@ -32302,7 +32445,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 40,
+        "seat_no": 41,
         "seat_no_as_printed": 29,
         "serial_ocr_repaired": true,
         "name_en": "Itahjoi",
@@ -32313,7 +32456,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 41,
+        "seat_no": 42,
         "seat_no_as_printed": 30,
         "serial_ocr_repaired": true,
         "name_en": "CU^ttdausi",
@@ -32324,7 +32467,7 @@
         "name_ocr_suspect": true
       },
       {
-        "seat_no": 42,
+        "seat_no": 43,
         "seat_no_as_printed": 31,
         "serial_ocr_repaired": true,
         "name_en": "ftwderki",
@@ -32335,7 +32478,7 @@
         "name_ocr_suspect": true
       },
       {
-        "seat_no": 43,
+        "seat_no": 44,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Moradabad West",
@@ -32346,7 +32489,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 44,
+        "seat_no": 45,
         "seat_no_as_printed": 33,
         "serial_ocr_repaired": true,
         "name_en": "Moradabad",
@@ -32357,7 +32500,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 45,
+        "seat_no": 46,
         "seat_no_as_printed": 34,
         "serial_ocr_repaired": true,
         "name_en": "Moradabad Rural",
@@ -32368,7 +32511,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 46,
+        "seat_no": 47,
         "seat_no_as_printed": 35,
         "serial_ocr_repaired": true,
         "name_en": "Thakurdwara",
@@ -32379,7 +32522,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 47,
+        "seat_no": 48,
         "seat_no_as_printed": 36,
         "serial_ocr_repaired": true,
         "name_en": "Suar Tanda",
@@ -32390,7 +32533,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 48,
+        "seat_no": 49,
         "seat_no_as_printed": 37,
         "serial_ocr_repaired": true,
         "name_en": "Rampur",
@@ -32401,7 +32544,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 49,
+        "seat_no": 50,
         "seat_no_as_printed": 38,
         "serial_ocr_repaired": true,
         "name_en": "Bilaspur",
@@ -32412,7 +32555,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 50,
+        "seat_no": 51,
         "seat_no_as_printed": 39,
         "serial_ocr_repaired": true,
         "name_en": "Shahabad",
@@ -32423,7 +32566,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 51,
+        "seat_no": 52,
         "seat_no_as_printed": 40,
         "serial_ocr_repaired": true,
         "name_en": "Bisauli",
@@ -32434,7 +32577,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 52,
+        "seat_no": 53,
         "seat_no_as_printed": 41,
         "serial_ocr_repaired": true,
         "name_en": "Gunnaur",
@@ -32445,7 +32588,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 53,
+        "seat_no": 54,
         "seat_no_as_printed": 42,
         "serial_ocr_repaired": true,
         "name_en": "Sahaswan",
@@ -32456,7 +32599,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 54,
+        "seat_no": 55,
         "seat_no_as_printed": 43,
         "serial_ocr_repaired": true,
         "name_en": "Bilsi",
@@ -32467,7 +32610,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 55,
+        "seat_no": 56,
         "seat_no_as_printed": 44,
         "serial_ocr_repaired": true,
         "name_en": "Budaun",
@@ -32478,7 +32621,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 56,
+        "seat_no": 57,
         "seat_no_as_printed": 45,
         "serial_ocr_repaired": true,
         "name_en": "Usehat",
@@ -32489,7 +32632,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 57,
+        "seat_no": 58,
         "seat_no_as_printed": 46,
         "serial_ocr_repaired": true,
         "name_en": "Binawar",
@@ -32500,7 +32643,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 58,
+        "seat_no": 59,
         "seat_no_as_printed": 47,
         "serial_ocr_repaired": true,
         "name_en": "Dataganj",
@@ -32511,7 +32654,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 59,
+        "seat_no": 60,
         "seat_no_as_printed": 48,
         "serial_ocr_repaired": true,
         "name_en": "Aonla",
@@ -32522,7 +32665,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 60,
+        "seat_no": 61,
         "seat_no_as_printed": 49,
         "serial_ocr_repaired": true,
         "name_en": "Sunha",
@@ -32533,7 +32676,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 61,
+        "seat_no": 62,
         "seat_no_as_printed": 50,
         "serial_ocr_repaired": true,
         "name_en": "Faridpur",
@@ -32544,7 +32687,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 62,
+        "seat_no": 63,
         "seat_no_as_printed": 51,
         "serial_ocr_repaired": true,
         "name_en": "Bareilly Cantonment",
@@ -32555,7 +32698,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 63,
+        "seat_no": 64,
         "seat_no_as_printed": 52,
         "serial_ocr_repaired": true,
         "name_en": "Bareilly City",
@@ -32566,7 +32709,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 64,
+        "seat_no": 65,
         "seat_no_as_printed": 53,
         "serial_ocr_repaired": true,
         "name_en": "Nawabganj",
@@ -32577,7 +32720,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 65,
+        "seat_no": 66,
         "seat_no_as_printed": 55,
         "serial_ocr_repaired": true,
         "name_en": "Kabar",
@@ -32588,7 +32731,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 66,
+        "seat_no": 67,
         "seat_no_as_printed": 56,
         "serial_ocr_repaired": true,
         "name_en": "Baheri",
@@ -32599,7 +32742,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 67,
+        "seat_no": 68,
         "seat_no_as_printed": 57,
         "serial_ocr_repaired": true,
         "name_en": "Pilibhit",
@@ -32610,7 +32753,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 68,
+        "seat_no": 69,
         "seat_no_as_printed": 58,
         "serial_ocr_repaired": true,
         "name_en": "Barkhera",
@@ -32621,7 +32764,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 69,
+        "seat_no": 70,
         "seat_no_as_printed": 59,
         "serial_ocr_repaired": true,
         "name_en": "Bisalpur",
@@ -32632,7 +32775,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 70,
+        "seat_no": 71,
         "seat_no_as_printed": 60,
         "serial_ocr_repaired": true,
         "name_en": "Puranpur",
@@ -32643,7 +32786,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 71,
+        "seat_no": 72,
         "seat_no_as_printed": 62,
         "serial_ocr_repaired": true,
         "name_en": "Nigohi",
@@ -32654,7 +32797,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 72,
+        "seat_no": 73,
         "seat_no_as_printed": 65,
         "serial_ocr_repaired": true,
         "name_en": "Dadraul",
@@ -32665,7 +32808,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 73,
+        "seat_no": 74,
         "seat_no_as_printed": 66,
         "serial_ocr_repaired": true,
         "name_en": "Shahjahanpur",
@@ -32676,7 +32819,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 74,
+        "seat_no": 75,
         "seat_no_as_printed": 67,
         "serial_ocr_repaired": true,
         "name_en": "Mohamdi",
@@ -32687,7 +32830,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 75,
+        "seat_no": 76,
         "seat_no_as_printed": 68,
         "serial_ocr_repaired": true,
         "name_en": "Haiderabad",
@@ -32698,7 +32841,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 76,
+        "seat_no": 77,
         "seat_no_as_printed": 69,
         "serial_ocr_repaired": true,
         "name_en": "Paila",
@@ -32709,7 +32852,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 77,
+        "seat_no": 78,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Cs. r",
@@ -32720,7 +32863,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 78,
+        "seat_no": 79,
         "seat_no_as_printed": 70,
         "serial_ocr_repaired": true,
         "name_en": "Lakhimpur",
@@ -32731,7 +32874,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 79,
+        "seat_no": 80,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Srinagar",
@@ -32742,7 +32885,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 80,
+        "seat_no": 81,
         "seat_no_as_printed": 72,
         "serial_ocr_repaired": true,
         "name_en": "Nighasan",
@@ -32753,7 +32896,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 81,
+        "seat_no": 82,
         "seat_no_as_printed": 73,
         "serial_ocr_repaired": true,
         "name_en": "Dhaurehra",
@@ -32764,7 +32907,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 82,
+        "seat_no": 83,
         "seat_no_as_printed": 74,
         "serial_ocr_repaired": true,
         "name_en": "Behta",
@@ -32775,7 +32918,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 83,
+        "seat_no": 84,
         "seat_no_as_printed": 75,
         "serial_ocr_repaired": true,
         "name_en": "Biswan",
@@ -32786,7 +32929,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 84,
+        "seat_no": 85,
         "seat_no_as_printed": 76,
         "serial_ocr_repaired": true,
         "name_en": "Mahmudabad",
@@ -32797,7 +32940,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 85,
+        "seat_no": 86,
         "seat_no_as_printed": 77,
         "serial_ocr_repaired": true,
         "name_en": "Sidhauli",
@@ -32808,7 +32951,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 86,
+        "seat_no": 87,
         "seat_no_as_printed": 78,
         "serial_ocr_repaired": true,
         "name_en": "Laharpur",
@@ -32819,7 +32962,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 87,
+        "seat_no": 88,
         "seat_no_as_printed": 79,
         "serial_ocr_repaired": true,
         "name_en": "Sitapur",
@@ -32830,7 +32973,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 88,
+        "seat_no": 89,
         "seat_no_as_printed": 80,
         "serial_ocr_repaired": true,
         "name_en": "Hargaon",
@@ -32841,7 +32984,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 89,
+        "seat_no": 90,
         "seat_no_as_printed": 81,
         "serial_ocr_repaired": true,
         "name_en": "Misrikh",
@@ -32852,7 +32995,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 90,
+        "seat_no": 91,
         "seat_no_as_printed": 82,
         "serial_ocr_repaired": true,
         "name_en": "Machhrehta",
@@ -32863,7 +33006,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 91,
+        "seat_no": 92,
         "seat_no_as_printed": 83,
         "serial_ocr_repaired": true,
         "name_en": "Beniganj",
@@ -32874,7 +33017,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 92,
+        "seat_no": 93,
         "seat_no_as_printed": 84,
         "serial_ocr_repaired": true,
         "name_en": "£Sandila",
@@ -32885,7 +33028,7 @@
         "name_ocr_suspect": true
       },
       {
-        "seat_no": 93,
+        "seat_no": 94,
         "seat_no_as_printed": 85,
         "serial_ocr_repaired": true,
         "name_en": "Ahirori",
@@ -32896,7 +33039,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 94,
+        "seat_no": 95,
         "seat_no_as_printed": 86,
         "serial_ocr_repaired": true,
         "name_en": "Hardoi",
@@ -32907,7 +33050,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 95,
+        "seat_no": 96,
         "seat_no_as_printed": 87,
         "serial_ocr_repaired": true,
         "name_en": "Bawan",
@@ -32918,7 +33061,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 96,
+        "seat_no": 97,
         "seat_no_as_printed": 88,
         "serial_ocr_repaired": true,
         "name_en": "Pihani",
@@ -32929,7 +33072,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 97,
+        "seat_no": 98,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Sikandrapur",
@@ -32940,7 +33083,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 98,
+        "seat_no": 99,
         "seat_no_as_printed": 89,
         "serial_ocr_repaired": true,
         "name_en": "Shahabad",
@@ -32951,7 +33094,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 99,
+        "seat_no": 100,
         "seat_no_as_printed": 90,
         "serial_ocr_repaired": true,
         "name_en": "Bilgram",
@@ -32962,7 +33105,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 100,
+        "seat_no": 101,
         "seat_no_as_printed": 91,
         "serial_ocr_repaired": true,
         "name_en": "Mallawan",
@@ -32973,7 +33116,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 101,
+        "seat_no": 102,
         "seat_no_as_printed": 92,
         "serial_ocr_repaired": true,
         "name_en": "Bangarmau",
@@ -32984,7 +33127,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 102,
+        "seat_no": 103,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Safipur",
@@ -32995,7 +33138,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 103,
+        "seat_no": 104,
         "seat_no_as_printed": 94,
         "serial_ocr_repaired": true,
         "name_en": "Unnao",
@@ -33006,7 +33149,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 104,
+        "seat_no": 105,
         "seat_no_as_printed": 95,
         "serial_ocr_repaired": true,
         "name_en": "Hadha",
@@ -33017,7 +33160,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 105,
+        "seat_no": 106,
         "seat_no_as_printed": 96,
         "serial_ocr_repaired": true,
         "name_en": "Bhagwantnagar",
@@ -33028,7 +33171,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 106,
+        "seat_no": 107,
         "seat_no_as_printed": 97,
         "serial_ocr_repaired": true,
         "name_en": "Purwa",
@@ -33039,7 +33182,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 107,
+        "seat_no": 108,
         "seat_no_as_printed": 98,
         "serial_ocr_repaired": true,
         "name_en": "Hasanganj",
@@ -33050,7 +33193,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 108,
+        "seat_no": 109,
         "seat_no_as_printed": 99,
         "serial_ocr_repaired": true,
         "name_en": "Malihabad",
@@ -33061,7 +33204,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 109,
+        "seat_no": 110,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Mahona",
@@ -33072,7 +33215,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 110,
+        "seat_no": 111,
         "seat_no_as_printed": 101,
         "serial_ocr_repaired": true,
         "name_en": "Lucknow East",
@@ -33083,7 +33226,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 111,
+        "seat_no": 112,
         "seat_no_as_printed": 104,
         "serial_ocr_repaired": true,
         "name_en": "Lucknow Cantonment",
@@ -33094,7 +33237,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 112,
+        "seat_no": 113,
         "seat_no_as_printed": 305,
         "serial_ocr_repaired": true,
         "name_en": "Sarojininagar",
@@ -33105,7 +33248,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 113,
+        "seat_no": 114,
         "seat_no_as_printed": 106,
         "serial_ocr_repaired": true,
         "name_en": "Mohanlalganj",
@@ -33116,7 +33259,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 114,
+        "seat_no": 115,
         "seat_no_as_printed": 107,
         "serial_ocr_repaired": true,
         "name_en": "Bachhrawan",
@@ -33127,7 +33270,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 115,
+        "seat_no": 116,
         "seat_no_as_printed": 108,
         "serial_ocr_repaired": true,
         "name_en": "Tiloi",
@@ -33138,7 +33281,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 116,
+        "seat_no": 117,
         "seat_no_as_printed": 109,
         "serial_ocr_repaired": true,
         "name_en": "Rae Bareli",
@@ -33149,7 +33292,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 117,
+        "seat_no": 118,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Sataon",
@@ -33160,18 +33303,29 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 118,
+        "seat_no": 119,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Sareni",
         "name_raw": "Sareni",
         "reservation": "GEN",
         "district": "RAE BARELI DISTRICT",
-        "extent": "Sareni pargana, Lalganj T.A. and L.Cs. 1—Ambara Pachchim, 3—Aihar, 6—Khajoorgaon, 7—Govind Pur Bihra, 8—ChandaTikar,9—Chilaula, 10—Johwa Natki, 12—Terukhaa 13—Deogaon, 14—Datauli Lalganj, 16—Narsawan, 17— Pilkha, 18—Bahai,20—Madhukarpur, 21—Lodipur Utrawan,, 23—Sohwal, 24—Semarpaha and 25—Sondasi in Dalmau pargana in Dalmau tahsil. si2. Dalmau.—Dalmau T.A. and Dalmau pargana (excluding L.Cs i—Ambara Paschchim, 3—Aihar, 6—Khajoorgaon,7—Govind Pur Bhira, 8—Chanda Tikar, 9—Chilaula, 10—Johwa Natki, 12—Terukha, 13—Deogaon, 14—Datauli Lalganj, 16—Nar- sawan, 17—Pilkha, 18—Bahai,2o—Madhukarpur, 21—Lodipur Utrawan, 23—Sohwal, 24—Semarpaha and 25—Sondasi) in Dalmau tahsil; and L.Cs. 23—Arkha, 24—Itaura Buzurg, 25— Umran, 26—Unchahar, 27—Kandrawan, 28—Kamalapur, 29—Kalyani, 30—Kamoli, 31—Khurrampur, 32—Gangauli, 33—Dilauli, 34—Paindapur, 35—Purwara, 36—Mawai, 37— Mirzapur Aihari, 38—Rasoolpur, 39—Ram Sanda,4O—Rohania, 41—Shahjadpur, 42—Savaiya Dhani and 43—Sareni in Salon pargana in Salon tahsil.",
+        "extent": "Sareni pargana, Lalganj T.A. and L.Cs. 1—Ambara Pachchim, 3—Aihar, 6—Khajoorgaon, 7—Govind Pur Bihra, 8—ChandaTikar,9—Chilaula, 10—Johwa Natki, 12—Terukhaa 13—Deogaon, 14—Datauli Lalganj, 16—Narsawan, 17— Pilkha, 18—Bahai,20—Madhukarpur, 21—Lodipur Utrawan,, 23—Sohwal, 24—Semarpaha and 25—Sondasi in Dalmau pargana in Dalmau tahsil.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 119,
+        "seat_no": 120,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Dalmau",
+        "name_raw": "Dalmau",
+        "reservation": "GEN",
+        "district": "RAE BARELI DISTRICT",
+        "extent": "Dalmau T.A. and Dalmau pargana (excluding L.Cs i—Ambara Paschchim, 3—Aihar, 6—Khajoorgaon,7—Govind Pur Bhira, 8—Chanda Tikar, 9—Chilaula, 10—Johwa Natki, 12—Terukha, 13—Deogaon, 14—Datauli Lalganj, 16—Nar- sawan, 17—Pilkha, 18—Bahai,2o—Madhukarpur, 21—Lodipur Utrawan, 23—Sohwal, 24—Semarpaha and 25—Sondasi) in Dalmau tahsil; and L.Cs. 23—Arkha, 24—Itaura Buzurg, 25— Umran, 26—Unchahar, 27—Kandrawan, 28—Kamalapur, 29—Kalyani, 30—Kamoli, 31—Khurrampur, 32—Gangauli, 33—Dilauli, 34—Paindapur, 35—Purwara, 36—Mawai, 37— Mirzapur Aihari, 38—Rasoolpur, 39—Ram Sanda,4O—Rohania, 41—Shahjadpur, 42—Savaiya Dhani and 43—Sareni in Salon pargana in Salon tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 121,
         "seat_no_as_printed": 213,
         "serial_ocr_repaired": true,
         "name_en": "Salon",
@@ -33182,7 +33336,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 120,
+        "seat_no": 122,
         "seat_no_as_printed": 114,
         "serial_ocr_repaired": true,
         "name_en": "Kunda",
@@ -33193,7 +33347,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 121,
+        "seat_no": 123,
         "seat_no_as_printed": 115,
         "serial_ocr_repaired": true,
         "name_en": "Bihar",
@@ -33204,7 +33358,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 122,
+        "seat_no": 124,
         "seat_no_as_printed": 116,
         "serial_ocr_repaired": true,
         "name_en": "Rampur Khas",
@@ -33215,7 +33369,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 123,
+        "seat_no": 125,
         "seat_no_as_printed": 117,
         "serial_ocr_repaired": true,
         "name_en": "Gadwara",
@@ -33226,7 +33380,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 124,
+        "seat_no": 126,
         "seat_no_as_printed": 118,
         "serial_ocr_repaired": true,
         "name_en": "Pratapgarh",
@@ -33237,7 +33391,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 125,
+        "seat_no": 127,
         "seat_no_as_printed": 119,
         "serial_ocr_repaired": true,
         "name_en": "Birapur",
@@ -33248,7 +33402,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 126,
+        "seat_no": 128,
         "seat_no_as_printed": 120,
         "serial_ocr_repaired": true,
         "name_en": "Patti",
@@ -33259,7 +33413,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 127,
+        "seat_no": 129,
         "seat_no_as_printed": 121,
         "serial_ocr_repaired": true,
         "name_en": "Amethi",
@@ -33270,7 +33424,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 128,
+        "seat_no": 130,
         "seat_no_as_printed": 122,
         "serial_ocr_repaired": true,
         "name_en": "Gauriganj",
@@ -33281,7 +33435,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 129,
+        "seat_no": 131,
         "seat_no_as_printed": 123,
         "serial_ocr_repaired": true,
         "name_en": "Jagdishpur",
@@ -33292,7 +33446,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 130,
+        "seat_no": 132,
         "seat_no_as_printed": 124,
         "serial_ocr_repaired": true,
         "name_en": "Issauli",
@@ -33303,7 +33457,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 131,
+        "seat_no": 133,
         "seat_no_as_printed": 125,
         "serial_ocr_repaired": true,
         "name_en": "Sultanpur",
@@ -33314,7 +33468,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 132,
+        "seat_no": 134,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Jaisinghpur",
@@ -33325,7 +33479,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 133,
+        "seat_no": 135,
         "seat_no_as_printed": 327,
         "serial_ocr_repaired": true,
         "name_en": "Chanda",
@@ -33336,7 +33490,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 134,
+        "seat_no": 136,
         "seat_no_as_printed": 129,
         "serial_ocr_repaired": true,
         "name_en": "Katehri",
@@ -33347,7 +33501,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 135,
+        "seat_no": 137,
         "seat_no_as_printed": 130,
         "serial_ocr_repaired": true,
         "name_en": "Akbarpur",
@@ -33358,7 +33512,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 136,
+        "seat_no": 138,
         "seat_no_as_printed": 131,
         "serial_ocr_repaired": true,
         "name_en": "Jalalpur",
@@ -33369,7 +33523,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 137,
+        "seat_no": 139,
         "seat_no_as_printed": 132,
         "serial_ocr_repaired": true,
         "name_en": "Jahangirganj",
@@ -33380,7 +33534,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 138,
+        "seat_no": 140,
         "seat_no_as_printed": 133,
         "serial_ocr_repaired": true,
         "name_en": "Tanda",
@@ -33391,7 +33545,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 139,
+        "seat_no": 141,
         "seat_no_as_printed": 134,
         "serial_ocr_repaired": true,
         "name_en": "Ayodhya",
@@ -33402,7 +33556,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 140,
+        "seat_no": 142,
         "seat_no_as_printed": 135,
         "serial_ocr_repaired": true,
         "name_en": "Bikapur",
@@ -33413,7 +33567,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 141,
+        "seat_no": 143,
         "seat_no_as_printed": 136,
         "serial_ocr_repaired": true,
         "name_en": "Milkiptir",
@@ -33424,7 +33578,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 142,
+        "seat_no": 144,
         "seat_no_as_printed": 137,
         "serial_ocr_repaired": true,
         "name_en": "Sohawal",
@@ -33435,18 +33589,29 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 143,
+        "seat_no": 145,
         "seat_no_as_printed": 138,
         "serial_ocr_repaired": true,
         "name_en": "Rudauli",
         "name_raw": "Rudauli",
         "reservation": "GEN",
         "district": "BARA BANKI DISTRICT",
-        "extent": "Rudauli N. A., Rudauli pargana (excluding L. Cs. 1—Rasoolpur Kalan, 2—Aliabad, 3—Chamrauli, 4—Belkhara, 5—Pansara, 6—Kheta Sarai, 7—China, 8—Khajuri and 9— Khamauli), Basaurhi pargana and Mawai pargana (excluding, L. Cs. 11—Manjhauti, 12—Ashrafpur, 13—Dhema, 14— Amahiya and 15—Mawai) in Ramsanehighat tahsil. S39. Dariyabad.—TikaitNagarT. A., DariyabadT.A.,Dariyabad par- gana, and L.Cs. i—Rasoolpur Kalan, 2—Aliabad, 3—Chamrauli, 4—Belkhara, 5—Pansara, 6—Kheta Sarai, 7—China, 8—Kha- juri and 9—Khamauli in Rudauli pargana in Ramsanehighat tahsil.",
+        "extent": "Rudauli N. A., Rudauli pargana (excluding L. Cs. 1—Rasoolpur Kalan, 2—Aliabad, 3—Chamrauli, 4—Belkhara, 5—Pansara, 6—Kheta Sarai, 7—China, 8—Khajuri and 9— Khamauli), Basaurhi pargana and Mawai pargana (excluding, L. Cs. 11—Manjhauti, 12—Ashrafpur, 13—Dhema, 14— Amahiya and 15—Mawai) in Ramsanehighat tahsil.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 144,
+        "seat_no": 146,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Dariyabad",
+        "name_raw": "Dariyabad",
+        "reservation": "GEN",
+        "district": "BARA BANKI DISTRICT",
+        "extent": "TikaitNagarT. A., DariyabadT.A.,Dariyabad par- gana, and L.Cs. i—Rasoolpur Kalan, 2—Aliabad, 3—Chamrauli, 4—Belkhara, 5—Pansara, 6—Kheta Sarai, 7—China, 8—Kha- juri and 9—Khamauli in Rudauli pargana in Ramsanehighat tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 147,
         "seat_no_as_printed": 140,
         "serial_ocr_repaired": true,
         "name_en": "Sidhaur",
@@ -33457,7 +33622,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 145,
+        "seat_no": 148,
         "seat_no_as_printed": 141,
         "serial_ocr_repaired": true,
         "name_en": "Haidergarh",
@@ -33468,7 +33633,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 146,
+        "seat_no": 149,
         "seat_no_as_printed": 142,
         "serial_ocr_repaired": true,
         "name_en": "Masauli",
@@ -33479,7 +33644,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 147,
+        "seat_no": 150,
         "seat_no_as_printed": 143,
         "serial_ocr_repaired": true,
         "name_en": "Nawabganj",
@@ -33490,7 +33655,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 148,
+        "seat_no": 151,
         "seat_no_as_printed": 144,
         "serial_ocr_repaired": true,
         "name_en": "Fatehpur",
@@ -33501,7 +33666,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 149,
+        "seat_no": 152,
         "seat_no_as_printed": 146,
         "serial_ocr_repaired": true,
         "name_en": "Kaiserganj",
@@ -33512,7 +33677,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 150,
+        "seat_no": 153,
         "seat_no_as_printed": 147,
         "serial_ocr_repaired": true,
         "name_en": "Fakharpur",
@@ -33523,7 +33688,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 151,
+        "seat_no": 154,
         "seat_no_as_printed": 148,
         "serial_ocr_repaired": true,
         "name_en": "Mahsi",
@@ -33534,18 +33699,29 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 152,
+        "seat_no": 155,
         "seat_no_as_printed": 150,
         "serial_ocr_repaired": true,
         "name_en": "Charda",
         "name_raw": "Charda (SC)",
         "reservation": "SC",
         "district": "BAHRAICH DISTRICT",
-        "extent": "Charda pargana and L. Cs. 48—Paraspur, 49— Baraipara, 50—Kewalpur, 51—Tilakpur, 52—Laxmanpur Shankarpur, 53—Ambwa Molvi, 64—Bhadwara, 65—Moharba, 66—Madargarhi, 67—Manwaria Deewan, 68—Beghumpur, 69— Baijnathpur, 70—Mahratha, 71—Gokulpur, 75—Uttampur, 76—Dihwa, 77—Deora, 78—Imaliya Karanpur, 79—Deorania, 80—Sitkahna 81—Gauspur, 82—Saida and 83—Shankerpur in Nanpara pargana in Nanpara tahsil. :i5i. Bhinga.—Bhinga N. A., Bhinga and Tulshipur parganas and L. Cs. 1—Panditpurwa, 2—Balanpur Basantpur, 3— Durgapur, 4—Jogin Bharia, 5—Bakwa, 6—Rampur Deoman, 7—Pipri, 8—Parsia Raja, 9—Sangramganj, 10—Piprehwa, 11—Barat Bhari, 12—Ekgharwa, 13— Mujhahania, 14—Manoharapur, 15—Narain Jot, 16— Dingura Jot, 18—Andharpurwa and 19—Kolabhar Majgawan in Ikauna pargana in Bahraich tahsil.",
+        "extent": "Charda pargana and L. Cs. 48—Paraspur, 49— Baraipara, 50—Kewalpur, 51—Tilakpur, 52—Laxmanpur Shankarpur, 53—Ambwa Molvi, 64—Bhadwara, 65—Moharba, 66—Madargarhi, 67—Manwaria Deewan, 68—Beghumpur, 69— Baijnathpur, 70—Mahratha, 71—Gokulpur, 75—Uttampur, 76—Dihwa, 77—Deora, 78—Imaliya Karanpur, 79—Deorania, 80—Sitkahna 81—Gauspur, 82—Saida and 83—Shankerpur in Nanpara pargana in Nanpara tahsil.",
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 153,
+        "seat_no": 156,
+        "seat_no_as_printed": null,
+        "serial_ocr_repaired": true,
+        "name_en": "Bhinga",
+        "name_raw": "Bhinga",
+        "reservation": "GEN",
+        "district": "BAHRAICH DISTRICT",
+        "extent": "Bhinga N. A., Bhinga and Tulshipur parganas and L. Cs. 1—Panditpurwa, 2—Balanpur Basantpur, 3— Durgapur, 4—Jogin Bharia, 5—Bakwa, 6—Rampur Deoman, 7—Pipri, 8—Parsia Raja, 9—Sangramganj, 10—Piprehwa, 11—Barat Bhari, 12—Ekgharwa, 13— Mujhahania, 14—Manoharapur, 15—Narain Jot, 16— Dingura Jot, 18—Andharpurwa and 19—Kolabhar Majgawan in Ikauna pargana in Bahraich tahsil.",
+        "name_ocr_suspect": false
+      },
+      {
+        "seat_no": 157,
         "seat_no_as_printed": 352,
         "serial_ocr_repaired": true,
         "name_en": "Bahraich",
@@ -33556,7 +33732,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 154,
+        "seat_no": 158,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Ikauna",
@@ -33567,7 +33743,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 155,
+        "seat_no": 159,
         "seat_no_as_printed": null,
         "serial_ocr_repaired": true,
         "name_en": "Cs. I",
@@ -33578,7 +33754,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 156,
+        "seat_no": 160,
         "seat_no_as_printed": 155,
         "serial_ocr_repaired": true,
         "name_en": "Tulsipur",
@@ -33589,7 +33765,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 157,
+        "seat_no": 161,
         "seat_no_as_printed": 156,
         "serial_ocr_repaired": true,
         "name_en": "Balrampur",
@@ -33600,7 +33776,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 158,
+        "seat_no": 162,
         "seat_no_as_printed": 157,
         "serial_ocr_repaired": true,
         "name_en": "Utraula",
@@ -33611,7 +33787,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 159,
+        "seat_no": 163,
         "seat_no_as_printed": 158,
         "serial_ocr_repaired": true,
         "name_en": "Sadullanagar",
@@ -33622,7 +33798,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 160,
+        "seat_no": 164,
         "seat_no_as_printed": 159,
         "serial_ocr_repaired": true,
         "name_en": "Mankapur",
@@ -33633,7 +33809,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 161,
+        "seat_no": 165,
         "seat_no_as_printed": 160,
         "serial_ocr_repaired": true,
         "name_en": "Mujehna",
@@ -33644,7 +33820,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 162,
+        "seat_no": 166,
         "seat_no_as_printed": 161,
         "serial_ocr_repaired": true,
         "name_en": "Gonda",
@@ -33655,7 +33831,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 163,
+        "seat_no": 167,
         "seat_no_as_printed": 162,
         "serial_ocr_repaired": true,
         "name_en": "Katra Bazar",
@@ -33666,7 +33842,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 164,
+        "seat_no": 168,
         "seat_no_as_printed": 163,
         "serial_ocr_repaired": true,
         "name_en": "Colonelganj",
@@ -33677,7 +33853,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 165,
+        "seat_no": 169,
         "seat_no_as_printed": 164,
         "serial_ocr_repaired": true,
         "name_en": "IJixir «",
@@ -33688,7 +33864,7 @@
         "name_ocr_suspect": true
       },
       {
-        "seat_no": 166,
+        "seat_no": 170,
         "seat_no_as_printed": 165,
         "serial_ocr_repaired": true,
         "name_en": "Harraiya",
@@ -33699,7 +33875,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 167,
+        "seat_no": 171,
         "seat_no_as_printed": 166,
         "serial_ocr_repaired": true,
         "name_en": "Captainganj",
@@ -33710,7 +33886,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 168,
+        "seat_no": 172,
         "seat_no_as_printed": 167,
         "serial_ocr_repaired": true,
         "name_en": "Nagar East",
@@ -33721,7 +33897,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 169,
+        "seat_no": 173,
         "seat_no_as_printed": 168,
         "serial_ocr_repaired": true,
         "name_en": "Basti*",
@@ -33732,7 +33908,7 @@
         "name_ocr_suspect": true
       },
       {
-        "seat_no": 170,
+        "seat_no": 174,
         "seat_no_as_printed": 169,
         "serial_ocr_repaired": true,
         "name_en": "Ramnagar",
@@ -33743,9 +33919,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 171,
+        "seat_no": 175,
         "seat_no_as_printed": 171,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Itwa",
         "name_raw": "Itwa",
         "reservation": "GEN",
@@ -33754,9 +33930,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 172,
+        "seat_no": 176,
         "seat_no_as_printed": 172,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Shohratgarh",
         "name_raw": "Shohratgarh",
         "reservation": "GEN",
@@ -33765,9 +33941,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 173,
+        "seat_no": 177,
         "seat_no_as_printed": 173,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Naugarh",
         "name_raw": "Naugarh",
         "reservation": "GEN",
@@ -33776,9 +33952,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 174,
+        "seat_no": 178,
         "seat_no_as_printed": 174,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Bansi",
         "name_raw": "Bansi",
         "reservation": "GEN",
@@ -33787,9 +33963,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 175,
+        "seat_no": 179,
         "seat_no_as_printed": 175,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Khesraha",
         "name_raw": "Khesraha",
         "reservation": "GEN",
@@ -33798,9 +33974,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 176,
+        "seat_no": 180,
         "seat_no_as_printed": 176,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Menhdawal",
         "name_raw": "Menhdawal",
         "reservation": "GEN",
@@ -33809,9 +33985,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 177,
+        "seat_no": 181,
         "seat_no_as_printed": 177,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Khalilabad",
         "name_raw": "Khalilabad (SC)",
         "reservation": "SC",
@@ -33820,9 +33996,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 178,
+        "seat_no": 182,
         "seat_no_as_printed": 178,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Hainsarbazar",
         "name_raw": "Hainsarbazar (SC)",
         "reservation": "SC",
@@ -33831,9 +34007,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 179,
+        "seat_no": 183,
         "seat_no_as_printed": 179,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Bansgaon",
         "name_raw": "Bansgaon (SC)",
         "reservation": "SC",
@@ -33842,9 +34018,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 180,
+        "seat_no": 184,
         "seat_no_as_printed": 180,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Dhuriapar",
         "name_raw": "Dhuriapar",
         "reservation": "GEN",
@@ -33853,9 +34029,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 181,
+        "seat_no": 185,
         "seat_no_as_printed": 181,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Chillupar",
         "name_raw": "Chillupar",
         "reservation": "GEN",
@@ -33864,9 +34040,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 182,
+        "seat_no": 186,
         "seat_no_as_printed": 182,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Kauriram",
         "name_raw": "Kauriram",
         "reservation": "GEN",
@@ -33875,9 +34051,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 183,
+        "seat_no": 187,
         "seat_no_as_printed": 183,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Mundera Bazar",
         "name_raw": "Mundera Bazar (SC)",
         "reservation": "SC",
@@ -33886,9 +34062,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 184,
+        "seat_no": 188,
         "seat_no_as_printed": 184,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Pipraich",
         "name_raw": "Pipraich",
         "reservation": "GEN",
@@ -33897,9 +34073,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 185,
+        "seat_no": 189,
         "seat_no_as_printed": 185,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Gorakhpur",
         "name_raw": "Gorakhpur",
         "reservation": "GEN",
@@ -33908,9 +34084,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 186,
+        "seat_no": 190,
         "seat_no_as_printed": 186,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Maniram",
         "name_raw": "Maniram",
         "reservation": "GEN",
@@ -33919,9 +34095,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 187,
+        "seat_no": 191,
         "seat_no_as_printed": 187,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Sahjanwa",
         "name_raw": "Sahjanwa",
         "reservation": "GEN",
@@ -33930,9 +34106,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 188,
+        "seat_no": 192,
         "seat_no_as_printed": 188,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Paniara",
         "name_raw": "Paniara",
         "reservation": "GEN",
@@ -33941,9 +34117,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 189,
+        "seat_no": 193,
         "seat_no_as_printed": 189,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Pharenda.-",
         "name_raw": "Pharenda.-",
         "reservation": "GEN",
@@ -33952,9 +34128,9 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 190,
+        "seat_no": 194,
         "seat_no_as_printed": 190,
-        "serial_ocr_repaired": false,
+        "serial_ocr_repaired": true,
         "name_en": "Lakshmipur",
         "name_raw": "Lakshmipur",
         "reservation": "GEN",
@@ -33963,7 +34139,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 191,
+        "seat_no": 195,
         "seat_no_as_printed": 192,
         "serial_ocr_repaired": true,
         "name_en": "Mahrajganj",
@@ -33974,7 +34150,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 192,
+        "seat_no": 196,
         "seat_no_as_printed": 193,
         "serial_ocr_repaired": true,
         "name_en": "Shyam Deurwa",
@@ -33985,7 +34161,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 193,
+        "seat_no": 197,
         "seat_no_as_printed": 196,
         "serial_ocr_repaired": true,
         "name_en": "Hata",
@@ -33996,7 +34172,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 194,
+        "seat_no": 198,
         "seat_no_as_printed": 197,
         "serial_ocr_repaired": true,
         "name_en": "Padrauna",
@@ -34007,7 +34183,7 @@
         "name_ocr_suspect": false
       },
       {
-        "seat_no": 195,
+        "seat_no": 199,
         "seat_no_as_printed": 198,
         "serial_ocr_repaired": true,
         "name_en": "Seorahi",

@@ -404,7 +404,11 @@ def build(pdf: Path, only: set[str] | None = None) -> dict[str, Any]:
             meta[key]["historical_composite"] = list(COMPOSITE_PARTS)
 
         lines, appendix_page = clean_lines(pages, part)
-        entries, orphans = split_entries(lines, part.kind)
+        # The 1976 scan substitutes letters for digits in its serials more
+        # than any other edition here, and it is the one edition with an
+        # outside referee to show the recovery is real.
+        entries, orphans = split_entries(lines, part.kind,
+                                         lookalike_serials=True)
         entries = [e for e in entries if not _is_continuation_fragment(e)]
         entries = repair_serials(entries)
         if appendix_page is not None:

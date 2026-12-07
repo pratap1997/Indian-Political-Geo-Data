@@ -190,7 +190,7 @@ class TestTheFindingHolds(unittest.TestCase):
                 self.assertEqual(sorted(houses), ["ac", "pc"])
 
     def test_the_count_of_constituencies_read(self):
-        self.assertEqual(self.report["constituencies_read"], 14634)
+        self.assertEqual(self.report["constituencies_read"], 14653)
 
     def test_most_assembly_constituencies_need_revenue_micro_units(self):
         shares = {}

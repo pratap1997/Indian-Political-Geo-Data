@@ -200,7 +200,7 @@ class TestTheFindingHolds(unittest.TestCase):
         """
         correct = sum(record["names_agree"]
                       for record in self.report["pre_2008"]["states"].values())
-        self.assertGreaterEqual(correct, 2044, "a parser change has reduced "
+        self.assertGreaterEqual(correct, 2057, "a parser change has reduced "
                                 "the rows that agree on number AND name")
 
     def test_the_report_on_disk_matches_a_fresh_run(self):

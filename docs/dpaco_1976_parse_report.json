@@ -3,13 +3,13 @@
   "pdf": "data/raw/eci_delimitation/dpaco_1976.pdf",
   "pages": 666,
   "summary": {
-    "ac_seats": 3690,
-    "pc_seats": 520,
+    "ac_seats": 3706,
+    "pc_seats": 523,
     "ac_states": 24,
     "pc_states": 23,
     "ac_names_ocr_suspect": 52,
     "pc_names_ocr_suspect": 6,
-    "ac_name_suspect_rate": 0.0141,
+    "ac_name_suspect_rate": 0.014,
     "pc_name_suspect_rate": 0.0115,
     "ac_missing_serials": {
       "AP": [
@@ -20,7 +20,6 @@
         111,
         136,
         171,
-        221,
         222
       ],
       "AS": [
@@ -32,7 +31,6 @@
         55,
         61,
         112,
-        120,
         121,
         122,
         149,
@@ -45,9 +43,7 @@
       ],
       "GJ": [
         49,
-        108,
-        109,
-        118
+        109
       ],
       "HR": [
         39
@@ -75,7 +71,6 @@
       ],
       "MP": [
         7,
-        19,
         20,
         21,
         22,
@@ -85,7 +80,6 @@
         45,
         68,
         94,
-        160,
         199,
         211,
         268
@@ -100,9 +94,6 @@
         255,
         256
       ],
-      "MN": [
-        21
-      ],
       "ML": [
         53
       ],
@@ -111,10 +102,8 @@
         40
       ],
       "OR": [
-        10,
-        11,
+        6,
         25,
-        32,
         64,
         65,
         93,
@@ -123,7 +112,6 @@
         110,
         111,
         118,
-        124,
         140,
         141,
         142
@@ -131,8 +119,6 @@
       "PB": [
         41,
         73,
-        82,
-        83,
         112
       ],
       "RJ": [
@@ -164,10 +150,6 @@
         51
       ],
       "UP": [
-        196,
-        197,
-        198,
-        199,
         251,
         281,
         282,
@@ -204,14 +186,12 @@
         19
       ],
       "GJ": [
-        9,
-        10
+        6
       ],
       "KA": [
         21
       ],
       "MP": [
-        12,
         17
       ],
       "MH": [
@@ -227,30 +207,29 @@
         68
       ],
       "WB": [
-        10,
-        11,
+        8,
         33
       ]
     },
     "ac_repeated_serials": {},
     "pc_repeated_serials": {},
-    "ac_states_contiguous": 4,
+    "ac_states_contiguous": 5,
     "pc_states_contiguous": 13,
     "pc_ac_references": 3584,
     "pc_ac_references_unreadable": 24,
     "partition": {
-      "assembly_seats_assigned": 3390,
-      "assembly_seats_total": 3572,
-      "assigned_share": 0.949,
+      "assembly_seats_assigned": 3404,
+      "assembly_seats_total": 3588,
+      "assigned_share": 0.9487,
       "claimed_by_two_parliamentary_seats": 8,
-      "references_not_a_seat_of_the_state": 186,
+      "references_not_a_seat_of_the_state": 172,
       "states_complete_and_non_overlapping": 1,
       "per_state": {
         "AP": {
-          "assembly_seats": 285,
-          "assigned_to_a_parliamentary_seat": 275,
+          "assembly_seats": 286,
+          "assigned_to_a_parliamentary_seat": 276,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 8
+          "references_not_a_seat_of_the_state": 7
         },
         "AS": {
           "assembly_seats": 123,
@@ -259,16 +238,16 @@
           "references_not_a_seat_of_the_state": 3
         },
         "BR": {
-          "assembly_seats": 311,
-          "assigned_to_a_parliamentary_seat": 306,
+          "assembly_seats": 312,
+          "assigned_to_a_parliamentary_seat": 307,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 13
+          "references_not_a_seat_of_the_state": 12
         },
         "GJ": {
-          "assembly_seats": 178,
-          "assigned_to_a_parliamentary_seat": 173,
+          "assembly_seats": 180,
+          "assigned_to_a_parliamentary_seat": 175,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 4
+          "references_not_a_seat_of_the_state": 2
         },
         "HR": {
           "assembly_seats": 89,
@@ -303,10 +282,10 @@
           "references_not_a_seat_of_the_state": 7
         },
         "MP": {
-          "assembly_seats": 304,
-          "assigned_to_a_parliamentary_seat": 296,
+          "assembly_seats": 306,
+          "assigned_to_a_parliamentary_seat": 298,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 16
+          "references_not_a_seat_of_the_state": 14
         },
         "MH": {
           "assembly_seats": 282,
@@ -319,10 +298,10 @@
           "references_not_a_seat_of_the_state": 7
         },
         "MN": {
-          "assembly_seats": 59,
-          "assigned_to_a_parliamentary_seat": 57,
+          "assembly_seats": 60,
+          "assigned_to_a_parliamentary_seat": 58,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 1
+          "references_not_a_seat_of_the_state": 0
         },
         "ML": {
           "assembly_seats": 60,
@@ -331,16 +310,16 @@
           "references_not_a_seat_of_the_state": 1
         },
         "OR": {
-          "assembly_seats": 131,
-          "assigned_to_a_parliamentary_seat": 118,
+          "assembly_seats": 134,
+          "assigned_to_a_parliamentary_seat": 121,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 13
+          "references_not_a_seat_of_the_state": 10
         },
         "PB": {
-          "assembly_seats": 112,
-          "assigned_to_a_parliamentary_seat": 104,
+          "assembly_seats": 114,
+          "assigned_to_a_parliamentary_seat": 105,
           "claimed_by_two": [],
-          "references_not_a_seat_of_the_state": 4
+          "references_not_a_seat_of_the_state": 3
         },
         "RJ": {
           "assembly_seats": 194,
@@ -361,13 +340,13 @@
           "references_not_a_seat_of_the_state": 4
         },
         "UP": {
-          "assembly_seats": 411,
-          "assigned_to_a_parliamentary_seat": 376,
+          "assembly_seats": 415,
+          "assigned_to_a_parliamentary_seat": 379,
           "claimed_by_two": [
             6,
             96
           ],
-          "references_not_a_seat_of_the_state": 11
+          "references_not_a_seat_of_the_state": 8
         },
         "WB": {
           "assembly_seats": 283,
@@ -400,13 +379,13 @@
     },
     "reservation_counts": {
       "ac": {
-        "GEN": 2937,
-        "ST": 272,
-        "SC": 481
+        "GEN": 2950,
+        "ST": 273,
+        "SC": 483
       },
       "pc": {
-        "GEN": 413,
-        "ST": 34,
+        "GEN": 415,
+        "ST": 35,
         "SC": 73
       }
     }
@@ -425,7 +404,7 @@
         ]
       },
       "ac": {
-        "seats": 285,
+        "seats": 286,
         "highest": 294,
         "missing": [
           56,
@@ -435,7 +414,6 @@
           111,
           136,
           171,
-          221,
           222
         ],
         "repeated": [],
@@ -491,13 +469,12 @@
         ]
       },
       "ac": {
-        "seats": 311,
+        "seats": 312,
         "highest": 324,
         "missing": [
           55,
           61,
           112,
-          120,
           121,
           122,
           149,
@@ -518,11 +495,10 @@
     },
     "GJ": {
       "pc": {
-        "seats": 24,
+        "seats": 25,
         "highest": 26,
         "missing": [
-          9,
-          10
+          6
         ],
         "repeated": [],
         "contiguous": false,
@@ -532,13 +508,11 @@
         ]
       },
       "ac": {
-        "seats": 178,
+        "seats": 180,
         "highest": 182,
         "missing": [
           49,
-          108,
-          109,
-          118
+          109
         ],
         "repeated": [],
         "contiguous": false,
@@ -682,10 +656,9 @@
     },
     "MP": {
       "pc": {
-        "seats": 38,
+        "seats": 39,
         "highest": 40,
         "missing": [
-          12,
           17
         ],
         "repeated": [],
@@ -696,11 +669,10 @@
         ]
       },
       "ac": {
-        "seats": 304,
+        "seats": 306,
         "highest": 319,
         "missing": [
           7,
-          19,
           20,
           21,
           22,
@@ -710,7 +682,6 @@
           45,
           68,
           94,
-          160,
           199,
           211,
           268
@@ -771,13 +742,11 @@
         ]
       },
       "ac": {
-        "seats": 59,
+        "seats": 60,
         "highest": 60,
-        "missing": [
-          21
-        ],
+        "missing": [],
         "repeated": [],
-        "contiguous": false,
+        "contiguous": true,
         "pages": [
           312,
           326
@@ -839,13 +808,11 @@
         ]
       },
       "ac": {
-        "seats": 131,
+        "seats": 134,
         "highest": 147,
         "missing": [
-          10,
-          11,
+          6,
           25,
-          32,
           64,
           65,
           93,
@@ -854,7 +821,6 @@
           110,
           111,
           118,
-          124,
           140,
           141,
           142
@@ -880,13 +846,11 @@
         ]
       },
       "ac": {
-        "seats": 112,
+        "seats": 114,
         "highest": 117,
         "missing": [
           41,
           73,
-          82,
-          83,
           112
         ],
         "repeated": [],
@@ -1013,13 +977,9 @@
         ]
       },
       "ac": {
-        "seats": 411,
+        "seats": 415,
         "highest": 425,
         "missing": [
-          196,
-          197,
-          198,
-          199,
           251,
           281,
           282,
@@ -1041,11 +1001,10 @@
     },
     "WB": {
       "pc": {
-        "seats": 39,
+        "seats": 40,
         "highest": 42,
         "missing": [
-          10,
-          11,
+          8,
           33
         ],
         "repeated": [],
@@ -1258,13 +1217,12 @@
     {
       "state": "MP",
       "part": "ac",
-      "unattached_lines": 6,
+      "unattached_lines": 4,
       "sample": [
-        "~Z2. Seondha.'—Seondha tahsil ; and Imlia RIC in Datia tahsil.",
-        "^23. Datia.—Datia tahsil (excluding Imlia RIC).",
         "-24. Karera.—Karera tahsil (excluding P.Cs. 22 to 30 in Karera",
         "RIC).",
-        "a68. Depalpur.—Depalpur tahsil; and P.Cs. 1 to 4 in Indore-I RIC"
+        "a68. Depalpur.—Depalpur tahsil; and P.Cs. 1 to 4 in Indore-I RIC",
+        "and Indore-III RIC in Indore tahsil."
       ]
     },
     {
@@ -1340,13 +1298,13 @@
     {
       "state": "UP",
       "part": "ac",
-      "unattached_lines": 120,
+      "unattached_lines": 101,
       "sample": [
         "2.",
-        "so. Almora.—Almora Municipality, Almora Cantt. Board,",
-        "and",
-        "Baramandal pargana (excluding L. Cs.",
-        "1—Bhainsargaon,"
+        "€1. Powayan (SC).—Khutar pargana (excluding L. Cs. i—Durjan-",
+        "pur Kalan, 2—Kishanpur Haripur, 3—Sultanpur, 4—Kurria",
+        "Khurd Kalan, 5—Haripur T. Chandpur, 6—Tanda,7—Gularia,",
+        "8—PipariaManjhra, 9—Kesarpur Kalan, 10—Gora Dhanega,"
       ]
     },
     {

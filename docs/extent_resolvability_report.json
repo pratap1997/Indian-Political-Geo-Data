@@ -10,11 +10,11 @@
     "village": "2011 Survey of India village polygons matched by name",
     "micro": "nothing in this archive, and nothing open this project has found"
   },
-  "constituencies_read": 14634,
+  "constituencies_read": 14653,
   "reachable_at_best": 2519,
   "reachable_exactly": 484,
   "drawable_as_described": 1962,
-  "share_reachable_at_best": 0.1721,
+  "share_reachable_at_best": 0.1719,
   "the_three_counts_mean_different_things": "reachable_at_best counts constituencies whose finest named tier has geometry of some kind, however anachronistic, and is a ceiling. reachable_exactly counts only those needing no approximation at all: whole districts at the right vintage, whole states, and parliamentary seats dissolved from an assembly map this archive holds. drawable_as_described adds the further test that the extent subtracts nothing and defers to no appendix, so what is held would draw it as written, with nothing left over.",
   "the_finding": "The pre-2008 constituency geometry gap is blocked, not undone. Between 71 and 91 per cent of assembly constituencies in every edition are defined by revenue micro-units - lekhpal, patwari, revenue inspector and kanungo circles, gram panchayats, parganas, firkas, police stations - for which no boundary exists in this archive or in any open dataset this project has found, at any vintage. Many are not even named: Uttar Pradesh numbers its lekhpal circles, and a bare circle number inside a 1976 pargana cannot be matched against anything but that department's own paper of that decade.",
   "what_would_close_it": "Boundary data for revenue circles, decade by decade. That is a different kind of source from anything here. The nearest thing this archive indexes, boundaries.in's pre-2008 assembly maps for Uttar Pradesh (source boundaries-in-up-1976), is licence Unconfirmed and redistributable false, so it is blocked on permission rather than on technique.",
@@ -672,32 +672,32 @@
       "ac": {
         "register": "ac_1976_order_register.json",
         "house": "ac",
-        "constituencies": 3690,
+        "constituencies": 3706,
         "reachable_at_best": 289,
         "reachable_exactly": 0,
         "drawable_as_described": 255,
-        "share_reachable_at_best": 0.0783,
-        "carry_an_exclusion": 1460,
-        "defer_to_an_appendix": 316,
+        "share_reachable_at_best": 0.078,
+        "carry_an_exclusion": 1467,
+        "defer_to_an_appendix": 317,
         "verdicts": {
-          "needs_revenue_micro_units": 3361,
+          "needs_revenue_micro_units": 3376,
           "whole_subdistricts_only": 209,
           "whole_villages_only": 75,
-          "unclassified": 30,
+          "unclassified": 31,
           "no_extent_text": 10,
           "whole_districts_only": 5
         },
         "the_micro_unit_vocabulary_actually_found": {
           "division": 1493,
           "station": 1140,
-          "ric": 917,
+          "ric": 919,
           "panchayat": 881,
-          "municip": 776,
-          "pargana": 700,
+          "municip": 777,
+          "pargana": 703,
           "circle": 690,
           "ta": 499,
           "k.c": 414,
-          "l. cs": 318,
+          "l. cs": 320,
           "p.cs": 310,
           "firka": 306,
           "thana": 276,
@@ -706,7 +706,7 @@
           "town": 212,
           "g. ps": 194,
           "g p.": 194,
-          "l.cs": 190,
+          "l.cs": 191,
           "t.a": 188,
           "mouza": 183,
           "grama": 168,
@@ -716,10 +716,10 @@
         },
         "states": {
           "AP": {
-            "constituencies": 285,
+            "constituencies": 286,
             "reachable_at_best": 24,
             "verdicts": {
-              "needs_revenue_micro_units": 259,
+              "needs_revenue_micro_units": 260,
               "whole_subdistricts_only": 24,
               "no_extent_text": 2
             }
@@ -741,10 +741,10 @@
             }
           },
           "BR": {
-            "constituencies": 311,
+            "constituencies": 312,
             "reachable_at_best": 0,
             "verdicts": {
-              "needs_revenue_micro_units": 311
+              "needs_revenue_micro_units": 312
             }
           },
           "GDD": {
@@ -758,11 +758,11 @@
             }
           },
           "GJ": {
-            "constituencies": 178,
+            "constituencies": 180,
             "reachable_at_best": 13,
             "verdicts": {
-              "needs_revenue_micro_units": 150,
-              "unclassified": 15,
+              "needs_revenue_micro_units": 151,
+              "unclassified": 16,
               "whole_villages_only": 12,
               "whole_districts_only": 1
             }
@@ -822,17 +822,17 @@
             }
           },
           "MN": {
-            "constituencies": 59,
+            "constituencies": 60,
             "reachable_at_best": 0,
             "verdicts": {
-              "needs_revenue_micro_units": 59
+              "needs_revenue_micro_units": 60
             }
           },
           "MP": {
-            "constituencies": 304,
+            "constituencies": 306,
             "reachable_at_best": 57,
             "verdicts": {
-              "needs_revenue_micro_units": 244,
+              "needs_revenue_micro_units": 246,
               "whole_subdistricts_only": 31,
               "whole_villages_only": 26,
               "no_extent_text": 2,
@@ -855,18 +855,18 @@
             }
           },
           "OR": {
-            "constituencies": 131,
+            "constituencies": 134,
             "reachable_at_best": 0,
             "verdicts": {
-              "needs_revenue_micro_units": 130,
+              "needs_revenue_micro_units": 133,
               "no_extent_text": 1
             }
           },
           "PB": {
-            "constituencies": 112,
+            "constituencies": 114,
             "reachable_at_best": 9,
             "verdicts": {
-              "needs_revenue_micro_units": 103,
+              "needs_revenue_micro_units": 105,
               "whole_subdistricts_only": 9
             }
           },
@@ -904,10 +904,10 @@
             }
           },
           "UP": {
-            "constituencies": 411,
+            "constituencies": 415,
             "reachable_at_best": 13,
             "verdicts": {
-              "needs_revenue_micro_units": 389,
+              "needs_revenue_micro_units": 393,
               "whole_subdistricts_only": 13,
               "unclassified": 8,
               "no_extent_text": 1
@@ -926,7 +926,7 @@
       "pc": {
         "register": "pc_1976_order_register.json",
         "house": "pc",
-        "constituencies": 520,
+        "constituencies": 523,
         "reachable_at_best": 1,
         "reachable_exactly": 0,
         "drawable_as_described": 0,
@@ -934,7 +934,7 @@
         "carry_an_exclusion": 1,
         "defer_to_an_appendix": 1,
         "verdicts": {
-          "composed_of_acs": 513,
+          "composed_of_acs": 516,
           "no_extent_text": 5,
           "whole_districts_only": 1,
           "unclassified": 1
@@ -990,10 +990,10 @@
             }
           },
           "GJ": {
-            "constituencies": 24,
+            "constituencies": 25,
             "reachable_at_best": 0,
             "verdicts": {
-              "composed_of_acs": 24
+              "composed_of_acs": 25
             }
           },
           "HP": {
@@ -1054,10 +1054,10 @@
             }
           },
           "MP": {
-            "constituencies": 38,
+            "constituencies": 39,
             "reachable_at_best": 0,
             "verdicts": {
-              "composed_of_acs": 38
+              "composed_of_acs": 39
             }
           },
           "OR": {
@@ -1104,10 +1104,10 @@
             }
           },
           "WB": {
-            "constituencies": 39,
+            "constituencies": 40,
             "reachable_at_best": 0,
             "verdicts": {
-              "composed_of_acs": 39
+              "composed_of_acs": 40
             }
           }
         }

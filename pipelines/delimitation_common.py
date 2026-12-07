@@ -287,6 +287,30 @@ ENTRY_LINE = re.compile(
     re.X,
 )
 
+# The same pattern, plus a serial made of the letters this scan substitutes
+# for digits. Orissa opens seats with "iO. Udala (ST).-" for 10, "3Z.
+# Rajnagar.-" for 32 and "So. Gunupur (ST).-" for 80, and without this the
+# line opens no entry at all and the seat is simply lost. The token's VALUE is
+# not trusted - it is not digits, so the serial comes through as None and
+# document order numbers the entry - but recognising it is what lets the entry
+# exist. The character set is deliberately narrow and excludes t and r, so
+# that "Dr. Radhakrishnan Nagar" and "St. Thomas Mount" keep their honorifics
+# instead of having them eaten as a serial.
+#
+# It is OPT-IN, and on for the 1976 order alone. Turning it on for the 1967
+# volume costs that order 46 entries, and the 1967 order has no outside
+# referee in this archive to say whether those 46 were real, so it is not
+# imposed on a register that cannot be checked. See
+# docs/boundaries_in_crosscheck_report.json for what can be checked.
+ENTRY_LINE_LOOKALIKE = re.compile(
+    r"""^[.,;:'‘’•*>°·~�\s]*
+        (?:(?P<serial>\d{1,3}|[IVXLivxl]{1,6}|[a-zA-Z]
+                     |[0-9OoIilLZzSsBbGgQq]{2,3})\s*[.)]\s+)?
+        (?P<name>[A-Z][A-Za-z .'()\-&/]{2,45}?)
+        \s*(?P<closer>[.,)])?\s*—""",
+    re.X,
+)
+
 # How many words a name may run to when it is the ONLY evidence that a line
 # opens an entry. "Jubbal-Kotkhai" and "Paonta Doon" are real; "Cantonment and
 # the villages" is the tail of somebody's extent.
@@ -340,7 +364,9 @@ AC_REF_PAREN = re.compile(r"\(\s*(\d{1,3})\s*\)\s*([A-Z][A-Za-z .'\-]*)")
 
 
 def _entry_opening(line: str, kind: str,
-                   dotless_serials: bool = False) -> tuple[int | None, int] | None:
+                   dotless_serials: bool = False,
+                   lookalike_serials: bool = False
+                   ) -> tuple[int | None, int] | None:
     """Return (serial or None, offset past the opening) if the line starts one.
 
     dotless_serials admits the form Madras, Manipur and Tripura use in the 1967
@@ -370,7 +396,7 @@ def _entry_opening(line: str, kind: str,
             value = roman_to_int(m.group(1))
             if value is not None:
                 return value, m.end()
-    m = ENTRY_LINE.match(line)
+    m = (ENTRY_LINE_LOOKALIKE if lookalike_serials else ENTRY_LINE).match(line)
     if m:
         name = m.group("name").strip()
         if name.split()[0].lower().strip(".,-") in NOT_A_NAME:
@@ -391,7 +417,9 @@ def _entry_opening(line: str, kind: str,
 
 
 def split_entries(lines: Iterable[str], kind: str = "ac",
-                  dotless_serials: bool = False) -> tuple[list[dict[str, Any]], list[str]]:
+                  dotless_serials: bool = False,
+                  lookalike_serials: bool = False
+                  ) -> tuple[list[dict[str, Any]], list[str]]:
     """Group lines into constituency entries, tracking the district heading.
 
     An entry begins with its serial number and a full stop. Continuation lines
@@ -413,7 +441,8 @@ def split_entries(lines: Iterable[str], kind: str = "ac",
                 entries.append(current)
                 current = None
             continue
-        opening = _entry_opening(bare, kind, dotless_serials)
+        opening = _entry_opening(bare, kind, dotless_serials,
+                                 lookalike_serials)
         if opening is not None and opening[0] is None and current is not None \
                 and EM not in current["text"]:
             # A candidate with no serial, following an entry that has not yet
