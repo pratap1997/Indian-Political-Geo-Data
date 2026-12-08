@@ -12,7 +12,7 @@ layers:
     size_mb: 4.3
     source_archive: vb_soi_hr_geojson.zip
     source_sha256: bf294794a6d35321894deddfae743f80382d1f83b3bc98da294468f7d27ff8da
-    build_sha256: 56517cc09a35cd71dad56c3dc78218d271828878dad356579231a493eb11b6a0
+    build_sha256: 33e82930572c2b465fac4cbe4d99693d560dbe869d9a41edb7a7b610037f6bd8
     rebuild: python -m pipelines.ingest_nwic_villages "Haryana" --fetch
     status: verified
     notes: >-

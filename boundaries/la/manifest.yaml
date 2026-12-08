@@ -12,7 +12,7 @@ layers:
     size_mb: 0.3
     source_archive: vb_soi_lk_geojson.zip
     source_sha256: 3b75dbfabe3bf4c3ac22478f7a1f99878b4ec890952939639ff61b6d0426a7c3
-    build_sha256: c7af3cc9b72cabc07368c4c4ebaa95d93c9b92d07c45f6dcb39e0005352bc285
+    build_sha256: d5b05f2a9458451010bc2e06b0988a282ded49b22dc855bc60dd6c67ee513063
     rebuild: python -m pipelines.ingest_nwic_villages "Ladakh" --fetch
     status: verified
     notes: >-

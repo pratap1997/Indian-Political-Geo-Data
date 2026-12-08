@@ -1,0 +1,1553 @@
+{
+  "reference": "What the NCOG Uttar Pradesh cadastre could be dissolved into",
+  "generated_by": "pipelines/audit_up_cadastral.py",
+  "source_file": "NCOG_UttarPradesh_Cadastrals.geojsonl.7z",
+  "licence": "UNESTABLISHED. Nothing derived from this file may be published until the National Centre of Geo-Informatics' terms are read and recorded in sources/in/sources.yaml.",
+  "this_is_an_inventory_not_geometry": "Pass one records which revenue units the file carries, how many parcels each holds and the box each covers. No boundary is drawn here, and a bounding box is not a boundary.",
+  "the_vintage_problem": "These parcels are current. An extent written in 1967 or 1976 names the units of that year. Parganas are old and change slowly; development blocks were created in the 1950s and have been split repeatedly since, so a 2025 block is the weakest of these as evidence about a 1967 one. Any layer built from this must carry that as its grade, not as a footnote.",
+  "parcels_read": 21046582,
+  "unreadable_lines": 10,
+  "parcels_missing_a_unit": {
+    "district": 2221682,
+    "tahsil": 2619752,
+    "pargana": 6689263,
+    "block_name": 2651658,
+    "village_co": 2619708
+  },
+  "seconds": 2679.9,
+  "units": {
+    "district": {
+      "distinct": 41,
+      "largest": [
+        {
+          "name": "GORAKHPUR",
+          "parcels": 1337983,
+          "bbox": [
+            83.08172,
+            26.24634,
+            83.66957,
+            27.11454
+          ]
+        },
+        {
+          "name": "HARDOI",
+          "parcels": 1209321,
+          "bbox": [
+            79.68452,
+            26.89896,
+            80.77051,
+            27.78309
+          ]
+        },
+        {
+          "name": "BASTI",
+          "parcels": 985716,
+          "bbox": [
+            82.23106,
+            26.5633,
+            82.97584,
+            27.11728
+          ]
+        },
+        {
+          "name": "AZAMGARH",
+          "parcels": 970819,
+          "bbox": [
+            82.66514,
+            25.65146,
+            83.4368,
+            26.39508
+          ]
+        },
+        {
+          "name": "DEORIA",
+          "parcels": 830253,
+          "bbox": [
+            83.47811,
+            26.12937,
+            84.18453,
+            26.75016
+          ]
+        },
+        {
+          "name": "AMBEDKAR NAGAR",
+          "parcels": 758021,
+          "bbox": [
+            82.21896,
+            26.21073,
+            83.07766,
+            26.58033
+          ]
+        },
+        {
+          "name": "PRATAPGARH",
+          "parcels": 755619,
+          "bbox": [
+            81.32496,
+            25.6086,
+            82.43392,
+            26.16855
+          ]
+        },
+        {
+          "name": "MIRZAPUR",
+          "parcels": 695261,
+          "bbox": [
+            82.0992,
+            24.59189,
+            83.17408,
+            25.27178
+          ]
+        },
+        {
+          "name": "AYODHIYA",
+          "parcels": 642765,
+          "bbox": [
+            81.63368,
+            26.40632,
+            82.47716,
+            26.8452
+          ]
+        },
+        {
+          "name": "SULTANPUR",
+          "parcels": 641034,
+          "bbox": [
+            81.87523,
+            25.97324,
+            82.69125,
+            26.51995
+          ]
+        },
+        {
+          "name": "FATEHPUR",
+          "parcels": 595859,
+          "bbox": [
+            80.21406,
+            25.68843,
+            81.25284,
+            26.22331
+          ]
+        },
+        {
+          "name": "UNNAO",
+          "parcels": 595853,
+          "bbox": [
+            80.04692,
+            26.12205,
+            80.88517,
+            27.03059
+          ]
+        },
+        {
+          "name": "GHAZIPUR",
+          "parcels": 595851,
+          "bbox": [
+            83.18953,
+            25.39503,
+            83.96187,
+            25.89274
+          ]
+        },
+        {
+          "name": "MAINPURI",
+          "parcels": 584345,
+          "bbox": [
+            78.71189,
+            26.94616,
+            79.43777,
+            27.47332
+          ]
+        },
+        {
+          "name": "JHANSI",
+          "parcels": 577484,
+          "bbox": [
+            78.30155,
+            25.10769,
+            79.41657,
+            25.95115
+          ]
+        }
+      ]
+    },
+    "tahsil": {
+      "distinct": 132,
+      "largest": [
+        {
+          "name": "SADAR",
+          "parcels": 2311696,
+          "bbox": [
+            78.80566,
+            24.95019,
+            84.04166,
+            27.64406
+          ]
+        },
+        {
+          "name": "BASTI",
+          "parcels": 420804,
+          "bbox": [
+            82.60999,
+            26.5633,
+            82.97584,
+            26.89678
+          ]
+        },
+        {
+          "name": "LALGANJ",
+          "parcels": 412864,
+          "bbox": [
+            81.48583,
+            24.59189,
+            83.24021,
+            26.16855
+          ]
+        },
+        {
+          "name": "SANDILA",
+          "parcels": 366653,
+          "bbox": [
+            80.26268,
+            26.89896,
+            80.77051,
+            27.34725
+          ]
+        },
+        {
+          "name": "FATEHPUR SADAR",
+          "parcels": 336576,
+          "bbox": [
+            80.47888,
+            25.68843,
+            81.06529,
+            26.06764
+          ]
+        },
+        {
+          "name": "AKBARPUR",
+          "parcels": 297043,
+          "bbox": [
+            79.843,
+            26.26863,
+            82.71623,
+            26.57173
+          ]
+        },
+        {
+          "name": "HASANGANJ",
+          "parcels": 273769,
+          "bbox": [
+            80.41134,
+            26.54728,
+            80.79442,
+            27.01342
+          ]
+        },
+        {
+          "name": "MILKIPUR",
+          "parcels": 272002,
+          "bbox": [
+            81.67471,
+            26.49644,
+            82.07475,
+            26.72184
+          ]
+        },
+        {
+          "name": "BIDHUNA",
+          "parcels": 266613,
+          "bbox": [
+            79.30634,
+            26.59139,
+            79.75599,
+            26.94486
+          ]
+        },
+        {
+          "name": "HARRAIYA",
+          "parcels": 262939,
+          "bbox": [
+            82.23106,
+            26.62628,
+            82.71418,
+            27.00168
+          ]
+        },
+        {
+          "name": "BINDKI",
+          "parcels": 253214,
+          "bbox": [
+            80.21406,
+            25.85252,
+            80.78833,
+            26.22331
+          ]
+        },
+        {
+          "name": "BIKAPUR",
+          "parcels": 249052,
+          "bbox": [
+            81.99316,
+            26.40632,
+            82.34318,
+            26.65991
+          ]
+        },
+        {
+          "name": "KADI PUR",
+          "parcels": 244840,
+          "bbox": [
+            82.27894,
+            25.97324,
+            82.69125,
+            26.30743
+          ]
+        },
+        {
+          "name": "JALALPUR",
+          "parcels": 240537,
+          "bbox": [
+            82.5518,
+            26.21073,
+            82.89345,
+            26.44347
+          ]
+        },
+        {
+          "name": "KUNDA",
+          "parcels": 230509,
+          "bbox": [
+            81.32496,
+            25.6086,
+            81.77255,
+            25.93835
+          ]
+        }
+      ]
+    },
+    "pargana": {
+      "distinct": 649,
+      "largest": [
+        {
+          "name": "KANTIT",
+          "parcels": 492919,
+          "bbox": [
+            82.0992,
+            24.59189,
+            82.90515,
+            25.27178
+          ]
+        },
+        {
+          "name": "BHADOHI",
+          "parcels": 425306,
+          "bbox": [
+            82.20405,
+            25.18179,
+            82.71064,
+            25.53651
+          ]
+        },
+        {
+          "name": "AKBARPUR",
+          "parcels": 318369,
+          "bbox": [
+            79.843,
+            26.21518,
+            82.87845,
+            26.60026
+          ]
+        },
+        {
+          "name": "ALDEMAU",
+          "parcels": 311829,
+          "bbox": [
+            82.14361,
+            25.97324,
+            82.69125,
+            26.413
+          ]
+        },
+        {
+          "name": "BIDHUNA",
+          "parcels": 250005,
+          "bbox": [
+            79.30634,
+            26.59139,
+            79.75599,
+            26.94486
+          ]
+        },
+        {
+          "name": "SANDILA",
+          "parcels": 241899,
+          "bbox": [
+            80.26371,
+            26.89896,
+            80.74885,
+            27.34725
+          ]
+        },
+        {
+          "name": "PATTI",
+          "parcels": 239024,
+          "bbox": [
+            81.90401,
+            25.6875,
+            82.43392,
+            26.0787
+          ]
+        },
+        {
+          "name": "NIZAMABAD",
+          "parcels": 220565,
+          "bbox": [
+            82.74663,
+            25.73331,
+            83.37322,
+            26.17613
+          ]
+        },
+        {
+          "name": "GOPAMAU",
+          "parcels": 208862,
+          "bbox": [
+            79.75615,
+            27.1999,
+            80.46721,
+            27.64406
+          ]
+        },
+        {
+          "name": "PASCHIM RATH",
+          "parcels": 193959,
+          "bbox": [
+            81.75855,
+            26.41151,
+            82.31963,
+            26.70951
+          ]
+        },
+        {
+          "name": "BARAUSA",
+          "parcels": 187793,
+          "bbox": [
+            81.87523,
+            26.18544,
+            82.37725,
+            26.51297
+          ]
+        },
+        {
+          "name": "MAHUL",
+          "parcels": 181157,
+          "bbox": [
+            82.66785,
+            25.80646,
+            82.97919,
+            26.33041
+          ]
+        },
+        {
+          "name": "ETAWA",
+          "parcels": 172240,
+          "bbox": [
+            78.74142,
+            26.63955,
+            79.2098,
+            27.00624
+          ]
+        },
+        {
+          "name": "KALPI",
+          "parcels": 170164,
+          "bbox": [
+            79.422,
+            25.86386,
+            79.95454,
+            26.36467
+          ]
+        },
+        {
+          "name": "BHOGAON",
+          "parcels": 169260,
+          "bbox": [
+            78.91556,
+            26.97762,
+            79.41274,
+            27.4274
+          ]
+        }
+      ]
+    },
+    "block_name": {
+      "distinct": 678,
+      "largest": [
+        {
+          "name": "KHASRA",
+          "parcels": 13668575,
+          "bbox": [
+            77.19885,
+            24.59189,
+            84.18453,
+            28.92762
+          ]
+        },
+        {
+          "name": "ROAD",
+          "parcels": 1373303,
+          "bbox": [
+            77.20922,
+            24.60589,
+            84.18405,
+            28.92804
+          ]
+        },
+        {
+          "name": "PARCEL",
+          "parcels": 1152693,
+          "bbox": [
+            78.30448,
+            24.94865,
+            82.28441,
+            26.44037
+          ]
+        },
+        {
+          "name": "NALA",
+          "parcels": 541233,
+          "bbox": [
+            78.30873,
+            24.59367,
+            84.17187,
+            27.91177
+          ]
+        },
+        {
+          "name": "NALI",
+          "parcels": 367476,
+          "bbox": [
+            77.22007,
+            24.84104,
+            84.1782,
+            28.92723
+          ]
+        },
+        {
+          "name": "POLY_KHASRA",
+          "parcels": 361981,
+          "bbox": [
+            78.50905,
+            26.81313,
+            83.1318,
+            29.26158
+          ]
+        },
+        {
+          "name": "ABADI",
+          "parcels": 268052,
+          "bbox": [
+            77.21636,
+            24.60869,
+            84.18382,
+            29.25604
+          ]
+        },
+        {
+          "name": "CHAK ROAD",
+          "parcels": 69243,
+          "bbox": [
+            82.66944,
+            25.65426,
+            83.43487,
+            26.39366
+          ]
+        },
+        {
+          "name": "SCRUB",
+          "parcels": 66160,
+          "bbox": [
+            78.30155,
+            24.94531,
+            82.10858,
+            26.43102
+          ]
+        },
+        {
+          "name": "POLY_CHAK_ROAD",
+          "parcels": 43652,
+          "bbox": [
+            78.51211,
+            26.21892,
+            79.18293,
+            29.2604
+          ]
+        },
+        {
+          "name": "WATER BODY",
+          "parcels": 41622,
+          "bbox": [
+            78.3194,
+            24.60664,
+            84.0201,
+            27.79908
+          ]
+        },
+        {
+          "name": "GRASS AREA",
+          "parcels": 38749,
+          "bbox": [
+            78.30928,
+            24.73243,
+            83.97382,
+            27.1138
+          ]
+        },
+        {
+          "name": "BLANK KHASRA",
+          "parcels": 34815,
+          "bbox": [
+            77.24308,
+            25.07968,
+            84.13643,
+            28.91878
+          ]
+        },
+        {
+          "name": "POLY_RASTA",
+          "parcels": 33392,
+          "bbox": [
+            78.30499,
+            24.95863,
+            83.11937,
+            29.25858
+          ]
+        },
+        {
+          "name": "ABADI.",
+          "parcels": 31868,
+          "bbox": [
+            81.61578,
+            25.72978,
+            84.13395,
+            27.88573
+          ]
+        }
+      ]
+    },
+    "village_co": {
+      "distinct": 32459,
+      "largest": [
+        {
+          "name": "14801033127026",
+          "parcels": 8670,
+          "bbox": [
+            79.15784,
+            26.97056,
+            79.21464,
+            27.05831
+          ]
+        },
+        {
+          "name": "18600942182545",
+          "parcels": 7693,
+          "bbox": [
+            83.08793,
+            26.87331,
+            83.17262,
+            26.94187
+          ]
+        },
+        {
+          "name": "15600815141982",
+          "parcels": 7666,
+          "bbox": [
+            80.55307,
+            26.64964,
+            80.62868,
+            26.68999
+          ]
+        },
+        {
+          "name": "19500987203485",
+          "parcels": 6368,
+          "bbox": [
+            83.40329,
+            25.80232,
+            83.45323,
+            25.84772
+          ]
+        },
+        {
+          "name": "15500813140779",
+          "parcels": 6181,
+          "bbox": [
+            80.42605,
+            27.23349,
+            80.47301,
+            27.2855
+          ]
+        },
+        {
+          "name": "17200879216069",
+          "parcels": 5946,
+          "bbox": [
+            81.01702,
+            25.83615,
+            81.0825,
+            25.87768
+          ]
+        },
+        {
+          "name": "16900868154422",
+          "parcels": 5898,
+          "bbox": [
+            79.52856,
+            25.24289,
+            79.62126,
+            25.31411
+          ]
+        },
+        {
+          "name": "14800777126971",
+          "parcels": 5875,
+          "bbox": [
+            79.15842,
+            27.10928,
+            79.21639,
+            27.16493
+          ]
+        },
+        {
+          "name": "16900869154632",
+          "parcels": 5855,
+          "bbox": [
+            79.71972,
+            25.28166,
+            79.79113,
+            25.36526
+          ]
+        },
+        {
+          "name": "16800867154128",
+          "parcels": 5808,
+          "bbox": [
+            79.70435,
+            25.64184,
+            79.78077,
+            25.68399
+          ]
+        },
+        {
+          "name": "17200877156442",
+          "parcels": 5636,
+          "bbox": [
+            80.33898,
+            25.90899,
+            80.41311,
+            25.95955
+          ]
+        },
+        {
+          "name": "15900832146337",
+          "parcels": 5606,
+          "bbox": [
+            79.40695,
+            27.28706,
+            79.46329,
+            27.3355
+          ]
+        },
+        {
+          "name": "16900870154641",
+          "parcels": 5590,
+          "bbox": [
+            79.93283,
+            25.55067,
+            80.02619,
+            25.64296
+          ]
+        },
+        {
+          "name": "14800777126691",
+          "parcels": 5586,
+          "bbox": [
+            79.10508,
+            27.26498,
+            79.16881,
+            27.30827
+          ]
+        },
+        {
+          "name": "15900830145798",
+          "parcels": 5529,
+          "bbox": [
+            79.25057,
+            27.4044,
+            79.30933,
+            27.44822
+          ]
+        }
+      ]
+    }
+  },
+  "district_tahsil_block_combinations": 3593,
+  "parganas_per_district": {
+    "AMBEDKAR NAGAR": [
+      "AAKBARPUR",
+      "AKABARPUR",
+      "AKABRPUR",
+      "AKBAPUR",
+      "AKBAR PUR",
+      "AKBARPUR",
+      "AKBERPUR",
+      "ALIPUR KODRA",
+      "ATARAOLIYA",
+      "ATARAULIYA",
+      "ATRAULIYA",
+      "BIDHAL",
+      "BIDHAR",
+      "BIDHARPUR",
+      "BIHADR",
+      "BIHDAR",
+      "BIRAHAR",
+      "BIRHAR",
+      "JALALPUR",
+      "MIJAUDHA",
+      "MIJHAODA",
+      "MIJHAUDA",
+      "MIJHAURA",
+      "MIJHODA",
+      "MIJHOURA",
+      "MIJHUADA",
+      "MIJHUDA",
+      "MIJJOURA",
+      "MINJAHUDA",
+      "MINJHAUDA",
+      "MINJHAURA",
+      "SARHURPUR",
+      "SURHUR PUR",
+      "SURHURPUR",
+      "TANDA"
+    ],
+    "AURAIYA": [
+      "AAURAIYA",
+      "AJITHMAL",
+      "AJITMAL",
+      "AUARIYA",
+      "AURAIYA",
+      "AURAIYYA",
+      "AURIYA",
+      "BIDHUNA",
+      "BIDUNA",
+      "BIIDHUNA",
+      "CHAKBADAN PUR",
+      "VIDHUNA"
+    ],
+    "AYODHIYA": [
+      "AMSIN",
+      "AYODHYA",
+      "BADAN PUR",
+      "BIKAPUR",
+      "HAVALI ADWDH",
+      "HAVALI AWADH",
+      "HAVALI AWADHA",
+      "HAVELI AWADH",
+      "HAWALI ADWDH",
+      "HAWALI AWADH",
+      "HAWELI AVADH",
+      "HAWELI AWADH",
+      "KHANDASA",
+      "KHANDSHA",
+      "MAWAI",
+      "MILKIPUR",
+      "MILKPUR",
+      "PACCHIM RATH",
+      "PACCHMRAD",
+      "PACHHIM RATH",
+      "PACHIMPUR",
+      "PACHIMRATH",
+      "PANCHIM RATH",
+      "PASCCHIM RATH",
+      "PASCCIM RATH",
+      "PASCHHIM RATH",
+      "PASCHI RATH",
+      "PASCHIM RAT H",
+      "PASCHIM RATH",
+      "PASCHIMRAATH",
+      "PASCHIMRATH",
+      "PASCHIRATH",
+      "PASHCHHIM RATH",
+      "PASHCHIM RATH",
+      "PASHCHIMPUR",
+      "PASHCHIMRAATH",
+      "PASHCHIMRAATKH",
+      "PASHCHIMRATH",
+      "PASHIM RATH",
+      "PASHIMRAATH",
+      "PASHIMRATH",
+      "RUDAULI",
+      "UNNAO"
+    ],
+    "AZAMGARH": [
+      "0",
+      "ATARAULIYA",
+      "ATRAOULIYA",
+      "ATRAULIA",
+      "ATRAULIYA",
+      "ATROLIYA",
+      "ATRUALIYA",
+      "ATRULIYA",
+      "AZAMGARH",
+      "BALA DAULTABAD",
+      "BALAHA BAS",
+      "BALHAASH BASS",
+      "BELA DAULATABAD",
+      "BELA DAULATPUR",
+      "BELA DAULTABAD",
+      "BELA DAULTAPUR",
+      "BELABAS",
+      "BELADAUALTABAAD",
+      "BELADAULATA BAAD",
+      "BELADAULATABAD",
+      "BELADAULTABAAD",
+      "BELADAULTABAD",
+      "BELAHA",
+      "BELAHA BAANS",
+      "BELAHA BAAS",
+      "BELAHA BANS",
+      "BELAHA BANSH",
+      "BELAHA BAS",
+      "BELAHABAS",
+      "BELDAULATABAD",
+      "BELDAULTABAAD",
+      "BELHA BAAS",
+      "BELHA BAS",
+      "BELHA BASS",
+      "BELHA BHANS",
+      "BELHAASH",
+      "BELHABAAS",
+      "BELHABANS",
+      "BHAGKAP",
+      "BHILAMPUR JHAPRA",
+      "BHUWAPUR",
+      "CHIRAIYA  COT",
+      "CHIRAIYA CHOT",
+      "CHIRAIYA COT",
+      "CHIRAIYA KOT",
+      "CHIRAIYACOAT",
+      "CHIRAIYACOT",
+      "CHIRAIYAKOT",
+      "CHIREIYAAKOT",
+      "CHIRIYAKOT",
+      "D3EVGAON",
+      "DAULATABAD",
+      "DAULTABAD",
+      "DEV GAON",
+      "DEVGAAON",
+      "DEVGANV",
+      "DEVGAON",
+      "DEVGOAN",
+      "GADAAIPUR",
+      "GDEVGAON",
+      "GOPAL PUR",
+      "GOPALPUR",
+      "HANSHAPUR KALA",
+      "KADHIYA",
+      "KADIYA",
+      "KARIYAAT MITTU",
+      "KARIYAT METTU",
+      "KARIYAT MITTU",
+      "KARIYATAMILLU",
+      "KARIYATMINTU",
+      "KARIYATMITTU",
+      "KARIYATMITU",
+      "KARIYAT_MITTU",
+      "KAUDIYA",
+      "KEDHIYA",
+      "KHARID",
+      "KODIYA",
+      "KOYALASA",
+      "KRIYA TAMITU",
+      "LALGANJ",
+      "MAAHUL",
+      "MAHAUL",
+      "MAHHUL",
+      "MAHUAL",
+      "MAHUL",
+      "MATLUB PUR",
+      "MOHAMADABAD",
+      "MOHAMADABAD GOHNA",
+      "MOHAMMADABAD",
+      "MOHAMMADABAD GOHNA",
+      "MOHAMMADABAD_GOHNA",
+      "MOHAMMDABAD GOHANA",
+      "MOHMMADABAD GOHANA",
+      "MUHAMADABAD",
+      "MUHAMADABAD GOHNA",
+      "MUHAMDABAAD",
+      "MUHAMMADABAD",
+      "NADWA",
+      "NAZAMABAD",
+      "NIJAMABAD",
+      "NIZAMABAD",
+      "NIZAMADABAD",
+      "NIZAMZBAD",
+      "PHOOLPUR",
+      "SADAR",
+      "SAGADI",
+      "SAGARI",
+      "SAGRI",
+      "UTARHA",
+      "VAIL DAULTABAD"
+    ],
+    "CHANDAULI": [
+      "DHUSH",
+      "KERAMGAROR",
+      "MAJHAGAO",
+      "MAJHAWAR",
+      "MAJHWAR",
+      "NARWAN"
+    ],
+    "CHANDOLI": [
+      "DHAWATHW",
+      "KERAMAGRAUR",
+      "KERAMGAROUR",
+      "KORAMGAROR",
+      "NAUGARH"
+    ],
+    "CHANDOULI": [
+      "BADAWAL",
+      "BADHWAL",
+      "BADWAL",
+      "BALHU PUR",
+      "BARAH",
+      "CHAKIYA",
+      "DHOOS",
+      "DHUS",
+      "DHUSH",
+      "KERA MANGROUR",
+      "KERAM GAGAUR",
+      "KERAMAGAROUR",
+      "KERAMAGRAUR",
+      "KERAMAGROUR",
+      "KERAMGARAUR",
+      "KERAMGAROR",
+      "KERAMGAROUR",
+      "KERAMGROUR",
+      "KORAMGAROR",
+      "MAHAICH",
+      "MAHUARI",
+      "MAHUWARI",
+      "MAWAI",
+      "MUGHALSARAI",
+      "NARWAN",
+      "PATTI CHAUBISAHA",
+      "PATTI LEHRA",
+      "PATTI MAJHILA",
+      "RAHALUPUR",
+      "RALHU PUR",
+      "RALHUPUR"
+    ],
+    "CHITRAKOOT": [
+      "KARVI",
+      "KARWI",
+      "MANIKPUR",
+      "MAU",
+      "RAJAPUR"
+    ],
+    "ETAWAH": [
+      "BHARTHANA",
+      "BHARTHNA",
+      "CHAKARNAGAR",
+      "ETAWA",
+      "ETAWAH",
+      "JASWANT NAGAR",
+      "SAFAI",
+      "SEFAI"
+    ],
+    "FARRUKABAD": [
+      "AMRATPUR",
+      "AMRITPUR",
+      "BHOJPUR",
+      "BHOJPURA",
+      "BOJPUR",
+      "KAMPHIL",
+      "KAMPIL",
+      "KHAKHAT",
+      "KHAKHAT MAU",
+      "KHAKHATMAU",
+      "KHAKHTAMAU",
+      "KHATKHATMAU",
+      "MAHMUDABAD",
+      "MOHAMAMDABAD",
+      "MOHAMMADABAD",
+      "MOHAMMDABAD",
+      "MUHAMADABAD",
+      "PAHADA",
+      "PAHARA",
+      "PARAM NAGAR",
+      "PARAMNAGAR",
+      "SADAR",
+      "SAMSABAD",
+      "SAMSABAD PANCHIM",
+      "SAMSABAD PASCHIM",
+      "SAMSABAD PURV",
+      "SAMSABAD PURWA",
+      "SAMSHABAD",
+      "SAMSHABAD PASCHIM",
+      "SHAMSABAD PACHHIM",
+      "SHAMSABAD PASCHIM",
+      "SHAMSABAD PURAV",
+      "SHAMSABAD PURV",
+      "SHAMSHABAD",
+      "SHAMSHABAD PACHIM",
+      "SHAMSHABAD PASCHIM",
+      "SHAMSHABAD PHACHM",
+      "SHAMSHABAD PURV",
+      "SHAMSHABAD PURVA"
+    ],
+    "FARRUKHABAD": [
+      "MAHMUDABAD"
+    ],
+    "FARUKHABAD": [
+      "KHAKHATMAU"
+    ],
+    "FATEHPUR": [
+      "AYAH SHAH",
+      "AYAHSHAH",
+      "BINDKI",
+      "FATEHPUR",
+      "GAZIPUR",
+      "GHAZIPUR",
+      "HASWA",
+      "HATHGAON",
+      "KODA",
+      "KUTIYA GUNIR",
+      "LAMHETA",
+      "MUTTAUR",
+      "TAPPA",
+      "TAPPA JAR"
+    ],
+    "GHAZIABAD": [
+      "DASNA",
+      "JALALABAD",
+      "LONI"
+    ],
+    "GHAZIPUR": [
+      "0",
+      "BAHARIYABAD",
+      "BAHRIYABAD",
+      "BEHRIYABAD",
+      "DEHLMA",
+      "DEHMA",
+      "GAJIPUR",
+      "GAZIPUR",
+      "GHAJIPUR",
+      "GHAZIPUR",
+      "JAHURABAD",
+      "JAKHANIA",
+      "KARANDA",
+      "KRANDA",
+      "MAHMUDABAD",
+      "MOHAMMADABAD",
+      "MUHAMMADABAD",
+      "MUHAMMDABAD",
+      "MUHMMADABAD",
+      "NULL",
+      "PACHOTAR",
+      "PACHOTER",
+      "PARSPUR",
+      "SADIYABAD",
+      "SADIYAWAD",
+      "SAIDPUR",
+      "SHADIABAD",
+      "SHADIYABAD",
+      "ZAHURABAD"
+    ],
+    "HAMIRPUR": [
+      "HAMIRPUR",
+      "JALALPUR",
+      "MAUDAHA",
+      "MUSKARA",
+      "RATH",
+      "SAREELA",
+      "SUMERPUR"
+    ],
+    "HAPUR": [
+      "DASNA",
+      "GARHMUKTESHWAR",
+      "GHAZIABAD",
+      "HAPUR",
+      "POOTH",
+      "SARAWA"
+    ],
+    "HARDOI": [
+      "AALAM NAGAR",
+      "AALAMNAGAR",
+      "ALAM NAGAR",
+      "ALAMNAGAR",
+      "BALAMAU",
+      "BANGAR",
+      "BANGER",
+      "BARVAN",
+      "BARWAN",
+      "BAVAN",
+      "BAWAN",
+      "BILGRAM",
+      "GODWA",
+      "GONDAWA",
+      "GONDWA",
+      "GOPA MAU",
+      "GOPAMAU",
+      "HARDOI",
+      "KACH NADAU",
+      "KACHANDAU",
+      "KACHANDEMAU",
+      "KACHHANDAO",
+      "KACHHANDAU",
+      "KACHNDAU",
+      "KALYANMAL",
+      "KATIYARI",
+      "KATYARI",
+      "KLYANMAN",
+      "MAGALSI",
+      "MALAWAN",
+      "MALLAWA",
+      "MALLAWAN",
+      "MALWAN",
+      "MANSOOR NAGAR",
+      "MANSOORNAGAR",
+      "MANSUR NAGAR",
+      "PACCHOHA",
+      "PACHHOHA",
+      "PACHOHA",
+      "PADARWA",
+      "PALI",
+      "PANDARAWA",
+      "PANDARVA",
+      "PANDARWA",
+      "PANDARWAN",
+      "PANDORA",
+      "PANDRAVA",
+      "PANDRAVAN",
+      "PANDRAWA",
+      "PANDRAWAN",
+      "PANDRWA",
+      "PANDWARA",
+      "SADAR",
+      "SAHABAD",
+      "SAHARI UTTARI",
+      "SANDI",
+      "SANDILA",
+      "SARAH DAKHINI",
+      "SARAH DAKHSINI",
+      "SARAH DAKSHINI",
+      "SARAH DAKSHNI",
+      "SARAH JANUBI",
+      "SARAH JANUVI",
+      "SARAH SHOMAULI",
+      "SARAH SHUMALI",
+      "SARAH SHUMAULI",
+      "SARAH SUMALI",
+      "SARAH UTTARI",
+      "SHAHABAD",
+      "SHAHAR DAKSHINI",
+      "SHARAH JANUBI",
+      "SHARAH JUNUVI",
+      "SHARAH SHUMALI",
+      "SHARAH UTTARI",
+      "SHARE",
+      "SHIROMAN NAGAR",
+      "SIROMAN",
+      "SIROMAN NAGAR",
+      "UTTARI SARAY"
+    ],
+    "JALAUN": [
+      "JALAUN",
+      "KALPI",
+      "KONCH",
+      "MADHORGARH",
+      "ORAI"
+    ],
+    "JHANSI": [
+      "GARAUTHA",
+      "JHANSI",
+      "MAURANIPUR",
+      "MOTH",
+      "TEHROLI"
+    ],
+    "KANPUR DEHAT": [
+      "AKABAR PUR",
+      "AKABARPUR",
+      "AKBAR PUR",
+      "AKBARPUR",
+      "BHOGANI PUR",
+      "BHOGANIPUR",
+      "BHOGNIPUR",
+      "DERA PUR",
+      "DERAMAU",
+      "DERAPUR",
+      "KANPUR DEHAT",
+      "MAITHA",
+      "RASULABAD",
+      "SIKANDAR",
+      "SIKANDARA",
+      "SIKANDARABAD",
+      "SIKANDRA",
+      "SIKANDRABAD"
+    ],
+    "KANPUR NAGAR": [
+      "BILHAOR",
+      "BILHAUR",
+      "BILHOR",
+      "BILHOUR",
+      "BILLAUR",
+      "GHATAMPUR",
+      "KANPUR",
+      "NARAWAL",
+      "NARVAL",
+      "NARWAL"
+    ],
+    "KAUSHAMBI": [
+      "ATHARBAN",
+      "CHAIL",
+      "KARA",
+      "KARARI",
+      "MANJHANPUR",
+      "SIRATHU"
+    ],
+    "LUCKNOW": [
+      "BIJNAUR",
+      "BIJNOAUR",
+      "BIJNOR",
+      "BIJNOUR",
+      "KAKORI",
+      "LUCKNOW",
+      "MAHONA",
+      "MALIHABAD",
+      "MOHALALGANJ",
+      "MOHANA",
+      "MOHANLAL GANJ",
+      "MOHANLALGANJ",
+      "NIGHOHA",
+      "NIGOHA"
+    ],
+    "MAHOBA": [
+      "CHARKHARI",
+      "KULPAHAR",
+      "KULPHAR",
+      "MAHOBA",
+      "MAUDAHA",
+      "MUSKARA",
+      "RATH"
+    ],
+    "MAINPURI": [
+      "ALIPUR PATTI",
+      "BARNAHAL",
+      "BEBAR",
+      "BEVAR",
+      "BEWAR",
+      "BHOGAON",
+      "BHUGAON",
+      "GHIROR",
+      "KARHAL",
+      "KERAWALI",
+      "KIRAWALI",
+      "KISANI",
+      "KISHNI",
+      "KISNI",
+      "KURAWALI",
+      "MAINPURI",
+      "MANPURI"
+    ],
+    "MIRZAPUR": [
+      "AHARAURA",
+      "AHRAURA",
+      "BHAGVAT",
+      "BHAGWAT",
+      "BHUILI",
+      "BHULAI",
+      "HAVELI",
+      "HAVELI CHUNAR",
+      "HAVILE",
+      "HAWELI",
+      "HAWELI CHUNAR",
+      "KANTIT",
+      "KASHIWAR",
+      "KASIWAR",
+      "KIRYAT SIKHAD",
+      "KIRYAT SIKHAR",
+      "KRIYAT",
+      "KRIYAT SHIKAD",
+      "KRIYAT SIKHAD",
+      "KRIYAT SIKHAR",
+      "SADAR",
+      "SAKTESH GARH",
+      "SAKTESHGARH",
+      "SATESHGARH",
+      "SHAKTESGARH",
+      "SHAKTESH GARH",
+      "SHAKTESHGARH",
+      "SHATESHGARH"
+    ],
+    "PRATAPGARH": [
+      "ATHEHA",
+      "BIHAR",
+      "DHIGWAS",
+      "DHINGWAS",
+      "KUNDA",
+      "LALGANJ",
+      "MANIKPUR",
+      "NA",
+      "PATTI",
+      "PRATAPGARH",
+      "RAMPUR",
+      "RANIGANJ",
+      "SADAR",
+      "SANGIPUR"
+    ],
+    "ROAD": [
+      "CHARKHARI"
+    ],
+    "SANT RAVIDAS NAGAR": [
+      "BHADOHI",
+      "CODE",
+      "GYANPUR",
+      "KASWAR RAJA"
+    ],
+    "SULTANPUR": [
+      "ADALEMAU",
+      "ALDE MAU",
+      "ALDEMAU",
+      "ALDEMUA",
+      "ALDEYMAU",
+      "ALDIMAU",
+      "BANROSA",
+      "BARAUNSA",
+      "BARAUSA",
+      "BARAUSAN",
+      "BAROSA",
+      "BARUSA",
+      "BASORA",
+      "BHAROSA",
+      "CHANDA",
+      "ISAULI",
+      "KADIPUR",
+      "MEERANPUR",
+      "MIRAN PUR",
+      "MIRANPUR",
+      "SADAR"
+    ],
+    "UNNAO": [
+      "AASIBAN RASULABAD",
+      "AASIVAN RASOOLABAD",
+      "AASIVAN RASULABAD",
+      "AASIWAN",
+      "AASIWAN RASULABAD",
+      "AJGAIN",
+      "AJGAIN RASULABAD",
+      "ASIVAN RASOOLABAD",
+      "ASIVAN RASULABAD",
+      "ASIWAN RASOOLABAD",
+      "ASIWAN RASOOLBAD",
+      "ASIWAN RASULABAD",
+      "ASIWAN RASULBAD",
+      "ASOHA",
+      "AURAAS",
+      "AURAAS MOHAAN",
+      "AURAAS MOHAN",
+      "AURAS",
+      "AURAS MOHAN",
+      "AURASA",
+      "AURASH",
+      "BAGHVANT NAGAR",
+      "BAGWANT NAGAR",
+      "BANGAR MAU",
+      "BANGARMA",
+      "BANGARMAU",
+      "BANGERMAU",
+      "BHAGVANT NAGAR",
+      "BHAGWANT NAGAR",
+      "BHAGWANT PUR",
+      "BHAGWANTNAGAR",
+      "BHAGWANTPUR",
+      "BIGHAPUR",
+      "BIHAR",
+      "DAUANDIYA KHERA",
+      "DAUDIYA KHEDA",
+      "DAUDIYA KHERA",
+      "DAUNDIA KHERA",
+      "DAUNDIYA KHEDA",
+      "DAUNDIYA KHERA",
+      "DAUNDIYAKHERA",
+      "DAUNNDIYA KHERA",
+      "FATEH PUR CHAORASI",
+      "FATEHPUR 84",
+      "FATEHPUR CAHURASHI",
+      "FATEHPUR CHAURASHI",
+      "FATEHPUR CHAURASI",
+      "FATEPUR CHURASHI",
+      "GHATAM PUR",
+      "GHATAMPUR",
+      "GORINDA PARSANDAN",
+      "HASANGANJ",
+      "JHALOTAR AJGAIN",
+      "JHALOTHAR AJGAIN",
+      "JHALTOAR AJGAIN",
+      "MAGRAIYAR",
+      "MAGRAYAR",
+      "MAGRAYR",
+      "MAURAWA",
+      "MOHAAN",
+      "MOHAN",
+      "MOHANA",
+      "PANHAN",
+      "PATAN",
+      "PURWA",
+      "PURWAMAU",
+      "PURWAN",
+      "RASOLABAD",
+      "RASOOLABAD",
+      "RASULABAD",
+      "SAFIPUR",
+      "VIHAR"
+    ],
+    "VARANASI": [
+      "ATHAGAON",
+      "ATHAGAWA",
+      "ATHGAON",
+      "ATHGAVAN",
+      "ATHGAVANA",
+      "ATHGAWA",
+      "DEHAT AMANAT",
+      "DEHATAMANAT",
+      "DOHAT AMANAT",
+      "JALHUPUR",
+      "KASHWAR RAJA",
+      "KASHWAR SARKARI",
+      "KASVAR RAJA",
+      "KASVAR SARKARI",
+      "KASWAR RAJA",
+      "KASWAR SARKARI",
+      "KASWARRAJA",
+      "KATEHAR",
+      "KATEHARA",
+      "KATEHR",
+      "KOL ASLA",
+      "KOLASLA",
+      "KOLSALA",
+      "KTEHAR",
+      "OTHAGANWA",
+      "PANDRA",
+      "PANDRAH",
+      "PANDRAHA",
+      "PANDRHA",
+      "SHIV PUR",
+      "SHIVPUR",
+      "SULTANIPUR",
+      "UTHGAWA"
+    ]
+  }
+}

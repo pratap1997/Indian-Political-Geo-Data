@@ -12,7 +12,7 @@ layers:
     size_mb: 42.5
     source_archive: vb_soi_wb_geojson.zip
     source_sha256: 056cdab6c388186ce185ae25cf66ffec172afced6eb415cb0840e2b41fff1022
-    build_sha256: 13f169648d0f20584e6ac311975f2cf378481e7a73c8af9130a1fdde4c526136
+    build_sha256: f298a2c669d166a0961902b212341a4a8b771e29acf04509082d03a3677e794f
     rebuild: python -m pipelines.ingest_nwic_villages "West Bengal" --fetch
     status: verified
     notes: >-

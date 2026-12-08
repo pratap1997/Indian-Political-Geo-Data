@@ -12,7 +12,7 @@ layers:
     size_mb: 1.5
     source_archive: vb_soi_mn_geojson.zip
     source_sha256: 51c322e32839eaa5ae52597cb2ff423fcbe9cc7e673651c875e9f0b3a1503c16
-    build_sha256: 29e4161176df3c5fc245e719796bfb0b74240087febd2d22d72fb6caafb6e975
+    build_sha256: 82db0cadf4d30cb7a77e41bb548ca786fc6f425f9906a0866ba709142c68c06a
     rebuild: python -m pipelines.ingest_nwic_villages "Manipur" --fetch
     status: verified
     notes: >-
@@ -29,7 +29,6 @@ layers:
       authority is not evidence about this particular file. Attribution is a
       licence condition: the National Water Data Portal and Survey of India
       must be acknowledged wherever this layer is published.
-
   - layer_id: mn-ac-1976
     unit_type: ac
     edition: "1976"

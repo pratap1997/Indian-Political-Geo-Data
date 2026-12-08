@@ -12,7 +12,7 @@ layers:
     size_mb: 1.4
     source_archive: vb_soi_tr_geojson.zip
     source_sha256: 88f255cce1bed50cbf914791226d3188e203db7a3b9e60810f26d40f3a3c63aa
-    build_sha256: 299805e813e0301d47e3b957467ea6b6b49717a7ff32c3166e2b753a39fd8f66
+    build_sha256: 7bb12224fb62b56da4d825f5e1b4cf3d6289c57b70898658c297b482f2f4e6d9
     rebuild: python -m pipelines.ingest_nwic_villages "Tripura" --fetch
     status: verified
     notes: >-

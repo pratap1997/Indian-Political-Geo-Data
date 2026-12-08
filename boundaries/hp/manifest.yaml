@@ -12,7 +12,7 @@ layers:
     size_mb: 10.3
     source_archive: vb_soi_hp_geojson.zip
     source_sha256: cadd31323e477e1e0dae317bb6d20101d86dbace87d0138966cde0bf6e07da2a
-    build_sha256: 3e299c9988af7f6632b674f6abda407497878da9b1da330f12025d51e41087a1
+    build_sha256: 6c6ba58a9a5d777bb06e89d8e81c220e4dd89b42e1458cc51184305b8560ee19
     rebuild: python -m pipelines.ingest_nwic_villages "Himachal Pradesh" --fetch
     status: verified
     notes: >-

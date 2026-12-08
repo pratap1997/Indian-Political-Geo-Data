@@ -12,7 +12,7 @@ layers:
     size_mb: 0.0
     source_archive: vb_soi_ch_geojson.zip
     source_sha256: 1584ba3c58f9bb4008811191e2e1ec82fb131c4678914cfd435d34ee7139be72
-    build_sha256: f3ab47f923d0a3c91a7353c156b81031659368217864260a379bf0d4dcf09963
+    build_sha256: aa34a32f4012a7f7c475dd533c6e8294233978ce61271ebf6b600c93a696d325
     rebuild: python -m pipelines.ingest_nwic_villages "Chandigarh" --fetch
     status: verified
     notes: >-

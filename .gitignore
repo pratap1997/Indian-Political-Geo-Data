@@ -63,3 +63,13 @@ viewer/seats/
 # from viewer/ with everything that carries no redistribution right filtered
 # out. Built on each deploy, never committed.
 site/
+
+# Survey of India district boundaries, 43 MB, rebuilt from the portal:
+#   python -m pipelines.ingest_nwic_districts --fetch
+# Redistributable, but five times the largest layer this repository carries.
+boundaries/in/in_district_soi.parquet
+
+# Survey of India sub-districts, 125 MB, rebuilt from the mirror:
+#   python -m pipelines.ingest_soi_subdistricts --fetch
+boundaries/in/in_subdistrict_soi.parquet
+boundaries/in/in_subdistrict_soi_unassigned.parquet

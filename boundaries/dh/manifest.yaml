@@ -12,7 +12,7 @@ layers:
     size_mb: 0.1
     source_archive: vb_soi_dh_dd_geojson.zip
     source_sha256: 55e93c95b697cfb5f9ebf353109b47c90ac7301fe6756f4254d568d21cf5cffa
-    build_sha256: d0175ddd2f768ddc4545d328c2b34087d9311a59844a0e8c3526c06bb2207f42
+    build_sha256: d8cb1957c27ddcdc778f43011b1e95c628dd32f98c85170b587586fbe46544f7
     rebuild: python -m pipelines.ingest_nwic_villages "Dadra and Nagar Haveli and Daman and Diu" --fetch
     status: verified
     notes: >-

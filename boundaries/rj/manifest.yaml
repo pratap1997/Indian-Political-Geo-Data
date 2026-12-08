@@ -12,7 +12,7 @@ layers:
     size_mb: 20.5
     source_archive: vb_soi_rj_geojson.zip
     source_sha256: 2352264c3e64fefe21a99cb1231959c5e5da11e9f97022b1969852b5fc26058b
-    build_sha256: cabae8f477bb299c1aba6b178285d9535e45076f5c79f4cbfcb37d9f64dfa9f0
+    build_sha256: 02b6e36b574021970c44c3e7aab82f425108c24f88c2016482fa3ede0a0e893d
     rebuild: python -m pipelines.ingest_nwic_villages "Rajasthan" --fetch
     status: verified
     notes: >-

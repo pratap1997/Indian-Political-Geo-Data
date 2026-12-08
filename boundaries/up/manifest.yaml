@@ -72,7 +72,7 @@ layers:
     size_mb: 96.3
     source_archive: vb_soi_up_geojson.zip
     source_sha256: 0ea33bfa41638515d4141449a66a249359a38af0f22f16beb532ec4ee8b8a7f3
-    build_sha256: fc90e555a744148dc5e7cce1570a2b1df931763eeb621b76bdeef48815a4f1df
+    build_sha256: 03c942c779e5519c1e6d296576f3f1b1bf5a0af593bab75fa1c4e9dc1a4270fe
     rebuild: python -m pipelines.ingest_nwic_villages "Uttar Pradesh" --fetch
     status: verified
     notes: >-

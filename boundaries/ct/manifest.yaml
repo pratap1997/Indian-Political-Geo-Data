@@ -12,7 +12,7 @@ layers:
     size_mb: 22.7
     source_archive: vb_soi_cg_geojson.zip
     source_sha256: cf2af7116b43ecd53e8b1c4c09058f585a3e077e1b82c3adbb60f1c78557cadd
-    build_sha256: de2765891fb1290edeeb735930df6532fa0b6343d1a560fc0b3aaf98b2195098
+    build_sha256: 1951a49f43c8fcf7e43d505f72a39c95b516a4edcde9865ecb635f5091a2975b
     rebuild: python -m pipelines.ingest_nwic_villages "Chhattisgarh" --fetch
     status: verified
     notes: >-

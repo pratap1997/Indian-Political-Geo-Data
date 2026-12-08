@@ -47,7 +47,7 @@ layers:
     size_mb: 3.5
     source_archive: vb_soi_jk_geojson.zip
     source_sha256: 728d8319e4b8bcbd458d95d462fe51fbb657e494179143a4d2b19f0f13f5468b
-    build_sha256: 2c9da03d3c49d783bfaae84436bb4a2e096fdf47fa30e3b0da0f452ba1d190d4
+    build_sha256: 9aedac890de3f968e96c84d9f71c4a8a91f65740fa71e4b45f67f9a9c85da119
     rebuild: python -m pipelines.ingest_nwic_villages "Jammu and Kashmir" --fetch
     status: verified
     notes: >-

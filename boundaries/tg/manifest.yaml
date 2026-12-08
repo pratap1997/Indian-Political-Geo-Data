@@ -12,7 +12,7 @@ layers:
     size_mb: 8.7
     source_archive: vb_soi_ts_geojson.zip
     source_sha256: 59644611af2075be70afc439444d566cf942c2ba411ba7a0c52b26b9234da50a
-    build_sha256: cbf0f5a7fc22fe8ae7c4009a429ae7952fc931197ab9f8eadea27db9ac518da9
+    build_sha256: 149e8e7a9e191de6d130e34bd851e225d239c82a346c70b3bbc142fb40c4e1f1
     rebuild: python -m pipelines.ingest_nwic_villages "Telangana" --fetch
     status: verified
     notes: >-

@@ -12,7 +12,7 @@ layers:
     size_mb: 0.9
     source_archive: vb_soi_ga_geojson.zip
     source_sha256: 5ad0be71ea5082f391e35101c3eed3e24daca1aa7e98104f30c7dd153d2a41a8
-    build_sha256: b58a9d57ee44e5c888adabdda52022757d5c6aee87a37c0fc66c3f9193fc3ef5
+    build_sha256: 9de04aa1cd5d564dd3a2f726a4f354468eb243c33b3def44461a5263229bdb5d
     rebuild: python -m pipelines.ingest_nwic_villages "Goa" --fetch
     status: verified
     notes: >-

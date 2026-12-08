@@ -12,7 +12,7 @@ layers:
     size_mb: 0.1
     source_archive: vb_soi_py_geojson.zip
     source_sha256: 9b21bec727dcda1481a84ee0ab1323f1ae6192c4d7b72ea9ac3ae3de7a8ee461
-    build_sha256: 2712ae4f5d66de8102630d673324dc3c65f878334094049d60a78e6f9c970106
+    build_sha256: 62504e5ea386abe5ef4a4bb2ec55f963d61df64497577eea3bc213c5ce98b7cc
     rebuild: python -m pipelines.ingest_nwic_villages "Puducherry" --fetch
     status: verified
     notes: >-

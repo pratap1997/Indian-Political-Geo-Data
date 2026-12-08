@@ -12,7 +12,7 @@ layers:
     size_mb: 38.5
     source_archive: vb_soi_mh_geojson.zip
     source_sha256: 74ecd5b147ed7630344091802218799c99984e60b054fbc1e89b18039bd440b7
-    build_sha256: 9bb84dcf2471772dcd1f540352735885f32f002c6d1a10b0c01b062769c69e1c
+    build_sha256: 1f86ed056637f028d048b469f029f23de90ee774631e56117e674ef233257d43
     rebuild: python -m pipelines.ingest_nwic_villages "Maharashtra" --fetch
     status: verified
     notes: >-

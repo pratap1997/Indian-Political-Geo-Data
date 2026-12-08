@@ -1,5 +1,95 @@
 state_code: IN
 layers:
+  - layer_id: in-subdistrict-soi
+    unit_type: subdistrict
+    edition: "soi"
+    valid_from: "2023-01-01"
+    valid_to: null
+    expected_count: 4716
+    source_id: indianopenmaps-soi-subdistricts
+    file: boundaries/in/in_subdistrict_soi.parquet
+    tracked: false
+    size_mb: 124.76
+    source_archive: SOI_Subdistricts.parquet
+    source_sha256: 26dd65866f6804685e059266bc6ad76f0be3bd6c382b09dd23331c0cce1c9389
+    build_sha256: b9f11cf0ea5acdf45c0b74c7301b82b9f190409241d63620be30a53381deeee2
+    rebuild: python -m pipelines.ingest_soi_subdistricts --fetch
+    status: verified
+    notes: >-
+      The archive's first sub-district layer. This is the tier the delimitation
+      orders write their extents in more than any other: Uttar Pradesh's 1976
+      assembly extents name a tahsil in 90.8% of seats and its 1967 extents in
+      94.0%. Until now the only route to this tier was dissolving village
+      polygons by a name field, which docs/extent_resolvability_report.json
+      records as an anachronism. NOT a complete tier and NOT one unit: 4,716
+      against the Local Government Directory's 7,112, and the column is
+      TEHSIL while the thing it holds is whatever each state calls its tier
+      below the district. valid_from is STATED, not published. These are
+      CURRENT sub-districts; an extent written in 1967 names the tehsils of
+      that year, so this makes the tier reachable without making it correct
+      for a historical edition, and anything built on it must carry the
+      mismatch as its grade. Not committed: at 124.76 MB it is
+      rebuilt with the command above.
+
+  - layer_id: in-subdistrict-soi-unassigned
+    unit_type: unassigned_area
+    edition: "soi"
+    valid_from: "2023-01-01"
+    valid_to: null
+    expected_count: 6
+    source_id: indianopenmaps-soi-subdistricts
+    file: boundaries/in/in_subdistrict_soi_unassigned.parquet
+    tracked: false
+    size_mb: 0.03
+    source_archive: SOI_Subdistricts.parquet
+    source_sha256: 26dd65866f6804685e059266bc6ad76f0be3bd6c382b09dd23331c0cce1c9389
+    build_sha256: 733883e96b5a8138c47c56daf65399aff6de9fc9fc7247c0951e422c23301aa4
+    rebuild: python -m pipelines.ingest_soi_subdistricts --fetch
+    status: verified
+    notes: >-
+      Rows the source files under DISPUTED, MADHYA PRADESH(DISPUTED) and
+      Disputed (West Bengal). They are territory and are kept rather than
+      dropped, but no state is attributed to them: assigning disputed ground
+      to a neighbour would be inventing the fact that is in dispute. Held in
+      their own layer so the sub-district layer contains only sub-districts.
+      One further row, whose state, district and tehsil are all the word
+      DISPUTED, is refused rather than filed: the source names no state for
+      it and the registry has no code for ground outside it. Its bounds are
+      recorded in docs/soi_subdistrict_ingest_report.json.
+  - layer_id: in-district-soi
+    unit_type: district
+    edition: "soi"
+    valid_from: "2019-12-01"
+    valid_to: null
+    expected_count: 733
+    source_id: nwic-soi-district-boundaries
+    file: boundaries/in/in_district_soi.parquet
+    tracked: false
+    size_mb: 44.94
+    source_archive: district_nwic_geojson.zip
+    source_sha256: 44c734cc72139f2447dcebfe2791cac862dc5ba265e158912d797cf3410d5c37
+    build_sha256: abff830a4349fad47284d0def16d8b3e07c9c2570ab3270943b80415db710896
+    rebuild: python -m pipelines.ingest_nwic_districts --fetch
+    status: verified
+    notes: >-
+      Survey of India district boundaries from the National Water Data Portal:
+      733 districts across 36 states and union
+      territories, reprojected from the source's EPSG:7755 to EPSG:4326 on
+      ingest. This is NOT a census layer. Its codes are LGD, so it does not
+      join to in-district-2001 or in-district-2011, and a district of the same
+      name need not have the same boundary in both; it holds
+      +92 districts against the
+      2011 census layer, which is reorganisation and not error - Telangana
+      alone accounts for +33, having had no districts of its own in 2011.
+      valid_from is STATED, not published: the portal gives no vintage, and the
+      file's own contents bound it between November 2019, whose Tamil Nadu
+      districts are present, and March 2020, whose one is not. The layer stays
+      grade C until a vintage is established with the agency. Not committed: at
+      44.94 MB it is five times the largest layer this repository
+      carries, so it is rebuilt with the command above and the two checksums
+      distinguish the reproducibility anchor (source_sha256, a mismatch is an
+      error) from a fingerprint of one build (build_sha256, which can differ
+      with the GEOS version and is not).
   - layer_id: in-ac-2008
     unit_type: ac
     edition: "2008"

@@ -123,7 +123,8 @@
       },
       "aliases": [
         "CHHATTISGARH",
-        "CHATTISGARH"
+        "CHATTISGARH",
+        "CHHATISGARH"
       ]
     },
     {
@@ -140,7 +141,9 @@
       },
       "aliases": [
         "DADRA AND NAGAR HAVELI AND DAMAN AND DIU",
-        "DADRA & NAGAR HAVELI AND DAMAN & DIU"
+        "DADRA & NAGAR HAVELI AND DAMAN & DIU",
+        "DADRA & NAGAR HAVELLI AND DAMAN & DIU",
+        "DADRA AND NAGAR HAVELLI AND DAMAN AND DIU"
       ],
       "notes": "Formed by merging DN and DD on 2020-01-26. Has no Census 2011 code; the two predecessors do."
     },
@@ -616,7 +619,8 @@
         "eci": null
       },
       "aliases": [
-        "UTTAR PRADESH"
+        "UTTAR PRADESH",
+        "UTTARPRADESH"
       ],
       "notes": "Lost 13 districts to Uttaranchal (UK) on 2000-11-09 under the Uttar Pradesh Reorganisation Act, 2000."
     },

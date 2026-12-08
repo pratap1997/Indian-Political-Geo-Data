@@ -8,6 +8,7 @@
     "subdistrict",
     "block",
     "village",
+    "cadastral_parcel",
     "town",
     "ward",
     "pc",

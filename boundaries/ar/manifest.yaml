@@ -12,7 +12,7 @@ layers:
     size_mb: 3.5
     source_archive: vb_soi_ar_geojson.zip
     source_sha256: 1eaa54b0b4e2ec9813d569d1ef50de98dd89ed9a38d4f25a63b03b1dd32a02db
-    build_sha256: 3c2881bccdad3d703cb14431d1a13e95ea7d504929560453d80c4fd7ca233245
+    build_sha256: 32ecbcb91bab06eee34f2c59efa731a220074d0eb637c413ed6320eeb19f24ca
     rebuild: python -m pipelines.ingest_nwic_villages "Arunachal Pradesh" --fetch
     status: verified
     notes: >-

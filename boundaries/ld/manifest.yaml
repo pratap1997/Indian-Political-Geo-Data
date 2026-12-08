@@ -12,7 +12,7 @@ layers:
     size_mb: 0.0
     source_archive: vb_soi_ld_geojson.zip
     source_sha256: 63c232564bdd3cdac4bb0c967f4b088eb470596e60bd35ef7d54d5bf125ed3fb
-    build_sha256: 4c2313b8f88b642318be78120dc52b3c1d891ca6428f8b600650a08def388415
+    build_sha256: a4c884106b0b3512de8279b601f6e78a22684baefa7d5186001eb139e1071930
     rebuild: python -m pipelines.ingest_nwic_villages "Lakshadweep" --fetch
     status: verified
     notes: >-

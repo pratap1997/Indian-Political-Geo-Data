@@ -12,7 +12,7 @@ layers:
     size_mb: 1.4
     source_archive: vb_soi_nl_geojson.zip
     source_sha256: 3b9871bf56b411a6172780950ed737b1ebfd35a91d7401df1cea3cb0d883a2ba
-    build_sha256: db473be2a6cbd60ca5242a15dc60f7f6de160de365132639e94e94f1d38ca356
+    build_sha256: 8458ea2006a00d1d3cb125879fb18dcda6983d70df9fbbc4702923e748bb80b3
     rebuild: python -m pipelines.ingest_nwic_villages "Nagaland" --fetch
     status: verified
     notes: >-
@@ -29,7 +29,6 @@ layers:
       authority is not evidence about this particular file. Attribution is a
       licence condition: the National Water Data Portal and Survey of India
       must be acknowledged wherever this layer is published.
-
   - layer_id: nl-ac-1976
     unit_type: ac
     edition: "1976"

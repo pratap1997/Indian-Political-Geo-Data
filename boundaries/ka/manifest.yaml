@@ -12,7 +12,7 @@ layers:
     size_mb: 20.4
     source_archive: vb_soi_ka_geojson.zip
     source_sha256: 217a4d8e1f7e609f465e994d3bc622d6e69645eae01fc88dda30d844f290d752
-    build_sha256: 4529260428507db571e4faac143427c37948849d506737a55f5a72a09a19ca34
+    build_sha256: 2d283e2159925c3277a246a7d89664543f147cf427da63a3bf29ed093ae73ad4
     rebuild: python -m pipelines.ingest_nwic_villages "Karnataka" --fetch
     status: verified
     notes: >-

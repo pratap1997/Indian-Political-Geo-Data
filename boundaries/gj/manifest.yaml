@@ -12,7 +12,7 @@ layers:
     size_mb: 32.7
     source_archive: vb_soi_gj_geojson.zip
     source_sha256: 4ad8d150df6c7f4671dcae1efadc0a5e94f4a2f1b1383a36398389accb896881
-    build_sha256: 9b2307bb8101b168bc522c2c11c1b0285c2e3bc32b8a23a9f1cb42ea6015b4ab
+    build_sha256: e47a388b128cc2588a6d37689f7155a0fcecb502a7fcfb35a383bbffbc36d9ad
     rebuild: python -m pipelines.ingest_nwic_villages "Gujarat" --fetch
     status: verified
     notes: >-

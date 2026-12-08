@@ -12,7 +12,7 @@ layers:
     size_mb: 11.6
     source_archive: vb_soi_as_geojson.zip
     source_sha256: acdee350a8030c3e0d3960b9e69d571bb10e8ef3e3958195eba010ddd277a463
-    build_sha256: 289059e8891b52d3ecfb655ef36f89da880177e94984a66b701637237c721172
+    build_sha256: 7813cd49d9088e501d63335475458c72fed65ce4a06378097c5e327ee84c6773
     rebuild: python -m pipelines.ingest_nwic_villages "Assam" --fetch
     status: verified
     notes: >-
@@ -29,7 +29,6 @@ layers:
       authority is not evidence about this particular file. Attribution is a
       licence condition: the National Water Data Portal and Survey of India
       must be acknowledged wherever this layer is published.
-
   - layer_id: as-ac-1976
     unit_type: ac
     edition: "1976"

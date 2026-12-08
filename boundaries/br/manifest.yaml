@@ -12,7 +12,7 @@ layers:
     size_mb: 30.9
     source_archive: vb_soi_br_geojson.zip
     source_sha256: 47f5dd09b8df42bc3266bfb66cb6e01263a43322b62b77dfc11cb669d42673d1
-    build_sha256: 6924c9d70c909255d5274431b5a6751794917eed146707b3ec56c6c519418544
+    build_sha256: ed001d2e8c0427211b1d2d147e1490659cdf463b60f0d221909ace38d40ab04e
     rebuild: python -m pipelines.ingest_nwic_villages "Bihar" --fetch
     status: verified
     notes: >-

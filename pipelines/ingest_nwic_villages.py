@@ -277,7 +277,19 @@ def build_rows(
             # LGD, not census: verified against our own census-coded district
             # layer, where NWIC's Chittoor dtcode 503 is census code 554.
             "lgd_village_code": vlcode,
-            "lgd_block_code": text(props.get("bkcode")),
+            # NOT an LGD code, and not called one. Measured across all 36
+            # layers on 2026-12-08: 644,504 villages carry a bkcode, and
+            # between them they use only 1,101 distinct values, 822 of which
+            # appear in more than one state. The (state, code) pairs number
+            # 6,548, which is close to the national block count of 7,392, so
+            # this is a sequence within a state and nothing else. Joining on
+            # it nationally silently merges blocks in different states.
+            #
+            # The three fields beside it were measured at the same time and
+            # are national: district 732 distinct with 0 reused, subdistrict
+            # 6,303 with 2, village 645,488 with 3,727. Those keep their
+            # names; the collision counts are in docs/village_ingest_report.json.
+            "block_code_within_state": text(props.get("bkcode")),
             "lgd_subdistrict_code": text(props.get("sdcode")),
             "lgd_district_code": dtcode,
             "lgd_state_code": text(props.get("stcode")),
@@ -596,6 +608,81 @@ def backfill_manifests(valid_from: date) -> int:
     return 0
 
 
+def audit_codes() -> int:
+    """Measure whether each code field is national, and write what it finds.
+
+    A field called lgd_something invites a national join. Three of these
+    fields survive that; one did not, and was renamed rather than annotated.
+    This keeps the measurement reproducible instead of leaving it in a commit
+    message.
+    """
+    import collections
+    import glob
+
+    fields = [
+        "lgd_village_code",
+        "block_code_within_state",
+        "lgd_subdistrict_code",
+        "lgd_district_code",
+    ]
+    states_by_code: dict[str, dict[str, set[str]]] = {f: {} for f in fields}
+    pairs: dict[str, set[tuple[str, str]]] = {f: set() for f in fields}
+    villages = 0
+    for path in sorted(glob.glob(str(ROOT / "boundaries" / "*" / "*_village_soi.parquet"))):
+        table = pq.read_table(path, columns=["state_code", "official_codes"]).to_pylist()
+        for row in table:
+            codes = json.loads(row["official_codes"])
+            villages += 1
+            for field in fields:
+                value = codes.get(field)
+                if not value:
+                    continue
+                states_by_code[field].setdefault(str(value), set()).add(row["state_code"])
+                pairs[field].add((row["state_code"], str(value)))
+
+    out: dict[str, Any] = {
+        "reference": "Are these code fields nationally unique, or sequences within a state?",
+        "generated_by": "pipelines/ingest_nwic_villages.py --audit-codes",
+        "why_this_matters": (
+            "A field named lgd_something invites a national join. Where the "
+            "code is only unique within a state, that join silently merges "
+            "units in different states, and the merge is invisible because "
+            "both sides have a value."
+        ),
+        "villages_read": villages,
+        "fields": {},
+    }
+    for field in fields:
+        reused = {
+            code: sorted(states)
+            for code, states in states_by_code[field].items()
+            if len(states) > 1
+        }
+        present = len(states_by_code[field])
+        out["fields"][field] = {
+            "distinct_codes": present,
+            "distinct_state_code_pairs": len(pairs[field]),
+            "codes_in_more_than_one_state": len(reused),
+            # A field with no values is not a national one. Saying so was the
+            # first thing this audit got wrong about itself.
+            "national": bool(present) and not reused,
+            "no_values_found": not present,
+            "example_collisions": dict(collections.OrderedDict(
+                (k, v) for k, v in sorted(reused.items())[:3]
+            )),
+        }
+    path = ROOT / "docs" / "village_code_audit.json"
+    path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{villages:,} villages")
+    for field, block in out["fields"].items():
+        verdict = ("no values" if block["no_values_found"]
+                   else "national" if block["national"] else "within-state")
+        print(f"  {field:26} {block['distinct_codes']:>8,} distinct  "
+              f"{block['codes_in_more_than_one_state']:>6,} reused  {verdict}")
+    print(f"wrote {path.relative_to(ROOT)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("states", nargs="*", help="registry names or codes; omit to list")
@@ -603,11 +690,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--valid-from", default="2011-03-01",
                     help="vintage; unpublished upstream, so stated explicitly")
     ap.add_argument("--list", action="store_true", help="list what the portal offers")
+    ap.add_argument("--audit-codes", action="store_true",
+                    help="measure whether each code field is nationally unique")
     ap.add_argument("--verify", action="store_true",
                     help="check built layers against the checksums in their manifests")
     ap.add_argument("--manifests-only", action="store_true",
                     help="regenerate manifest entries from layers already built")
     args = ap.parse_args(argv)
+
+    if args.audit_codes:
+        return audit_codes()
 
     if args.verify:
         return verify()

@@ -9,16 +9,16 @@ layers:
     source_id: nwic-soi-village-boundaries
     file: boundaries/kl/kl_village_soi.parquet
     tracked: false
-    size_mb: 4.6
+    size_mb: 4.7
     source_archive: vb_soi_kl_geojson.zip
     source_sha256: 07a16bc7c084c435cb912a6bf06b014c26457afd241b6642e1949c9c43f9c845
-    build_sha256: 035ae84f6a7ac5b0a11e8a0591ad34cd10a8f67b139822f6dbd9966b8cc2739c
+    build_sha256: 70da501e423c3cd303342f9153ea1a4047cd2065405785fc0722c26f34c90555
     rebuild: python -m pipelines.ingest_nwic_villages "Kerala" --fetch
     status: verified
     notes: >-
       Survey of India village boundaries for Kerala: 1,556 polygons across 14
       districts, 1,556 carrying an LGD village code. Reprojected from the
-      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 4.6
+      source's EPSG:7755 to EPSG:4326 on ingest. Not committed to git: at 4.7
       MB this layer is rebuilt from the published source with the command
       below, and the two checksums above distinguish the reproducibility
       anchor (source_sha256, a mismatch is an error) from a fingerprint of one

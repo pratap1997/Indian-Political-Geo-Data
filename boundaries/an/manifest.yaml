@@ -12,7 +12,7 @@ layers:
     size_mb: 1.7
     source_archive: vb_soi_an_geojson.zip
     source_sha256: 7cf648fe85c12295eb4b0d2e9a5c53634dd0e7f64cb5cf1b0da56a25b25dfd10
-    build_sha256: 765c411d89f4baf43862008db98fd1b951ee43cbdc9cce1656720b800f569444
+    build_sha256: 83c4590b109a909271d4898a851dd2e269ac8237a2c08cb54574f2a590761945
     rebuild: python -m pipelines.ingest_nwic_villages "Andaman and Nicobar Islands" --fetch
     status: verified
     notes: >-

@@ -12,7 +12,7 @@ layers:
     size_mb: 10.6
     source_archive: vb_soi_pb_geojson.zip
     source_sha256: 69697398b72048400106141e1637a9e2ac8656f7fc5dd132895206495b0fc89c
-    build_sha256: 38844e3c20540181974150393806a1eac01b0a4afc8bf5c5dc3db7cf41477680
+    build_sha256: 72ead262974b5000d230ec90e425763652473f948278d8f2bf2a7b3f3c3cf652
     rebuild: python -m pipelines.ingest_nwic_villages "Punjab" --fetch
     status: verified
     notes: >-

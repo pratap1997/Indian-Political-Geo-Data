@@ -12,7 +12,7 @@ layers:
     size_mb: 3.9
     source_archive: vb_soi_ml_geojson.zip
     source_sha256: 1e2e4079d55b8d76df5b38c3001f9bbe9682096469367c96c59783952a538f4a
-    build_sha256: 5ef851ae8b10ca6a1db1d501573a70494c27ee48c675a24bec1a8da4dcd5a184
+    build_sha256: e4b0e58c33112c1df209ee00522ab060377e8648cda50ac534b0096d4740a79d
     rebuild: python -m pipelines.ingest_nwic_villages "Meghalaya" --fetch
     status: verified
     notes: >-

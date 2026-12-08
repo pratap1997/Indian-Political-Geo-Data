@@ -12,7 +12,7 @@ layers:
     size_mb: 30.0
     source_archive: vb_soi_mp_geojson.zip
     source_sha256: 2b3f73037df4dceb2801082ab5d3e003cbcb7e8c6b5a1fe3bdfaf3b45050b866
-    build_sha256: f7987edfe72e9e00278d61e116b1c677546b1cd06d5a667e9d58761918168279
+    build_sha256: a91782429c6479a5f3b5237d2c1b92fadd65a5564aad526292dbbef66f5789a1
     rebuild: python -m pipelines.ingest_nwic_villages "Madhya Pradesh" --fetch
     status: verified
     notes: >-

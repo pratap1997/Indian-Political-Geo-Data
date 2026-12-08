@@ -1,0 +1,166 @@
+{
+  "reference": "Are these code fields nationally unique, or sequences within a state?",
+  "generated_by": "pipelines/ingest_nwic_villages.py --audit-codes",
+  "why_this_matters": "A field named lgd_something invites a national join. Where the code is only unique within a state, that join silently merges units in different states, and the merge is invisible because both sides have a value.",
+  "villages_read": 654285,
+  "fields": {
+    "lgd_village_code": {
+      "distinct_codes": 645488,
+      "distinct_state_code_pairs": 649243,
+      "codes_in_more_than_one_state": 3727,
+      "national": false,
+      "no_values_found": false,
+      "example_collisions": {
+        "248034": [
+          "BR",
+          "JK"
+        ],
+        "248035": [
+          "BR",
+          "JK"
+        ],
+        "248036": [
+          "BR",
+          "JK"
+        ]
+      }
+    },
+    "block_code_within_state": {
+      "distinct_codes": 1101,
+      "distinct_state_code_pairs": 6548,
+      "codes_in_more_than_one_state": 822,
+      "national": false,
+      "no_values_found": false,
+      "example_collisions": {
+        "0": [
+          "AN",
+          "AP",
+          "AR",
+          "AS",
+          "BR",
+          "CH",
+          "CT",
+          "DH",
+          "DL",
+          "GA",
+          "GJ",
+          "HP",
+          "JH",
+          "JK",
+          "KA",
+          "KL",
+          "LA",
+          "LD",
+          "MH",
+          "ML",
+          "MP",
+          "MZ",
+          "NL",
+          "OR",
+          "PB",
+          "PY",
+          "RJ",
+          "TG",
+          "TN",
+          "TR",
+          "UK",
+          "UP",
+          "WB"
+        ],
+        "1": [
+          "AN",
+          "AR",
+          "AS",
+          "BR",
+          "CH",
+          "CT",
+          "DH",
+          "DL",
+          "GA",
+          "GJ",
+          "HP",
+          "HR",
+          "JH",
+          "JK",
+          "KA",
+          "KL",
+          "MH",
+          "ML",
+          "MN",
+          "MP",
+          "MZ",
+          "NL",
+          "OR",
+          "PB",
+          "PY",
+          "RJ",
+          "SK",
+          "TG",
+          "TN",
+          "TR",
+          "UK",
+          "UP",
+          "WB"
+        ],
+        "10": [
+          "AR",
+          "AS",
+          "BR",
+          "CT",
+          "GA",
+          "GJ",
+          "HP",
+          "HR",
+          "JH",
+          "JK",
+          "KA",
+          "KL",
+          "LD",
+          "MH",
+          "ML",
+          "MN",
+          "MP",
+          "MZ",
+          "NL",
+          "OR",
+          "PB",
+          "RJ",
+          "TG",
+          "TN",
+          "TR",
+          "UK",
+          "UP",
+          "WB"
+        ]
+      }
+    },
+    "lgd_subdistrict_code": {
+      "distinct_codes": 6303,
+      "distinct_state_code_pairs": 6308,
+      "codes_in_more_than_one_state": 2,
+      "national": false,
+      "no_values_found": false,
+      "example_collisions": {
+        "0999": [
+          "LA",
+          "MH",
+          "TN",
+          "UP",
+          "WB"
+        ],
+        "9999": [
+          "JK",
+          "KA"
+        ]
+      }
+    },
+    "lgd_district_code": {
+      "distinct_codes": 732,
+      "distinct_state_code_pairs": 732,
+      "codes_in_more_than_one_state": 0,
+      "national": true,
+      "no_values_found": false,
+      "example_collisions": {}
+    }
+  }
+}

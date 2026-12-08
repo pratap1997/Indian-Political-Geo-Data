@@ -52,7 +52,7 @@ layers:
     size_mb: 11.2
     source_archive: vb_soi_uk_geojson.zip
     source_sha256: beaa2cef641ede7486e96be9ca53c174c4a20ec3e5723ae6db7d7bc8e7970146
-    build_sha256: 9199f8180093fc53b31c74e49dbb56f25cfc42be997794e6ce9d04243b04ee33
+    build_sha256: 4da191ece24f0a460e6098cc03352ce5d3f2cfb3698c1c445559f8db8b68a100
     rebuild: python -m pipelines.ingest_nwic_villages "Uttarakhand" --fetch
     status: verified
     notes: >-

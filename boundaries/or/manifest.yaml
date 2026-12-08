@@ -12,7 +12,7 @@ layers:
     size_mb: 53.1
     source_archive: vb_soi_or_geojson.zip
     source_sha256: d66dce51db780ca890cfcb0ff7fa5a7e786117ba4330f0c442b6b62cad8729a2
-    build_sha256: ce380727cbfff5af85dde18d98cd850cd805e6c4468f20788f70a4b5f5240387
+    build_sha256: d24762faefccfe07a469d8f14646452a29d9167bb8620f1683f701ed484d034b
     rebuild: python -m pipelines.ingest_nwic_villages "Odisha" --fetch
     status: verified
     notes: >-

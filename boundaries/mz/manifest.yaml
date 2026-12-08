@@ -12,7 +12,7 @@ layers:
     size_mb: 1.0
     source_archive: vb_soi_mz_geojson.zip
     source_sha256: ed16ffcd39339ae5ca7b15c9770bef10c2b81f6a9d6524c7028831cdbf971193
-    build_sha256: 2c136721fa2dbb576e14d07c8066faa1c666a61a626e54d95d31f0b57d6ce8c8
+    build_sha256: 10ef6960c9098127c0b7e97910caafeabbde6b905a6d4957d8af978f5ed647c2
     rebuild: python -m pipelines.ingest_nwic_villages "Mizoram" --fetch
     status: verified
     notes: >-

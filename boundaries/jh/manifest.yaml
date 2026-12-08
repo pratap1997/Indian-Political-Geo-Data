@@ -12,7 +12,7 @@ layers:
     size_mb: 21.4
     source_archive: vb_soi_jh_geojson.zip
     source_sha256: 1cae1d3a876be1f9cccf260bdeae2b38d93c02c93df04fb7252eaa97c1033966
-    build_sha256: 91ec7436c77f3d705b8a0a7150ae6c9a8ec18296fb1d8f4c841f2382414bd3a4
+    build_sha256: 7ab636a446d35d5a802657e235071aff5f2000cffac69c15b6c74ece1f3e263e
     rebuild: python -m pipelines.ingest_nwic_villages "Jharkhand" --fetch
     status: verified
     notes: >-
