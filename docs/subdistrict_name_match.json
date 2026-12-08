@@ -1,0 +1,1298 @@
+{
+  "reference": "Do the sub-districts the delimitation orders name exist in in-subdistrict-soi?",
+  "generated_by": "pipelines/audit_subdistrict_match.py",
+  "what_this_measures": "Every name an assembly extent attaches a tier word to, checked against the sub-district layer for that state. It measures the KEY, not the geometry: a name found is not a boundary verified.",
+  "why_it_was_needed": "The layer was ingested because the orders write their extents in this tier. That is a fact about the orders and says nothing about whether the tahsils they name can be found.",
+  "the_causes_of_a_miss": {
+    "reorganisation": "handled: successor states are searched with the parent",
+    "convention": "Sadar is the headquarters tahsil; the layer names it after its district. Counted apart, never forgiven silently.",
+    "coverage": "4,716 sub-districts held against the Directory's 7,112",
+    "spelling": "OCR damage and transliteration, not separated, inside the residue"
+  },
+  "mentions_checked": 17145,
+  "found": 7961,
+  "share_found": 0.464,
+  "the_finding": "Just under half of the sub-districts these orders name can be found in the layer by name. The figure is a poor summary: it runs from 0% to 100% by state and edition. Uttar Pradesh, the state the layer was most wanted for, reaches about 70%. Meghalaya reaches 0% because the Survey of India maps 11 units there and names them like districts, while the order names villages and dolloiships. Assam's 1961 extents reach 0% because the scan is too damaged to yield names at all, which is a fact about that parse and not about the layer. The tier is reachable in the sense that the orders name it and a layer of it exists; it is not reachable in the sense that would let a constituency be drawn.",
+  "what_would_raise_it": "Coverage first: 4,716 held against the Directory's 7,112. Then a name-similarity pass instead of exact matching, which would catch transliteration and OCR damage; this audit deliberately matches exactly, so its number is a floor and not an estimate.",
+  "editions": {
+    "1961": {
+      "states": {
+        "AP": {
+          "seats": 274,
+          "mentions": 468,
+          "found": 237,
+          "missing": 231,
+          "share_found": 0.506,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 1078,
+          "commonest_misses": [
+            "palakonda",
+            "puram",
+            "sattenapalli",
+            "mahbubnagar",
+            "nagar",
+            "west",
+            "sircilla",
+            "warangal"
+          ]
+        },
+        "AS": {
+          "seats": 87,
+          "mentions": 6,
+          "found": 0,
+          "missing": 6,
+          "share_found": 0.0,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 318,
+          "commonest_misses": [
+            "hills",
+            "hiis",
+            "hils",
+            "jowai",
+            "shilong"
+          ]
+        },
+        "BR": {
+          "seats": 286,
+          "mentions": 168,
+          "found": 73,
+          "missing": 95,
+          "share_found": 0.435,
+          "headquarters_tahsil_mentions": 94,
+          "sub_districts_held_for_this_state": 363,
+          "commonest_misses": [
+            "siwan",
+            "bettiah",
+            "gopalganj",
+            "sitamarhi",
+            "jamui",
+            "aurangabad",
+            "samastipur",
+            "araria"
+          ]
+        },
+        "GJ": {
+          "seats": 116,
+          "mentions": 169,
+          "found": 109,
+          "missing": 60,
+          "share_found": 0.645,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 247,
+          "commonest_misses": [
+            "patan",
+            "city",
+            "bhachau",
+            "jamnagar",
+            "bhavnagar",
+            "kankrej",
+            "sidhpur",
+            "anand"
+          ]
+        },
+        "KA": {
+          "seats": 169,
+          "mentions": 324,
+          "found": 131,
+          "missing": 193,
+          "share_found": 0.404,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 176,
+          "commonest_misses": [
+            "yadgir",
+            "speci",
+            "gulbarga",
+            "bijapur",
+            "udipi",
+            "bidar",
+            "kalyani",
+            "narona"
+          ]
+        },
+        "MH": {
+          "seats": 267,
+          "mentions": 368,
+          "found": 201,
+          "missing": 167,
+          "share_found": 0.546,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 344,
+          "commonest_misses": [
+            "patwari",
+            "brahmapuri",
+            "mominabad",
+            "palghar",
+            "nasik",
+            "amravati",
+            "nagpur",
+            "bhandara"
+          ]
+        },
+        "TN": {
+          "seats": 200,
+          "mentions": 233,
+          "found": 115,
+          "missing": 118,
+          "share_found": 0.494,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 296,
+          "commonest_misses": [
+            "tiruppattur",
+            "dindigul",
+            "saidapet",
+            "chingleput",
+            "item",
+            "tirukoilur",
+            "vridhachalam",
+            "kallakurichi"
+          ]
+        },
+        "UP": {
+          "seats": 405,
+          "mentions": 967,
+          "found": 405,
+          "missing": 562,
+          "share_found": 0.419,
+          "headquarters_tahsil_mentions": 5,
+          "sub_districts_held_for_this_state": 379,
+          "commonest_misses": [
+            "lekhpal",
+            "kanungo",
+            "pargana",
+            "kanpur",
+            "misrikh",
+            "sitapur",
+            "kadipur",
+            "domariaganj"
+          ]
+        },
+        "WB": {
+          "seats": 249,
+          "mentions": 144,
+          "found": 61,
+          "missing": 83,
+          "share_found": 0.424,
+          "headquarters_tahsil_mentions": 67,
+          "sub_districts_held_for_this_state": 91,
+          "commonest_misses": [
+            "harbour",
+            "contai",
+            "jhargram",
+            "barrackpore",
+            "qanungo",
+            "chandernagore",
+            "vishnupur",
+            "patwar"
+          ]
+        }
+      },
+      "share_found": 0.468
+    },
+    "1967": {
+      "states": {
+        "AP": {
+          "seats": 275,
+          "mentions": 535,
+          "found": 325,
+          "missing": 210,
+          "share_found": 0.607,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 1078,
+          "commonest_misses": [
+            "palakonda",
+            "huzurabad",
+            "mahabubabad",
+            "anakapalli",
+            "west",
+            "warangal",
+            "tekkali",
+            "cheepurupalli"
+          ]
+        },
+        "AS": {
+          "seats": 104,
+          "mentions": 105,
+          "found": 55,
+          "missing": 50,
+          "share_found": 0.524,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 318,
+          "commonest_misses": [
+            "gauhati",
+            "dibrugarh",
+            "jorhat",
+            "shillong",
+            "goalpara",
+            "lakhimpur",
+            "aijal",
+            "lungleh"
+          ]
+        },
+        "BR": {
+          "seats": 298,
+          "mentions": 217,
+          "found": 97,
+          "missing": 120,
+          "share_found": 0.447,
+          "headquarters_tahsil_mentions": 120,
+          "sub_districts_held_for_this_state": 363,
+          "commonest_misses": [
+            "sitamarhi",
+            "samastipur",
+            "bettiah",
+            "siwan",
+            "gopalganj",
+            "bihar",
+            "araria",
+            "katihar"
+          ]
+        },
+        "HP": {
+          "seats": 58,
+          "mentions": 68,
+          "found": 24,
+          "missing": 44,
+          "share_found": 0.353,
+          "headquarters_tahsil_mentions": 4,
+          "sub_districts_held_for_this_state": 112,
+          "commonest_misses": [
+            "hamirpur",
+            "kangra",
+            "dehra",
+            "nagar",
+            "sarkaghat",
+            "nalagarh",
+            "kandaghat",
+            "paonta"
+          ]
+        },
+        "HR": {
+          "seats": 75,
+          "mentions": 84,
+          "found": 21,
+          "missing": 63,
+          "share_found": 0.25,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 77,
+          "commonest_misses": [
+            "hissar",
+            "karnal",
+            "rewari",
+            "naraingarh",
+            "jagadhri",
+            "ambala",
+            "panipat",
+            "sonepat"
+          ]
+        },
+        "KA": {
+          "seats": 207,
+          "mentions": 387,
+          "found": 177,
+          "missing": 210,
+          "share_found": 0.457,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 176,
+          "commonest_misses": [
+            "gulbarga",
+            "chikkodi",
+            "bijapur",
+            "chitapur",
+            "yadgir",
+            "udipi",
+            "ranibennur",
+            "sampagaon"
+          ]
+        },
+        "MH": {
+          "seats": 248,
+          "mentions": 309,
+          "found": 186,
+          "missing": 123,
+          "share_found": 0.602,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 344,
+          "commonest_misses": [
+            "chanda",
+            "nasik",
+            "khamgaon",
+            "amravati",
+            "nagpur",
+            "bhandara",
+            "yeotmal",
+            "satara"
+          ]
+        },
+        "MN": {
+          "seats": 29,
+          "mentions": 72,
+          "found": 6,
+          "missing": 66,
+          "share_found": 0.083,
+          "headquarters_tahsil_mentions": 6,
+          "sub_districts_held_for_this_state": 30,
+          "commonest_misses": [
+            "hills",
+            "imphal",
+            "west",
+            "naharup",
+            "thoubal",
+            "east",
+            "headquarter",
+            "ahalup"
+          ]
+        },
+        "MP": {
+          "seats": 266,
+          "mentions": 366,
+          "found": 149,
+          "missing": 217,
+          "share_found": 0.407,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 415,
+          "commonest_misses": [
+            "sohagpur",
+            "bilaspur",
+            "surajpur",
+            "bazar",
+            "jagdalpur",
+            "chhindwara",
+            "huzur",
+            "janjgir"
+          ]
+        },
+        "OR": {
+          "seats": 111,
+          "mentions": 131,
+          "found": 35,
+          "missing": 96,
+          "share_found": 0.267,
+          "headquarters_tahsil_mentions": 22,
+          "sub_districts_held_for_this_state": 182,
+          "commonest_misses": [
+            "nowrangpur",
+            "bargarh",
+            "kendrapara",
+            "bamanghaty",
+            "nayagarh",
+            "digapahandy",
+            "koraput",
+            "khurda"
+          ]
+        },
+        "PB": {
+          "seats": 98,
+          "mentions": 116,
+          "found": 30,
+          "missing": 86,
+          "share_found": 0.259,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 266,
+          "commonest_misses": [
+            "bhatinda",
+            "muktsar",
+            "fazilka",
+            "taran",
+            "batala",
+            "hoshiarpur",
+            "jullundur",
+            "sangrur"
+          ]
+        },
+        "RJ": {
+          "seats": 172,
+          "mentions": 288,
+          "found": 125,
+          "missing": 163,
+          "share_found": 0.434,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 310,
+          "commonest_misses": [
+            "barmer",
+            "madhopur",
+            "sikar",
+            "dungarpur",
+            "kotri",
+            "pali",
+            "sadulshahar",
+            "ganganagar"
+          ]
+        },
+        "TN": {
+          "seats": 210,
+          "mentions": 269,
+          "found": 133,
+          "missing": 136,
+          "share_found": 0.494,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 296,
+          "commonest_misses": [
+            "periakulam",
+            "saidapet",
+            "tiruppattur",
+            "namakkal",
+            "gobichettipalayam",
+            "madurai",
+            "dindigul",
+            "kulittalai"
+          ]
+        },
+        "TR": {
+          "seats": 29,
+          "mentions": 39,
+          "found": 17,
+          "missing": 22,
+          "share_found": 0.436,
+          "headquarters_tahsil_mentions": 7,
+          "sub_districts_held_for_this_state": 23,
+          "commonest_misses": [
+            "agartala",
+            "kalyanpur",
+            "fatikroy",
+            "ishachandranagar",
+            "sub",
+            "kamalasagar",
+            "charilam",
+            "matinagar"
+          ]
+        },
+        "UP": {
+          "seats": 399,
+          "mentions": 621,
+          "found": 375,
+          "missing": 246,
+          "share_found": 0.604,
+          "headquarters_tahsil_mentions": 8,
+          "sub_districts_held_for_this_state": 379,
+          "commonest_misses": [
+            "ijaitapur",
+            "ghazipur",
+            "ghaziabad",
+            "moradabad",
+            "rampur",
+            "sitapur",
+            "misrikh",
+            "kadipur"
+          ]
+        },
+        "WB": {
+          "seats": 252,
+          "mentions": 151,
+          "found": 88,
+          "missing": 63,
+          "share_found": 0.583,
+          "headquarters_tahsil_mentions": 92,
+          "sub_districts_held_for_this_state": 91,
+          "commonest_misses": [
+            "barrackpore",
+            "harbour",
+            "contai",
+            "duars",
+            "lalbagh",
+            "serampore",
+            "chandernagore",
+            "jhargram"
+          ]
+        }
+      },
+      "share_found": 0.49
+    },
+    "1976": {
+      "states": {
+        "AP": {
+          "seats": 286,
+          "mentions": 531,
+          "found": 304,
+          "missing": 227,
+          "share_found": 0.573,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 1078,
+          "commonest_misses": [
+            "khammam",
+            "urban",
+            "palli",
+            "palakonda",
+            "sircilla",
+            "mahbubabad",
+            "warangal",
+            "miryalguda"
+          ]
+        },
+        "AS": {
+          "seats": 123,
+          "mentions": 123,
+          "found": 70,
+          "missing": 53,
+          "share_found": 0.569,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 318,
+          "commonest_misses": [
+            "nowgong",
+            "gauhati",
+            "goalpara",
+            "mangaldoi",
+            "jorhat",
+            "dibrugarh",
+            "marigaon",
+            "lakhimpur"
+          ]
+        },
+        "BR": {
+          "seats": 312,
+          "mentions": 200,
+          "found": 76,
+          "missing": 124,
+          "share_found": 0.38,
+          "headquarters_tahsil_mentions": 109,
+          "sub_districts_held_for_this_state": 363,
+          "commonest_misses": [
+            "sitamarhi",
+            "samastipur",
+            "siwan",
+            "araria",
+            "bagaha",
+            "gopalganj",
+            "muzaffarpur",
+            "begusarai"
+          ]
+        },
+        "GJ": {
+          "seats": 180,
+          "mentions": 468,
+          "found": 239,
+          "missing": 229,
+          "share_found": 0.511,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 247,
+          "commonest_misses": [
+            "jamnagar",
+            "dohad",
+            "bhavnagar",
+            "rural",
+            "anand",
+            "nakhatrana",
+            "anjar",
+            "morvi"
+          ]
+        },
+        "HP": {
+          "seats": 68,
+          "mentions": 76,
+          "found": 28,
+          "missing": 48,
+          "share_found": 0.368,
+          "headquarters_tahsil_mentions": 5,
+          "sub_districts_held_for_this_state": 112,
+          "commonest_misses": [
+            "dehra",
+            "hamirpur",
+            "kangra",
+            "ghumarwin",
+            "simla",
+            "nalagarh",
+            "rainka",
+            "paonta"
+          ]
+        },
+        "HR": {
+          "seats": 89,
+          "mentions": 104,
+          "found": 21,
+          "missing": 83,
+          "share_found": 0.202,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 77,
+          "commonest_misses": [
+            "karnal",
+            "jagadhri",
+            "panipat",
+            "thanesar",
+            "sonepat",
+            "hansi",
+            "hissar",
+            "fatehabad"
+          ]
+        },
+        "KA": {
+          "seats": 214,
+          "mentions": 682,
+          "found": 275,
+          "missing": 407,
+          "share_found": 0.403,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 176,
+          "commonest_misses": [
+            "bangalore",
+            "chikkodi",
+            "mysore",
+            "gulbarga",
+            "shimoga",
+            "belgaum",
+            "bijapur",
+            "davangere"
+          ]
+        },
+        "KL": {
+          "seats": 133,
+          "mentions": 177,
+          "found": 24,
+          "missing": 153,
+          "share_found": 0.136,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 75,
+          "commonest_misses": [
+            "tellicherry",
+            "ernad",
+            "tirur",
+            "palghat",
+            "trichur",
+            "quilon",
+            "neyyattinkara",
+            "quilandy"
+          ]
+        },
+        "MH": {
+          "seats": 282,
+          "mentions": 350,
+          "found": 229,
+          "missing": 121,
+          "share_found": 0.654,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 344,
+          "commonest_misses": [
+            "nasik",
+            "dhulia",
+            "nagpur",
+            "yeotmal",
+            "biloli",
+            "kankavali",
+            "sangameshwar",
+            "bassein"
+          ]
+        },
+        "ML": {
+          "seats": 60,
+          "mentions": 27,
+          "found": 0,
+          "missing": 27,
+          "share_found": 0.0,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 11,
+          "commonest_misses": [
+            "tura",
+            "simsanggiri",
+            "nongstoin",
+            "giri",
+            "sanggiri"
+          ]
+        },
+        "MN": {
+          "seats": 60,
+          "mentions": 86,
+          "found": 6,
+          "missing": 80,
+          "share_found": 0.07,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 30,
+          "commonest_misses": [
+            "west",
+            "east",
+            "naharup",
+            "thoubal",
+            "imphal",
+            "ahalup",
+            "bishenpur",
+            "churachandpur"
+          ]
+        },
+        "MP": {
+          "seats": 306,
+          "mentions": 404,
+          "found": 181,
+          "missing": 223,
+          "share_found": 0.448,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 415,
+          "commonest_misses": [
+            "sohagpur",
+            "bilaspur",
+            "huzur",
+            "rajnandgaon",
+            "chhindwara",
+            "gopadbanas",
+            "surajpur",
+            "bazar"
+          ]
+        },
+        "NL": {
+          "seats": 58,
+          "mentions": 106,
+          "found": 25,
+          "missing": 81,
+          "share_found": 0.236,
+          "headquarters_tahsil_mentions": 29,
+          "sub_districts_held_for_this_state": 22,
+          "commonest_misses": [
+            "jaluke",
+            "ongpangkong",
+            "mon",
+            "pedi",
+            "pfutsero",
+            "chuchuyimlang",
+            "naginimara",
+            "champang"
+          ]
+        },
+        "OR": {
+          "seats": 134,
+          "mentions": 169,
+          "found": 41,
+          "missing": 128,
+          "share_found": 0.243,
+          "headquarters_tahsil_mentions": 11,
+          "sub_districts_held_for_this_state": 182,
+          "commonest_misses": [
+            "berhampur",
+            "puri",
+            "jajpur",
+            "balasore",
+            "kendrapara",
+            "ghumsur",
+            "chatrapur",
+            "nayagarh"
+          ]
+        },
+        "PB": {
+          "seats": 114,
+          "mentions": 128,
+          "found": 31,
+          "missing": 97,
+          "share_found": 0.242,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 266,
+          "commonest_misses": [
+            "jullundur",
+            "mansa",
+            "batala",
+            "gurdaspur",
+            "taran",
+            "ludhiana",
+            "fazilka",
+            "muktsar"
+          ]
+        },
+        "RJ": {
+          "seats": 194,
+          "mentions": 291,
+          "found": 121,
+          "missing": 170,
+          "share_found": 0.416,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 310,
+          "commonest_misses": [
+            "barmer",
+            "bas",
+            "kaman",
+            "bayana",
+            "bundi",
+            "raipur",
+            "kotri",
+            "pali"
+          ]
+        },
+        "TN": {
+          "seats": 220,
+          "mentions": 289,
+          "found": 141,
+          "missing": 148,
+          "share_found": 0.488,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 296,
+          "commonest_misses": [
+            "tiruvallur",
+            "saidapet",
+            "kallakurichi",
+            "coimbatore",
+            "sathyamangalam",
+            "manaparai",
+            "vridhachalam",
+            "denkanikotta"
+          ]
+        },
+        "TR": {
+          "seats": 56,
+          "mentions": 129,
+          "found": 32,
+          "missing": 97,
+          "share_found": 0.248,
+          "headquarters_tahsil_mentions": 12,
+          "sub_districts_held_for_this_state": 23,
+          "commonest_misses": [
+            "belonia",
+            "kailasahar",
+            "barjala",
+            "manu",
+            "bampur",
+            "gandhigram",
+            "srinagar",
+            "krishnapur"
+          ]
+        },
+        "UP": {
+          "seats": 415,
+          "mentions": 508,
+          "found": 358,
+          "missing": 150,
+          "share_found": 0.705,
+          "headquarters_tahsil_mentions": 8,
+          "sub_districts_held_for_this_state": 379,
+          "commonest_misses": [
+            "ghazipur",
+            "kanpur",
+            "ghaziabad",
+            "pur",
+            "moradabad",
+            "rampur",
+            "sitapur",
+            "misrikh"
+          ]
+        },
+        "WB": {
+          "seats": 283,
+          "mentions": 133,
+          "found": 78,
+          "missing": 55,
+          "share_found": 0.586,
+          "headquarters_tahsil_mentions": 106,
+          "sub_districts_held_for_this_state": 91,
+          "commonest_misses": [
+            "barrackpore",
+            "harbour",
+            "lalbagh",
+            "contai",
+            "alipurduars",
+            "chandernagore",
+            "vishnupur",
+            "bongaon"
+          ]
+        }
+      },
+      "share_found": 0.458
+    },
+    "2008": {
+      "states": {
+        "AP": {
+          "seats": 294,
+          "mentions": 298,
+          "found": 184,
+          "missing": 114,
+          "share_found": 0.617,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 1078,
+          "commonest_misses": [
+            "urban",
+            "rural",
+            "warangal",
+            "yelamanchili",
+            "vemanpalli",
+            "indervelly",
+            "neradigonda",
+            "lokeswaram"
+          ]
+        },
+        "AS": {
+          "seats": 126,
+          "mentions": 120,
+          "found": 69,
+          "missing": 51,
+          "share_found": 0.575,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 318,
+          "commonest_misses": [
+            "nowgong",
+            "gauhati",
+            "goalpara",
+            "jorhat",
+            "mangaldoi",
+            "marigaon",
+            "dibrugarh",
+            "lakhimpur"
+          ]
+        },
+        "CT": {
+          "seats": 90,
+          "mentions": 155,
+          "found": 78,
+          "missing": 77,
+          "share_found": 0.503,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 146,
+          "commonest_misses": [
+            "jagdalpur",
+            "ambikapur",
+            "bilaspur",
+            "nawagarh",
+            "mahasamund",
+            "rajnandgaon",
+            "surajpur",
+            "bagicha"
+          ]
+        },
+        "GA": {
+          "seats": 40,
+          "mentions": 55,
+          "found": 37,
+          "missing": 18,
+          "share_found": 0.673,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 11,
+          "commonest_misses": [
+            "salcete",
+            "bicholim",
+            "canacona"
+          ]
+        },
+        "GJ": {
+          "seats": 182,
+          "mentions": 352,
+          "found": 225,
+          "missing": 127,
+          "share_found": 0.639,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 247,
+          "commonest_misses": [
+            "city",
+            "rajkot",
+            "bhavnagar",
+            "jamnagar",
+            "choryasi",
+            "junagadh",
+            "anand",
+            "anjar"
+          ]
+        },
+        "HP": {
+          "seats": 68,
+          "mentions": 107,
+          "found": 39,
+          "missing": 68,
+          "share_found": 0.364,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 112,
+          "commonest_misses": [
+            "rural",
+            "mandi",
+            "dehra",
+            "sahib",
+            "sub",
+            "kangra",
+            "dharamshala",
+            "chachiot"
+          ]
+        },
+        "HR": {
+          "seats": 90,
+          "mentions": 128,
+          "found": 40,
+          "missing": 88,
+          "share_found": 0.312,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 77,
+          "commonest_misses": [
+            "karnal",
+            "sonipat",
+            "hisar",
+            "faridabad",
+            "ambala",
+            "jagadhri",
+            "thanesar",
+            "panipat"
+          ]
+        },
+        "JH": {
+          "seats": 81,
+          "mentions": 49,
+          "found": 35,
+          "missing": 14,
+          "share_found": 0.714,
+          "headquarters_tahsil_mentions": 29,
+          "sub_districts_held_for_this_state": 262,
+          "commonest_misses": [
+            "dhalbhum",
+            "baghmara",
+            "pakaur",
+            "seraikella"
+          ]
+        },
+        "KA": {
+          "seats": 224,
+          "mentions": 588,
+          "found": 197,
+          "missing": 391,
+          "share_found": 0.335,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 176,
+          "commonest_misses": [
+            "kasaba",
+            "gulbarga",
+            "rural",
+            "belgaum",
+            "north",
+            "mysore",
+            "bijapur",
+            "raichur"
+          ]
+        },
+        "KL": {
+          "seats": 140,
+          "mentions": 190,
+          "found": 44,
+          "missing": 146,
+          "share_found": 0.232,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 75,
+          "commonest_misses": [
+            "thrissur",
+            "tirur",
+            "kanayannur",
+            "kottarakkara",
+            "kannur",
+            "thalassery",
+            "ernad",
+            "perinthalmanna"
+          ]
+        },
+        "MH": {
+          "seats": 288,
+          "mentions": 832,
+          "found": 361,
+          "missing": 471,
+          "share_found": 0.434,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 344,
+          "commonest_misses": [
+            "revenue",
+            "thane",
+            "nagpur",
+            "aurangabad",
+            "nashik",
+            "ambernath",
+            "shown",
+            "ahmednagar"
+          ]
+        },
+        "ML": {
+          "seats": 60,
+          "mentions": 2,
+          "found": 0,
+          "missing": 2,
+          "share_found": 0.0,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 11,
+          "commonest_misses": [
+            "umden",
+            "quarter"
+          ]
+        },
+        "MN": {
+          "seats": 60,
+          "mentions": 115,
+          "found": 8,
+          "missing": 107,
+          "share_found": 0.07,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 30,
+          "commonest_misses": [
+            "east",
+            "west",
+            "included",
+            "naharup",
+            "thoubal",
+            "imphal",
+            "ahalup",
+            "bishenpur"
+          ]
+        },
+        "MP": {
+          "seats": 230,
+          "mentions": 623,
+          "found": 211,
+          "missing": 412,
+          "share_found": 0.339,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 415,
+          "commonest_misses": [
+            "patwari",
+            "huzur",
+            "dhar",
+            "sagar",
+            "alirajpur",
+            "joura",
+            "nagod",
+            "khairlanji"
+          ]
+        },
+        "MZ": {
+          "seats": 40,
+          "mentions": 1,
+          "found": 1,
+          "missing": 0,
+          "share_found": 1.0,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 22,
+          "commonest_misses": []
+        },
+        "NL": {
+          "seats": 60,
+          "mentions": 108,
+          "found": 27,
+          "missing": 81,
+          "share_found": 0.25,
+          "headquarters_tahsil_mentions": 30,
+          "sub_districts_held_for_this_state": 22,
+          "commonest_misses": [
+            "jaluke",
+            "ongpangkong",
+            "mon",
+            "pedi",
+            "pfutsero",
+            "chuchuyimlang",
+            "naginimara",
+            "champang"
+          ]
+        },
+        "PB": {
+          "seats": 117,
+          "mentions": 158,
+          "found": 29,
+          "missing": 129,
+          "share_found": 0.184,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 266,
+          "commonest_misses": [
+            "east",
+            "amritsari",
+            "jalandhari",
+            "gurdaspur",
+            "sahib",
+            "batala",
+            "amritsarii",
+            "patiala"
+          ]
+        },
+        "RJ": {
+          "seats": 200,
+          "mentions": 339,
+          "found": 139,
+          "missing": 200,
+          "share_found": 0.41,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 310,
+          "commonest_misses": [
+            "bikaner",
+            "ladpura",
+            "shahpura",
+            "laxmangarh",
+            "nagaur",
+            "raipur",
+            "dungarpur",
+            "bhilwara"
+          ]
+        },
+        "SK": {
+          "seats": 31,
+          "mentions": 33,
+          "found": 22,
+          "missing": 11,
+          "share_found": 0.667,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 9,
+          "commonest_misses": [
+            "gyalshing",
+            "rabong",
+            "pakyong",
+            "ravong",
+            "rongli"
+          ]
+        },
+        "TN": {
+          "seats": 234,
+          "mentions": 426,
+          "found": 238,
+          "missing": 188,
+          "share_found": 0.559,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 296,
+          "commonest_misses": [
+            "south",
+            "north",
+            "karaikudi",
+            "viluppuram",
+            "udhagamandalam",
+            "dindigul",
+            "karur",
+            "tiruchirappalli"
+          ]
+        },
+        "TR": {
+          "seats": 60,
+          "mentions": 212,
+          "found": 52,
+          "missing": 160,
+          "share_found": 0.245,
+          "headquarters_tahsil_mentions": 11,
+          "sub_districts_held_for_this_state": 23,
+          "commonest_misses": [
+            "west",
+            "belonia",
+            "kailasahar",
+            "barjala",
+            "srinagar",
+            "laxminarayanpur",
+            "krishnapur",
+            "howaibari"
+          ]
+        },
+        "UK": {
+          "seats": 70,
+          "mentions": 128,
+          "found": 84,
+          "missing": 44,
+          "share_found": 0.656,
+          "headquarters_tahsil_mentions": 0,
+          "sub_districts_held_for_this_state": 79,
+          "commonest_misses": [
+            "dehradun",
+            "hardwar",
+            "nainital",
+            "rudraprayag",
+            "deoprayag",
+            "chaubattakhal",
+            "pithoragarh",
+            "bageshwar"
+          ]
+        },
+        "UP": {
+          "seats": 403,
+          "mentions": 540,
+          "found": 386,
+          "missing": 154,
+          "share_found": 0.715,
+          "headquarters_tahsil_mentions": 22,
+          "sub_districts_held_for_this_state": 379,
+          "commonest_misses": [
+            "ghaziabad",
+            "koil",
+            "agra",
+            "nagar",
+            "hapur",
+            "hathras",
+            "firozabad",
+            "sitapur"
+          ]
+        }
+      },
+      "share_found": 0.451
+    }
+  }
+}
