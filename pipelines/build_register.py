@@ -225,6 +225,7 @@ def read_geometry_layers(sources: dict[str, dict[str, Any]]) -> list[dict[str, A
                     "status": layer.get("status"),
                     "expected_count": layer.get("expected_count"),
                     "tracked": layer.get("tracked", True),
+                    "draft": bool(layer.get("draft")),
                     "rebuild": layer.get("rebuild"),
                     "source_id": layer.get("source_id"),
                     "licence": " ".join(str(source.get("licence", "")).split()),
@@ -245,7 +246,10 @@ def read_geometry_layers(sources: dict[str, dict[str, Any]]) -> list[dict[str, A
 def layer_status(layer: dict[str, Any]) -> str:
     if layer["status"] == "missing_geometry":
         return "declared_gap"
-    if layer["status"] == "indexed_only":
+    if layer["status"] == "indexed_only" or layer.get("draft"):
+        # A layer can be restricted AND draft. Reporting only the licence
+        # would let a grade-D dissolve sit in the register looking like a
+        # solid holding that merely cannot be published.
         return "draft_geometry"
     if layer["redistributable"] and layer["licence_category"] in OPEN_CATEGORIES:
         return "open_geometry"

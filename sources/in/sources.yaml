@@ -1,6 +1,36 @@
 state_code: IN
 state_name: India (National)
 sources:
+  - source_id: derived-pc-pre2008-dissolve
+    publisher: India Political Geography Commons (derived)
+    title: Pre-2008 parliamentary seats dissolved from in-ac-pre2008
+    url: https://github.com/pratap1997/Indian-Political-Geo-Data
+    retrieved_at: 2026-12-12
+    checksum_sha256: null
+    licence: Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: ['pc']
+    edition: '1976'
+    expected_grade: D
+    status: verified
+    notes: >-
+      Derived 2026-12-12, not fetched. From 1961 onward the delimitation order
+      defines a parliamentary constituency as a list of assembly
+      constituencies, so these seats are cut from in-ac-pre2008 using the
+      1976 order's own composition lists. The cited assembly NUMBERS are
+      useless in the states divided in 2000, as
+      docs/pc_1976_derivability.json records; the names are not, because a
+      renumbering leaves them alone, and matching on name recovers 358 of
+      Uttar Pradesh's 415 assembly seats where the numbers recovered none.
+      The method was measured rather than assumed: run over the sixteen
+      states whose parliamentary geometry this archive already holds, it
+      reproduces 203 seats with a median IoU of
+      1.0 - but 33 of them fall below 0.80 and
+      the worst is 0.04. About one derived seat in six is materially wrong and
+      there is no way to tell which without held geometry to compare against,
+      which is why every row is grade D and is_draft. Inherits the parent
+      layer's research-use licence and may not be published.
   - source_id: ncog-uttar-pradesh-cadastrals
     publisher: National Centre of Geo-Informatics (NCOG), Government of India
     title: NCOG Uttar Pradesh Cadastrals

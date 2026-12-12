@@ -1,0 +1,339 @@
+{
+  "reference": "Pre-2008 parliamentary seats dissolved out of the assembly layer",
+  "generated_by": "pipelines/derive_pc_pre2008.py",
+  "source_id": "derived-pc-pre2008-dissolve",
+  "licence": "Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable",
+  "not_committed": "Every polygon is cut from in-ac-pre2008, which is research-use and not redistributable. This inherits that and is gitignored.",
+  "why_a_dissolve_is_the_right_shape": "From 1961 onward the order defines a parliamentary constituency as a list of assembly constituencies, so this is what the order says rather than an approximation of it.",
+  "why_it_matches_on_names": "docs/pc_1976_derivability.json showed the cited assembly NUMBERS no longer denote the 1976 seats in the states divided in 2000. A renumbering leaves names alone, and matching on them recovers 358 of Uttar Pradesh's 415 where the numbers recovered none.",
+  "why_the_territory_is_the_same": "The 2000 divisions were clean carves, not redelimitations: Madhya Pradesh's 320 became 230 plus Chhattisgarh's 90, Bihar's 324 became 243 plus Jharkhand's 81, and Uttar Pradesh's 425 became 403 plus the 22 that went to Uttarakhand. The retained seats kept their ground and changed their numbers.",
+  "measured_against_what_is_already_held": {
+    "what_this_is": "The same dissolve run over the sixteen states whose parliamentary geometry this archive already holds, each derived seat compared with the held one. This is the only reason to believe the states where nothing is held.",
+    "seats_compared": 203,
+    "median_iou": 1.0,
+    "above_0_95": 136,
+    "below_0_80": 33,
+    "worst": [
+      {
+        "state": "KA",
+        "pc_no": 15,
+        "name": "Mysore",
+        "components": 8,
+        "thin": false,
+        "iou": 0.0366
+      },
+      {
+        "state": "TN",
+        "pc_no": 29,
+        "name": "Mayuram",
+        "components": 11,
+        "thin": false,
+        "iou": 0.3259
+      },
+      {
+        "state": "WB",
+        "pc_no": 32,
+        "name": "Midnapore",
+        "components": 14,
+        "thin": false,
+        "iou": 0.3427
+      },
+      {
+        "state": "KL",
+        "pc_no": 15,
+        "name": "Alleppey",
+        "components": 6,
+        "thin": false,
+        "iou": 0.4256
+      },
+      {
+        "state": "MH",
+        "pc_no": 1,
+        "name": "Rajapur",
+        "components": 3,
+        "thin": true,
+        "iou": 0.4257
+      }
+    ]
+  },
+  "seats_derived": 94,
+  "per_state": {
+    "AP": {
+      "parliamentary_seats": 42,
+      "derived": 27,
+      "incomplete": 15,
+      "assembly_resolution": {
+        "exact": 262,
+        "near": 11,
+        "ambiguous": 2,
+        "absent": 11
+      },
+      "already_held": true
+    },
+    "AR": {
+      "parliamentary_seats": 2,
+      "derived": 0,
+      "incomplete": 2,
+      "assembly_resolution": {
+        "exact": 9,
+        "near": 2,
+        "ambiguous": 0,
+        "absent": 18
+      },
+      "already_held": false
+    },
+    "AS": {
+      "parliamentary_seats": 13,
+      "derived": 9,
+      "incomplete": 4,
+      "assembly_resolution": {
+        "exact": 119,
+        "near": 2,
+        "ambiguous": 0,
+        "absent": 2
+      },
+      "already_held": true
+    },
+    "BR": {
+      "parliamentary_seats": 53,
+      "derived": 27,
+      "incomplete": 26,
+      "assembly_resolution": {
+        "exact": 226,
+        "near": 16,
+        "ambiguous": 5,
+        "absent": 65
+      },
+      "already_held": false
+    },
+    "DL": {
+      "parliamentary_seats": 7,
+      "derived": 0,
+      "incomplete": 7,
+      "assembly_resolution": {
+        "exact": 0,
+        "near": 0,
+        "ambiguous": 0,
+        "absent": 0
+      },
+      "already_held": false
+    },
+    "GDD": {
+      "parliamentary_seats": 2,
+      "derived": 0,
+      "incomplete": 2,
+      "assembly_resolution": {
+        "exact": 19,
+        "near": 3,
+        "ambiguous": 0,
+        "absent": 8
+      },
+      "already_held": false
+    },
+    "GJ": {
+      "parliamentary_seats": 25,
+      "derived": 13,
+      "incomplete": 12,
+      "assembly_resolution": {
+        "exact": 166,
+        "near": 4,
+        "ambiguous": 8,
+        "absent": 2
+      },
+      "already_held": true
+    },
+    "HP": {
+      "parliamentary_seats": 4,
+      "derived": 3,
+      "incomplete": 1,
+      "assembly_resolution": {
+        "exact": 63,
+        "near": 4,
+        "ambiguous": 0,
+        "absent": 1
+      },
+      "already_held": true
+    },
+    "HR": {
+      "parliamentary_seats": 10,
+      "derived": 7,
+      "incomplete": 3,
+      "assembly_resolution": {
+        "exact": 80,
+        "near": 7,
+        "ambiguous": 0,
+        "absent": 2
+      },
+      "already_held": true
+    },
+    "JK": {
+      "parliamentary_seats": 6,
+      "derived": 0,
+      "incomplete": 6,
+      "assembly_resolution": {
+        "exact": 0,
+        "near": 0,
+        "ambiguous": 0,
+        "absent": 0
+      },
+      "already_held": false
+    },
+    "KA": {
+      "parliamentary_seats": 27,
+      "derived": 16,
+      "incomplete": 11,
+      "assembly_resolution": {
+        "exact": 185,
+        "near": 24,
+        "ambiguous": 0,
+        "absent": 5
+      },
+      "already_held": true
+    },
+    "KL": {
+      "parliamentary_seats": 20,
+      "derived": 14,
+      "incomplete": 6,
+      "assembly_resolution": {
+        "exact": 126,
+        "near": 5,
+        "ambiguous": 0,
+        "absent": 2
+      },
+      "already_held": true
+    },
+    "MH": {
+      "parliamentary_seats": 47,
+      "derived": 27,
+      "incomplete": 20,
+      "assembly_resolution": {
+        "exact": 235,
+        "near": 24,
+        "ambiguous": 2,
+        "absent": 21
+      },
+      "already_held": true
+    },
+    "ML": {
+      "parliamentary_seats": 2,
+      "derived": 1,
+      "incomplete": 1,
+      "assembly_resolution": {
+        "exact": 58,
+        "near": 1,
+        "ambiguous": 0,
+        "absent": 1
+      },
+      "already_held": true
+    },
+    "MN": {
+      "parliamentary_seats": 2,
+      "derived": 2,
+      "incomplete": 0,
+      "assembly_resolution": {
+        "exact": 59,
+        "near": 1,
+        "ambiguous": 0,
+        "absent": 0
+      },
+      "already_held": true
+    },
+    "MP": {
+      "parliamentary_seats": 39,
+      "derived": 14,
+      "incomplete": 25,
+      "assembly_resolution": {
+        "exact": 205,
+        "near": 17,
+        "ambiguous": 0,
+        "absent": 84
+      },
+      "already_held": false
+    },
+    "OR": {
+      "parliamentary_seats": 21,
+      "derived": 11,
+      "incomplete": 10,
+      "assembly_resolution": {
+        "exact": 124,
+        "near": 8,
+        "ambiguous": 0,
+        "absent": 2
+      },
+      "already_held": true
+    },
+    "PB": {
+      "parliamentary_seats": 13,
+      "derived": 8,
+      "incomplete": 5,
+      "assembly_resolution": {
+        "exact": 99,
+        "near": 11,
+        "ambiguous": 0,
+        "absent": 4
+      },
+      "already_held": true
+    },
+    "RJ": {
+      "parliamentary_seats": 24,
+      "derived": 15,
+      "incomplete": 9,
+      "assembly_resolution": {
+        "exact": 183,
+        "near": 5,
+        "ambiguous": 2,
+        "absent": 4
+      },
+      "already_held": true
+    },
+    "TN": {
+      "parliamentary_seats": 38,
+      "derived": 21,
+      "incomplete": 17,
+      "assembly_resolution": {
+        "exact": 203,
+        "near": 9,
+        "ambiguous": 2,
+        "absent": 6
+      },
+      "already_held": true
+    },
+    "TR": {
+      "parliamentary_seats": 2,
+      "derived": 0,
+      "incomplete": 2,
+      "assembly_resolution": {
+        "exact": 52,
+        "near": 4,
+        "ambiguous": 0,
+        "absent": 0
+      },
+      "already_held": true
+    },
+    "UP": {
+      "parliamentary_seats": 84,
+      "derived": 53,
+      "incomplete": 31,
+      "assembly_resolution": {
+        "exact": 329,
+        "near": 29,
+        "ambiguous": 7,
+        "absent": 50
+      },
+      "already_held": false
+    },
+    "WB": {
+      "parliamentary_seats": 40,
+      "derived": 29,
+      "incomplete": 11,
+      "assembly_resolution": {
+        "exact": 266,
+        "near": 13,
+        "ambiguous": 0,
+        "absent": 4
+      },
+      "already_held": true
+    }
+  },
+  "size_mb": 0.53
+}

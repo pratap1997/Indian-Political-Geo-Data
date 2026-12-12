@@ -1,5 +1,42 @@
 state_code: IN
 layers:
+  - layer_id: in-pc-pre2008-derived
+    unit_type: pc
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: "2008-05-19"
+    expected_count: 94
+    source_id: derived-pc-pre2008-dissolve
+    file: boundaries/in/in_pc_pre2008_derived.parquet
+    tracked: false
+    size_mb: 0.53
+    source_archive: india-pc-pre2008-reconstructed.parquet
+    source_sha256: baf9c527f0d215cd91ef8fdbab306e92fdd2e6a998e2bb73f755306d45485fad
+    build_sha256: 027aa64a2cdc70e71121b5189be440b60fd1c1f4d15419a1768b0ed6285076b5
+    rebuild: python -m pipelines.derive_pc_pre2008 --only-missing
+    draft: true
+    status: verified
+    notes: >-
+      94 parliamentary seats of the 1976 order for Uttar
+      Pradesh (53 of 84), Bihar (27 of 53) and Madhya Pradesh (14 of 39) -
+      three of the seven states in-pc-pre2008 does not cover. Each is the
+      union of the assembly seats the order names for it, matched to
+      in-ac-pre2008 on NAME rather than number, because the 2000 divisions
+      renumbered those states without redrawing the seats they kept.
+      THIS IS NOT A MAP TO DRAW FROM. Measured against the sixteen states
+      whose parliamentary geometry is already held, the same dissolve
+      reproduces 203 seats at a median IoU of
+      1.0, but 33 fall below 0.80 and the
+      worst is 0.04: roughly one seat in six is materially wrong, and in
+      these three states there is nothing to compare against to find out
+      which. Every row carries is_draft true, grade D, its component count
+      and whether the scan gave it fewer components than its neighbours,
+      which is the one signal that correlates - such seats fail the check 71%
+      of the time against 14% for the rest. The remaining four states cannot
+      be derived at all: Delhi has no 1976 assembly table here, Jammu and
+      Kashmir's entries cite no assembly seats, Arunachal Pradesh's house
+      went from 30 seats to 60 in 1987 and Goa, Daman and Diu keeps 2 of its
+      30 names. Not committed: inherits in-ac-pre2008's research-use licence.
   - layer_id: in-subdistrict-soi
     unit_type: subdistrict
     edition: "soi"

@@ -73,3 +73,8 @@ boundaries/in/in_district_soi.parquet
 #   python -m pipelines.ingest_soi_subdistricts --fetch
 boundaries/in/in_subdistrict_soi.parquet
 boundaries/in/in_subdistrict_soi_unassigned.parquet
+
+# Pre-2008 parliamentary seats dissolved from in-ac-pre2008, so they inherit
+# its research-use licence:
+#   python -m pipelines.derive_pc_pre2008 --only-missing
+boundaries/in/in_pc_pre2008_derived.parquet

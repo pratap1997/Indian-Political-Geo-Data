@@ -87,8 +87,9 @@
     },
     "1976 pc": {
       "restricted_geometry": 14,
-      "text_only": 7,
-      "open_geometry": 2
+      "text_only": 4,
+      "open_geometry": 2,
+      "draft_geometry": 3
     },
     "2000 ac": {
       "declared_gap": 1
@@ -109,8 +110,8 @@
   "totals": {
     "nothing": 0,
     "declared_gap": 1,
-    "text_only": 61,
-    "draft_geometry": 0,
+    "text_only": 58,
+    "draft_geometry": 3,
     "restricted_geometry": 41,
     "open_geometry": 108
   },
@@ -3536,17 +3537,46 @@
           "source_id": "eci-dpaco-1976"
         }
       ],
-      "geometry": [],
+      "geometry": [
+        {
+          "layer_id": "in-pc-pre2008-derived",
+          "file": "boundaries/in/in_pc_pre2008_derived.parquet",
+          "features": 27,
+          "seats_the_gap_covers": null,
+          "status": "verified",
+          "sheet_status": "draft_geometry",
+          "licence": "Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable",
+          "licence_category": "restricted_or_unclear",
+          "redistributable": false,
+          "committed": false,
+          "rebuild": "python -m pipelines.derive_pc_pre2008 --only-missing",
+          "valid_from": "1976-12-01",
+          "valid_to": "2008-05-19",
+          "vintage_caveat": null,
+          "manifest": "boundaries/in/manifest.yaml"
+        }
+      ],
       "why_no_geometry": [
         {
           "reason": "it cannot be dissolved from the assembly map: assembly_numbering_partly_survives",
           "evidence": "only 135 of 312 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones; 15 of 53 parliamentary seats here have every component assembly seat verified",
           "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
           "from": "docs/pc_1976_derivability.json"
+        },
+        {
+          "reason": "a 1976 seat count and a modern one are not comparable here",
+          "evidence": "Bihar was divided in 2000, before the 2008 order, and the successor was renumbered 1 to 243; the 1976 order numbers undivided Bihar's 324 seats.",
+          "from": "docs/boundaries_in_crosscheck_report.json"
         }
       ],
       "cross_checks": [],
-      "status": "text_only"
+      "status": "draft_geometry",
+      "counts_differ": {
+        "named_by_the_order": 53,
+        "held_as_geometry": 27,
+        "delta": -26,
+        "neither_side_is_authority": "the order register is read off a scan and the layer may be an incomplete source; a difference is a question, not a verdict"
+      }
     },
     {
       "house": "pc",
@@ -3995,17 +4025,46 @@
           "source_id": "eci-dpaco-1976"
         }
       ],
-      "geometry": [],
+      "geometry": [
+        {
+          "layer_id": "in-pc-pre2008-derived",
+          "file": "boundaries/in/in_pc_pre2008_derived.parquet",
+          "features": 14,
+          "seats_the_gap_covers": null,
+          "status": "verified",
+          "sheet_status": "draft_geometry",
+          "licence": "Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable",
+          "licence_category": "restricted_or_unclear",
+          "redistributable": false,
+          "committed": false,
+          "rebuild": "python -m pipelines.derive_pc_pre2008 --only-missing",
+          "valid_from": "1976-12-01",
+          "valid_to": "2008-05-19",
+          "vintage_caveat": null,
+          "manifest": "boundaries/in/manifest.yaml"
+        }
+      ],
       "why_no_geometry": [
         {
           "reason": "it cannot be dissolved from the assembly map: assembly_numbering_partly_survives",
           "evidence": "only 69 of 306 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones; 1 of 39 parliamentary seats here have every component assembly seat verified",
           "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
           "from": "docs/pc_1976_derivability.json"
+        },
+        {
+          "reason": "a 1976 seat count and a modern one are not comparable here",
+          "evidence": "Divided in 2000 and renumbered 1 to 230; the 1976 order numbers undivided Madhya Pradesh's 320 seats.",
+          "from": "docs/boundaries_in_crosscheck_report.json"
         }
       ],
       "cross_checks": [],
-      "status": "text_only"
+      "status": "draft_geometry",
+      "counts_differ": {
+        "named_by_the_order": 39,
+        "held_as_geometry": 14,
+        "delta": -25,
+        "neither_side_is_authority": "the order register is read off a scan and the layer may be an incomplete source; a difference is a question, not a verdict"
+      }
     },
     {
       "house": "pc",
@@ -4233,17 +4292,46 @@
           "source_id": "eci-dpaco-1976"
         }
       ],
-      "geometry": [],
+      "geometry": [
+        {
+          "layer_id": "in-pc-pre2008-derived",
+          "file": "boundaries/in/in_pc_pre2008_derived.parquet",
+          "features": 53,
+          "seats_the_gap_covers": null,
+          "status": "verified",
+          "sheet_status": "draft_geometry",
+          "licence": "Research use with credit to Sandip Sukhtankar and Manasa Patnam; not redistributable",
+          "licence_category": "restricted_or_unclear",
+          "redistributable": false,
+          "committed": false,
+          "rebuild": "python -m pipelines.derive_pc_pre2008 --only-missing",
+          "valid_from": "1976-12-01",
+          "valid_to": "2008-05-19",
+          "vintage_caveat": null,
+          "manifest": "boundaries/in/manifest.yaml"
+        }
+      ],
       "why_no_geometry": [
         {
           "reason": "it cannot be dissolved from the assembly map: assembly_numbering_does_not_survive",
           "evidence": "none of the 415 assembly seats the 1976 order numbers for this state carries that number and name in the layer, so every cited number means a different seat; 0 of 84 parliamentary seats here have every component assembly seat verified",
           "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
           "from": "docs/pc_1976_derivability.json"
+        },
+        {
+          "reason": "a 1976 seat count and a modern one are not comparable here",
+          "evidence": "Divided in 2000 and renumbered 1 to 403; the 1976 order numbers undivided Uttar Pradesh's 425 seats.",
+          "from": "docs/boundaries_in_crosscheck_report.json"
         }
       ],
       "cross_checks": [],
-      "status": "text_only"
+      "status": "draft_geometry",
+      "counts_differ": {
+        "named_by_the_order": 84,
+        "held_as_geometry": 53,
+        "delta": -31,
+        "neither_side_is_authority": "the order register is read off a scan and the layer may be an incomplete source; a difference is a question, not a verdict"
+      }
     },
     {
       "house": "pc",
