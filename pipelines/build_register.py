@@ -273,6 +273,7 @@ class Reasons:
         self.georef = load_report("boundaries_in_georeference_report.json")
         self.ac_pre2008 = load_report("pre2008_ac_ingest_report.json")
         self.pc_pre2008 = load_report("pre2008_pc_ingest_report.json")
+        self.pc_derivable = load_report("pc_1976_derivability.json")
         self.georef_refusals = {
             entry.get("state_code"): entry for entry in self.georef.get("skipped", [])
         }
@@ -332,6 +333,35 @@ class Reasons:
             "from": "docs/extent_resolvability_report.json",
         }
 
+    def parliamentary_not_derivable(
+        self, house: str, edition: str, code: str
+    ) -> dict[str, Any] | None:
+        """Why a 1976 parliamentary sheet cannot be cut from the assembly one.
+
+        A parliamentary seat of this era IS a list of assembly seats, so the
+        absence of a parliamentary layer looks like a missing file and is not
+        one. Without this, a reader is invited to hunt for a better source
+        when the obstacle is that the assembly numbering no longer means what
+        the order meant by it.
+        """
+        if house != "pc" or edition != "1976":
+            return None
+        state = ((self.pc_derivable.get("states") or {}).get(code))
+        if not state or state.get("in_the_geometry_layer"):
+            return None
+        return {
+            "reason": f"it cannot be dissolved from the assembly map: {state['obstacle']}",
+            "evidence": (
+                f"{state['why']}; {state['parliamentary_seats_fully_derivable']} of "
+                f"{state['parliamentary_seats_in_the_order']} parliamentary seats "
+                f"here have every component assembly seat verified"
+            ),
+            "why_a_dissolve_should_have_worked": self.pc_derivable.get(
+                "why_a_dissolve_should_work"
+            ),
+            "from": "docs/pc_1976_derivability.json",
+        }
+
     def deferred_but_not_1976(self, edition: str, code: str) -> dict[str, Any] | None:
         if edition != "1976":
             return None
@@ -344,15 +374,20 @@ class Reasons:
             "from": "docs/deferred_delimitation_evidence.json",
         }
 
-    def georeference_refused(self, edition: str, code: str) -> dict[str, Any] | None:
-        """Only the 1976 sheets: the refusal is about the pre-2008 plates.
+    def georeference_refused(
+        self, house: str, edition: str, code: str
+    ) -> dict[str, Any] | None:
+        """Only the 1976 ASSEMBLY sheets: the plates are an assembly map.
 
-        An earlier draft of this generator attached these refusals to every
-        edition, so Gujarat's unfittable outline turned up as a reason the
-        1961 constituencies cannot be drawn. It is not: nobody tried to draw
-        them from a plate. The refusal is evidence about one instrument.
+        An earlier draft attached these refusals to every edition, so
+        Gujarat's unfittable outline turned up as a reason the 1961
+        constituencies cannot be drawn. Narrowing it to 1976 left the same
+        fault one axis over: the refusals were still reaching parliamentary
+        sheets, where nobody tried to fit a plate either. The refusal is
+        evidence about one instrument, and that instrument draws assembly
+        seats.
         """
-        if edition != "1976":
+        if house != "ac" or edition != "1976":
             return None
         entry = self.georef_refusals.get(code)
         if not entry:
@@ -553,13 +588,14 @@ def build() -> dict[str, Any]:
             continue
         for finder in (
             reasons.micro_unit_wall(house, edition, state_key),
+            reasons.parliamentary_not_derivable(house, edition, state_key),
             reasons.deferred_but_not_1976(edition, state_key),
             # Only where there is a modern count on the sheet to mis-compare:
             # on a text-only sheet the note would float free of any number.
             reasons.numbering_not_comparable(edition, state_key)
             if entry["geometry"]
             else None,
-            reasons.georeference_refused(edition, state_key),
+            reasons.georeference_refused(house, edition, state_key),
         ):
             if finder:
                 entry["why_no_geometry"].append(finder)

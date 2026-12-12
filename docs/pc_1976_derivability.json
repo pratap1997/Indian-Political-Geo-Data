@@ -1,0 +1,246 @@
+{
+  "reference": "Why in-pc-pre2008 stops at sixteen states",
+  "generated_by": "pipelines/audit_pc_derivability.py",
+  "what_this_measures": "For every state the 1976 parliamentary order names, whether its seats could be cut out of in-ac-pre2008 using the order's own composition lists. The test is whether each cited assembly number still denotes the seat the 1976 order gave it.",
+  "why_a_dissolve_should_work": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+  "why_it_does_not": "A 1976 assembly number means the 1976 seat only in a state whose numbering survived. Where a state was divided in 2000, resized on statehood, or had its house reconstituted, the same number in the layer is a different seat, and a dissolve keyed on it yields a parliamentary constituency built of the wrong pieces: a map that looks finished and is wrong, which is worse than a gap.",
+  "states_in_the_order": 23,
+  "states_in_the_layer": 16,
+  "states_absent": 7,
+  "parliamentary_seats_absent": 193,
+  "of_those_fully_derivable": 16,
+  "the_finding": "The sixteen states in the layer are not an arbitrary subset: they are the states whose 1976 assembly numbering survived into the modern map. Of the 193 parliamentary seats absent from it, 16 could be dissolved with every component seat verified on number and name. Anything built from in-ac-pre2008 would also inherit its research-use licence and could not be published.",
+  "states": {
+    "AP": {
+      "parliamentary_seats_in_the_order": 42,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 283,
+      "assembly_seats_in_the_1976_order": 286,
+      "assembly_seats_keeping_number_and_name": 251,
+      "parliamentary_seats_fully_derivable": 19,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "AR": {
+      "parliamentary_seats_in_the_order": 2,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 29,
+      "assembly_seats_in_the_1976_order": 29,
+      "assembly_seats_keeping_number_and_name": 0,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "assembly_numbering_does_not_survive",
+      "why": "none of the 29 assembly seats the 1976 order numbers for this state carries that number and name in the layer, so every cited number means a different seat"
+    },
+    "AS": {
+      "parliamentary_seats_in_the_order": 13,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 121,
+      "assembly_seats_in_the_1976_order": 123,
+      "assembly_seats_keeping_number_and_name": 117,
+      "parliamentary_seats_fully_derivable": 7,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "BR": {
+      "parliamentary_seats_in_the_order": 53,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 319,
+      "assembly_seats_in_the_1976_order": 312,
+      "assembly_seats_keeping_number_and_name": 135,
+      "parliamentary_seats_fully_derivable": 15,
+      "obstacle": "assembly_numbering_partly_survives",
+      "why": "only 135 of 312 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones"
+    },
+    "DL": {
+      "parliamentary_seats_in_the_order": 7,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 55,
+      "assembly_seats_in_the_1976_order": 0,
+      "assembly_seats_keeping_number_and_name": 0,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "no_assembly_table_in_this_archive",
+      "why": "this archive holds no 1976 assembly register for the state, so the numbers the parliamentary entries cite cannot be checked against anything"
+    },
+    "GDD": {
+      "parliamentary_seats_in_the_order": 2,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 30,
+      "assembly_seats_in_the_1976_order": 30,
+      "assembly_seats_keeping_number_and_name": 2,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "assembly_numbering_partly_survives",
+      "why": "only 2 of 30 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones",
+      "compared_against": "GA"
+    },
+    "GJ": {
+      "parliamentary_seats_in_the_order": 25,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 177,
+      "assembly_seats_in_the_1976_order": 180,
+      "assembly_seats_keeping_number_and_name": 174,
+      "parliamentary_seats_fully_derivable": 19,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "HP": {
+      "parliamentary_seats_in_the_order": 4,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 65,
+      "assembly_seats_in_the_1976_order": 68,
+      "assembly_seats_keeping_number_and_name": 63,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "HR": {
+      "parliamentary_seats_in_the_order": 10,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 88,
+      "assembly_seats_in_the_1976_order": 89,
+      "assembly_seats_keeping_number_and_name": 80,
+      "parliamentary_seats_fully_derivable": 4,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "JK": {
+      "parliamentary_seats_in_the_order": 6,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 0,
+      "assembly_seats_in_the_1976_order": 0,
+      "assembly_seats_keeping_number_and_name": 0,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "no_assembly_seats_cited",
+      "why": "the order lists no assembly constituencies for this state's parliamentary seats, so there is nothing to dissolve"
+    },
+    "KA": {
+      "parliamentary_seats_in_the_order": 27,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 209,
+      "assembly_seats_in_the_1976_order": 214,
+      "assembly_seats_keeping_number_and_name": 181,
+      "parliamentary_seats_fully_derivable": 6,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "KL": {
+      "parliamentary_seats_in_the_order": 20,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 131,
+      "assembly_seats_in_the_1976_order": 133,
+      "assembly_seats_keeping_number_and_name": 123,
+      "parliamentary_seats_fully_derivable": 11,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "MH": {
+      "parliamentary_seats_in_the_order": 47,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 271,
+      "assembly_seats_in_the_1976_order": 282,
+      "assembly_seats_keeping_number_and_name": 225,
+      "parliamentary_seats_fully_derivable": 17,
+      "obstacle": "assembly_numbering_partly_survives",
+      "why": "only 225 of 282 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones"
+    },
+    "ML": {
+      "parliamentary_seats_in_the_order": 2,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 59,
+      "assembly_seats_in_the_1976_order": 60,
+      "assembly_seats_keeping_number_and_name": 58,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "MN": {
+      "parliamentary_seats_in_the_order": 2,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 58,
+      "assembly_seats_in_the_1976_order": 60,
+      "assembly_seats_keeping_number_and_name": 59,
+      "parliamentary_seats_fully_derivable": 1,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "MP": {
+      "parliamentary_seats_in_the_order": 39,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 312,
+      "assembly_seats_in_the_1976_order": 306,
+      "assembly_seats_keeping_number_and_name": 69,
+      "parliamentary_seats_fully_derivable": 1,
+      "obstacle": "assembly_numbering_partly_survives",
+      "why": "only 69 of 306 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones"
+    },
+    "OR": {
+      "parliamentary_seats_in_the_order": 21,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 131,
+      "assembly_seats_in_the_1976_order": 134,
+      "assembly_seats_keeping_number_and_name": 120,
+      "parliamentary_seats_fully_derivable": 10,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "PB": {
+      "parliamentary_seats_in_the_order": 13,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 108,
+      "assembly_seats_in_the_1976_order": 114,
+      "assembly_seats_keeping_number_and_name": 95,
+      "parliamentary_seats_fully_derivable": 5,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "RJ": {
+      "parliamentary_seats_in_the_order": 24,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 183,
+      "assembly_seats_in_the_1976_order": 194,
+      "assembly_seats_keeping_number_and_name": 183,
+      "parliamentary_seats_fully_derivable": 14,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "TN": {
+      "parliamentary_seats_in_the_order": 38,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 227,
+      "assembly_seats_in_the_1976_order": 220,
+      "assembly_seats_keeping_number_and_name": 202,
+      "parliamentary_seats_fully_derivable": 17,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "TR": {
+      "parliamentary_seats_in_the_order": 2,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 52,
+      "assembly_seats_in_the_1976_order": 56,
+      "assembly_seats_keeping_number_and_name": 52,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    },
+    "UP": {
+      "parliamentary_seats_in_the_order": 84,
+      "in_the_geometry_layer": false,
+      "assembly_numbers_cited": 389,
+      "assembly_seats_in_the_1976_order": 415,
+      "assembly_seats_keeping_number_and_name": 0,
+      "parliamentary_seats_fully_derivable": 0,
+      "obstacle": "assembly_numbering_does_not_survive",
+      "why": "none of the 415 assembly seats the 1976 order numbers for this state carries that number and name in the layer, so every cited number means a different seat"
+    },
+    "WB": {
+      "parliamentary_seats_in_the_order": 40,
+      "in_the_geometry_layer": true,
+      "assembly_numbers_cited": 287,
+      "assembly_seats_in_the_1976_order": 283,
+      "assembly_seats_keeping_number_and_name": 258,
+      "parliamentary_seats_fully_derivable": 20,
+      "obstacle": "numbering_survives",
+      "why": "the dissolve should work here"
+    }
+  }
+}

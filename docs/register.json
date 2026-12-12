@@ -3445,6 +3445,12 @@
       "geometry": [],
       "why_no_geometry": [
         {
+          "reason": "it cannot be dissolved from the assembly map: assembly_numbering_does_not_survive",
+          "evidence": "none of the 29 assembly seats the 1976 order numbers for this state carries that number and name in the layer, so every cited number means a different seat; 0 of 2 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
+        },
+        {
           "reason": "delimitation was deferred here, but the 2008 geometry is not the 1976 map",
           "evidence": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood in 1987, so the map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number.",
           "from": "docs/deferred_delimitation_evidence.json"
@@ -3531,7 +3537,14 @@
         }
       ],
       "geometry": [],
-      "why_no_geometry": [],
+      "why_no_geometry": [
+        {
+          "reason": "it cannot be dissolved from the assembly map: assembly_numbering_partly_survives",
+          "evidence": "only 135 of 312 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones; 15 of 53 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
+        }
+      ],
       "cross_checks": [],
       "status": "text_only"
     },
@@ -3552,9 +3565,10 @@
       "geometry": [],
       "why_no_geometry": [
         {
-          "reason": "the georeferenced cross-check refused this state: its constituencies are smaller than this method's error",
-          "evidence": "median seat radius 1.5 km against a bar of 6.0 km",
-          "from": "docs/boundaries_in_georeference_report.json"
+          "reason": "it cannot be dissolved from the assembly map: no_assembly_table_in_this_archive",
+          "evidence": "this archive holds no 1976 assembly register for the state, so the numbers the parliamentary entries cite cannot be checked against anything; 0 of 7 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
         }
       ],
       "cross_checks": [],
@@ -3575,7 +3589,14 @@
         }
       ],
       "geometry": [],
-      "why_no_geometry": [],
+      "why_no_geometry": [
+        {
+          "reason": "it cannot be dissolved from the assembly map: assembly_numbering_partly_survives",
+          "evidence": "only 2 of 30 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones; 0 of 2 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
+        }
+      ],
       "cross_checks": [],
       "status": "text_only"
     },
@@ -3615,13 +3636,7 @@
           "manifest": "boundaries/in/manifest.yaml"
         }
       ],
-      "why_no_geometry": [
-        {
-          "reason": "the georeferenced cross-check refused this state: the state outline could not be fitted",
-          "evidence": "outline overlap 0.5368 against a bar of 0.93",
-          "from": "docs/boundaries_in_georeference_report.json"
-        }
-      ],
+      "why_no_geometry": [],
       "cross_checks": [],
       "status": "restricted_geometry",
       "counts_differ": {
@@ -3728,9 +3743,10 @@
       "geometry": [],
       "why_no_geometry": [
         {
-          "reason": "the georeferenced cross-check refused this state: the state outline could not be fitted",
-          "evidence": "outline overlap 0.7288 against a bar of 0.93",
-          "from": "docs/boundaries_in_georeference_report.json"
+          "reason": "it cannot be dissolved from the assembly map: no_assembly_seats_cited",
+          "evidence": "the order lists no assembly constituencies for this state's parliamentary seats, so there is nothing to dissolve; 0 of 6 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
         }
       ],
       "cross_checks": [],
@@ -3772,13 +3788,7 @@
           "manifest": "boundaries/in/manifest.yaml"
         }
       ],
-      "why_no_geometry": [
-        {
-          "reason": "the georeferenced cross-check refused this state: the state outline could not be fitted",
-          "evidence": "outline overlap 0.8677 against a bar of 0.93",
-          "from": "docs/boundaries_in_georeference_report.json"
-        }
-      ],
+      "why_no_geometry": [],
       "cross_checks": [],
       "status": "restricted_geometry",
       "counts_differ": {
@@ -3864,13 +3874,7 @@
           "manifest": "boundaries/in/manifest.yaml"
         }
       ],
-      "why_no_geometry": [
-        {
-          "reason": "the georeferenced cross-check refused this state: the state outline could not be fitted",
-          "evidence": "outline overlap 0.6504 against a bar of 0.93",
-          "from": "docs/boundaries_in_georeference_report.json"
-        }
-      ],
+      "why_no_geometry": [],
       "cross_checks": [],
       "status": "restricted_geometry",
       "counts_differ": {
@@ -3992,7 +3996,14 @@
         }
       ],
       "geometry": [],
-      "why_no_geometry": [],
+      "why_no_geometry": [
+        {
+          "reason": "it cannot be dissolved from the assembly map: assembly_numbering_partly_survives",
+          "evidence": "only 69 of 306 assembly seats keep both their 1976 number and name in the layer, so a dissolve would be built partly from the wrong seats and could not be told apart from one built from the right ones; 1 of 39 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
+        }
+      ],
       "cross_checks": [],
       "status": "text_only"
     },
@@ -4223,7 +4234,14 @@
         }
       ],
       "geometry": [],
-      "why_no_geometry": [],
+      "why_no_geometry": [
+        {
+          "reason": "it cannot be dissolved from the assembly map: assembly_numbering_does_not_survive",
+          "evidence": "none of the 415 assembly seats the 1976 order numbers for this state carries that number and name in the layer, so every cited number means a different seat; 0 of 84 parliamentary seats here have every component assembly seat verified",
+          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
+          "from": "docs/pc_1976_derivability.json"
+        }
+      ],
       "cross_checks": [],
       "status": "text_only"
     },
