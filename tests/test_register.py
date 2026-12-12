@@ -30,6 +30,38 @@ class TestItIsGenerated(unittest.TestCase):
     def test_the_page_says_it_is_generated(self):
         self.assertIn("Do not edit by hand", PAGE.read_text(encoding="utf-8"))
 
+    def test_every_untracked_layer_has_a_fallback_or_the_register_shifts(self):
+        """The guard this file should have had two commits earlier.
+
+        A layer that is gitignored is absent in CI. Without an entry in
+        COUNTS_WHEN_THE_LAYER_IS_ABSENT its counts collapse into one row
+        under the manifest's own state code, the register grows a sheet, and
+        the comparison below fails for a reason that has nothing to do with
+        the change being tested. It has happened twice: once for
+        in-ac-pre2008 and again for in-pc-pre2008-derived.
+        """
+        import yaml as _yaml
+
+        from pipelines.build_register import COUNTS_WHEN_THE_LAYER_IS_ABSENT
+
+        for mpath in sorted((ROOT / "boundaries").glob("*/manifest.yaml")):
+            data = _yaml.safe_load(mpath.read_text(encoding="utf-8")) or {}
+            for layer in data.get("layers", []):
+                if layer.get("tracked", True) or not layer.get("file"):
+                    continue
+                if layer.get("unit_type") not in ("ac", "pc"):
+                    continue   # only constituency layers become register sheets
+                national = data.get("state_code") == "IN"
+                if not national:
+                    continue   # a state layer already collapses to its own state
+                with self.subTest(layer=layer["layer_id"]):
+                    self.assertIn(
+                        layer["layer_id"], COUNTS_WHEN_THE_LAYER_IS_ABSENT,
+                        f"{layer['layer_id']} is untracked and national: without a "
+                        f"fallback the register differs between a clean checkout "
+                        f"and a built one",
+                    )
+
     def test_it_does_not_depend_on_layers_a_clean_checkout_lacks(self):
         """The published register must not change shape with what is on disk.
 

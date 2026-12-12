@@ -136,17 +136,28 @@ def read_text_registers() -> list[dict[str, Any]]:
 # code, which quietly turned 27 states' worth of sheets into a single "IN" row
 # and made the published register unreproducible -- the archive's own rule,
 # broken by the file that is supposed to describe it.
-COUNTS_WHEN_THE_LAYER_IS_ABSENT: dict[str, tuple[str, list[str], str]] = {
+COUNTS_WHEN_THE_LAYER_IS_ABSENT: dict[str, tuple[str, list[str], str, str]] = {
     "in-ac-pre2008": (
         "pre2008_ac_ingest_report.json",
         ["agreement_with_the_2008_register", "per_state"],
         "comparable",
+        "",
     ),
-    "in-pc-pre2008": ("pre2008_pc_ingest_report.json", ["seats_per_state"], ""),
+    "in-pc-pre2008": ("pre2008_pc_ingest_report.json", ["seats_per_state"], "", ""),
     "in-ac-pre2008-boundariesin": (
         "boundaries_in_georeference_report.json",
         ["per_state"],
         "seats_drawn",
+        "",
+    ),
+    # The derived report carries every state the dissolve TOUCHED, including
+    # the sixteen it only used as a check and never wrote. Those must not
+    # appear as holdings, so a state is skipped where already_held is true.
+    "in-pc-pre2008-derived": (
+        "pc_pre2008_derived_report.json",
+        ["per_state"],
+        "derived",
+        "already_held",
     ),
 }
 
@@ -155,7 +166,7 @@ def per_state_from_report(layer_id: str) -> dict[str, int] | None:
     spec = COUNTS_WHEN_THE_LAYER_IS_ABSENT.get(layer_id)
     if not spec:
         return None
-    name, path, field = spec
+    name, path, field, skip_if = spec
     report_path = DOCS / name
     if not report_path.exists():
         return None
@@ -166,8 +177,10 @@ def per_state_from_report(layer_id: str) -> dict[str, int] | None:
             return None
     out: dict[str, int] = {}
     for code, value in block.items():
+        if skip_if and isinstance(value, dict) and value.get(skip_if):
+            continue
         count = value.get(field) if field else value
-        if isinstance(count, int):
+        if isinstance(count, int) and count > 0:
             out[code] = count
     return out or None
 
