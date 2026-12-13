@@ -70,7 +70,22 @@ PLAN: list[dict[str, Any]] = [
      "old": "pc_1976_order_register.json",
      "new": "pc_2008_order_register.json",
      "national": "in/in_pc_2008.parquet"},
+    # Nagaland returns a single member, and the 1976 order gives it no
+    # parliamentary schedule at all: a one-seat territory needs no list of
+    # component constituencies because the seat is the whole territory. So
+    # the seat-by-seat register comparison the other legs rely on has nothing
+    # to compare, and a different check applies - see single_seat below.
+    {"house": "pc", "states": ["NL"], "single_seat": True,
+     "old": "pc_1976_order_register.json",
+     "new": "pc_2008_order_register.json",
+     "national": "in/in_pc_2008.parquet"},
 ]
+
+# For a single-seat territory the evidence is geometric rather than textual:
+# the state's own 1976 ASSEMBLY layer, already published here on the deferred
+# -delimitation evidence, must cover the same ground as the 2008
+# parliamentary seat. Nagaland measures 0.9906.
+LEAST_OUTLINE_AGREEMENT = 0.95
 
 # States where the delimitation was deferred but the map still is not the 1976
 # one, recorded so the omission is a decision and not an oversight.
@@ -118,6 +133,62 @@ def compare(old_rows: list[dict[str, Any]],
     }
 
 
+def single_seat_verdict(code: str, national: Path) -> dict[str, Any]:
+    """Does this state's 1976 assembly map cover the 2008 parliamentary seat?
+
+    A one-seat territory's parliamentary constituency is its whole territory,
+    so the question is only whether the territory is the same. The state's
+    own assembly layer, already dated to 1976 on the deferred-delimitation
+    evidence, answers it without borrowing anything newer.
+    """
+    from shapely import from_wkb
+    from shapely.ops import unary_union
+    from shapely.validation import make_valid
+
+    assembly = BOUNDARIES / code.lower() / f"{code.lower()}_ac_1976.parquet"
+    if not assembly.exists():
+        return {"passes": False,
+                "why": f"no {code.lower()}-ac-1976 layer to measure against"}
+
+    pc_rows = [r for r in pq.read_table(
+        national, columns=["state_code", "seat_no", "geometry"]).to_pylist()
+        if r["state_code"] == code]
+    if len(pc_rows) != 1:
+        return {"passes": False,
+                "why": f"{code} has {len(pc_rows)} parliamentary seats in the "
+                       f"2008 layer, so the single-seat argument does not apply",
+                "seats_found": len(pc_rows)}
+
+    def whole(geoms: list[Any]) -> Any:
+        fixed = [g if g.is_valid else make_valid(g) for g in geoms]
+        merged = unary_union(fixed)
+        return merged if merged.is_valid else make_valid(merged)
+
+    ac = whole([from_wkb(r["geometry"]) for r in
+                pq.read_table(assembly, columns=["geometry"]).to_pylist()])
+    pc = whole([from_wkb(pc_rows[0]["geometry"])])
+    union = ac.union(pc).area
+    share = round(ac.intersection(pc).area / union, 4) if union else 0.0
+    return {
+        "passes": share >= LEAST_OUTLINE_AGREEMENT,
+        "why": ("the 1976 assembly map and the 2008 parliamentary seat do not "
+                "cover the same ground" if share < LEAST_OUTLINE_AGREEMENT else ""),
+        "what_was_checked": (
+            f"the union of {code.lower()}-ac-1976 against the single 2008 "
+            f"parliamentary seat; a one-seat territory's constituency is its "
+            f"whole territory, so this asks only whether the territory moved"
+        ),
+        "outline_agreement": share,
+        "least_required": LEAST_OUTLINE_AGREEMENT,
+        "why_no_register_comparison": (
+            "the 1976 order gives this state no parliamentary schedule: a "
+            "one-seat territory needs no list of component constituencies, so "
+            "there is no text to compare seat by seat"
+        ),
+        "seat_name_carried_from": "the 2008 order, there being no 1976 entry",
+    }
+
+
 def write_layer(national: Path, code: str, house: str,
                 verdict: dict[str, Any]) -> dict[str, Any]:
     table = pq.read_table(national)
@@ -160,6 +231,18 @@ def build() -> dict[str, Any]:
         new = register(leg["new"])
         national = BOUNDARIES / leg["national"]
         for code in leg["states"]:
+            if leg.get("single_seat"):
+                verdict = single_seat_verdict(code, national)
+                if not verdict["passes"]:
+                    refused.append({"state_code": code, "house": leg["house"],
+                                    "why": verdict["why"], "evidence": verdict})
+                    continue
+                record = write_layer(national, code, leg["house"], verdict)
+                record["state_code"] = code
+                record["house"] = leg["house"]
+                written.append(record)
+                continue
+
             verdict = compare(old.get(code) or [], new.get(code) or [])
             if verdict["comparable"] == 0:
                 refused.append({"state_code": code, "house": leg["house"],
@@ -204,7 +287,37 @@ def build() -> dict[str, Any]:
             "archive's own two-seat drift in the Assam 1976 parse at seats 23 "
             "and 24, already recorded in "
             "docs/boundaries_in_crosscheck_report.json.",
+        "single_seat_territories_considered": {
+            "why_they_come_up": (
+                "The 1976 order carries assembly schedules for Mizoram, "
+                "Nagaland and Puducherry but no parliamentary schedule for any "
+                "of them, because each returned a single member and a one-seat "
+                "territory needs no list of component constituencies. Their "
+                "parliamentary seat is the whole territory, so it is drawable "
+                "if and only if the territory's 1976 extent is held."
+            ),
+            "NL": "done: nl-ac-1976 is published here on the deferred-"
+                  "delimitation evidence and dated 1976, so the territory is "
+                  "held at the right date and the seat is its union",
+            "MZ": "not done: Mizoram is not a deferred state - its assembly "
+                  "went from 30 seats to 40 on statehood in 1987 - so this "
+                  "archive holds no 1976-dated extent for it, only modern ones",
+            "PY": "not done: no 1976-dated extent is held for Puducherry "
+                  "either, and its modern outlines disagree with each other "
+                  "more than any other territory's, the pre-2008 assembly "
+                  "layer and the 2008 parliamentary seat sharing 0.56 of their "
+                  "union across four scattered enclaves",
+            "why_the_historical_district_layers_cannot_settle_it": (
+                "They are digitised from a census atlas and sit a median "
+                "3.7 km from an official vector, which is a few per cent of a "
+                "large district and most of a small territory. Measured "
+                "against the 2008 parliamentary outline they give Mizoram "
+                "0.62 and Puducherry 0.10 for 1981, which is a statement "
+                "about the layer and not about any boundary."
+            ),
+        },
         "least_agreement_required": LEAST_AGREEMENT,
+        "least_outline_agreement_required": LEAST_OUTLINE_AGREEMENT,
         "deferred_but_not_the_1976_map": DEFERRED_BUT_NOT_1976,
         "layers_written": written,
         "refused": refused,
@@ -218,9 +331,15 @@ def main() -> None:
     print(f"Wrote {EVIDENCE.relative_to(ROOT)}")
     for record in report["layers_written"]:
         evidence = record["evidence"]
-        print(f"  {record['layer_id']:16s} {record['features']:4d} features  "
-              f"agreement {evidence['agree_on_name_and_number']}/"
-              f"{evidence['comparable']}")
+        # Two kinds of evidence now: seat-by-seat register agreement, and for
+        # a one-seat territory an outline comparison, which has no seats to
+        # count.
+        if "agree_on_name_and_number" in evidence:
+            measure = (f"agreement {evidence['agree_on_name_and_number']}/"
+                       f"{evidence['comparable']}")
+        else:
+            measure = f"outline agreement {evidence['outline_agreement']}"
+        print(f"  {record['layer_id']:16s} {record['features']:4d} features  {measure}")
     for record in report["refused"]:
         print(f"  refused {record['state_code']} {record['house']}: "
               f"{record['why']}")

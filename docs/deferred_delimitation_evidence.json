@@ -5,7 +5,15 @@
   "no_new_data_is_used": "Every polygon here is a copy of one already in boundaries/in/in_ac_2008.parquet or in_pc_2008.parquet. What is new is the date, and the evidence for it.",
   "how_it_is_checked": "By reading this archive's own 1976 and 2008 registers against each other, seat by seat. A seat that both orders name the same at the same number did not move. Every disagreement is listed in full below so the claim can be judged rather than trusted.",
   "the_disagreements_are_reading_faults_not_boundary_changes": "They are of three kinds: the 1976 scan damaging a name (\"Xamalpur\" for Kamalpur, \"Naksen\" for Noksen); a name field that swallowed extent text on one side or the other; and this archive's own two-seat drift in the Assam 1976 parse at seats 23 and 24, already recorded in docs/boundaries_in_crosscheck_report.json.",
+  "single_seat_territories_considered": {
+    "why_they_come_up": "The 1976 order carries assembly schedules for Mizoram, Nagaland and Puducherry but no parliamentary schedule for any of them, because each returned a single member and a one-seat territory needs no list of component constituencies. Their parliamentary seat is the whole territory, so it is drawable if and only if the territory's 1976 extent is held.",
+    "NL": "done: nl-ac-1976 is published here on the deferred-delimitation evidence and dated 1976, so the territory is held at the right date and the seat is its union",
+    "MZ": "not done: Mizoram is not a deferred state - its assembly went from 30 seats to 40 on statehood in 1987 - so this archive holds no 1976-dated extent for it, only modern ones",
+    "PY": "not done: no 1976-dated extent is held for Puducherry either, and its modern outlines disagree with each other more than any other territory's, the pre-2008 assembly layer and the 2008 parliamentary seat sharing 0.56 of their union across four scattered enclaves",
+    "why_the_historical_district_layers_cannot_settle_it": "They are digitised from a census atlas and sit a median 3.7 km from an official vector, which is a few per cent of a large district and most of a small territory. Measured against the 2008 parliamentary outline they give Mizoram 0.62 and Puducherry 0.10 for 1981, which is a statement about the layer and not about any boundary."
+  },
   "least_agreement_required": 0.9,
+  "least_outline_agreement_required": 0.95,
   "deferred_but_not_the_1976_map": {
     "AR": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood in 1987, so the map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number.",
     "MZ": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, on the same ground, and matches none of its 30."
@@ -172,6 +180,23 @@
         "names_that_differ": []
       },
       "state_code": "MN",
+      "house": "pc"
+    },
+    {
+      "layer_id": "nl-pc-1976",
+      "file": "boundaries/nl/nl_pc_1976.parquet",
+      "features": 1,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "passes": true,
+        "why": "",
+        "what_was_checked": "the union of nl-ac-1976 against the single 2008 parliamentary seat; a one-seat territory's constituency is its whole territory, so this asks only whether the territory moved",
+        "outline_agreement": 0.9906,
+        "least_required": 0.95,
+        "why_no_register_comparison": "the 1976 order gives this state no parliamentary schedule: a one-seat territory needs no list of component constituencies, so there is no text to compare seat by seat",
+        "seat_name_carried_from": "the 2008 order, there being no 1976 entry"
+      },
+      "state_code": "NL",
       "house": "pc"
     }
   ],

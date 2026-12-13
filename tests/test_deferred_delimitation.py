@@ -67,17 +67,37 @@ class TestWhatIsClaimedAndRefused(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertIn((code, "ac"), written)
 
-    def test_only_assam_and_manipur_get_a_parliamentary_layer(self):
-        pcs = {r["state_code"] for r in self.report["layers_written"]
-               if r["house"] == "pc"}
-        self.assertEqual(pcs, {"AS", "MN"},
-                         "Nagaland has no parsed 1976 parliamentary rows")
+    def test_which_states_get_a_parliamentary_layer_and_on_what_evidence(self):
+        """Assam and Manipur by register, Nagaland by outline, nothing else.
 
-    def test_every_written_layer_clears_the_agreement_bar(self):
+        This test used to assert only Assam and Manipur, because Nagaland has
+        no parsed 1976 parliamentary rows to compare. That is still true; it
+        is not the whole story. The 1976 order gives Nagaland no
+        parliamentary schedule at all, a one-seat territory needing no list
+        of component constituencies, so the seat is the whole territory and
+        an outline check carries it instead.
+        """
+        by_evidence = {"register": set(), "outline": set()}
         for record in self.report["layers_written"]:
+            if record["house"] != "pc":
+                continue
+            kind = ("register" if "agree_on_name_and_number" in record["evidence"]
+                    else "outline")
+            by_evidence[kind].add(record["state_code"])
+        self.assertEqual(by_evidence["register"], {"AS", "MN"})
+        self.assertEqual(by_evidence["outline"], {"NL"})
+
+    def test_every_written_layer_clears_the_bar_its_evidence_sets(self):
+        for record in self.report["layers_written"]:
+            evidence = record["evidence"]
             with self.subTest(layer=record["layer_id"]):
-                self.assertGreaterEqual(
-                    record["evidence"]["share_agreeing"], LEAST_AGREEMENT)
+                if "agree_on_name_and_number" in evidence:
+                    self.assertGreaterEqual(
+                        evidence["share_agreeing"], LEAST_AGREEMENT)
+                else:
+                    self.assertGreaterEqual(
+                        evidence["outline_agreement"],
+                        self.report["least_outline_agreement_required"])
 
     def test_arunachal_and_mizoram_are_never_written(self):
         """Deferred, but their assemblies doubled on statehood in 1987."""
@@ -93,7 +113,7 @@ class TestWhatIsClaimedAndRefused(unittest.TestCase):
 
     def test_the_feature_counts_are_the_full_state(self):
         expected = {("AS", "ac"): 126, ("MN", "ac"): 60, ("NL", "ac"): 60,
-                    ("AS", "pc"): 14, ("MN", "pc"): 2}
+                    ("AS", "pc"): 14, ("MN", "pc"): 2, ("NL", "pc"): 1}
         got = {(r["state_code"], r["house"]): r["features"]
                for r in self.report["layers_written"]}
         self.assertEqual(got, expected)

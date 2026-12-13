@@ -12,7 +12,7 @@
     "declared_gap": "a manifest asserts this sheet and records that its geometry is missing",
     "nothing": "neither text nor geometry"
   },
-  "sheets": 211,
+  "sheets": 212,
   "registers_that_publish_nothing": [
     {
       "house": "ac",
@@ -88,7 +88,7 @@
     "1976 pc": {
       "restricted_geometry": 14,
       "text_only": 4,
-      "open_geometry": 2,
+      "open_geometry": 3,
       "draft_geometry": 3
     },
     "2000 ac": {
@@ -113,7 +113,7 @@
     "text_only": 58,
     "draft_geometry": 3,
     "restricted_geometry": 41,
-    "open_geometry": 108
+    "open_geometry": 109
   },
   "register": [
     {
@@ -4064,6 +4064,40 @@
         "held_as_geometry": 14,
         "delta": -25,
         "neither_side_is_authority": "the order register is read off a scan and the layer may be an incomplete source; a difference is a question, not a verdict"
+      }
+    },
+    {
+      "house": "pc",
+      "house_name": "House of the People",
+      "edition": "1976",
+      "state_key": "NL",
+      "text": [],
+      "geometry": [
+        {
+          "layer_id": "nl-pc-1976",
+          "file": "boundaries/nl/nl_pc_1976.parquet",
+          "features": 1,
+          "seats_the_gap_covers": null,
+          "status": "verified",
+          "sheet_status": "open_geometry",
+          "licence": "CC BY 4.0",
+          "licence_category": "open_permissive",
+          "redistributable": true,
+          "committed": true,
+          "rebuild": "python -m pipelines.extend_deferred_delimitation",
+          "valid_from": "1976-12-01",
+          "valid_to": null,
+          "vintage_caveat": null,
+          "manifest": "boundaries/nl/manifest.yaml"
+        }
+      ],
+      "why_no_geometry": [],
+      "cross_checks": [],
+      "status": "open_geometry",
+      "polity_is_an_anachronism": {
+        "reason": "this edition's order names no such state",
+        "evidence": "NL does not appear in this archive's 1976 pc register; the geometry on this sheet is keyed to a later state structure and is placed here by edition, not by polity",
+        "from": "schema/v0 order registers"
       }
     },
     {

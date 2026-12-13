@@ -1,5 +1,35 @@
 state_code: NL
 layers:
+  - layer_id: nl-pc-1976
+    unit_type: pc
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: null
+    expected_count: 1
+    source_id: derived-deferred-delimitation
+    file: boundaries/nl/nl_pc_1976.parquet
+    build_sha256: 6bf974d109f33142f4f062f24543b1815fd33003d25740e4411929cff68b984f
+    rebuild: python -m pipelines.extend_deferred_delimitation
+    status: verified
+    notes: >-
+      Nagaland's single parliamentary constituency as it stood under the 1976
+      order and STILL STANDS: the Delimitation Act, 2002 exercise was deferred
+      in this state, so the boundary this archive publishes as the 2008
+      edition was never redrawn here. The geometry is a copy of
+      boundaries/in/in_pc_2008.parquet filtered to NL; nothing is redrawn and
+      no new source is used. The evidence is NOT the seat-by-seat register
+      comparison the sibling layers use, because the 1976 order gives Nagaland
+      no parliamentary schedule at all: a one-seat territory needs no list of
+      component constituencies, the seat being the whole territory. What is
+      checked instead is that the territory did not move - the union of
+      nl-ac-1976, which this archive already dates to 1976 on the deferred-
+      delimitation evidence, covers 0.9906 of
+      its union with the 2008 parliamentary seat, against a bar of
+      0.95. The seat's name and number are
+      carried from the 2008 order, there being no 1976 entry to read them
+      from. Mizoram and Puducherry are the other one-seat territories in the
+      order and are NOT done: see single_seat_territories_considered in
+      docs/deferred_delimitation_evidence.json.
   - layer_id: nl-village-soi
     unit_type: village
     edition: "soi"

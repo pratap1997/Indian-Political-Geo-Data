@@ -60,6 +60,7 @@ Generated from `boundaries/*/manifest.yaml` and `sources/*/sources.yaml`.
 | MN | `mn-pc-1976` | `pc` | 1976 | 1976-12-01 | present | 2 | `verified` | `derived-deferred-delimitation` |
 | MP | `mp-village-soi` | `village` | soi | 2011-03-01 | present | 55937 | `verified` | `nwic-soi-village-boundaries` |
 | MZ | `mz-village-soi` | `village` | soi | 2011-03-01 | present | 881 | `verified` | `nwic-soi-village-boundaries` |
+| NL | `nl-pc-1976` | `pc` | 1976 | 1976-12-01 | present | 1 | `verified` | `derived-deferred-delimitation` |
 | NL | `nl-village-soi` | `village` | soi | 2011-03-01 | present | 1564 | `verified` | `nwic-soi-village-boundaries` |
 | NL | `nl-ac-1976` | `ac` | 1976 | 1976-12-01 | present | 60 | `verified` | `derived-deferred-delimitation` |
 | OR | `or-village-soi` | `village` | soi | 2011-03-01 | present | 53320 | `verified` | `nwic-soi-village-boundaries` |
