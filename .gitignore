@@ -78,3 +78,8 @@ boundaries/in/in_subdistrict_soi_unassigned.parquet
 # its research-use licence:
 #   python -m pipelines.derive_pc_pre2008 --only-missing
 boundaries/in/in_pc_pre2008_derived.parquet
+
+# Jammu and Kashmir 1976 parliamentary seats, built from in-district-1971,
+# which grants no redistribution right:
+#   python -m pipelines.derive_jk_pc_1976
+boundaries/jk/jk_pc_1976.parquet

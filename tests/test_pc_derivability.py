@@ -86,15 +86,33 @@ class TestTheRegisterCarriesIt(unittest.TestCase):
                 return s
         self.fail(f"no sheet for {house} {edition} {state}")
 
-    def test_every_absent_parliamentary_sheet_explains_itself(self):
-        for state in ("AR", "BR", "DL", "GDD", "JK", "MP", "UP"):
+    def test_every_sheet_with_no_geometry_at_all_explains_itself(self):
+        """Only the sheets that are still empty.
+
+        This asserted all seven of the states missing from in-pc-pre2008,
+        which was right when none of them had anything. Four now do: Uttar
+        Pradesh, Bihar and Madhya Pradesh were partly dissolved, and Jammu
+        and Kashmir was built from its districts. An explanation of an
+        absence does not belong on a sheet that is no longer absent -- those
+        sheets show their shortfall instead.
+        """
+        for state in ("AR", "DL", "GDD"):
             sheet = self.sheet("pc", "1976", state)
             joined = " ".join(w["reason"] for w in sheet["why_no_geometry"])
             with self.subTest(state=state):
+                self.assertFalse(sheet["geometry"])
                 self.assertIn("cannot be dissolved from the assembly map", joined)
 
+    def test_the_sheets_that_gained_geometry_show_a_shortfall_instead(self):
+        for state in ("UP", "BR", "MP", "JK"):
+            sheet = self.sheet("pc", "1976", state)
+            joined = " ".join(w["reason"] for w in sheet["why_no_geometry"])
+            with self.subTest(state=state):
+                self.assertTrue(sheet["geometry"])
+                self.assertNotIn("there is nothing to dissolve", joined)
+
     def test_the_reason_cites_the_report_it_was_measured_in(self):
-        sheet = self.sheet("pc", "1976", "UP")
+        sheet = self.sheet("pc", "1976", "DL")
         sources = {w["from"] for w in sheet["why_no_geometry"]}
         self.assertIn("docs/pc_1976_derivability.json", sources)
 

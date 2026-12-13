@@ -194,6 +194,16 @@ def audit() -> dict[str, Any]:
             f"in-ac-pre2008 would also inherit its research-use licence and "
             f"could not be published."
         ),
+        "where_another_route_worked": {
+            "JK": (
+                "Built after this audit was written, and not by a dissolve: "
+                "the 1976 order states Jammu and Kashmir's seats as lists of "
+                "DISTRICTS, because it delimits under its own Act. See "
+                "jk-pc-1976 and docs/jk_pc_1976_report.json. The obstacle "
+                "recorded here is still the right description of why the "
+                "assembly route fails."
+            ),
+        },
         "states": states,
     }
 

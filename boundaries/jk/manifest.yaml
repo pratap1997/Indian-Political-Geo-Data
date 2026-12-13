@@ -1,5 +1,36 @@
 state_code: JK
 layers:
+  - layer_id: jk-pc-1976
+    unit_type: pc
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: "2008-05-19"
+    expected_count: 6
+    source_id: derived-jk-pc-1976-districts
+    file: boundaries/jk/jk_pc_1976.parquet
+    tracked: false
+    draft: true
+    size_mb: 0.02
+    source_archive: in_district_1971.parquet
+    source_sha256: f8e1f029974db68ece2bb41eb61ac6cdfeacdb14e125979b5497befbf0999ce8
+    build_sha256: f8e1f029974db68ece2bb41eb61ac6cdfeacdb14e125979b5497befbf0999ce8
+    rebuild: python -m pipelines.derive_jk_pc_1976
+    status: verified
+    notes: >-
+      Jammu and Kashmir's six parliamentary seats of the 1976 order, each the
+      union of the districts the order names for it, as those districts stood
+      on 1 August 1975. This is the only state whose parliamentary extent the
+      order states in districts rather than assembly constituencies, because
+      it delimits under its own Act - which is why no dissolve of the
+      assembly map could ever have produced it. Baramulla, Srinagar, Anantnag
+      and Ladakh are single districts; Udhampur is Udhampur, Doda and Kathua;
+      Jammu is Jammu, Rajouri and Poonch. Ten districts, each used exactly
+      once, checked. Drawn from in-district-1971, which carries the ten the
+      order names where the 1981 layer carries fourteen. The dissolve loses
+      nothing (fidelity 1.0 against the ten districts together) and the error
+      is entirely inherited: 0.8967 against in-pc-2008, which is what
+      in-district-1971 scores by itself. Grade D, draft, and NOT
+      redistributable: the parent layer grants no redistribution right.
   - layer_id: jk-ac-2022
     unit_type: ac
     edition: "2022"

@@ -605,7 +605,13 @@ def build() -> dict[str, Any]:
             continue
         for finder in (
             reasons.micro_unit_wall(house, edition, state_key),
-            reasons.parliamentary_not_derivable(house, edition, state_key),
+            # Only where the sheet actually lacks geometry. Jammu and
+            # Kashmir still cannot be dissolved from the assembly map and is
+            # now drawn from its districts instead, so the explanation of an
+            # absence would be describing one that is no longer there.
+            reasons.parliamentary_not_derivable(house, edition, state_key)
+            if not entry["geometry"]
+            else None,
             reasons.deferred_but_not_1976(edition, state_key),
             # Only where there is a modern count on the sheet to mis-compare:
             # on a text-only sheet the note would float free of any number.

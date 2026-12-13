@@ -1,0 +1,51 @@
+{
+  "reference": "Jammu and Kashmir's 1976 parliamentary seats, from its districts",
+  "generated_by": "pipelines/derive_jk_pc_1976.py",
+  "source_id": "derived-jk-pc-1976-districts",
+  "licence": "No redistribution right granted upstream; attribution to India State Stories required. Inherited from in-district-1971.",
+  "not_committed": "Built from in-district-1971, which carries no redistribution right. This inherits it: gitignored, rebuilt, never published.",
+  "why_this_state_is_different": "Every other state's parliamentary extent in the 1976 order is a list of assembly constituencies. Jammu and Kashmir delimits under its own Act and the order states each seat as a list of districts instead, so there is nothing to dissolve from the assembly map and the districts have to be drawn directly.",
+  "why_the_1971_layer_and_not_1981": "The order means the districts as they stood on 1 August 1975. The 1971 layer carries exactly the ten the order names. The 1981 layer carries fourteen, Badgam, Kargil, Kupwara and Pulwama having been created in 1979, so the nearer-in-time layer is the wrong one.",
+  "what_it_costs": "The historical district layers are digitised from the Administrative Atlas of India and sit a median 3.7 km from an official vector. On districts this large that is a small share of the area and a real error at the edge, which is why every seat here is grade D and draft.",
+  "seats": 6,
+  "districts_used": {
+    "baramulla": 1,
+    "srinagar": 1,
+    "anantnag": 1,
+    "ladakh": 1,
+    "udhampur": 1,
+    "doda": 1,
+    "kathua": 1,
+    "jammu": 1,
+    "rajouri": 1,
+    "poonch": 1
+  },
+  "districts_unused": [],
+  "each_district_used_exactly_once": true,
+  "the_dissolve_loses_nothing": {
+    "six_seats_against_ten_districts": 1.0,
+    "least_required": 0.999,
+    "what_this_tests": "the only part of the result this pipeline is responsible for. How accurate the districts themselves are is a property of in-district-1971 and is recorded as its grade."
+  },
+  "the_error_is_inherited_not_introduced": "Against in-pc-2008 these six seats score 0.8967. So does in-district-1971 by itself, over the same ground: the disagreement is the historical layer's 3.7 km digitisation error stretched along one of the longest and most convoluted state perimeters in India, and the dissolve adds none of it. An earlier version of this pipeline gated on that number at 0.90 and would have failed the source rather than the method.",
+  "the_order_itself": {
+    "seats_in_the_order": 6,
+    "seats_built_here": 6,
+    "names_as_the_order_gives_them": {
+      "1": "Baramulla",
+      "2": "Srinagar",
+      "3": "Anantnag",
+      "4": "Ladakh",
+      "5": "Udhampur",
+      "6": "Jammu"
+    },
+    "mismatched": {},
+    "note_the_order_attaches": "Any reference in this Part to a district shall be taken to mean the area comprised within that district on the 1st day of August, 1975."
+  },
+  "outline_check": {
+    "compared_with": "in-pc-2008 for JK",
+    "agreement": 0.8967,
+    "seats_in_2008": 6
+  },
+  "size_mb": 0.02
+}

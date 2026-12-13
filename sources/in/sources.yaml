@@ -1,6 +1,36 @@
 state_code: IN
 state_name: India (National)
 sources:
+  - source_id: derived-jk-pc-1976-districts
+    publisher: India Political Geography Commons (derived from India State Stories historical districts)
+    title: Jammu and Kashmir 1976 parliamentary seats, as unions of 1971 districts
+    url: https://github.com/pratap1997/Indian-Political-Geo-Data
+    retrieved_at: 2026-12-13
+    checksum_sha256: null
+    licence: >-
+      No redistribution right granted upstream; attribution to India State
+      Stories required. Inherited from in-district-1971.
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: ['pc']
+    edition: '1976'
+    expected_grade: D
+    status: verified
+    notes: >-
+      Derived 2026-12-13, not fetched. Jammu and Kashmir delimits under its
+      own Act, so the 1976 order states its parliamentary seats as lists of
+      DISTRICTS rather than of assembly constituencies, with a note fixing
+      them as "the area comprised within that district on the 1st day of
+      August, 1975". The 1971 district layer carries exactly the ten the
+      order names; the 1981 layer carries fourteen, Badgam, Kargil, Kupwara
+      and Pulwama having been created in 1979, so the nearer-in-time layer is
+      the wrong one. The dissolve itself is exact - the six seats cover the
+      ten districts at a fidelity of 1.0 - and every bit of the error is
+      inherited: against in-pc-2008 these seats score 0.8967, and so does
+      in-district-1971 by itself over the same ground. That is the historical
+      layer's 3.7 km digitisation error along one of the longest state
+      perimeters in India. Grade D and draft for that reason, and not
+      redistributable because its parent is not.
   - source_id: derived-pc-pre2008-dissolve
     publisher: India Political Geography Commons (derived)
     title: Pre-2008 parliamentary seats dissolved from in-ac-pre2008

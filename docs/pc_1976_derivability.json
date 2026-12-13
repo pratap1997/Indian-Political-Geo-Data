@@ -10,6 +10,9 @@
   "parliamentary_seats_absent": 193,
   "of_those_fully_derivable": 16,
   "the_finding": "The sixteen states in the layer are not an arbitrary subset: they are the states whose 1976 assembly numbering survived into the modern map. Of the 193 parliamentary seats absent from it, 16 could be dissolved with every component seat verified on number and name. Anything built from in-ac-pre2008 would also inherit its research-use licence and could not be published.",
+  "where_another_route_worked": {
+    "JK": "Built after this audit was written, and not by a dissolve: the 1976 order states Jammu and Kashmir's seats as lists of DISTRICTS, because it delimits under its own Act. See jk-pc-1976 and docs/jk_pc_1976_report.json. The obstacle recorded here is still the right description of why the assembly route fails."
+  },
   "states": {
     "AP": {
       "parliamentary_seats_in_the_order": 42,
