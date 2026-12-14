@@ -1072,6 +1072,14 @@ sources:
     edition: "pre-2008"
     expected_grade: C
     status: verified
+    upstream_source_id: eci-gis-ac-pre2008
+    upstream_publisher: Election Commission of India
+    attribution_required: >-
+      Sandip Sukhtankar and Manasa Patnam, and the Election Commission of
+      India, whose copyright policy requires that "Election Commission of
+      India Website http://eci.nic.in" be clearly acknowledged. The geometry
+      reaches this layer through sukhtankar-patnam-pre2008-ac and carries the
+      same obligation.
     notes: >-
       338 parliamentary seats across 16 states, built by grouping the same
       authors' pre-2008 assembly polygons on the Election Commission's
@@ -1103,6 +1111,25 @@ sources:
     edition: "pre-2008"
     expected_grade: C
     status: verified
+    upstream_source_id: eci-gis-ac-pre2008
+    upstream_publisher: Election Commission of India
+    attribution_required: >-
+      Sandip Sukhtankar and Manasa Patnam, and the Election Commission of
+      India. The Commission's copyright policy requires that the source
+      "Election Commission of India Website http://eci.nic.in" be clearly
+      acknowledged wherever its information is quoted, and the geometry in
+      this layer is its information at one remove.
+    upstream_evidence: >-
+      Established 2026-12-14, not assumed from the file's title. The
+      Commission's own GIS layers, mirrored at datameet/maps under eci/,
+      match this layer on 403 of 403 Uttar Pradesh seats by number AND name;
+      Uttar Pradesh is the test because its 1976 and 2008 numbering agree on
+      nothing. The same comparison puts this layer's names 333 times in the
+      1976 register against 248 in the 2008 one. See
+      docs/open_pre2008_assembly_geometry_audit.json. This does NOT make the
+      layer publishable: the Commission grants quotation with acknowledgement,
+      not reproduction, which is why eci-gis-ac-pre2008 is itself recorded as
+      not redistributable.
     notes: >-
       The whole-country assembly map from before the 2008 delimitation, 4,109
       constituencies digitised from Election Commission sources and published
