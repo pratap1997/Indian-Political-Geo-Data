@@ -1,0 +1,81 @@
+{
+  "reference": "Is there openly-licensed pre-2008 assembly geometry? Audited 2026-12-14",
+  "generated_by": "recorded by hand from the chase; see notes on each finding",
+  "why_this_was_asked": "422 of the 441 pre-2008 parliamentary seats this archive can draw, and all 4,108 of its pre-2008 assembly seats, rest on in-ac-pre2008, which is research-use and cannot be published. The binding constraint on the pre-2008 map is licence, not derivation, so the question is whether an openly-licensed substitute exists.",
+  "the_answer": "The right data exists and is the Election Commission's own, but it cannot be published and the copy in circulation cannot be placed on the Earth. Both blockers are recorded below so neither is re-chased.",
+  "candidates": [
+    {
+      "name": "ECI GIS layers, mirrored by DataMeet at datameet/maps eci/",
+      "what_it_is": "Per-state assembly shapefiles, 30 states, from eci.nic.in/eci_main/GisLayers/GIS_AC_Data.zip",
+      "is_it_the_right_edition": "YES, and proved rather than assumed",
+      "evidence_of_edition": {
+        "test": "Uttar Pradesh, whose 1976 and 2008 numbering agree on nothing, compared against both order registers and against in-ac-pre2008",
+        "name_overlap_with_the_1976_register": "333 of 415",
+        "name_overlap_with_the_2008_register": "248 of 403",
+        "against_in_ac_pre2008": "403 of 403 on number AND name",
+        "what_that_means": "the same edition as in-ac-pre2008; Sukhtankar and Patnam very likely derived theirs from this"
+      },
+      "blocker_licence": {
+        "verdict": "NOT redistributable on the evidence available",
+        "the_eci_policy_as_archived_2010": "Information on this Website is protected by Copyright. However, since this information has been put in public domain, it may be quoted in print/electronic/other media subject to the condition that the source \"Election Commission of India Website http://eci.nic.in\" is clearly acknowledged.",
+        "why_that_is_not_enough": "It asserts copyright and grants a right to QUOTE with attribution. It does not grant reproduction or redistribution of a dataset. Compare the National Water Data Portal policy this archive did accept, which grants material to be 'reproduced free of charge in any format or media without requiring specific permission'.",
+        "the_mirrors_claim": "datameet/maps carries an MIT LICENSE, 'Copyright (c) 2020 DataMeet India community', which is a software licence asserting copyright over data mirrored from a government site. The maps project separately states CC BY 2.5 India. Neither is the Election Commission's grant to make - the same reasoning this archive applied to India State Stories in ramseraph-historical-districts.",
+        "source_url_now": "dead; no Wayback snapshot of the GisLayers path exists"
+      },
+      "blocker_georeferencing": {
+        "verdict": "the circulating copy carries no CRS and is not recoverable by an affine",
+        "evidence": {
+          "bounding_box_of_the_uttar_pradesh_file": [
+            -12.304,
+            1.996,
+            -11.673,
+            2.596
+          ],
+          "where_that_is": "the Atlantic Ocean, west of Africa",
+          "no_prj_file": true,
+          "after_a_plain_bbox_affine": {
+            "state_outline_iou": 0.9399,
+            "per_seat_median_iou": 0.4636,
+            "seats_above_0_90": "6 of 403",
+            "x_and_y_scales": [
+              11.894,
+              10.9392
+            ],
+            "what_that_means": "an 8% difference between the axes, so it sits in a projection rather than a uniform stretch"
+          }
+        },
+        "why_control_points_do_not_help": "Seat centroids would fit it almost exactly, but those centroids would come from in-ac-pre2008, which is the restricted layer the exercise exists to replace. The result would inherit its positions and therefore its licence problem."
+      },
+      "what_would_unlock_it": [
+        "the Election Commission granting reuse explicitly, which is a request a person makes, not something this archive can infer",
+        "a copy of GIS_AC_Data.zip that still carries its .prj"
+      ]
+    },
+    {
+      "name": "Susewind 2014, Bielefeld University",
+      "licence": "CC-BY-SA-NC 4.0",
+      "verdict": "refused: NonCommercial, and 2014 geometry rather than pre-2008"
+    },
+    {
+      "name": "SHRUG, Development Data Lab",
+      "licence": "CC-BY-NC-SA 4.0",
+      "verdict": "refused: NonCommercial"
+    },
+    {
+      "name": "HindustanTimesLabs/shapefiles",
+      "what_it_is": "ECI constituency KML scraped and converted; properly georeferenced in lat/lon",
+      "evidence_of_edition": "Uttar Pradesh matches the 2008 register on 313 of 403 seats by number and name, and the 1976 register on 0",
+      "verdict": "refused: it is the 2008 delimitation, which this archive already holds from DataMeet under CC BY, and its licence is MIT asserted over scraped ECI material"
+    },
+    {
+      "name": "Zenodo record 14599333, 'Old Survey of India Maps'",
+      "licence": "CC BY 4.0",
+      "verdict": "not constituency geometry: about 19,000 scanned topographic sheets. Genuinely open and worth keeping in mind as georeferencing basemaps, but not boundaries."
+    },
+    {
+      "name": "ramSeraph/indian_admin_boundaries, constituencies release",
+      "verdict": "carries only LGD (current) and Susewind 2014 assembly constituencies; its historical release is districts only"
+    }
+  ],
+  "what_this_does_establish": "in-ac-pre2008's upstream is the Election Commission's own GIS, which is a stronger provenance than 'a research dataset' and is now recorded as such. The layer this archive holds is not a third-party reconstruction of the pre-2008 map; it is the Commission's own, at one remove."
+}

@@ -1,6 +1,52 @@
 state_code: IN
 state_name: India (National)
 sources:
+  - source_id: eci-gis-ac-pre2008
+    publisher: Election Commission of India (mirrored by DataMeet at datameet/maps eci/)
+    title: ECI GIS layers - pre-2008 assembly constituency boundaries
+    url: https://github.com/datameet/maps/tree/master/eci/AC_Data
+    retrieved_at: 2026-12-14
+    checksum_sha256: null
+    licence: >-
+      Quotation with attribution only. The ECI copyright policy in force when
+      these were published reads: "Information on this Website is protected by
+      Copyright. However, since this information has been put in public domain,
+      it may be quoted in print/electronic/other media subject to the condition
+      that the source 'Election Commission of India Website http://eci.nic.in'
+      is clearly acknowledged."
+    licence_category: restricted_or_unclear
+    redistributable: false
+    layers: ['ac']
+    edition: 'pre-2008'
+    expected_grade: D
+    status: audited_not_usable_licence_and_crs
+    notes: >-
+      Audited 2026-12-14 while looking for an openly-licensed replacement for
+      in-ac-pre2008. It IS the right edition, proved rather than assumed:
+      Uttar Pradesh, whose 1976 and 2008 numbering agree on nothing, matches
+      in-ac-pre2008 on 403 of 403 seats by number AND name, and its names
+      overlap the 1976 register 333 times against the 2008 register's 248. So
+      in-ac-pre2008's upstream is the Commission's own GIS, which is a
+      stronger provenance than this archive previously recorded for it.
+      Refused on two counts. LICENCE: the policy above grants a right to QUOTE
+      with attribution, not to reproduce a dataset, and is materially narrower
+      than the National Water Data Portal policy this archive did accept for
+      nwic-soi-village-boundaries. datameet/maps carries an MIT LICENSE
+      asserting "Copyright (c) 2020 DataMeet India community" over material
+      mirrored from a government site, which is not the Commission's grant to
+      make - the same reasoning applied to India State Stories in
+      ramseraph-historical-districts. CRS: the circulating copy has no .prj and
+      the Uttar Pradesh file's bounding box is [-12.3, 2.0, -11.7, 2.6], in the
+      Atlantic west of Africa. A plain bbox affine brings the state outline to
+      0.94 but the per-seat median to 0.46, with 6 of 403 seats above 0.90,
+      because the x and y scales differ by 8% and it is sitting in a
+      projection. Fitting it on seat centroids would work and would take those
+      centroids from in-ac-pre2008, inheriting the licence problem it exists to
+      escape. Unlocking it needs the Commission's explicit permission, or a
+      copy that still carries its .prj. See
+      docs/open_pre2008_assembly_geometry_audit.json for the other candidates
+      refused: Susewind 2014 and SHRUG are NonCommercial, HindustanTimesLabs is
+      the 2008 delimitation, and Zenodo 14599333 is scanned topographic sheets.
   - source_id: derived-jk-pc-1976-districts
     publisher: India Political Geography Commons (derived from India State Stories historical districts)
     title: Jammu and Kashmir 1976 parliamentary seats, as unions of 1971 districts
