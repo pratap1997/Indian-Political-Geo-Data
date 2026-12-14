@@ -1,5 +1,34 @@
 state_code: AR
 layers:
+  - layer_id: ar-pc-1976
+    unit_type: pc
+    edition: "1976"
+    valid_from: "1976-12-01"
+    valid_to: null
+    expected_count: 2
+    source_id: derived-deferred-delimitation
+    file: boundaries/ar/ar_pc_1976.parquet
+    build_sha256: 7347c9858ba793629ad6b196c45ff354a5e070049fd5beff2c36127f1df354d2
+    rebuild: python -m pipelines.extend_deferred_delimitation
+    status: verified
+    notes: >-
+      Arunachal Pradesh's two parliamentary constituencies as delimited by the
+      1976 order and STILL IN FORCE: the Delimitation Act, 2002 exercise was
+      deferred here, so the geometry this archive publishes as the 2008
+      edition was never redrawn. The geometry is a copy of
+      boundaries/in/in_pc_2008.parquet filtered to AR; nothing is redrawn and
+      no new source is used. This state is excluded from the ASSEMBLY legs of
+      the same pipeline because its house went from 30 seats to 60 on
+      statehood in 1987, so its 2008 assembly map is the 1987 one - but a
+      house doubling in size says nothing about the line between two
+      parliamentary seats that were never resized, and the two sides are now
+      kept apart. The check is against the names in in-pc-2008 rather than
+      this archive's parse of the 2008 order, whose entries for Arunachal are
+      OCR rubble reading "ARUNACHAL" and "ARUNAHCAL"; the layer's names come
+      from DataMeet, so the agreement is a cross-source one. The 1976 order
+      names 1-Arunachal West and 2-Arunachal East and the layer carries both
+      at the same numbers: 2 of
+      2.
   - layer_id: ar-village-soi
     unit_type: village
     edition: "soi"

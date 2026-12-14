@@ -59,6 +59,66 @@ class TestTheEvidence(unittest.TestCase):
 
 @unittest.skipUnless(EVIDENCE.exists(),
                      "run pipelines/extend_deferred_delimitation.py")
+class TestArunachalsParliamentarySeats(unittest.TestCase):
+    """Deferred, and excluded from the assembly legs for an assembly reason."""
+
+    @classmethod
+    def setUpClass(cls):
+        report = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+        cls.report = report
+        cls.written = {r["layer_id"]: r for r in report["layers_written"]}
+
+    def test_the_two_seats_were_written(self):
+        self.assertIn("ar-pc-1976", self.written)
+        self.assertEqual(self.written["ar-pc-1976"]["features"], 2)
+
+    def test_both_seats_agree_with_the_1976_order(self):
+        evidence = self.written["ar-pc-1976"]["evidence"]
+        self.assertEqual(evidence["comparable"], 2)
+        self.assertEqual(evidence["agree_on_name_and_number"], 2)
+
+    def test_it_was_checked_against_the_layer_not_the_damaged_register(self):
+        evidence = self.written["ar-pc-1976"]["evidence"]
+        self.assertIn("OCR rubble", evidence["compared_against"])
+        printed = " ".join(str(n) for _, n in evidence["the_2008_register_says"])
+        self.assertIn("ARUNAHCAL", printed,
+                      "the damaged reading is kept, not quietly corrected")
+
+    def test_no_assembly_layer_was_written_for_it(self):
+        self.assertNotIn("ar-ac-1976", self.written)
+
+    def test_the_assembly_exclusion_says_it_is_about_the_assembly(self):
+        why = self.report["deferred_but_not_the_1976_map"]["AR"]
+        self.assertIn("ASSEMBLY", why)
+        self.assertIn("parliamentary seats were never resized", why)
+
+
+@unittest.skipUnless(EVIDENCE.exists(),
+                     "run pipelines/extend_deferred_delimitation.py")
+class TestGoaDamanAndDiuCannotFollow(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+
+    def test_no_layer_was_written(self):
+        written = {r["state_code"] for r in self.report["layers_written"]}
+        for code in ("GDD", "GA", "DD"):
+            with self.subTest(code=code):
+                self.assertNotIn(code, written)
+
+    def test_the_reason_is_that_the_seats_did_not_survive(self):
+        why = self.report["why_goa_daman_and_diu_cannot_follow"]
+        self.assertIn("Daman", why)
+        self.assertIn("1987", why)
+        self.assertIn("North Goa", why)
+
+    def test_it_also_says_why_a_dissolve_fails(self):
+        why = self.report["why_goa_daman_and_diu_cannot_follow"]
+        self.assertIn("2 of the 1976 order's 30", why)
+
+
+@unittest.skipUnless(EVIDENCE.exists(),
+                     "run pipelines/extend_deferred_delimitation.py")
 class TestTheTwoThatWereRefused(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

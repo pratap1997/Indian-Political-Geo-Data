@@ -8,6 +8,7 @@ Generated from `boundaries/*/manifest.yaml` and `sources/*/sources.yaml`.
 | --- | --- | --- | --- | --- | --- | ---: | --- | --- |
 | AN | `an-village-soi` | `village` | soi | 2011-03-01 | present | 669 | `verified` | `nwic-soi-village-boundaries` |
 | AP | `ap-village-soi` | `village` | soi | 2011-03-01 | present | 18100 | `verified` | `nwic-soi-village-boundaries` |
+| AR | `ar-pc-1976` | `pc` | 1976 | 1976-12-01 | present | 2 | `verified` | `derived-deferred-delimitation` |
 | AR | `ar-village-soi` | `village` | soi | 2011-03-01 | present | 5803 | `verified` | `nwic-soi-village-boundaries` |
 | AS | `as-village-soi` | `village` | soi | 2011-03-01 | present | 26662 | `verified` | `nwic-soi-village-boundaries` |
 | AS | `as-ac-1976` | `ac` | 1976 | 1976-12-01 | present | 126 | `verified` | `derived-deferred-delimitation` |

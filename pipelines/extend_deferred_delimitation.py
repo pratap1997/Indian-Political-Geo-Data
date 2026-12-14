@@ -79,6 +79,17 @@ PLAN: list[dict[str, Any]] = [
      "old": "pc_1976_order_register.json",
      "new": "pc_2008_order_register.json",
      "national": "in/in_pc_2008.parquet"},
+    # Arunachal Pradesh's two parliamentary seats, checked against the LAYER's
+    # names rather than the 2008 register's. The register's entries for this
+    # state are OCR rubble - "ARUNACHAL" and "ARUNAHCAL" - so comparing
+    # registers would fail on a scan fault and not on a boundary. The layer's
+    # names come from DataMeet, independent of this archive's parse of the
+    # order, which makes the agreement a cross-source check rather than a
+    # weaker one.
+    {"house": "pc", "states": ["AR"], "names_from_layer": True,
+     "old": "pc_1976_order_register.json",
+     "new": "pc_2008_order_register.json",
+     "national": "in/in_pc_2008.parquet"},
 ]
 
 # For a single-seat territory the evidence is geometric rather than textual:
@@ -89,12 +100,23 @@ LEAST_OUTLINE_AGREEMENT = 0.95
 
 # States where the delimitation was deferred but the map still is not the 1976
 # one, recorded so the omission is a decision and not an oversight.
+# These exclusions are about the ASSEMBLY and nothing else. Both territories
+# had their houses resized on statehood in 1987, so their 2008 assembly
+# geometry is the 1987 map and not the 1976 one. Their PARLIAMENTARY seats
+# were not resized, and Arunachal's are carried below on their own evidence:
+# a house doubling in size says nothing about the line between two
+# parliamentary constituencies that were never redelimited.
 DEFERRED_BUT_NOT_1976 = {
-    "AR": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood "
-          "in 1987, so the map in force before 2008 is the 1987 one. None of "
-          "its 29 comparable seats matches the 1976 order by name and number.",
+    "AR": "Arunachal Pradesh's ASSEMBLY went from 30 seats to 60 on statehood "
+          "in 1987, so the assembly map in force before 2008 is the 1987 one. "
+          "None of its 29 comparable seats matches the 1976 order by name and "
+          "number. This is a statement about the assembly only: its two "
+          "parliamentary seats were never resized and are carried back here.",
     "MZ": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, "
-          "on the same ground, and matches none of its 30.",
+          "on the same ground, and matches none of its 30. Its single "
+          "parliamentary seat is a separate question, and the 1976 order "
+          "gives it no parliamentary schedule at all - see "
+          "single_seat_territories_considered.",
 }
 
 # How confident the comparison has to be before a state is written out. Set
@@ -131,6 +153,20 @@ def compare(old_rows: list[dict[str, Any]],
         "absent_from_the_1976_parse": sorted(set(new) - set(old)),
         "names_that_differ": differ,
     }
+
+
+def layer_names(national: Path, code: str) -> list[dict[str, Any]]:
+    """The seats a geometry layer carries, shaped like register rows.
+
+    Used where this archive's parse of the 2008 order is too damaged to
+    compare against. The layer's names come from a different publisher, so
+    agreement with the 1976 order is evidence from two directions rather
+    than one.
+    """
+    rows = pq.read_table(
+        national, columns=["state_code", "seat_no", "name_en"]).to_pylist()
+    return [{"pc_no": r["seat_no"], "name_en": r["name_en"]}
+            for r in rows if r["state_code"] == code]
 
 
 def single_seat_verdict(code: str, national: Path) -> dict[str, Any]:
@@ -243,7 +279,16 @@ def build() -> dict[str, Any]:
                 written.append(record)
                 continue
 
-            verdict = compare(old.get(code) or [], new.get(code) or [])
+            if leg.get("names_from_layer"):
+                new_rows = layer_names(national, code)
+                verdict = compare(old.get(code) or [], new_rows)
+                verdict["compared_against"] = (
+                    "the names in in-pc-2008, not the 2008 register, whose "
+                    "entries for this state are OCR rubble")
+                verdict["the_2008_register_says"] = [
+                    (r.get("pc_no"), r.get("name_en")) for r in (new.get(code) or [])]
+            else:
+                verdict = compare(old.get(code) or [], new.get(code) or [])
             if verdict["comparable"] == 0:
                 refused.append({"state_code": code, "house": leg["house"],
                                 "why": "no comparable seats in the 1976 "
@@ -287,6 +332,19 @@ def build() -> dict[str, Any]:
             "archive's own two-seat drift in the Assam 1976 parse at seats 23 "
             "and 24, already recorded in "
             "docs/boundaries_in_crosscheck_report.json.",
+        "why_goa_daman_and_diu_cannot_follow": (
+            "Its two 1976 seats do not survive as units, which is a different "
+            "thing from their geometry being unavailable. Panaji was the "
+            "assembly constituencies 1 to 13 of Goa TOGETHER WITH 29-Daman "
+            "and 30-Diu, and Mormugao was 14 to 28. Daman and Diu became a "
+            "union territory of their own in 1987 with a parliamentary seat "
+            "of their own, and Goa's two seats are now North Goa and South "
+            "Goa. So no seat in any later order corresponds to Panaji, and "
+            "there is nothing to carry back. Dissolving it from the assembly "
+            "map fails too: this archive's layer holds Goa's 40 post-1989 "
+            "seats, of which 2 of the 1976 order's 30 match by name, and the "
+            "Daman and Diu constituencies are not in it at all."
+        ),
         "single_seat_territories_considered": {
             "why_they_come_up": (
                 "The 1976 order carries assembly schedules for Mizoram, "

@@ -84,7 +84,11 @@ class TestWhatIsClaimedAndRefused(unittest.TestCase):
             kind = ("register" if "agree_on_name_and_number" in record["evidence"]
                     else "outline")
             by_evidence[kind].add(record["state_code"])
-        self.assertEqual(by_evidence["register"], {"AS", "MN"})
+        # Arunachal is in the register bucket too, but checked against the
+        # layer's names rather than the 2008 register's, which for that
+        # state is OCR rubble. The bucket is about the SHAPE of the
+        # evidence, and that is seat-by-seat name agreement either way.
+        self.assertEqual(by_evidence["register"], {"AS", "MN", "AR"})
         self.assertEqual(by_evidence["outline"], {"NL"})
 
     def test_every_written_layer_clears_the_bar_its_evidence_sets(self):
@@ -99,12 +103,21 @@ class TestWhatIsClaimedAndRefused(unittest.TestCase):
                         evidence["outline_agreement"],
                         self.report["least_outline_agreement_required"])
 
-    def test_arunachal_and_mizoram_are_never_written(self):
-        """Deferred, but their assemblies doubled on statehood in 1987."""
-        written = {r["state_code"] for r in self.report["layers_written"]}
+    def test_arunachal_and_mizoram_get_no_assembly_layer(self):
+        """Deferred, but their assemblies doubled on statehood in 1987.
+
+        This asserted that neither state was written at all, which was right
+        while neither was. Arunachal's two PARLIAMENTARY seats are now
+        carried back on their own evidence: the resizing was of the house,
+        and says nothing about the line between two parliamentary seats that
+        were never resized. The exclusion is therefore about the assembly,
+        and the test now says which house it means.
+        """
+        assembly = {r["state_code"] for r in self.report["layers_written"]
+                    if r["house"] == "ac"}
         for code in DEFERRED_BUT_NOT_1976:
             with self.subTest(code=code):
-                self.assertNotIn(code, written)
+                self.assertNotIn(code, assembly)
 
     def test_every_layer_is_dated_from_the_1976_order(self):
         for record in self.report["layers_written"]:
@@ -113,7 +126,8 @@ class TestWhatIsClaimedAndRefused(unittest.TestCase):
 
     def test_the_feature_counts_are_the_full_state(self):
         expected = {("AS", "ac"): 126, ("MN", "ac"): 60, ("NL", "ac"): 60,
-                    ("AS", "pc"): 14, ("MN", "pc"): 2, ("NL", "pc"): 1}
+                    ("AS", "pc"): 14, ("MN", "pc"): 2, ("NL", "pc"): 1,
+                    ("AR", "pc"): 2}
         got = {(r["state_code"], r["house"]): r["features"]
                for r in self.report["layers_written"]}
         self.assertEqual(got, expected)

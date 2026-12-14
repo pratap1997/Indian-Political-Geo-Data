@@ -5,6 +5,7 @@
   "no_new_data_is_used": "Every polygon here is a copy of one already in boundaries/in/in_ac_2008.parquet or in_pc_2008.parquet. What is new is the date, and the evidence for it.",
   "how_it_is_checked": "By reading this archive's own 1976 and 2008 registers against each other, seat by seat. A seat that both orders name the same at the same number did not move. Every disagreement is listed in full below so the claim can be judged rather than trusted.",
   "the_disagreements_are_reading_faults_not_boundary_changes": "They are of three kinds: the 1976 scan damaging a name (\"Xamalpur\" for Kamalpur, \"Naksen\" for Noksen); a name field that swallowed extent text on one side or the other; and this archive's own two-seat drift in the Assam 1976 parse at seats 23 and 24, already recorded in docs/boundaries_in_crosscheck_report.json.",
+  "why_goa_daman_and_diu_cannot_follow": "Its two 1976 seats do not survive as units, which is a different thing from their geometry being unavailable. Panaji was the assembly constituencies 1 to 13 of Goa TOGETHER WITH 29-Daman and 30-Diu, and Mormugao was 14 to 28. Daman and Diu became a union territory of their own in 1987 with a parliamentary seat of their own, and Goa's two seats are now North Goa and South Goa. So no seat in any later order corresponds to Panaji, and there is nothing to carry back. Dissolving it from the assembly map fails too: this archive's layer holds Goa's 40 post-1989 seats, of which 2 of the 1976 order's 30 match by name, and the Daman and Diu constituencies are not in it at all.",
   "single_seat_territories_considered": {
     "why_they_come_up": "The 1976 order carries assembly schedules for Mizoram, Nagaland and Puducherry but no parliamentary schedule for any of them, because each returned a single member and a one-seat territory needs no list of component constituencies. Their parliamentary seat is the whole territory, so it is drawable if and only if the territory's 1976 extent is held.",
     "NL": "done: nl-ac-1976 is published here on the deferred-delimitation evidence and dated 1976, so the territory is held at the right date and the seat is its union",
@@ -15,8 +16,8 @@
   "least_agreement_required": 0.9,
   "least_outline_agreement_required": 0.95,
   "deferred_but_not_the_1976_map": {
-    "AR": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood in 1987, so the map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number.",
-    "MZ": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, on the same ground, and matches none of its 30."
+    "AR": "Arunachal Pradesh's ASSEMBLY went from 30 seats to 60 on statehood in 1987, so the assembly map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number. This is a statement about the assembly only: its two parliamentary seats were never resized and are carried back here.",
+    "MZ": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, on the same ground, and matches none of its 30. Its single parliamentary seat is a separate question, and the 1976 order gives it no parliamentary schedule at all - see single_seat_territories_considered."
   },
   "layers_written": [
     {
@@ -197,6 +198,34 @@
         "seat_name_carried_from": "the 2008 order, there being no 1976 entry"
       },
       "state_code": "NL",
+      "house": "pc"
+    },
+    {
+      "layer_id": "ar-pc-1976",
+      "file": "boundaries/ar/ar_pc_1976.parquet",
+      "features": 2,
+      "valid_from": "1976-12-01",
+      "evidence": {
+        "seats_in_the_1976_register": 2,
+        "seats_in_the_2008_register": 2,
+        "comparable": 2,
+        "agree_on_name_and_number": 2,
+        "share_agreeing": 1.0,
+        "absent_from_the_1976_parse": [],
+        "names_that_differ": [],
+        "compared_against": "the names in in-pc-2008, not the 2008 register, whose entries for this state are OCR rubble",
+        "the_2008_register_says": [
+          [
+            1,
+            "ARUNACHAL"
+          ],
+          [
+            2,
+            "ARUNAHCAL"
+          ]
+        ]
+      },
+      "state_code": "AR",
       "house": "pc"
     }
   ],

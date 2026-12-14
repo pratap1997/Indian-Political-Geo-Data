@@ -87,9 +87,9 @@
     },
     "1976 pc": {
       "restricted_geometry": 14,
-      "text_only": 3,
-      "open_geometry": 3,
-      "draft_geometry": 4
+      "open_geometry": 4,
+      "draft_geometry": 4,
+      "text_only": 2
     },
     "2000 ac": {
       "declared_gap": 1
@@ -110,10 +110,10 @@
   "totals": {
     "nothing": 0,
     "declared_gap": 1,
-    "text_only": 57,
+    "text_only": 56,
     "draft_geometry": 4,
     "restricted_geometry": 41,
-    "open_geometry": 109
+    "open_geometry": 110
   },
   "register": [
     {
@@ -1438,7 +1438,7 @@
         },
         {
           "reason": "delimitation was deferred here, but the 2008 geometry is not the 1976 map",
-          "evidence": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood in 1987, so the map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number.",
+          "evidence": "Arunachal Pradesh's ASSEMBLY went from 30 seats to 60 on statehood in 1987, so the assembly map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number. This is a statement about the assembly only: its two parliamentary seats were never resized and are carried back here.",
           "from": "docs/deferred_delimitation_evidence.json"
         }
       ],
@@ -2592,7 +2592,7 @@
         },
         {
           "reason": "delimitation was deferred here, but the 2008 geometry is not the 1976 map",
-          "evidence": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, on the same ground, and matches none of its 30.",
+          "evidence": "Mizoram's assembly went from 30 seats to 40 on statehood in 1987, on the same ground, and matches none of its 30. Its single parliamentary seat is a separate question, and the 1976 order gives it no parliamentary schedule at all - see single_seat_territories_considered.",
           "from": "docs/deferred_delimitation_evidence.json"
         }
       ],
@@ -3443,22 +3443,28 @@
           "source_id": "eci-dpaco-1976"
         }
       ],
-      "geometry": [],
-      "why_no_geometry": [
+      "geometry": [
         {
-          "reason": "it cannot be dissolved from the assembly map: assembly_numbering_does_not_survive",
-          "evidence": "none of the 29 assembly seats the 1976 order numbers for this state carries that number and name in the layer, so every cited number means a different seat; 0 of 2 parliamentary seats here have every component assembly seat verified",
-          "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
-          "from": "docs/pc_1976_derivability.json"
-        },
-        {
-          "reason": "delimitation was deferred here, but the 2008 geometry is not the 1976 map",
-          "evidence": "Arunachal Pradesh's assembly went from 30 seats to 60 on statehood in 1987, so the map in force before 2008 is the 1987 one. None of its 29 comparable seats matches the 1976 order by name and number.",
-          "from": "docs/deferred_delimitation_evidence.json"
+          "layer_id": "ar-pc-1976",
+          "file": "boundaries/ar/ar_pc_1976.parquet",
+          "features": 2,
+          "seats_the_gap_covers": null,
+          "status": "verified",
+          "sheet_status": "open_geometry",
+          "licence": "CC BY 4.0",
+          "licence_category": "open_permissive",
+          "redistributable": true,
+          "committed": true,
+          "rebuild": "python -m pipelines.extend_deferred_delimitation",
+          "valid_from": "1976-12-01",
+          "valid_to": null,
+          "vintage_caveat": null,
+          "manifest": "boundaries/ar/manifest.yaml"
         }
       ],
+      "why_no_geometry": [],
       "cross_checks": [],
-      "status": "text_only"
+      "status": "open_geometry"
     },
     {
       "house": "pc",

@@ -90,13 +90,15 @@ class TestTheRegisterCarriesIt(unittest.TestCase):
         """Only the sheets that are still empty.
 
         This asserted all seven of the states missing from in-pc-pre2008,
-        which was right when none of them had anything. Four now do: Uttar
-        Pradesh, Bihar and Madhya Pradesh were partly dissolved, and Jammu
-        and Kashmir was built from its districts. An explanation of an
-        absence does not belong on a sheet that is no longer absent -- those
-        sheets show their shortfall instead.
+        which was right when none of them had anything. Five now do: Uttar
+        Pradesh, Bihar and Madhya Pradesh were partly dissolved, Jammu and
+        Kashmir was built from its districts, and Arunachal Pradesh was
+        carried back whole on deferred-delimitation evidence. An explanation
+        of an absence does not belong on a sheet that is no longer absent --
+        those sheets show their shortfall instead. Delhi and Goa, Daman and
+        Diu are the two still empty.
         """
-        for state in ("AR", "DL", "GDD"):
+        for state in ("DL", "GDD"):
             sheet = self.sheet("pc", "1976", state)
             joined = " ".join(w["reason"] for w in sheet["why_no_geometry"])
             with self.subTest(state=state):
@@ -104,7 +106,7 @@ class TestTheRegisterCarriesIt(unittest.TestCase):
                 self.assertIn("cannot be dissolved from the assembly map", joined)
 
     def test_the_sheets_that_gained_geometry_show_a_shortfall_instead(self):
-        for state in ("UP", "BR", "MP", "JK"):
+        for state in ("UP", "BR", "MP", "JK", "AR"):
             sheet = self.sheet("pc", "1976", state)
             joined = " ".join(w["reason"] for w in sheet["why_no_geometry"])
             with self.subTest(state=state):
