@@ -61,8 +61,8 @@
       "assembly_seats_in_the_1976_order": 0,
       "assembly_seats_keeping_number_and_name": 0,
       "parliamentary_seats_fully_derivable": 0,
-      "obstacle": "no_assembly_table_in_this_archive",
-      "why": "this archive holds no 1976 assembly register for the state, so the numbers the parliamentary entries cite cannot be checked against anything"
+      "obstacle": "extents_name_units_nothing_open_maps",
+      "why": "the Metropolitan Council constituencies ARE held, from Annexure III of the order, but 47 of 53 of them are written in Delhi Municipal Corporation wards and 11 in 1971 census charges with 11 naming census block numbers. This archive holds no ward or census-block geometry for any year, and the 1993 delimitation that created Delhi's seventy-seat assembly redrew these boundaries rather than renumbering them, so nothing modern stands in for them"
     },
     "GDD": {
       "parliamentary_seats_in_the_order": 2,

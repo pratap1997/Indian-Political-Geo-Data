@@ -65,9 +65,43 @@ def layer_seats() -> dict[str, dict[int, str]]:
     return out
 
 
+# Delhi had no Legislative Assembly between 1956 and 1993, so its
+# parliamentary seats cite Metropolitan Council constituencies and the
+# assembly register can never carry them. Annexure III does, and what it says
+# changes the obstacle: the table is no longer missing, the units it is
+# written in are the problem.
+DELHI_REGISTER = "mc_1976_delhi_register.json"
+
+
+def delhi_obstacle() -> tuple[str, str] | None:
+    path = SCHEMA / DELHI_REGISTER
+    if not path.exists():
+        return None
+    register = json.loads(path.read_text(encoding="utf-8"))
+    vocabulary = register.get("the_vocabulary_the_extents_use") or {}
+    wards = vocabulary.get("municipal ward", 0)
+    charges = vocabulary.get("census charge", 0)
+    blocks = vocabulary.get("census block", 0)
+    return (
+        "extents_name_units_nothing_open_maps",
+        f"the Metropolitan Council constituencies ARE held, from Annexure III "
+        f"of the order, but {wards} of {register['constituencies']} of them "
+        f"are written in Delhi Municipal Corporation wards and {charges} in "
+        f"1971 census charges with {blocks} naming census block numbers. This "
+        f"archive holds no ward or census-block geometry for any year, and the "
+        f"1993 delimitation that created Delhi's seventy-seat assembly redrew "
+        f"these boundaries rather than renumbering them, so nothing modern "
+        f"stands in for them",
+    )
+
+
 def classify(state: str, assembly_agree: int, assembly_total: int,
              cited: int) -> tuple[str, str]:
     """Name the obstacle from the numbers, not from an opinion."""
+    if state == "DL":
+        found = delhi_obstacle()
+        if found:
+            return found
     if cited == 0:
         return (
             "no_assembly_seats_cited",

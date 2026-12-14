@@ -1,0 +1,540 @@
+{
+  "register": "mc_1976_delhi",
+  "edition": "1976",
+  "house": "Metropolitan Council",
+  "source_id": "eci-dpaco-1976",
+  "quality_grade": "C",
+  "licence_category": "government_order",
+  "what_this_is": "Annexure III of the Delimitation Order, 1976: the Metropolitan Council constituencies of Delhi, which its seven parliamentary seats are composed of. Delhi had no Legislative Assembly between 1956 and 1993, so these are NOT assembly constituencies and are kept out of the assembly register where they would read as some.",
+  "why_the_main_parse_skipped_it": "docs/dpaco_1976_parse_report.json groups this annexure with the Jammu and Kashmir and Sikkim ones as printed in a table rather than as serial-and-extent entries. That holds for those two and not for this one, which reads with the same machinery as the schedules.",
+  "it_does_not_make_delhi_drawable": "The extents are written in Delhi Municipal Corporation wards and in 1971 census charges and block numbers. This archive holds no ward geometry and no census block geometry for any year, and nothing open has been found that does. The 1993 delimitation that created Delhi's seventy-seat Legislative Assembly redrew these boundaries rather than renumbering them, so no modern layer stands in for them either.",
+  "constituencies": 53,
+  "expected": 56,
+  "sequence": {
+    "seats": 53,
+    "highest": 56,
+    "missing": [
+      32,
+      33,
+      39
+    ],
+    "repeated": [],
+    "contiguous": false
+  },
+  "the_vocabulary_the_extents_use": {
+    "municipal ward": 47,
+    "municipal corporation": 45,
+    "census charge": 11,
+    "census block": 11,
+    "municipal committee": 5,
+    "village": 2,
+    "cantonment": 1
+  },
+  "unattached_lines": 8,
+  "rows": [
+    {
+      "mc_no": 1,
+      "mc_no_as_printed": 1,
+      "name_en": "Sarojini Nagar",
+      "name_raw": "Sarojini Nagar",
+      "reservation": "GEN",
+      "extent": "Block Nos. 333 to 350 in Census Charge No. 7, Census Charge No. 8, and Census Charge No. 9 (excluding block Nos. 397 to 405, 441 to 474, 487 to 489 and 490 to 497) in New Delhi Municipal Committee.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 2,
+      "mc_no_as_printed": 2,
+      "name_en": "Laxmibai Nagar",
+      "name_raw": "Laxmibai Nagar",
+      "reservation": "GEN",
+      "extent": "Census Charge No. 7 (excluding block Nos. 333 t 0 35°)J block Nos. 397 to 405 and 487 to 497 in Census Charge No. 9 and Census Charge No. 6 (excluding block Nos. 225 to 235) in New Delhi Municipal Committee.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 3,
+      "mc_no_as_printed": 3,
+      "name_en": "Gole Market",
+      "name_raw": "Gole Market (SC)",
+      "reservation": "SC",
+      "extent": "Census Charge No. 2 and 3 and Census block Nos. 139 to 154 and 173 to 177 in Census Charge No. 4 in New Delhi Municipal Committee.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 4,
+      "mc_no_as_printed": 4,
+      "name_en": "Bara Khamba",
+      "name_raw": "Bara Khamba",
+      "reservation": "GEN",
+      "extent": "Census Charge Nos. 1 and 5 and Census Charge No. 4 (excluding block Nos. 139 to 154 and 173 to 177) and block Nos. 225 to 235 in Census Charge No. 6 in New Delhi Municipal Committee.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 5,
+      "mc_no_as_printed": 5,
+      "name_en": "Delhi Cantonment",
+      "name_raw": "Delhi Cantonment",
+      "reservation": "GEN",
+      "extent": "Delhi cantonment and block Nos. 441 to 474 in Census Charge Nos. 9 in New Delhi Municipal Committee. DELHI MUNICIPAL CORPORATION",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 6,
+      "mc_no_as_printed": 6,
+      "name_en": "Minto Road",
+      "name_raw": "Minto Road",
+      "reservation": "GEN",
+      "extent": "Wards i-Minto Road and 2-Darya Ganj in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 7,
+      "mc_no_as_printed": 7,
+      "name_en": "Jangpura",
+      "name_raw": "Jangpura",
+      "reservation": "GEN",
+      "extent": "Wards 3—Nizamuddin (SC) and 4—Jangpura in Delhi Municipal (Corporation. 659",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 8,
+      "mc_no_as_printed": 1,
+      "name_en": "Elec. Com",
+      "name_raw": "Elec. Com",
+      "reservation": "GEN",
+      "extent": "43 66o Serial no., name and extent of constitutency",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 9,
+      "mc_no_as_printed": 8,
+      "name_en": "Kasturba Nagar",
+      "name_raw": "Kasturba Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 5—Sewa Nagar and 6—Kotla Mubara- kpur (SC) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 10,
+      "mc_no_as_printed": 9,
+      "name_en": "Lajpat Nagar",
+      "name_raw": "Lajpat Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 7—Lajpat Nagar and 8—Amar Colony in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 11,
+      "mc_no_as_printed": 10,
+      "name_en": "Okhla",
+      "name_raw": "Okhla",
+      "reservation": "GEN",
+      "extent": "Wards 9—Okhla and 10—Kailash in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 12,
+      "mc_no_as_printed": 9,
+      "name_en": "Malviya Nagar",
+      "name_raw": "Malviya Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 11—Kalkaji and 12—Malviya Nagar in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 13,
+      "mc_no_as_printed": 12,
+      "name_en": "R. K. Puram",
+      "name_raw": "R. K. Puram",
+      "reservation": "GEN",
+      "extent": "Wards 15—Mohammadpur and 16—R.K. Puram in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 14,
+      "mc_no_as_printed": 13,
+      "name_en": "Hauz Khas",
+      "name_raw": "Hauz Khas",
+      "reservation": "GEN",
+      "extent": "Wards 13—Hauz Khas and 14—Munirka in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 15,
+      "mc_no_as_printed": 14,
+      "name_en": "Rajinder Nagar",
+      "name_raw": "Rajinder Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 17—Rajinder Nagar and 18—Naraina in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 16,
+      "mc_no_as_printed": 15,
+      "name_en": "Ashok Nagar",
+      "name_raw": "Ashok Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 19—Nangal Raya and 20—Ashok Nagar in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 17,
+      "mc_no_as_printed": 16,
+      "name_en": "Tilak Nagar",
+      "name_raw": "Tilak Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 21—Tilak Nagar and 22—Tagore Garden (SC) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 18,
+      "mc_no_as_printed": 17,
+      "name_en": "Rajouri Garden",
+      "name_raw": "Rajouri Garden",
+      "reservation": "GEN",
+      "extent": "Wards 23—Subhash Nagar and 24—Rajouri Garden in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 19,
+      "mc_no_as_printed": 18,
+      "name_en": "Moti Nagar",
+      "name_raw": "Moti Nagar",
+      "reservation": "GEN",
+      "extent": "Ward 25—Ramesh Nagar and Ward 26—Moti Nagar (excluding block Nos. 4581 to 4589 in Census Charge No. 72) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 20,
+      "mc_no_as_printed": 19,
+      "name_en": "Shakur Basti",
+      "name_raw": "Shakur Basti",
+      "reservation": "GEN",
+      "extent": "Wards 27—Shakur Basti and 28—Badli in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 21,
+      "mc_no_as_printed": 20,
+      "name_en": "Rampura",
+      "name_raw": "Rampura,",
+      "reservation": "GEN",
+      "extent": "Wards 29—Rampura and 30—Onkar Nagar in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 22,
+      "mc_no_as_printed": 21,
+      "name_en": "Wazirabad",
+      "name_raw": "Wazirabad (SC)",
+      "reservation": "SC",
+      "extent": "Wards 31—Wazirpur and 32-Wazirabad in Delhi Municipal Corporation. Serial no., name and extent of constituency",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 23,
+      "mc_no_as_printed": 22,
+      "name_en": "Narela",
+      "name_raw": "Narela",
+      "reservation": "GEN",
+      "extent": "Wards 33—Alipur and 34—Narela in Delhi Municipa Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 24,
+      "mc_no_as_printed": 23,
+      "name_en": "Bawana",
+      "name_raw": "Bawana",
+      "reservation": "GEN",
+      "extent": "Wards 35—Bawana and 36—Kanjhawala in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 25,
+      "mc_no_as_printed": 24,
+      "name_en": "Najafgarh",
+      "name_raw": "Najafgarh",
+      "reservation": "GEN",
+      "extent": "Wards 37—Nangloi and 38—Najafgarh in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 26,
+      "mc_no_as_printed": 25,
+      "name_en": "Madipur",
+      "name_raw": "Madipur (SC)",
+      "reservation": "SC",
+      "extent": "Wards 39—Madipur (SC) and 40—Vishnu Garden in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 27,
+      "mc_no_as_printed": 26,
+      "name_en": "Palam",
+      "name_raw": "Palam",
+      "reservation": "GEN",
+      "extent": "Wards 41—Isapur and 42—Palam in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 28,
+      "mc_no_as_printed": 27,
+      "name_en": "Mehrauli",
+      "name_raw": "Mehrauli (SC)",
+      "reservation": "SC",
+      "extent": "Wards 43—xWahipal Pur (SC) and 44—Meh- rauli in Delhi Municipal Corporation. 2;8. Tughlaqabad. (SC).—Wards 45—Madangir (SC) and 46— Tughalaqabad (SC) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 29,
+      "mc_no_as_printed": 29,
+      "name_en": "Gita Colony",
+      "name_raw": "Gita Colony",
+      "reservation": "GEN",
+      "extent": "Wards 47—Gita Colony and 48—Lakshmi Nagar in Delhi Municipal Corporation. [jo. Gandhi Nagar.—Wards 49—Gandhi Nagar and 50—Dharam- pura in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 30,
+      "mc_no_as_printed": null,
+      "name_en": "Krishan Nagar",
+      "name_raw": "Krishan Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 51—Krishan Nagar and 52—Patparganj in Delhi Municipal Corporation. \\z.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 31,
+      "mc_no_as_printed": null,
+      "name_en": "Shahdara",
+      "name_raw": "Shahdara",
+      "reservation": "GEN",
+      "extent": "Wards 53—Vishwas Nagar and 54—Shahdara in Delhi Municipal Corporation. •{3. Rohtas Nagar.—Wards 55—Rohtas Nagar and 56—Navin Saha- dara and villages Saboli and Mandoli included in Ward 58— Usmanpur, in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 34,
+      "mc_no_as_printed": 34,
+      "name_en": "Ghonda",
+      "name_raw": "Ghonda",
+      "reservation": "GEN",
+      "extent": "Ward 57—Ghonda (SC) and Ward 58—Usmanpur (excluding villages Saboli and Mandoli), in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 35,
+      "mc_no_as_printed": 35,
+      "name_en": "Civil Lines",
+      "name_raw": "Civil Lines",
+      "reservation": "GEN",
+      "extent": "Wards 59—Mori Gate and 60—Civil Lines in Delhi Municipal Corporation. 662 Serial no., name and extent of constituency",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 36,
+      "mc_no_as_printed": 36,
+      "name_en": "Kamla Nagar",
+      "name_raw": "Kamla Nagar",
+      "reservation": "GEN",
+      "extent": "Ward 61—Timarpur (excluding block Nos. 2760 to 2765 in Census Charge No. 41) and Ward 65— Jawahar Nagar in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 37,
+      "mc_no_as_printed": 37,
+      "name_en": "Vijay Nagar",
+      "name_raw": "Vijay Nagar",
+      "reservation": "GEN",
+      "extent": "Block Nos. 2760 to 2765 in Census Charge No. 41 in ward 61—Timarpur; block Nos. 2711 to 2726 in Census Charge No. 40 and block Nos. 2766 to 2791 in Census Charge No. 41 in Ward 62—Kingsway Camp ; and Ward 64—Vijay Nagar (excluding block Nos. 3117 to 3122, 3130 and 3131 in Census Charge No. 48), in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 38,
+      "mc_no_as_printed": 38,
+      "name_en": "Model Town",
+      "name_raw": "Model Town",
+      "reservation": "GEN",
+      "extent": "Ward 63—Model Town; Ward 62—Kingsway Camp (excluding block Nos. 2711 to 2726 in Census Charge No. 40 and block Nos. 2766 to 2791 in Census Charge No. 41); and block Nos. 3117 to 3122, 3130 and 3131 in Census Charge No. 48 in Ward 64—Vijay Nagar : and Ward 63— Model Town in Delhi Municipal Corporation. 39- Chandni Chowk.—Wards 66—Shradha Nand Bazar and 67— Dariba in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 40,
+      "mc_no_as_printed": 40,
+      "name_en": "Ballimaran",
+      "name_raw": "Ballimaran",
+      "reservation": "GEN",
+      "extent": "Wards 68—Maliwara and 69—Ballimaran in f Delhi Municipal Corporation. «•",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 41,
+      "mc_no_as_printed": 41,
+      "name_en": "Ajmari Gate",
+      "name_raw": "Ajmari Gate",
+      "reservation": "GEN",
+      "extent": "Wards 70—Farash Khana and 71—Ajmeri Gate in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 42,
+      "mc_no_as_printed": 42,
+      "name_en": "Kucha Pati Ram",
+      "name_raw": "Kucha Pati Ram",
+      "reservation": "GEN",
+      "extent": "Wards 72—Kucha Pati and 73—Lai Darwaza in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 43,
+      "mc_no_as_printed": 43,
+      "name_en": "Matia Mahal",
+      "name_raw": "Matia Mahal",
+      "reservation": "GEN",
+      "extent": "Wards 74—Matia Mahal and 75—Suiwalan in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 44,
+      "mc_no_as_printed": 44,
+      "name_en": "Pahar Ganj",
+      "name_raw": "Pahar Ganj",
+      "reservation": "GEN",
+      "extent": "Wards 76—Pahar Ganj and 77—Dariba Pan in Delhi Municipal Corporation. 1",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 45,
+      "mc_no_as_printed": 45,
+      "name_en": "Ram Nagar",
+      "name_raw": "Ram Nagar(SC)",
+      "reservation": "SC",
+      "extent": "Wards 78—Ram Nagar and 79—Qadam Sharif (SC) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 46,
+      "mc_no_as_printed": 46,
+      "name_en": "Qasabpura",
+      "name_raw": "Qasabpura",
+      "reservation": "GEN",
+      "extent": "Wards 80—Basti Julahan (SC) and 81—Qasat Pur a in Delhi Municipal Corporation. 66$ Serial no., name and extent of constituency",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 47,
+      "mc_no_as_printed": 47,
+      "name_en": "Deputy Ganj",
+      "name_raw": "Deputy Ganj",
+      "reservation": "GEN",
+      "extent": "Wards 82—Deputy Ganj and 83—Taliwara in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 48,
+      "mc_no_as_printed": 48,
+      "name_en": "Sohan Ganj",
+      "name_raw": "Sohan Ganj",
+      "reservation": "GEN",
+      "extent": "Wards 84—Arya Pura and 85—Sohan Ganj in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 49,
+      "mc_no_as_printed": 49,
+      "name_en": "Shakti Nagar",
+      "name_raw": "Shakti Nagar",
+      "reservation": "GEN",
+      "extent": "Wards 86—Partap Nagar (SC) and 87—Shakti Nagar in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 50,
+      "mc_no_as_printed": 50,
+      "name_en": "Karampura",
+      "name_raw": "Karampura",
+      "reservation": "GEN",
+      "extent": "Wards 88—Shastri Nagar and 89—Karampura in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 51,
+      "mc_no_as_printed": 51,
+      "name_en": "Sarai Rohilla",
+      "name_raw": "Sarai Rohilla",
+      "reservation": "GEN",
+      "extent": "Wards 90—Sarai Rohilla and 91—Manakpura (SC) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 52,
+      "mc_no_as_printed": 52,
+      "name_en": "Motia Khan",
+      "name_raw": "Motia Khan",
+      "reservation": "GEN",
+      "extent": "Wards 92—Motia Khan and 93—Tibbia College in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 53,
+      "mc_no_as_printed": 53,
+      "name_en": "Dev Nagar",
+      "name_raw": "Dev Nagar(SC)",
+      "reservation": "SC",
+      "extent": "Wards 94—Rehgarpura (SC) and 95—Dev Nagar (SC) in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 54,
+      "mc_no_as_printed": 54,
+      "name_en": "Patel Nagar",
+      "name_raw": "Patel Nagar",
+      "reservation": "GEN",
+      "extent": "Ward 96—East Patel Nagar and Ward 97—-' West Patel Nagar (excluding block Nos. 2329, 2330 and 2337 to 2347 in Census Charge No. 32) in Delhi Municipal Cor- poration.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 55,
+      "mc_no_as_printed": 55,
+      "name_en": "Anand Parbat",
+      "name_raw": "Anand Parbat (SC)",
+      "reservation": "SC",
+      "extent": "Wards 98—Sat Nagar (SC) and 99— Anand Parbat in Delhi Municipal Corporation.",
+      "name_ocr_suspect": false
+    },
+    {
+      "mc_no": 56,
+      "mc_no_as_printed": 56,
+      "name_en": "Shadipur",
+      "name_raw": "Shadipur (SC)",
+      "reservation": "SC",
+      "extent": "Block Nos. 4581 to 4589 in Census Charge No. 72 in Ward 26—Motinagar; block Nos. 2329 , 2330 and 2337 to 2347 in Census Charge No. 32 in Ward 97—West Patel Nagar; and Ward 100—Baljit Nagar (SC), in Delhi Municipal Corporation. Note:—(i) Any reference in this Annexure to a Ward, Census Cfairge block or other territorial division shall be taken to meanthe area comprised within that Ward, Census Charge, block Or other territorial division on the 1st day of March, 1976. (ii) Description of boundaries of each of the Census Charge where blocks are referred to-in the Annexure is contained in the APPENDIX.",
+      "name_ocr_suspect": false
+    }
+  ],
+  "against_the_parliamentary_seats": {
+    "what_this_tests": "Delhi's parliamentary seats cite Metropolitan Council constituencies by number. Every number should be one this annexure defines; a number that is not would mean the two parts of the order have been read inconsistently.",
+    "parliamentary_seats": 7,
+    "numbers_cited": 55,
+    "numbers_unreadable_in_the_scan": 1,
+    "found_in_the_annexure": 52,
+    "seats_citing_something_absent": [
+      {
+        "pc_no": 4,
+        "name": "East Delhi",
+        "not_in_the_annexure": [
+          32,
+          33
+        ]
+      },
+      {
+        "pc_no": 5,
+        "name": "Chandni Chowk",
+        "not_in_the_annexure": [
+          39
+        ]
+      }
+    ],
+    "constituencies_never_cited": [
+      1
+    ]
+  }
+}

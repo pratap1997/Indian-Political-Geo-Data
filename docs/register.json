@@ -3589,8 +3589,8 @@
       "geometry": [],
       "why_no_geometry": [
         {
-          "reason": "it cannot be dissolved from the assembly map: no_assembly_table_in_this_archive",
-          "evidence": "this archive holds no 1976 assembly register for the state, so the numbers the parliamentary entries cite cannot be checked against anything; 0 of 7 parliamentary seats here have every component assembly seat verified",
+          "reason": "it cannot be dissolved from the assembly map: extents_name_units_nothing_open_maps",
+          "evidence": "the Metropolitan Council constituencies ARE held, from Annexure III of the order, but 47 of 53 of them are written in Delhi Municipal Corporation wards and 11 in 1971 census charges with 11 naming census block numbers. This archive holds no ward or census-block geometry for any year, and the 1993 delimitation that created Delhi's seventy-seat assembly redrew these boundaries rather than renumbering them, so nothing modern stands in for them; 0 of 7 parliamentary seats here have every component assembly seat verified",
           "why_a_dissolve_should_have_worked": "From 1961 onward a parliamentary extent in these orders is a list of assembly constituencies, not a description of territory, so a parliamentary map is a dissolve of the assembly map by law rather than by approximation.",
           "from": "docs/pc_1976_derivability.json"
         }

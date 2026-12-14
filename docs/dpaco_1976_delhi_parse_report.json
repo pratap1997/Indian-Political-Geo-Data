@@ -1,0 +1,62 @@
+{
+  "register": "mc_1976_delhi",
+  "edition": "1976",
+  "house": "Metropolitan Council",
+  "source_id": "eci-dpaco-1976",
+  "quality_grade": "C",
+  "licence_category": "government_order",
+  "what_this_is": "Annexure III of the Delimitation Order, 1976: the Metropolitan Council constituencies of Delhi, which its seven parliamentary seats are composed of. Delhi had no Legislative Assembly between 1956 and 1993, so these are NOT assembly constituencies and are kept out of the assembly register where they would read as some.",
+  "why_the_main_parse_skipped_it": "docs/dpaco_1976_parse_report.json groups this annexure with the Jammu and Kashmir and Sikkim ones as printed in a table rather than as serial-and-extent entries. That holds for those two and not for this one, which reads with the same machinery as the schedules.",
+  "it_does_not_make_delhi_drawable": "The extents are written in Delhi Municipal Corporation wards and in 1971 census charges and block numbers. This archive holds no ward geometry and no census block geometry for any year, and nothing open has been found that does. The 1993 delimitation that created Delhi's seventy-seat Legislative Assembly redrew these boundaries rather than renumbering them, so no modern layer stands in for them either.",
+  "constituencies": 53,
+  "expected": 56,
+  "sequence": {
+    "seats": 53,
+    "highest": 56,
+    "missing": [
+      32,
+      33,
+      39
+    ],
+    "repeated": [],
+    "contiguous": false
+  },
+  "the_vocabulary_the_extents_use": {
+    "municipal ward": 47,
+    "municipal corporation": 45,
+    "census charge": 11,
+    "census block": 11,
+    "municipal committee": 5,
+    "village": 2,
+    "cantonment": 1
+  },
+  "unattached_lines": 8,
+  "against_the_parliamentary_seats": {
+    "what_this_tests": "Delhi's parliamentary seats cite Metropolitan Council constituencies by number. Every number should be one this annexure defines; a number that is not would mean the two parts of the order have been read inconsistently.",
+    "parliamentary_seats": 7,
+    "numbers_cited": 55,
+    "numbers_unreadable_in_the_scan": 1,
+    "found_in_the_annexure": 52,
+    "seats_citing_something_absent": [
+      {
+        "pc_no": 4,
+        "name": "East Delhi",
+        "not_in_the_annexure": [
+          32,
+          33
+        ]
+      },
+      {
+        "pc_no": 5,
+        "name": "Chandni Chowk",
+        "not_in_the_annexure": [
+          39
+        ]
+      }
+    ],
+    "constituencies_never_cited": [
+      1
+    ]
+  },
+  "generated_by": "pipelines/parse_dpaco_1976_delhi.py"
+}
